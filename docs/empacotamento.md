@@ -83,3 +83,6 @@ npm run android:apk
 - Executáveis para download: portable PC e APK Android debug gerados e verificados (assinatura do APK conferida com `apksigner verify`).
 - O daemon do Gradle não sobe neste ambiente (socket localhost interceptado: `Could not receive a message from the daemon`), então o APK foi montado com as ferramentas do SDK via `tools/build_apk_manual.sh` (casca WebView mínima em `tools/android-manual/`, mesmo `src/`, sem plugins nativos). O projeto Capacitor em `android/` continua o build padrão; o workflow `build-android.yml` exige os WebP de runtime (não ficam no Git) gerados/baixados antes.
 - Sem assinatura de release: portable pode disparar o SmartScreen e o APK pede permitir instalação de fonte desconhecida. Progresso ainda só na sessão.
+
+- Pacote único de arquivamento/download (código + portable PC + APK Android, 142 MB, SHA-256 `73270c6b43c46ec9eb96b9f274bf683be30c6fee84bd09abbfaf739021ca2bdd`): https://drive.google.com/file/d/1RsEHujkAN6ufs-Kp5VDNpXLdTJbKLrSd/view?usp=drivesdk
+- Git é só repositório de arquivamento do código em texto; binários e executáveis ficam no Drive. Os workflows em `.github/workflows/` estão no pacote de código, mas a integração do GitHub não tem permissão para subir arquivos de workflow (403), então eles não estão no repositório remoto.

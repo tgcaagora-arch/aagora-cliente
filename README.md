@@ -6,6 +6,8 @@ Demo liberado: **BR-1964, Oposição, Frente Nacional e Frente Popular**, mais o
 
 ## Download — 0.3.0-beta.3 (2026-12-19)
 
+**Pacote único (código + portable PC + APK Android): https://drive.google.com/file/d/1RsEHujkAN6ufs-Kp5VDNpXLdTJbKLrSd/view?usp=drivesdk**
+
 Pasta com todos os pacotes: https://drive.google.com/drive/folders/1Yb_mJi881na9e4HMLsvuOPfldD8dxsmf
 
 - PC Windows portable (offline, sem instalar): https://drive.google.com/file/d/1VaU7kfVz-tuwqaITZMq-R2h-JuPFDJHS/view?usp=drivesdk
