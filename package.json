@@ -1,0 +1,63 @@
+{
+  "build": {
+    "appId": "br.com.aagora.cliente",
+    "artifactName": "Aagora-${version}-${os}-${arch}.${ext}",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "electron/**/*",
+      "src/**/*",
+      "package.json"
+    ],
+    "linux": {
+      "category": "Game",
+      "target": [
+        "AppImage"
+      ]
+    },
+    "nsis": {
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "oneClick": false,
+      "shortcutName": "Àagora",
+      "artifactName": "Aagora-${version}-win-${arch}-setup.${ext}"
+    },
+    "productName": "Aagora",
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    },
+    "portable": {
+      "artifactName": "Aagora-${version}-win-${arch}-portable.${ext}"
+    }
+  },
+  "description": "Cliente jogável offline do Àagora — demo com 4 decks liberados e deck master",
+  "devDependencies": {
+    "@capacitor/android": "^7.4.3",
+    "@capacitor/cli": "^7.4.3",
+    "@capacitor/core": "^7.4.3",
+    "electron": "^37.2.6",
+    "electron-builder": "^26.0.12"
+  },
+  "main": "electron/main.cjs",
+  "name": "aagora-cliente",
+  "private": true,
+  "scripts": {
+    "android:apk": "cd android && ./gradlew assembleDebug",
+    "android:open": "cap open android",
+    "android:sync": "cap sync android",
+    "assets": "python3 tools/preparar_assets.py",
+    "build:linux": "electron-builder --linux AppImage --x64",
+    "build:pc": "electron-builder --win nsis portable --x64",
+    "build:pc-portable": "electron-builder --win portable --x64",
+    "desktop": "electron .",
+    "verificar": "python3 tools/verificar_pacote.py",
+    "web": "python3 -m http.server 4173 --directory src"
+  },
+  "version": "0.3.0-beta.3",
+  "author": "Felipe — Àagora"
+}
