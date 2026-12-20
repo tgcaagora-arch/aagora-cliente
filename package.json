@@ -58,6 +58,6 @@
     "verificar": "python3 tools/verificar_pacote.py",
     "web": "python3 -m http.server 4173 --directory src"
   },
-  "version": "0.3.0-beta.3",
+  "version": "0.3.0-beta.4",
   "author": "Felipe — Àagora"
 }
