@@ -1,76 +1,55 @@
-# Àagora — Cliente
+# Àagora Play — portal público
 
-Cliente jogável do Àagora, empacotado para rodar offline no PC e no Android a partir do mesmo código web.
+Portal estático (HTML/CSS/JS puro) de **aagoraplay.com.br**: home, os 4 jogos
+(Duelo, Autochess, Age Agora, Virada), Universo, Comunidade e Baixar.
+SEO: title/meta/OG/canonical por página, `sitemap.xml`, `robots.txt`.
+Search Console/Analytics/Ads: placeholders comentados no `<head>` — colar os IDs
+reais quando as contas existirem. Ilustrações reais do projeto (capas dos 4 decks
+liberados + tapete) embutidas em baixa resolução em `assets/imagens.js`.
 
-Demo liberado: **BR-1964, Oposição, Frente Nacional e Frente Popular**, mais o **deck master padrão**. Só Brasília/esfera federal jogável; os demais locais seguem como conceito.
+## Hospedagem (fase 1): GitHub Pages
 
-## Download — 0.3.0-beta.4 (2026-12-19)
+Repo público próprio do portal (`tgcaagora-arch/aagora-portal`), Pages na raiz da
+branch `main`, arquivo `CNAME` com `aagoraplay.com.br`. O repo do cliente não é
+usado para Pages (tem docs internos; portal fica isolado e limpo).
 
-**Pacote único (código + portable PC + APK Android): https://drive.google.com/file/d/10R9KebuRrPCDtKk0K3q1emcp92QJHp8T/view?usp=drivesdk**
+Alternativa documentada: Cloudflare Pages (conectar o mesmo repo, build vazio,
+output `/`; domínio customizado no painel da Cloudflare). Migrar depois é trocar
+o DNS, o portal não muda.
 
-Pasta com todos os pacotes: https://drive.google.com/drive/folders/1Yb_mJi881na9e4HMLsvuOPfldD8dxsmf
+## DNS no Registro.br (passo manual do Felipe)
 
-- PC Windows portable (offline, sem instalar): https://drive.google.com/file/d/1Cflr78Gq7wxoXsRLkV3Fp3HITwdTrqWk/view?usp=drivesdk
-- Android APK debug (offline depois de instalar): https://drive.google.com/file/d/1fROC_9xA_aOlqQeXArWPhI6eF6vv50jB/view?usp=drivesdk
-- Web offline (zip): https://drive.google.com/file/d/1Dfs3fFHG-ZRjL6yLhAj_JmbOTMjyyJz7/view?usp=drivesdk
-- Código completo (zip, arquivamento): https://drive.google.com/file/d/1tsVyFrgEO8FSpHdDhY2QkOXnk3YfJRVM/view?usp=drivesdk
-- Projeto Android sincronizado (zip): https://drive.google.com/file/d/1dZ1IjInUCe9uq3Ynv5kDjCOBshue1I6a/view?usp=drivesdk
-- LEIA-ME e hashes SHA-256 na mesma pasta.
+Painel do Registro.br → domínio → DNS → editar zona. Registros exatos
+(valores oficiais do GitHub Pages):
 
-Sem assinatura de release: o SmartScreen pode pedir confirmação no PC e o Android pede permitir fonte desconhecida. Progresso ainda vive só na sessão.
+| Tipo | Nome | Valor |
+|---|---|---|
+| A | @ (ou vazio) | 185.199.108.153 |
+| A | @ | 185.199.109.153 |
+| A | @ | 185.199.110.153 |
+| A | @ | 185.199.111.153 |
+| AAAA | @ | 2606:50c0:8000::153 |
+| AAAA | @ | 2606:50c0:8001::153 |
+| AAAA | @ | 2606:50c0:8002::153 |
+| AAAA | @ | 2606:50c0:8003::153 |
+| CNAME | www | tgcaagora-arch.github.io |
 
-## O que tem aqui
+Depois, no GitHub: repo `aagora-portal` → Settings → Pages → Custom domain
+`aagoraplay.com.br` → Save; quando o DNS check passar, marcar Enforce HTTPS.
+Propagação: até 24h.
 
-- `src/index.html` — cliente atual (telas, mesa, dinâmica e dados dos 133 cards do demo).
-- `src/assets/` — WebP em baixa gerados dos arquivos reais: 80 cartas dos 4 decks, 53 master, 4 capas, 4 medalhões, 4 folhas de peças e 6 versos.
-- `electron/main.cjs` — casca desktop (Electron): janela própria, sem navegador.
-- `capacitor.config.json` + `android/` — casca Android (Capacitor/WebView), mesmo cliente.
-- `tools/preparar_assets.py` — regenera os WebP de runtime a partir dos PNG originais do workspace/Drive.
-- `tools/verificar_pacote.py` — confere se todos os assets dinâmicos existem e se não há referência externa.
-- `docs/` — dinâmica atual, organograma e empacotamento.
+## Subdomínios planejados (serviços futuros)
 
-Os PNG originais e os pacotes binários ficam no Google Drive, na pasta oficial do projeto. Este repositório guarda código e documentação em texto; os WebP de runtime são gerados pelo script de assets.
+Portal limpo na raiz; cada serviço ganha seu subdomínio quando existir de verdade
+(criar o DNS antes só gera erro 404 — criar junto com o serviço):
 
-## Rodar no navegador (desenvolvimento)
+| Subdomínio | Serviço | DNS quando ativar |
+|---|---|---|
+| jogar.aagoraplay.com.br | cliente web / entrada dos jogos | CNAME → destino do serviço |
+| comunidade.aagoraplay.com.br | rede social (feed/perfis) | CNAME → destino do serviço |
+| universo.aagoraplay.com.br | exploração do planeta | CNAME → destino do serviço |
+| contas.aagoraplay.com.br | login/cadastro | CNAME → destino do serviço |
+| atualizacoes.aagoraplay.com.br | manifest/pacotes do cliente | CNAME → destino do serviço |
 
-```bash
-npm run web
-# abrir http://localhost:4173
-```
-
-## PC (Windows)
-
-```bash
-npm install
-npm run build:pc
-```
-
-Gera em `dist/` o instalador NSIS e a versão portable. O Electron embute o Chromium: baixou, instalou, jogou, sem depender de runtime externo. O instalador ainda não é assinado, então o Windows SmartScreen pode pedir confirmação na primeira abertura.
-
-## Android
-
-```bash
-npm install
-npm run android:sync
-npm run android:apk
-```
-
-Gera o APK de debug em `android/app/build/outputs/apk/debug/`. Sem Gradle no ambiente, `bash tools/build_apk_manual.sh` monta o APK com as ferramentas do SDK (casca WebView mínima, mesmo `src/`). Para instalar fora da Play Store, o Android pede permitir instalação de fonte desconhecida. APK de release assinado e publicação em loja são etapa separada, com chave e conta próprias.
-
-## Offline
-
-Depois de instalado, o aplicativo não precisa de internet: cliente e assets vão dentro do pacote. Na versão web servida por HTTP, o service worker (`src/sw.js`) guarda o cliente e os assets visitados para reabrir offline.
-
-Progresso, coleção e deck ainda vivem só na sessão nesta versão; save persistente no aparelho é o próximo passo antes de chamar de aplicativo final.
-
-## Dinâmica resumida
-
-- Você é o analista político: não clica nas peças; joga cards para ordenar a atmosfera e as peças respondem pelos traços e pelo formato.
-- Deck jogável de 40 cartas: mescla de 2 decks de 20, respeitando o antagonismo histórico.
-- Mão inicial de 5; quem começa compra 1 e vai a 6.
-- Todo turno: master vira, Apoio da isonomia, descarte virado com efeito do cenário, draw, escolha da carta e movimento.
-- Apoio é o recurso padrão para tudo e também a vida: +1 a cada virada de turno e a cada descarte (custo − 1, nunca zero).
-- Fases do pleito se repetem a cada pleito, com grau de carta 1→5 até Ditador × Luta Armada; vitória precisa estar demonstrada no placar.
-- Relógio de 30s por turno: não movimentar perde a vez.
-
-Detalhes em `docs/dinamica-atual.md` e `docs/empacotamento.md`.
+Enquanto isso, as seções vivem no portal: `/duelo/`, `/autochess/`, `/age-agora/`,
+`/virada/`, `/universo/`, `/comunidade/`, `/baixar/`.
