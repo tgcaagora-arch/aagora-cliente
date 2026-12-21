@@ -9,9 +9,9 @@ liberados + tapete) embutidas em baixa resolução em `assets/imagens.js`.
 
 ## Hospedagem (fase 1): GitHub Pages
 
-Repo público próprio do portal (`tgcaagora-arch/aagora-portal`), Pages na raiz da
-branch `main`, arquivo `CNAME` com `aagoraplay.com.br`. O repo do cliente não é
-usado para Pages (tem docs internos; portal fica isolado e limpo).
+Branch `gh-pages` do repo público `tgcaagora-arch/aagora-cliente`, portal na raiz
+da branch, arquivo `CNAME` com `aagoraplay.com.br`. (O app do GitHub não cria
+repo novo; a branch isola o portal sem tocar na `main`.)
 
 Alternativa documentada: Cloudflare Pages (conectar o mesmo repo, build vazio,
 output `/`; domínio customizado no painel da Cloudflare). Migrar depois é trocar
@@ -34,8 +34,9 @@ Painel do Registro.br → domínio → DNS → editar zona. Registros exatos
 | AAAA | @ | 2606:50c0:8003::153 |
 | CNAME | www | tgcaagora-arch.github.io |
 
-Depois, no GitHub: repo `aagora-portal` → Settings → Pages → Custom domain
-`aagoraplay.com.br` → Save; quando o DNS check passar, marcar Enforce HTTPS.
+Depois, no GitHub: repo `aagora-cliente` → Settings → Pages → Source: branch
+`gh-pages`, pasta `/ (root)` → Custom domain `aagoraplay.com.br` → Save; quando
+o DNS check passar, marcar Enforce HTTPS.
 Propagação: até 24h.
 
 ## Subdomínios planejados (serviços futuros)
