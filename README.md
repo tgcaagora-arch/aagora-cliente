@@ -54,3 +54,13 @@ Portal limpo na raiz; cada serviço ganha seu subdomínio quando existir de verd
 
 Enquanto isso, as seções vivem no portal: `/duelo/`, `/autochess/`, `/age-agora/`,
 `/virada/`, `/universo/`, `/comunidade/`, `/baixar/`.
+
+## Download e og:image (2026-12-21)
+
+Página `/baixar/` com botão real para o Àagora Agora 0.1 (Windows, ~142 MB)
+no Google Drive, compartilhado como qualquer pessoa com o link pode ler.
+`assets/og-aagora-play.jpg` (1200×630, tapete real) é a og:image de todas as
+páginas; o conector GitHub só empurra texto UTF-8, então o JPG binário precisa
+ser subido uma vez pela interface web do GitHub (branch `gh-pages`, pasta
+`assets/`) ou por push Git local autenticado — até lá o og:image aponta para
+arquivo ainda ausente no Pages.
