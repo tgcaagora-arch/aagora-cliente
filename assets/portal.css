@@ -104,3 +104,7 @@ nav a{font-size:14px;padding:8px 2px}
 .msg{background:#0d1a33;border-radius:14px;padding:9px 12px;color:#dbe2f2;line-height:1.45}
 .msg.minha{background:#2a2110;border:1px solid #c9a22755;margin-left:28px}
 .direct-form{display:flex;gap:8px}.direct-form .btn{margin:0;padding:10px 16px}
+.premissas{background:#0d1a33;border:1px solid #c9a22744;border-radius:16px;padding:14px 16px;margin-bottom:16px;color:#dbe2f2}
+.premissas summary{cursor:pointer;color:#e8c15a;font-weight:bold}
+.premissas label{display:flex;gap:9px;align-items:center;padding:7px 0}
+.premissas p{line-height:1.55;color:#c6cee4}

@@ -182,3 +182,48 @@ document.getElementById('direct-form').onsubmit=function(e){e.preventDefault();
  inp.value='';render();};
 render();
 })();
+(function(){
+var postsEl=document.getElementById('posts');if(!postsEl)return;
+var prem=JSON.parse(localStorage.getItem('aagora-premissas')||'{"seguindo":true,"nacoes":true,"jogos":true,"regional":false,"empresas":false}');
+document.querySelectorAll('[data-premissa]').forEach(function(c){c.checked=!!prem[c.dataset.premissa];});
+function aplicarPremissas(){
+ document.querySelectorAll('[data-premissa]').forEach(function(c){prem[c.dataset.premissa]=c.checked;});
+ localStorage.setItem('aagora-premissas',JSON.stringify(prem));
+ var emp=postsEl.querySelector('.post.empresa');
+ if(emp)emp.hidden=!prem.empresas;
+ document.getElementById('premissas-ok').textContent=' Premissas salvas: seu feed, suas regras.';}
+var salvar=document.getElementById('salvar-premissas');if(salvar)salvar.onclick=aplicarPremissas;
+aplicarPremissas();
+// Meu feed / Geral tempo real sobre o algoritmo existente
+document.querySelectorAll('[data-modo]').forEach(function(b){
+ if(b.dataset.modo==='meu-feed'||b.dataset.modo==='geral'){
+  b.addEventListener('click',function(){
+   var seguindo=new Set(JSON.parse(localStorage.getItem('aagora-seguindo')||'["aagora"]'));
+   postsEl.querySelectorAll('.post').forEach(function(p){
+    if(p.classList.contains('servidor')){p.style.display='';return;}
+    if(b.dataset.modo==='geral'){p.style.display=p.classList.contains('empresa')&&!prem.empresas?'none':'';return;}
+    var ok=false;
+    if(prem.seguindo&&seguindo.has(p.dataset.autor))ok=true;
+    if(prem.jogos&&p.dataset.tags.includes('jogos'))ok=true;
+    if(prem.regional&&(p.dataset.tags.includes('regional')||p.dataset.tags.includes('estado')))ok=true;
+    if(prem.nacoes&&['oposicao','frente-popular','aagora'].includes(p.dataset.autor))ok=true;
+    if(p.classList.contains('empresa'))ok=!!prem.empresas&&seguindo.has(p.dataset.autor);
+    p.style.display=ok?'':'none';
+    var m=p.querySelector('.motivo');if(m&&ok)m.textContent='Por que aqui (meu feed): suas premissas decidiram. Sem invasão, sem anúncio imposto.';});
+  });}});
+// Geral em tempo real (abertura simulada declarada): acontecimento entra no topo
+var acontecimentos=[
+ ['Canal do servidor','Acontecimento do universo: uma ilustração virou discussão na praça e pode virar atualização de carta.'],
+ ['Conta 0001','Exploração registrada no mundo aberto: nova região observada, desbloqueio a caminho de um dos jogos.'],
+ ['Oposição','A rua postou. O feed geral recebe em tempo real; seu feed pessoal só recebe se suas premissas pedirem.']];
+var idx=0;
+setInterval(function(){
+ var geral=document.querySelector('[data-modo="geral"].ativo');if(!geral)return;
+ var a=acontecimentos[idx++%acontecimentos.length];
+ var art=document.createElement('article');art.className='post';art.dataset.tags='pais tudo';art.dataset.autor='aagora';
+ art.innerHTML='<header><div class="avatar small">À</div><div><strong></strong><span>agora · feed geral em tempo real</span></div></header><p></p><div class="motivo">Entrou no geral em tempo real. No pessoal, só pelas suas premissas.</div>';
+ art.querySelector('strong').textContent=a[0];art.querySelector('p').textContent=a[1];
+ var servidor=postsEl.querySelector('.post.servidor');
+ servidor?servidor.after(art):postsEl.prepend(art);
+},45000);
+})();
