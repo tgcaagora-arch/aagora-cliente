@@ -160,14 +160,17 @@ function mostrar(){var c=conta();gate.hidden=!!c;shell.hidden=false;document.bod
  if(c){var t=document.getElementById('conta-titulo');
   if(t)t.textContent='Olá, '+c.nome+' (@'+c.arroba+')'+(c.privado?' · perfil privado':' · perfil público');
   var priv=document.getElementById('conta-privado');if(priv)priv.checked=!!c.privado;var pn=document.getElementById('perfil-nome');if(pn)pn.textContent=c.nome;var pa=document.getElementById('perfil-arroba');if(pa)pa.textContent='@'+c.arroba+(c.privado?' · perfil privado':' · perfil público');}}
+document.querySelectorAll('[data-login-social]').forEach(function(b){b.onclick=function(){
+ document.getElementById('gate-aviso').textContent='Continuar com '+b.dataset.loginSocial+' está preparado e entra com o servidor de contas. Por enquanto, continue com e-mail ou nome de usuário — sem login social fingido.';
+ document.getElementById('gate-identidade').focus();};});
 document.getElementById('gate-form').onsubmit=function(e){e.preventDefault();
- var n=document.getElementById('gate-nome').value.trim();
- var a=document.getElementById('gate-arroba').value.trim().replace(/^@/,'').replace(/\s+/g,'').toLowerCase();
- if(!n||!a)return;
- localStorage.setItem('aagora-conta',JSON.stringify({nome:n,arroba:a,privado:document.getElementById('gate-privado').checked}));
+ var id=document.getElementById('gate-identidade').value.trim();if(!id)return;
+ var base=id.includes('@')?id.split('@')[0]:id.replace(/^@/,'');
+ var a=base.toLowerCase().replace(/[^a-z0-9._-]/g,'').slice(0,24)||'aagora';
+ localStorage.setItem('aagora-conta',JSON.stringify({nome:base,arroba:a,privado:false}));
  mostrar();window.scrollTo(0,0);};
-document.getElementById('gate-entrar').onclick=function(){if(conta())mostrar();
- else document.getElementById('gate-nome').focus();};
+document.getElementById('gate-fechar').onclick=function(){
+ document.getElementById('gate-aviso').textContent='Feed completo é só com usuário. Universo e Jogar seguem livres nos links abaixo e no menu.';};
 var sair=document.getElementById('sair-conta');
 if(sair)sair.onclick=function(){localStorage.removeItem('aagora-conta');mostrar();window.scrollTo(0,0);};
 var form=document.getElementById('conta-form');

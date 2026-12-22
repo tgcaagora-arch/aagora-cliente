@@ -151,3 +151,15 @@ body.sem-conta .post:not(.servidor){display:block}
 .midia-viewer .palco{aspect-ratio:9/16;max-height:420px;margin:auto;display:grid;place-items:center;background:radial-gradient(circle at 50% 30%,#2b5f8a,#081426);border-radius:16px;font-size:64px;color:#e8c15a;padding:20px}
 .midia-viewer .palco.audio{aspect-ratio:auto;min-height:120px;font-size:44px}
 .midia-viewer p{font-size:15px}
+
+/* Entrada tipo X: pop-up curto sobre o feed */
+body>header{position:relative;z-index:60}
+.login-card{position:relative;max-width:430px;padding:30px 38px 24px;text-align:center}
+.login-card h1{font-size:31px;margin:14px 0 24px}
+.gate-fechar{position:absolute;left:16px;top:12px;background:none;border:0;color:#fff;font-size:28px;cursor:pointer}
+.login-opcoes{display:grid;gap:12px}.login-btn{width:100%;border:0;border-radius:999px;padding:12px 18px;background:#fff;color:#0f1419;font:inherit;font-weight:700;cursor:pointer}
+.login-btn:hover{background:#e8c15a}.login-ou{display:flex;align-items:center;gap:14px;color:#93a2c4;margin:18px 0}.login-ou:before,.login-ou:after{content:"";height:1px;background:#c9a22744;flex:1}
+#gate-form{display:grid;gap:12px}#gate-identidade{padding:15px;border-radius:8px}
+.login-continuar{width:100%;border-radius:999px;margin:0;padding:12px}
+.login-legal{font-size:13px}.login-legal a,.login-livre a{color:#e8c15a}.login-livre{font-size:14px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}

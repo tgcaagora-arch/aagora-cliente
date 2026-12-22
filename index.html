@@ -8,18 +8,21 @@
 <meta name="twitter:card" content="summary_large_image"><meta property="og:image" content="https://aagoraplay.com.br/assets/og-aagora-play.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Àagora Play: Brasília, o centro do poder, no tapete do jogo"><meta name="twitter:image" content="https://aagoraplay.com.br/assets/og-aagora-play.jpg">
 <!-- Google Search Console: cole aqui a meta google-site-verification quando criar a propriedade.
      Google Analytics (GA4) e Google Ads: cole aqui as tags com os IDs reais da conta. Sem IDs inventados. -->
-<meta name="theme-color" content="#0a1428"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><meta property="og:locale" content="pt_BR"><link rel="stylesheet" href="/assets/portal.css"><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Àagora Play","url":"https://aagoraplay.com.br/","inLanguage":"pt-BR","description":"TCG político brasileiro com quatro jogos — Duelo, Autochess, Age Agora e Virada —, universo explorável e comunidade."}</script></head><body><a class="skip" href="#conteudo">Pular para o conteúdo</a><header><nav aria-label="Principal"><a class="logo" href="/"><span class="logo-icone" aria-hidden="true">À</span>ÀAGORA PLAY</a><a href="/" aria-current="page">Comunidade</a><a href="/universo/">Universo</a><a href="/jogar/">Jogar</a></nav></header><section class="gate" id="gate" role="dialog" aria-modal="true" aria-label="Entrar no Àagora">
-<div class="gate-card"><div class="avatar" aria-hidden="true">À</div>
-<p class="kicker">Rede social Àagora</p><h1>A praça é de quem entra</h1>
-<p>Universo e jogos são livres, sem conta. Conta é para o conteúdo dos usuários: feed completo, postar, direct e votar nos perfis.</p><p><a class="btn ghost" href="/universo/">Explorar o Universo · livre</a> <a class="btn ghost" href="/jogar/">Jogar · livre</a></p>
-<form id="gate-form">
-<label>Nome de guerra<input id="gate-nome" maxlength="40" required placeholder="Seu nome no Àagora"></label>
-<label>@<input id="gate-arroba" maxlength="24" required placeholder="seuarroba"></label>
-<label class="check"><input type="checkbox" id="gate-privado"> Perfil privado (só quem eu aprovar vê minhas postagens)</label>
-<button class="btn" type="submit">Criar conta e ver o feed completo</button>
-<button class="btn ghost" type="button" id="gate-entrar">Já tenho conta neste navegador</button>
-</form>
-<p class="gate-nota">Protótipo honesto: conta local neste navegador, sem senha fingida. Conta real com e-mail/senha e sincronização entra com o servidor de contas; senha nunca em texto puro.</p>
+<meta name="theme-color" content="#0a1428"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><meta property="og:locale" content="pt_BR"><link rel="stylesheet" href="/assets/portal.css"><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Àagora Play","url":"https://aagoraplay.com.br/","inLanguage":"pt-BR","description":"TCG político brasileiro com quatro jogos — Duelo, Autochess, Age Agora e Virada —, universo explorável e comunidade."}</script></head><body><a class="skip" href="#conteudo">Pular para o conteúdo</a><header><nav aria-label="Principal"><a class="logo" href="/"><span class="logo-icone" aria-hidden="true">À</span>ÀAGORA PLAY</a><a href="/" aria-current="page">Comunidade</a><a href="/universo/">Universo</a><a href="/jogar/">Jogar</a></nav></header><section class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-titulo">
+<div class="gate-card login-card"><button type="button" class="gate-fechar" id="gate-fechar" aria-label="Fechar entrada">×</button><div class="avatar" aria-hidden="true">À</div>
+<h1 id="gate-titulo">Entrar no Àagora</h1>
+<div class="login-opcoes">
+<button type="button" class="login-btn" data-login-social="telefone">☎ Continuar com telefone</button>
+<button type="button" class="login-btn" data-login-social="Google"><b>G</b> Continuar com Google</button>
+<button type="button" class="login-btn" data-login-social="Apple"> Continuar com Apple</button>
+</div>
+<div class="login-ou"><span>ou</span></div>
+<form id="gate-form"><label class="sr" for="gate-identidade">E-mail ou nome de usuário</label>
+<input id="gate-identidade" maxlength="80" required autocomplete="username" placeholder="E-mail ou nome de usuário">
+<button class="btn login-continuar" type="submit">Continuar</button></form>
+<p class="gate-nota" id="gate-aviso" role="status">Entrada preparada para telefone, Google e Apple. Nesta abertura, continuar por e-mail/usuário cria a conta local neste navegador, sem login social fingido; contas reais entram com o servidor.</p>
+<p class="login-legal">Ao continuar, você concorda com os <a href="/termos/">Termos de Serviço</a> e a <a href="/privacidade/">Política de Privacidade</a>, incluindo o uso de cookies.</p>
+<p class="login-livre">Sem conta: <a href="/universo/">Universo livre</a> · <a href="/jogar/">Jogar livre</a></p>
 <p class="gate-seo">Àagora Play: rede social e card game político brasileiro — Duelo, Autochess, Age Agora, Virada, universo explorável e comunidade sem anúncios no feed pessoal.</p>
 </div></section><main class="feed-shell" id="conteudo">
 <aside class="feed-side profile-side" aria-label="Seu perfil">
