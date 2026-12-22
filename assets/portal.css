@@ -383,3 +383,21 @@ body.universo-solo{background:radial-gradient(circle at 50% 45%,#10234a,#040a18 
 .hero2x2 .hero-centro span{position:absolute;left:50%;bottom:13%;transform:translateX(-50%);background:rgba(0,0,0,.82);color:#fff;padding:4px 12px;border-radius:6px;font:700 clamp(11px,1.5vw,18px)/1.1 Georgia,serif;letter-spacing:.08em;white-space:nowrap}
 .hero2x2 .rotulo{background:rgba(0,0,0,.55);padding:3px 8px;border-radius:999px;backdrop-filter:blur(3px)}
 .cliente-hero .arte .hero2x2 .quad>img,.cliente-hero .arte .hero2x2 .hero-centro img{min-height:0;height:100%;object-fit:cover}
+
+/* Padronização de ícones: um tamanho de botão, um tamanho de glifo */
+:root{--icone-btn:40px;--icone-glifo:20px;--icone-btn-pequeno:36px;--icone-glifo-pequeno:18px}
+.menu-icones .logo,.menu-icone{width:var(--icone-btn);height:var(--icone-btn);font-size:var(--icone-glifo)}
+.menu-icones .logo-icone{width:var(--icone-btn);height:var(--icone-btn);font-size:21px}
+.menu-icone svg{width:22px;height:22px}
+.menu-play{font-size:17px}
+.icone-btn{width:var(--icone-btn-pequeno);height:var(--icone-btn-pequeno);font-size:var(--icone-glifo-pequeno)}
+.icone-btn svg{width:var(--icone-glifo-pequeno);height:var(--icone-glifo-pequeno)}
+.feed-icones .chip.icone-chip,.feed-icones .icone-btn{flex-basis:var(--icone-btn-pequeno);width:var(--icone-btn-pequeno);height:var(--icone-btn-pequeno);font-size:var(--icone-glifo-pequeno)}
+.feed-icones .chip.icone-chip svg,.feed-icones .icone-btn svg{width:var(--icone-glifo-pequeno);height:var(--icone-glifo-pequeno)}
+.side-links.icones a,.livre-icones a{display:inline-grid;place-items:center;width:var(--icone-btn-pequeno);height:var(--icone-btn-pequeno);padding:0;font-size:var(--icone-glifo-pequeno)}
+.acao{display:inline-grid;place-items:center;min-width:var(--icone-btn-pequeno);height:var(--icone-btn-pequeno);padding:0;font-size:var(--icone-glifo-pequeno)}
+.midia-unica .chip{display:inline-grid;place-items:center;min-width:var(--icone-btn-pequeno);height:var(--icone-btn-pequeno);padding:0 8px;font-size:var(--icone-glifo-pequeno)}
+.globo-comandos button{width:var(--icone-btn);height:var(--icone-btn);font-size:var(--icone-glifo)}
+#balao-mensagem{width:48px;height:48px;font-size:20px}
+@media(max-width:640px){.menu-icones .logo,.menu-icone{width:var(--icone-btn);height:var(--icone-btn)}.menu-icones .logo-icone{width:var(--icone-btn);height:var(--icone-btn);font-size:21px}.globo-comandos button{width:var(--icone-btn);height:var(--icone-btn)}}
+@media(max-width:480px){.feed-icones .chip.icone-chip svg,.feed-icones .icone-btn svg{width:16px;height:16px}.feed-icones .icone-btn{font-size:16px}}
