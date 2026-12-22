@@ -108,3 +108,11 @@ nav a{font-size:14px;padding:8px 2px}
 .premissas summary{cursor:pointer;color:#e8c15a;font-weight:bold}
 .premissas label{display:flex;gap:9px;align-items:center;padding:7px 0}
 .premissas p{line-height:1.55;color:#c6cee4}
+.gate{min-height:calc(100vh - 70px);display:grid;place-items:center;padding:34px 18px;background:radial-gradient(circle at 50% 20%,#1b3260,#0a1428 65%)}
+.gate-card{max-width:520px;width:100%;background:#101e3d;border:1px solid #c9a22766;border-radius:24px;padding:34px;text-align:center}
+.gate-card h1{font-size:38px}.gate-card p{color:#c6cee4;line-height:1.6}
+.gate-card form{display:grid;gap:12px;text-align:left;margin-top:18px}
+.gate-card label{color:#c6cee4;font-size:14px;display:grid;gap:5px}
+.gate-card input{background:#0d1a33;color:#fff;border:1px solid #c9a22744;border-radius:12px;padding:12px 14px;font:inherit}
+.gate-card .check,.conta-form .check{display:flex;gap:9px;align-items:center}
+.gate-nota,.gate-seo{font-size:13px;color:#93a2c4}

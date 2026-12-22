@@ -243,3 +243,27 @@ if(med)med.onsubmit=function(e){e.preventDefault();var v=document.getElementById
  document.getElementById('mediacao-ok').textContent='Caso registrado neste navegador. Com contas reais, a empresa responde na página e a reputação registra a solução.';
  document.getElementById('mediacao-texto').value='';};
 })();
+(function(){
+var gate=document.getElementById('gate'),shell=document.getElementById('conteudo');
+if(!gate||!shell)return;
+function conta(){try{return JSON.parse(localStorage.getItem('aagora-conta')||'null');}catch(_){return null;}}
+function mostrar(){var c=conta();gate.hidden=!!c;shell.hidden=!c;
+ if(c){var t=document.getElementById('conta-titulo');
+  if(t)t.textContent='Olá, '+c.nome+' (@'+c.arroba+')'+(c.privado?' · perfil privado':' · perfil público');
+  var priv=document.getElementById('conta-privado');if(priv)priv.checked=!!c.privado;}}
+document.getElementById('gate-form').onsubmit=function(e){e.preventDefault();
+ var n=document.getElementById('gate-nome').value.trim();
+ var a=document.getElementById('gate-arroba').value.trim().replace(/^@/,'').replace(/\s+/g,'').toLowerCase();
+ if(!n||!a)return;
+ localStorage.setItem('aagora-conta',JSON.stringify({nome:n,arroba:a,privado:document.getElementById('gate-privado').checked}));
+ mostrar();window.scrollTo(0,0);};
+document.getElementById('gate-entrar').onclick=function(){if(conta())mostrar();
+ else document.getElementById('gate-nome').focus();};
+var sair=document.getElementById('sair-conta');
+if(sair)sair.onclick=function(){localStorage.removeItem('aagora-conta');mostrar();window.scrollTo(0,0);};
+var form=document.getElementById('conta-form');
+if(form)form.addEventListener('submit',function(){
+ var c=conta()||{};c.privado=document.getElementById('conta-privado').checked;
+ localStorage.setItem('aagora-conta',JSON.stringify(c));setTimeout(mostrar,0);});
+mostrar();
+})();
