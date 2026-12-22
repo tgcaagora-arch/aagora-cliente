@@ -163,3 +163,6 @@ body>header{position:relative;z-index:60}
 .login-continuar{width:100%;border-radius:999px;margin:0;padding:12px}
 .login-legal{font-size:13px}.login-legal a,.login-livre a{color:#e8c15a}.login-livre{font-size:14px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+.login-meta{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.login-meta button{border:1px solid #c9a22766;border-radius:999px;background:#16294f;color:#fff;padding:9px 4px;font:inherit;font-size:13px;cursor:pointer}.login-meta button:hover{background:#c9a227;color:#0a1428;font-weight:700}
+@media(max-width:480px){.login-meta{grid-template-columns:repeat(2,1fr)}.login-card{padding:28px 22px 22px}}
