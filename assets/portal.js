@@ -41,10 +41,26 @@ regions.forEach(function(r,ri){
 /* 53 cards mestres reais: únicos marcadores-guia do mapa, nomeados,
    ancorados nas regiões. Clicar num mestre revela o acontecimento. */
 var masterNames=['E-01 Crise Econômica','E-02 Greve ou Paralisação','E-03 Eleição Surpresa','E-04 Plebiscito','E-05 Mobilização Nacional','E-06 Panelaço Digital','E-07 Reforma Institucional','E-08 Decisão Judicial','E-09 Escassez de Recursos','E-10 Cadê o Dinheiro?','E-11 Acordo de Bastidores','E-12 Vazamento em Massa','S-01 Documento Vazado','S-02 Contradição Pública','S-03 Conflito de Interesses','S-04 Operação Investigativa','S-05 Depoimento Explosivo','S-06 Denúncia Anônima','S-07 Acusação Cruzada','S-08 Repercussão Nacional','S-09 Aliança Rompida','S-10 Interceptação','R-01 Virada de Base','R-02 Dissidência Interna','R-03 Frente Única','R-04 Mudança de Regra','R-05 Mandato Questionado','R-06 Eleição Antecipada','R-07 Anistia Política','R-08 Pauta Bomba','R-09 Contraofensiva Midiática','R-10 Reconfiguração Institucional','R-11 Reviravolta de Última Hora','R-12 Bad Trip Institucional','D-01 Reforma Administrativa','D-02 Acordo Partidário','D-03 Ampliação de Base','D-04 Campanha Nacional','D-05 Rede de Comunicação','D-06 Assessoria de Imprensa','D-07 Corpo Jurídico','D-08 Operação de Inteligência','D-09 Fundo de Campanha','D-10 Emergência Institucional','A-01 Levantamento','A-02 Mobilização Rápida','A-03 Reforço Institucional','A-04 Articulação','A-05 Fact-checking','A-06 Contra-ataque','A-07 Recurso Jurídico','A-08 Campanha Territorial','A-09 Auditoria'];
+var loreM=(window.AAGORA_LORE&&window.AAGORA_LORE.masters)||[];
 var masters=masterNames.map(function(n,i){
  var a=regions[i%regions.length],slot=Math.floor(i/regions.length),
  ang=((slot*137.5+i*23)%360)*Math.PI/180,rad=8+slot*3.4;
- return{id:'mestre-'+i,name:n,region:a,lat:a.lat+Math.sin(ang)*rad*.7,lon:a.lon+Math.cos(ang)*rad};});
+ var L=loreM[i]||[];
+ return{id:'mestre-'+i,name:n,region:a,cat:L[2]||'',efeito:L[3]||'',virgula:L[4]||'',sabor:L[5]||'',
+  lat:a.lat+Math.sin(ang)*rad*.7,lon:a.lon+Math.cos(ang)*rad};});
+/* Lore das 240 ilustrações dos decks: existem no universo, sem pin.
+   Só os 53 mestres são marcadores-guia; o resto se descobre explorando. */
+var loreD=(window.AAGORA_LORE&&window.AAGORA_LORE.decks)||{};
+var deckPorRegiao={'br1964':'BR-1964','oposicao':'Oposição','frente-nacional':'Frente Nacional','frente-popular':'Frente Popular','comunista':'Comunista','conservadora':'Conservador','liberal':'Liberal','tecnocrata':'Tecnocrata','trabalhista':'Trabalhista','social-democrata':'Social-Democrata','redemocratizacao':'Redemocratização','herdeiro':'Herdeiro'};
+var secoesLore=['Ruas','Ruas','Ruas','Tribunais','Tribunais','Tribunais','Mídia','Mídia','Mídia','Congresso','Congresso','Congresso','Planalto','Planalto','Planalto','Corte','Corte','Corte','Corte','Corte'];
+function loreIlustracao(r,idx){
+ var deck=deckPorRegiao[r.id];if(!deck||!loreD[deck])return null;
+ var c=loreD[deck][idx];if(!c)return null;
+ return{nome:c[0],tipo:c[1],virgula:c[2],secao:secoesLore[idx],
+  txt:'Em '+r.name+' ('+r.era+'), na seção '+secoesLore[idx]+', “'+c[0]+'” é um acontecimento do retalho: '+
+  'a mesma situação retorna em cada época com atores diferentes, e é assim que esta ilustração existe no planeta — '+
+  'sem pin no mapa, descoberta por quem explora a região. '+(c[2]?'“'+c[2]+'”':'')};}
+
 /* 20 maravilhas atemporais do Àagora: monumentos de todas as épocas
    coexistindo nos retalhos — Jardins da Babilônia ao lado do arranha-céu,
    porque neste planeta o tempo é território. Surgem ao aproximar e são
@@ -305,8 +321,18 @@ function selectRegion(r){
  selected=r;markVisited(r.id);
  var ms=masters.filter(function(m){return m.region===r;});
  var ls=locais.filter(function(l){return l.region===r;});
- showInfo(r.name,r.era+' · '+ms.length+' mestres-guia',r.txt,
-  ls.map(function(l){return{label:l.secao,fn:function(){selectLocal(l);}};}));
+ var deck=deckPorRegiao[r.id],total=(deck&&loreD[deck])?loreD[deck].length:0;
+ var botoes=ls.map(function(l){return{label:l.secao,fn:function(){selectLocal(l);}};});
+ if(total&&!r.locked){for(var i=0;i<total;i++)(function(idx){
+   var il=loreIlustracao(r,idx);
+   botoes.push({label:(idx+1)+' · '+il.nome,fn:function(){
+     selected=r;markVisited(r.id+'-ilustracao-'+idx);
+     showInfo(il.nome,r.name+' · '+il.secao+' · ilustração '+(idx+1)+'/20 · sem pin',il.txt,
+      [{label:'← '+r.name,fn:function(){selectRegion(r);}}]);}});})(i);}
+ showInfo(r.name,r.era+' · '+ms.length+' mestres-guia'+(total?' · '+total+' ilustrações no retalho':''),r.txt+
+  (r.locked&&total?' As '+total+' ilustrações deste retalho existem no universo, em névoa: aparecem conforme a exploração e as atualizações — sem pin, como todas as que não são mestres.':
+   total?' As '+total+' ilustrações do deck vivem aqui, sem pin: toque num nome para ler a lore; só os cards mestres marcam o mapa.':''),
+  botoes);
  flyTo(r.lon,r.lat,Math.max(zoom,1.9));}
 function selectLocal(l){
  selected=l;markVisited(l.id);markVisited(l.region.id);
@@ -316,8 +342,10 @@ function selectLocal(l){
  flyTo(l.lon,l.lat,Math.max(zoom,2.6));}
 function selectMaster(m){
  selected=m;markVisited(m.id);
- showInfo(m.name,'Card mestre · guia em '+m.region.name,
-  'Acontecimento marcado no mapa-mundo: é assim que o evento da ilustração existe no planeta. Explore a região para descobrir os outros mestres.',
+ showInfo(m.name,'Card mestre · '+(m.cat||'guia')+' · '+m.region.name+' · '+m.region.era,
+  'Acontecimento: '+(m.efeito||'evento do retalho')+' Historicidade: em '+m.region.name+
+  ', este fato retorna em cada ciclo do retalho com atores diferentes — é por isso que o pin está ativado, chamando para a região. '+
+  (m.sabor?'“'+m.sabor+'” ':'')+(m.virgula?'“'+m.virgula+'”':''),
   [{label:'Explorar '+m.region.name,fn:function(){selectRegion(m.region);}}]);
  flyTo(m.lon,m.lat,Math.max(zoom,2.2));}
 c.addEventListener('pointerdown',function(e){var p=pos(e);
@@ -538,9 +566,25 @@ document.body.appendChild(modal);
 var sil='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.6-4 4.6-6 8-6s6.4 2 8 6z"/></svg>';
 function abrirPerfil(nome,arroba,inicial){
  var proprio=(nome===meuNome||nome==='Você');
+ var deps=ler('aagora-depoimentos',{})[nome]||[];
+ if(!deps.length)deps=[{de:'Conta 0001',texto:'Chegou na praça e já entendeu o espírito: discutir sem impor nada a ninguém.'},
+  {de:'Marina',texto:'Depoimento de verdade, daqueles que a gente guardava no perfil.'}];
  modal.innerHTML='<div class="perfil-caixa"><button type="button" class="perfil-fechar" aria-label="Fechar">×</button>'+
  '<div class="avatar'+(inicial?'':' padrao')+'">'+(inicial||sil)+'</div><strong></strong><span class="arroba"></span>'+
- '<div class="orkut"><p class="orkut-titulo">Como a praça vê <span class="perfil-nivel">'+nivel(nome)+'</span></p><div class="orkut-linhas">'+linhasHTML(nome,proprio)+'</div></div></div>';
+ '<div class="orkut"><p class="orkut-titulo">Como a praça vê <span class="perfil-nivel">'+nivel(nome)+'</span></p><div class="orkut-linhas">'+linhasHTML(nome,proprio)+'</div></div>'+
+ '<div class="depoimentos"><p class="orkut-titulo">💬 Depoimentos</p><div class="dep-lista"></div>'+
+ (proprio?'':'<form class="dep-form"><input maxlength="200" placeholder="Escreva um depoimento…" aria-label="Escreva um depoimento"><button type="submit" class="icone-btn" title="Enviar depoimento" aria-label="Enviar depoimento">➤</button></form>')+
+ '</div></div>';
+ var dl=modal.querySelector('.dep-lista');
+ deps.forEach(function(d){var el=document.createElement('div');el.className='dep';
+  el.innerHTML='<strong></strong><p></p>';el.querySelector('strong').textContent=d.de;
+  el.querySelector('p').textContent=d.texto;dl.appendChild(el);});
+ var df=modal.querySelector('.dep-form');
+ if(df)df.onsubmit=function(e){e.preventDefault();var v=df.querySelector('input').value.trim();if(!v)return;
+  var todos=ler('aagora-depoimentos',{});todos[nome]=todos[nome]||deps.slice();
+  todos[nome].unshift({de:meuNome,texto:v});
+  localStorage.setItem('aagora-depoimentos',JSON.stringify(todos));
+  abrirPerfil(nome,arroba,inicial);};
  modal.querySelector('strong').textContent=nome;
  modal.querySelector('.arroba').textContent=arroba||'';
  modal.hidden=false;

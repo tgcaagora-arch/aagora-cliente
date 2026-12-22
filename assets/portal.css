@@ -431,3 +431,13 @@ body.universo-solo{background:radial-gradient(circle at 50% 45%,#10234a,#040a18 
 .globo-locais{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:10px}
 .globo-locais button{background:rgba(201,162,39,.16);border:1px solid rgba(201,162,39,.55);color:#f3e5bb;border-radius:999px;padding:5px 12px;font:600 12px Georgia,serif;cursor:pointer}
 .globo-locais button:hover{background:rgba(201,162,39,.34)}
+/* Perfil Orkut: depoimentos + voto só ícone, circunferência única */
+.orkut-votar{width:var(--icone);height:var(--icone);min-width:var(--icone);border-radius:50%;display:grid;place-items:center;font-size:var(--icone-glifo);padding:0}
+.depoimentos{text-align:left;margin-top:14px;border-top:1px solid rgba(201,162,39,.35);padding-top:12px}
+.dep-lista{display:grid;gap:8px;max-height:180px;overflow:auto}
+.dep{background:rgba(255,255,255,.05);border-radius:12px;padding:8px 11px}
+.dep strong{display:block;font-size:12px;color:#e8c15a;margin:0}
+.dep p{margin:2px 0 0;font-size:13px;color:#e6ecfa}
+.dep-form{display:flex;gap:8px;margin-top:10px;align-items:center}
+.dep-form input{flex:1;height:var(--icone);border-radius:999px;border:1px solid rgba(201,162,39,.5);background:#0a1428;color:#fff;padding:0 14px;box-sizing:border-box}
+.globo-locais{max-height:34vh;overflow:auto}
