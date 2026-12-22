@@ -22,33 +22,55 @@
 <button class="chip ativo" data-filtro="tudo" type="button">Tudo</button><button class="chip" data-filtro="pais" type="button">País</button><button class="chip" data-filtro="regional" type="button">Regional</button><button class="chip" data-filtro="estado" type="button">Estado</button><button class="chip" data-filtro="jogos" type="button">Jogos</button>
 <input id="busca-feed" type="search" placeholder="Buscar na praça" aria-label="Buscar no feed"></div>
 
-<form class="composer" id="composer"><div class="avatar small" aria-hidden="true">À</div>
+<div class="stories" aria-label="Presença das nações"><button type="button" data-story="BR-1964"><span>BR</span>BR-1964</button><button type="button" data-story="Oposição"><span>OP</span>Oposição</button><button type="button" data-story="Frente Nacional"><span>FN</span>Frente Nacional</button><button type="button" data-story="Frente Popular"><span>FP</span>Frente Popular</button><button type="button" data-story="Universo"><span>À</span>Universo</button></div><div class="algo-bar" aria-label="Algoritmo do feed">
+<div class="algo-modos" role="tablist" aria-label="Modo do feed">
+<button class="chip ativo" data-modo="para-voce" type="button">Para você</button>
+<button class="chip" data-modo="seguindo" type="button">Seguindo</button>
+<button class="chip" data-modo="recentes" type="button">Recentes</button>
+<button class="chip" data-modo="alta" type="button">Em alta</button></div>
+<button class="chip" id="como-algoritmo" type="button">Como o algoritmo ordena?</button>
+<p class="algo-explica" id="algo-explica" hidden><strong>Algoritmo explicável, sem anúncios:</strong> canal do servidor sempre primeiro e em 100% dos feeds. Depois: quem você segue, consagrações e comentários, recência, assuntos que você explora e diversidade de nações/regiões. Nada é impulsionado por pagamento. Cada post mostra o motivo de estar aqui.</p>
+</div><form class="composer" id="composer"><div class="avatar small" aria-hidden="true">À</div>
 <div><label class="sr" for="post-texto">Escreva para a praça</label>
 <textarea id="post-texto" maxlength="300" rows="3" placeholder="O que está acontecendo no Àagora?"></textarea>
 <div class="composer-row"><span id="contador">300</span><span class="composer-tools">Foto · Vídeo em alta qualidade · Áudio · GIF</span><button class="btn" type="submit">Postar</button></div></div></form>
 
 <div id="posts">
-<article class="post servidor" id="canal" data-tags="pais jogos tudo">
+<article class="post servidor" id="canal" data-tags="pais jogos tudo" data-autor="aagora.play" data-score="1000" data-consagracoes="128" data-comentarios="24" data-horas="1">
 <header><div class="avatar small gold">▶</div><div><strong>Canal do servidor</strong><span>@aagora.play · publicação oficial · aparece em 100% dos feeds</span></div></header>
 <p>O Àagora abriu a praça na web. O endereço principal é a rede social: feed completo, vídeo em alta qualidade e acesso total à comunidade. Daqui você explora o universo, joga e baixa o cliente.</p>
 <div class="video-wrap"><iframe src="https://drive.google.com/file/d/1jX-ELNxu7hYRYi-hzpm35_1DdLYFEzIg/preview" title="Vídeo de apresentação do Àagora" allow="autoplay; fullscreen" allowfullscreen loading="lazy"></iframe></div>
-<footer><button type="button" class="acao consagrar">Consagrar <b>0</b></button><button type="button" class="acao comentar">Comentar</button><a href="/jogar/">Jogar e baixar</a></footer></article>
+<footer><button type="button" class="acao consagrar">Consagrar <b>128</b></button><button type="button" class="acao comentar">Comentar</button><button type="button" class="acao reagir">Reagir com mídia</button><a href="/jogar/">Jogar e baixar</a></footer><div class="motivo"></div><div class="comentarios"></div></article>
 
-<article class="post" data-tags="pais jogos tudo"><header><div class="avatar small">0001</div><div><strong>Conta 0001</strong><span>@aagora · fundadora da comunidade</span></div></header>
+<article class="post" data-tags="pais jogos tudo" data-autor="aagora" data-score="80" data-consagracoes="64" data-comentarios="12" data-horas="3"><header><div class="avatar small">0001</div><div><strong>Conta 0001</strong><span>@aagora · fundadora da comunidade</span></div></header>
 <p>Primeira exploração registrada: o planeta é global, os continentes são retalhos de tempo e os 53 cards mestres marcam o caminho. Quem entra pelo feed pode sair explorando o globo sem precisar jogar.</p>
 <div class="post-media"><img data-img="tapete" alt="Brasília, centro do poder no tapete do Àagora" loading="lazy"></div>
-<footer><button type="button" class="acao consagrar">Consagrar <b>0</b></button><button type="button" class="acao comentar">Comentar</button><a href="/universo/">Explorar universo</a></footer></article>
+<footer><button type="button" class="acao consagrar">Consagrar <b>64</b></button><button type="button" class="acao comentar">Comentar</button><button type="button" class="acao reagir">Reagir com mídia</button><a href="/universo/">Explorar universo</a></footer><div class="motivo"></div><div class="comentarios"></div></article>
 
-<article class="post" data-tags="regional estado jogos tudo"><header><div class="avatar small">OP</div><div><strong>Oposição</strong><span>@oposicao · Ruas</span></div></header>
+<article class="post" data-tags="regional estado jogos tudo" data-autor="oposicao" data-score="65" data-consagracoes="91" data-comentarios="31" data-horas="5"><header><div class="avatar small">OP</div><div><strong>Oposição</strong><span>@oposicao · Ruas</span></div></header>
 <p>Manifesto não é enfeite: é carta, é campeão e é acontecimento do universo. A ilustração que você vê no feed é a mesma alma dos cosméticos e das partidas.</p>
 <div class="post-media capas-feed"><img data-img="oposicao" alt="Capa da Oposição" loading="lazy"><img data-img="frente-popular" alt="Capa da Frente Popular" loading="lazy"><img data-img="frente-nacional" alt="Capa da Frente Nacional" loading="lazy"><img data-img="br1964" alt="Capa BR-1964" loading="lazy"></div>
-<footer><button type="button" class="acao consagrar">Consagrar <b>0</b></button><button type="button" class="acao comentar">Comentar</button><a href="/jogar/">Ver os jogos</a></footer></article>
+<footer><button type="button" class="acao consagrar">Consagrar <b>91</b></button><button type="button" class="acao comentar">Comentar</button><button type="button" class="acao reagir">Reagir com mídia</button><a href="/jogar/">Ver os jogos</a></footer><div class="motivo"></div><div class="comentarios"></div></article>
+<article class="post" data-tags="estado regional tudo" data-autor="frente-popular" data-score="55" data-consagracoes="47" data-comentarios="9" data-horas="2">
+<header><div class="avatar small">FP</div><div><strong>Frente Popular</strong><span>@frentepopular · Minas Gerais</span></div><button type="button" class="seguir" data-seguir="frente-popular">Seguir</button></header>
+<p>A praça regional importa: o que acontece no estado entra no feed do país quando a discussão consagra. Filtre por Estado e veja a conversa perto de você.</p>
+<footer><button type="button" class="acao consagrar">Consagrar <b>47</b></button><button type="button" class="acao comentar">Comentar</button><button type="button" class="acao reagir">Reagir com mídia</button></footer><div class="motivo"></div><div class="comentarios"></div></article>
+<article class="post" data-tags="jogos pais tudo" data-autor="age-agora" data-score="70" data-consagracoes="73" data-comentarios="18" data-horas="8">
+<header><div class="avatar small">AG</div><div><strong>Age Agora</strong><span>@ageagora · jogo</span></div><button type="button" class="seguir" data-seguir="age-agora">Seguir</button></header>
+<p>Aliado custo baixo, item acoplável da carta mestre e o líder supremo como alvo. Da rede social você cai direto no jogo, sem anúncio no caminho.</p>
+<footer><button type="button" class="acao consagrar">Consagrar <b>73</b></button><button type="button" class="acao comentar">Comentar</button><a href="/jogar/">Jogar</a></footer><div class="motivo"></div><div class="comentarios"></div></article>
 </div>
-<p class="feed-note">Feed web completo e sem anúncios. Contas e sincronização entre aparelhos entram com o servidor da comunidade; nesta abertura, seu post fica neste navegador.</p>
+<p class="feed-note">Rede social web completa, feed sem anúncios e sem impulsionamento pago. Contas reais e sincronização entre aparelhos entram com o servidor da comunidade (arquitetura pronta); nesta abertura, seguir, postar e reagir ficam neste navegador, sem login fingido.</p>
 </section>
 
 <aside class="feed-side" aria-label="Em alta e jogos">
 <div class="side-card"><h2>Em alta na praça</h2><a href="/universo/">#UniversoÀagora</a><a href="/jogar/">#QuatroJogos</a><a href="/jogar/">#Duelo</a><a href="/jogar/">#AgeAgora</a><a href="/jogar/">#Virada</a></div>
+<div class="side-card"><h2>Quem seguir</h2>
+<div class="pessoa"><div class="avatar small">0001</div><div><strong>Conta 0001</strong><span>@aagora</span></div><button type="button" class="seguir" data-seguir="aagora">Seguir</button></div>
+<div class="pessoa"><div class="avatar small">OP</div><div><strong>Oposição</strong><span>@oposicao</span></div><button type="button" class="seguir" data-seguir="oposicao">Seguir</button></div>
+<div class="pessoa"><div class="avatar small">FP</div><div><strong>Frente Popular</strong><span>@frente-popular</span></div><button type="button" class="seguir" data-seguir="frente-popular">Seguir</button></div>
+<div class="pessoa"><div class="avatar small">AG</div><div><strong>Age Agora</strong><span>@age-agora</span></div><button type="button" class="seguir" data-seguir="age-agora">Seguir</button></div></div>
+<div class="side-card"><h2>Explorar</h2><p>Assuntos, nações, jogos e acontecimentos do universo, sem impulsionamento pago.</p><a href="/universo/">Explorar o globo →</a><a href="/jogar/">Explorar jogos →</a></div>
 <div class="side-card"><h2>Jogue daqui</h2><p>Duelo, Autochess, Age Agora e Virada, com download do cliente completo.</p><a class="btn" href="/jogar/">Abrir Jogar</a><a class="btn ghost" href="/baixar/">Baixar</a></div>
 <div class="side-card"><h2>Explore sem jogar</h2><p>Globo, nações e retalhos de tempo na aba Universo.</p><a href="/universo/">Abrir o globo →</a></div>
 </aside>

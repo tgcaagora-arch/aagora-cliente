@@ -88,3 +88,57 @@ document.getElementById('busca-feed').addEventListener('input',filtrar);
 var travado=false,btn=document.getElementById('travar-feed');
 btn.onclick=function(){travado=!travado;btn.textContent=travado?'Feed travado':'Travar feed';btn.classList.toggle('ativo',travado);};
 })();
+(function(){
+var postsEl=document.getElementById('posts');if(!postsEl)return;
+var seguindo=new Set(JSON.parse(localStorage.getItem('aagora-seguindo')||'["aagora"]'));
+function salvar(){localStorage.setItem('aagora-seguindo',JSON.stringify([...seguindo]));}
+function botoesSeguir(){document.querySelectorAll('[data-seguir]').forEach(function(b){
+ var on=seguindo.has(b.dataset.seguir);b.textContent=on?'Seguindo':'Seguir';b.classList.toggle('seguindo',on);
+ b.onclick=function(){on?seguindo.delete(b.dataset.seguir):seguindo.add(b.dataset.seguir);salvar();botoesSeguir();ordenar(modoAtual);};});}
+var modoAtual='para-voce';
+function pontos(p,modo){
+ if(p.classList.contains('servidor'))return 100000;
+ var base=+p.dataset.score||50,cons=+p.dataset.consagracoes||0,com=+p.dataset.comentarios||0,horas=+p.dataset.horas||24;
+ var segue=seguindo.has(p.dataset.autor)?45:0;
+ if(modo==='recentes')return -horas;
+ if(modo==='alta')return cons*2+com*3;
+ if(modo==='seguindo')return segue?1000-horas:-1;
+ return base+segue+cons*.6+com*1.2-Math.min(horas*1.5,40);}
+function motivo(p,modo){
+ if(p.classList.contains('servidor'))return 'Por que aqui: canal do servidor, em 100% dos feeds, sem anúncio.';
+ var partes=[];if(seguindo.has(p.dataset.autor))partes.push('você segue @'+p.dataset.autor);
+ partes.push((p.dataset.consagracoes||0)+' consagrações');partes.push('há '+(p.dataset.horas||'?')+'h');
+ return 'Por que aqui ('+modo.replace('-',' ')+'): '+partes.join(' · ')+'. Sem impulsionamento pago.';}
+function ordenar(modo){modoAtual=modo;
+ var arr=[...postsEl.querySelectorAll('.post')];
+ arr.sort(function(a,b){return pontos(b,modo)-pontos(a,modo);});
+ arr.forEach(function(p){postsEl.appendChild(p);
+  p.style.display=(modo==='seguindo'&&pontos(p,modo)<0)?'none':'';
+  var m=p.querySelector('.motivo');if(m)m.textContent=motivo(p,modo);});}
+document.querySelectorAll('[data-modo]').forEach(function(b){b.onclick=function(){
+ document.querySelectorAll('[data-modo]').forEach(function(x){x.classList.remove('ativo')});
+ b.classList.add('ativo');ordenar(b.dataset.modo);};});
+var explica=document.getElementById('algo-explica');
+document.getElementById('como-algoritmo').onclick=function(){explica.hidden=!explica.hidden;};
+document.querySelectorAll('[data-story]').forEach(function(b){b.onclick=function(){
+ document.getElementById('busca-feed').value=b.dataset.story==='Universo'?'':b.dataset.story;
+ document.getElementById('busca-feed').dispatchEvent(new Event('input'));};});
+// Comentários inline e reações em balões (mídia nunca imposta: abrir é consagrar)
+document.querySelectorAll('.post').forEach(function(p){
+ var com=p.querySelector('.comentar'),box=p.querySelector('.comentarios');
+ if(com&&box)com.onclick=function(){
+  if(box.querySelector('form'))return;
+  var f=document.createElement('form');f.innerHTML='<input maxlength="300" placeholder="Comentar (300 caracteres)" style="width:100%;background:#0d1a33;color:#fff;border:1px solid #c9a22744;border-radius:999px;padding:10px 14px;font:inherit">';
+  box.prepend(f);f.querySelector('input').focus();
+  f.onsubmit=function(e){e.preventDefault();var v=f.querySelector('input').value.trim();if(!v)return;
+   var d=document.createElement('div');d.className='comentario';d.textContent='Você: '+v;box.appendChild(d);f.remove();};};
+ var rea=p.querySelector('.reagir');
+ if(rea)rea.onclick=function(){
+  if(p.querySelector('.reacoes'))return;
+  var r=document.createElement('div');r.className='reacoes';
+  [['🖼','imagem'],['▶','vídeo'],['♪','áudio'],['GIF','gif'],['★','figurinha']].forEach(function(it){
+   var b=document.createElement('button');b.type='button';b.className='balao';b.textContent=it[0];b.title='Reagir com '+it[1]+' — abrir é consagrar';
+   b.onclick=function(){b.style.background='#c9a227';b.style.color='#0a1428';};r.appendChild(b);});
+  rea.closest('footer').after(r);};});
+botoesSeguir();ordenar('para-voce');
+})();
