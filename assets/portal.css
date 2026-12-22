@@ -632,3 +632,9 @@ body{padding-top:49px}
 
 /* Pente fino 22/12: icone tarja universo na circunferencia unica 32px */
 .ut-balao{width:var(--icone,32px);height:var(--icone,32px);font-size:var(--icone-glifo,16px)}
+
+/* Wiki/Lore: unicos acessos na rede social, fim da lateral direita (Felipe 2026-12-22) */
+.side-card.side-wiki-lore{position:sticky;bottom:0;display:flex;justify-content:center;align-items:center;gap:20px;padding:10px;background:rgba(7,15,34,.97)}
+.side-card.side-wiki-lore a{display:grid;place-items:center;width:var(--icone,32px);height:var(--icone,32px);padding:0;border:1px solid rgba(201,162,39,.55);border-radius:50%;background:rgba(16,30,61,.88);color:#eef1f8;text-decoration:none}
+.side-card.side-wiki-lore a:hover,.side-card.side-wiki-lore a:focus-visible{color:#e8c15a;border-color:#e8c15a}
+.side-card.side-wiki-lore svg{width:var(--icone-glifo,16px);height:var(--icone-glifo,16px);fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
