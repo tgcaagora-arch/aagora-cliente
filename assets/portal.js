@@ -6,7 +6,7 @@ var wrap=c.parentElement;wrap.style.position='relative';
 var ov=document.createElement('canvas');ov.width=c.width;ov.height=c.height;
 ov.setAttribute('aria-hidden','true');
 ov.style.cssText='position:absolute;inset:0;width:100%;height:100%;pointer-events:none';
-wrap.insertBefore(ov,info);
+wrap.appendChild(ov);
 var ox=ov.getContext('2d');
 /* Geografia canônica do Àagora (Space Universo consignado): textura mundo.webp,
    continentes distribuídos separados por oceanos — outro mundo, não a Terra,
@@ -61,6 +61,8 @@ if(gl){
  gl.vertexAttribPointer(ap,2,gl.FLOAT,false,0,0);
  uLoc.center=gl.getUniformLocation(prog,'uCenter');uLoc.zoom=gl.getUniformLocation(prog,'uZoom');
  var img=new Image();img.onload=function(){
+  var tc=document.createElement('canvas');tc.width=2048;tc.height=1024;
+  tc.getContext('2d').drawImage(img,0,0,2048,1024);img=tc;
   var tx=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tx);
   gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);
   gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,img);
@@ -124,7 +126,7 @@ c.addEventListener('pointerup',function(e){
  if(drag&&!drag.moved){var p=pos(e),all=nations.concat([CAPITAL]);
   for(var i=0;i<all.length;i++){var n=all[i];
    if(n._p&&n._p.z>.05&&Math.hypot(p.x-n._p.x,p.y-n._p.y)<30){
-    info.innerHTML='<strong>'+n.name+'</strong><span>'+n.txt+'</span>';break;}}}
+    if(info){info.hidden=false;info.innerHTML='<strong>'+n.name+'</strong><span>'+n.txt+'</span>';}break;}}}
  drag=null;});
 c.addEventListener('wheel',function(e){e.preventDefault();
  zoom=Math.max(.7,Math.min(1.6,zoom*(e.deltaY<0?1.09:.92)));draw();},{passive:false});
@@ -165,7 +167,7 @@ document.querySelectorAll('[data-filtro]').forEach(function(b){b.onclick=functio
  document.querySelectorAll('[data-filtro]').forEach(function(x){x.classList.remove('ativo')});b.classList.add('ativo');filtrar();};});
 document.getElementById('busca-feed').addEventListener('input',filtrar);
 var travado=false,btn=document.getElementById('travar-feed');
-btn.onclick=function(){travado=!travado;btn.textContent=travado?'Feed travado':'Travar feed';btn.classList.toggle('ativo',travado);};
+btn.onclick=function(){travado=!travado;btn.textContent=travado?'🔒':'🔓';btn.title=travado?'Feed travado':'Travar feed';btn.classList.toggle('ativo',travado);};
 })();
 (function(){
 var postsEl=document.getElementById('posts');if(!postsEl)return;
@@ -243,7 +245,11 @@ function conta(){try{return JSON.parse(localStorage.getItem('aagora-conta')||'nu
 function mostrar(){var c=conta();if(gate)gate.hidden=!!c;document.body.classList.toggle('sem-conta',!c);document.documentElement.style.overflow=c?'':'hidden';if(!c)window.scrollTo(0,0);
  if(c){var t=document.getElementById('conta-titulo');
   if(t)t.textContent='Olá, '+c.nome+' (@'+c.arroba+')'+(c.papel?' · '+c.papel:'')+(c.privado?' · perfil privado':' · perfil público');
-  var priv=document.getElementById('conta-privado');if(priv)priv.checked=!!c.privado;var pn=document.getElementById('perfil-nome');if(pn)pn.textContent=c.nome;var pa=document.getElementById('perfil-arroba');if(pa)pa.textContent='@'+c.arroba+(c.privado?' · perfil privado':' · perfil público');}}
+  var priv=document.getElementById('conta-privado');if(priv)priv.checked=!!c.privado;var pn=document.getElementById('perfil-nome');if(pn)pn.textContent=c.nome;var pa=document.getElementById('perfil-arroba');if(pa)pa.textContent='@'+c.arroba+(c.privado?' · perfil privado':' · perfil público');
+  var sil='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.6-4 4.6-6 8-6s6.4 2 8 6z"/></svg>';
+  ['perfil-avatar','composer-avatar'].forEach(function(id){var av=document.getElementById(id);if(!av)return;
+   if(c.convidado){av.classList.add('padrao');av.innerHTML=sil;}
+   else{av.classList.remove('padrao');av.textContent=(c.nome||'À').trim().charAt(0).toUpperCase();}});}}
 document.querySelectorAll('[data-login-social]').forEach(function(b){b.onclick=function(){
  document.getElementById('gate-aviso').textContent='Continuar com '+b.dataset.loginSocial+' está preparado e entra com o servidor de contas. Por enquanto, continue com e-mail ou nome de usuário — sem login social fingido.';
  document.getElementById('gate-identidade').focus();};});
@@ -261,6 +267,7 @@ if(entrar)entrar.onclick=function(){document.getElementById('gate-inicio').hidde
 var conv=document.getElementById('gate-convidado');
 if(conv)conv.onclick=function(){
  localStorage.setItem('aagora-conta',JSON.stringify({nome:'Convidado',arroba:'convidado',privado:false,convidado:true,papel:'convidado-demo',permissoes:['ver-feed']}));
+ try{sessionStorage.setItem('aagora-convidado-pendente','1');}catch(_){}
  location.reload();};
 var sair=document.getElementById('sair-conta');
 if(sair)sair.onclick=function(){localStorage.removeItem('aagora-conta');location.reload();};
@@ -281,28 +288,70 @@ if(gate&&!conta()){
 })();
 
 (function(){
-// Status do perfil tipo Orkut: pessoas votam, perfil sobe/desce pelo feedback
+// Status Orkut: no próprio perfil só vê como a praça te vê; votar, só no perfil da pessoa
+var STATUS=[['amei','❤ Amei'],['legal','★ Legal'],['simpatico','☺ Simpático'],['confiavel','✓ Confiável']];
 var base={amei:128,legal:96,simpatico:84,confiavel:71};
-var votos;try{votos=JSON.parse(localStorage.getItem('aagora-perfil-votos')||'null')||Object.assign({},base);}catch(_){votos=Object.assign({},base);}
-var meus;try{meus=new Set(JSON.parse(localStorage.getItem('aagora-meus-votos')||'[]'));}catch(_){meus=new Set();}
-function renderPerfil(){
+function ler(k,d){try{return JSON.parse(localStorage.getItem(k)||'null')||d;}catch(_){return d;}}
+function contaAtual(){return ler('aagora-conta',null);}
+function votosDe(nome){
+ var todos=ler('aagora-perfil-votos-pessoas',{});
+ if(!todos[nome]){var seed=0;for(var i=0;i<nome.length;i++)seed+=nome.charCodeAt(i);
+  todos[nome]={};STATUS.forEach(function(st,i){todos[nome][st[0]]=Math.max(3,base[st[0]]-((seed*(i+3))%70));});}
+ return todos;}
+function meusDe(nome){return new Set(ler('aagora-meus-votos-pessoas',{})[nome]||[]);}
+function linhasHTML(nome,proprio){
+ var votos=votosDe(nome)[nome],meus=meusDe(nome);
  var max=Math.max.apply(null,Object.values(votos).concat([1]));
- Object.keys(votos).forEach(function(k){
-  var n=document.getElementById('votos-'+k),b=document.getElementById('barra-'+k);
-  if(n)n.textContent=votos[k];if(b)b.style.width=Math.round(votos[k]/max*100)+'%';});
- var total=Object.values(votos).reduce(function(a,b){return a+b;},0);
- var nivel=document.getElementById('perfil-nivel');
- if(nivel)nivel.textContent='· '+(total>=400?'em alta na praça ↑':total>=390?'subindo ↑':'começando')+' ('+total+' votos)';
- document.querySelectorAll('[data-voto]').forEach(function(btn){
-  btn.classList.toggle('votado',meus.has(btn.dataset.voto));
-  btn.textContent=meus.has(btn.dataset.voto)?'Votado ✓':'Votar';});}
-document.querySelectorAll('[data-voto]').forEach(function(btn){btn.onclick=function(){
- var k=btn.dataset.voto;
- if(meus.has(k)){meus.delete(k);votos[k]=Math.max(0,votos[k]-1);}else{meus.add(k);votos[k]++;}
- localStorage.setItem('aagora-perfil-votos',JSON.stringify(votos));
- localStorage.setItem('aagora-meus-votos',JSON.stringify([...meus]));
- renderPerfil();};});
-renderPerfil();
+ return STATUS.map(function(st){var k=st[0];
+  return '<div class="orkut-linha"><span>'+st[1]+'</span><div class="orkut-barra"><i style="width:'+Math.round(votos[k]/max*100)+'%"></i></div><b>'+votos[k]+'</b>'+
+  (proprio?'':'<button type="button" class="orkut-votar'+(meus.has(k)?' votado':'')+'" data-votar-pessoa="'+k+'">'+(meus.has(k)?'Votado ✓':'Votar')+'</button>')+'</div>';}).join('');}
+function nivel(nome){var v=votosDe(nome)[nome],t=Object.values(v).reduce(function(a,b){return a+b;},0);
+ return '· '+(t>=400?'em alta na praça ↑':t>=390?'subindo ↑':'começando')+' ('+t+' votos)';}
+// próprio perfil: só leitura
+var c=contaAtual(),meuNome=c?c.nome:'Conta 0001';
+var caixaPropria=document.querySelector('.profile-card .orkut');
+if(caixaPropria){caixaPropria.innerHTML='<p class="orkut-titulo">Como a praça te vê <span class="perfil-nivel">'+nivel(meuNome)+'</span></p>'+linhasHTML(meuNome,true);}
+// perfil da pessoa (modal): aqui vota; no próprio, não
+var modal=document.createElement('div');modal.className='perfil-modal';modal.hidden=true;
+modal.setAttribute('role','dialog');modal.setAttribute('aria-modal','true');
+document.body.appendChild(modal);
+var sil='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.6-4 4.6-6 8-6s6.4 2 8 6z"/></svg>';
+function abrirPerfil(nome,arroba,inicial){
+ var proprio=(nome===meuNome||nome==='Você');
+ modal.innerHTML='<div class="perfil-caixa"><button type="button" class="perfil-fechar" aria-label="Fechar">×</button>'+
+ '<div class="avatar'+(inicial?'':' padrao')+'">'+(inicial||sil)+'</div><strong></strong><span class="arroba"></span>'+
+ '<div class="orkut"><p class="orkut-titulo">Como a praça vê <span class="perfil-nivel">'+nivel(nome)+'</span></p><div class="orkut-linhas">'+linhasHTML(nome,proprio)+'</div></div></div>';
+ modal.querySelector('strong').textContent=nome;
+ modal.querySelector('.arroba').textContent=arroba||'';
+ modal.hidden=false;
+ modal.querySelector('.perfil-fechar').onclick=function(){modal.hidden=true;};
+ modal.onclick=function(e){if(e.target===modal)modal.hidden=true;};
+ modal.querySelectorAll('[data-votar-pessoa]').forEach(function(btn){btn.onclick=function(){
+  var k=btn.dataset.votarPessoa,todos=votosDe(nome),meus=meusDe(nome);
+  if(meus.has(k)){meus.delete(k);todos[nome][k]=Math.max(0,todos[nome][k]-1);}
+  else{meus.add(k);todos[nome][k]++;}
+  localStorage.setItem('aagora-perfil-votos-pessoas',JSON.stringify(todos));
+  var mm=ler('aagora-meus-votos-pessoas',{});mm[nome]=[...meus];
+  localStorage.setItem('aagora-meus-votos-pessoas',JSON.stringify(mm));
+  abrirPerfil(nome,arroba,inicial);};});}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')modal.hidden=true;});
+function ligar(el,nome,arroba,inicial){if(!el)return;el.title='Ver perfil de '+nome;
+ el.addEventListener('click',function(){abrirPerfil(nome,arroba,inicial);});}
+document.querySelectorAll('#posts .post').forEach(function(post){
+ var nome=(post.querySelector('header strong')||{}).textContent;if(!nome)return;
+ var arroba=(post.querySelector('header span')||{}).textContent||'';
+ var av=post.querySelector('header .avatar');
+ var inicial=av&&av.textContent.trim().length<=4?av.textContent.trim():'';
+ ligar(post.querySelector('header strong'),nome,arroba,inicial);
+ ligar(av,nome,arroba,inicial);});
+document.querySelectorAll('.pessoa').forEach(function(p){
+ var nome=(p.querySelector('strong')||{}).textContent;if(!nome)return;
+ var arroba=(p.querySelector('span')||{}).textContent||'';
+ var av=p.querySelector('.avatar');
+ ligar(p.querySelector('strong'),nome,arroba,av?av.textContent.trim():'');
+ ligar(av,nome,arroba,av?av.textContent.trim():'');});
+ligar(document.getElementById('perfil-avatar'),meuNome,c?'@'+c.arroba:'',c&&!c.convidado?meuNome.charAt(0).toUpperCase():'');
+ligar(document.getElementById('perfil-nome'),meuNome,c?'@'+c.arroba:'',c&&!c.convidado?meuNome.charAt(0).toUpperCase():'');
 // Balãozinho de mensagem no canto inferior direito
 var balao=document.getElementById('balao-mensagem'),mini=document.getElementById('mini-direct');
 if(balao&&mini){
