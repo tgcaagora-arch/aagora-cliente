@@ -331,3 +331,19 @@ body.universo-solo{background:radial-gradient(circle at 50% 45%,#10234a,#040a18 
 .feed-toolbar .busca-icone input{flex:1;min-width:0;width:100%;padding:0;border:0;background:transparent;color:#fff;font:inherit;font-size:14px;outline:none}
 .feed-toolbar .algo-explica{margin:0}
 @media(max-width:480px){.feed-icones{gap:2px}.feed-icones .chip.icone-chip svg{width:16px;height:16px}}
+
+
+/* Feed: UMA linha só — título + todos os ícones conformados nela.
+   Busca e premissas recolhidas em ícone; clicou, expande abaixo. */
+.feed-toolbar{gap:0;margin-bottom:10px}
+.feed-icones{display:flex;flex-wrap:nowrap;justify-content:space-between;align-items:center;width:100%;gap:3px}
+.feed-titulo{font-size:22px;margin:0;flex:0 0 auto;line-height:1;color:#fff}
+.feed-icones .filters,.feed-icones .algo-bar,.feed-icones .algo-modos{display:contents}
+.feed-icones .chip.icone-chip,.feed-icones .icone-btn{flex:0 1 34px;min-width:0;width:34px;height:34px;padding:0}
+.feed-icones .icone-btn{font-size:15px}
+.feed-icones .icone-btn svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;pointer-events:none}
+.feed-icones .icone-btn[aria-expanded="true"]{background:#c9a227;color:#0a1428}
+.feed-toolbar .busca-icone{margin-top:8px}
+.feed-toolbar .algo-explica{margin-top:8px}
+.premissas{margin-bottom:12px}
+@media(max-width:480px){.feed-titulo{font-size:18px}.feed-icones{gap:1px}.feed-icones .chip.icone-chip svg{width:15px;height:15px}.feed-icones .icone-btn{font-size:13px}}

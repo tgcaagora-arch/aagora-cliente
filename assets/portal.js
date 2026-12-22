@@ -472,3 +472,23 @@ if(postsEl)new MutationObserver(function(){postsEl.querySelectorAll('.post').for
  .observe(postsEl,{childList:true});
 mostrarMidia();
 })();
+
+
+(function(){
+// Busca e premissas recolhidas em ícone na linha do Feed; clicou, expande.
+function alternar(botaoId,painelId,aoAbrir){
+ var b=document.getElementById(botaoId),p=document.getElementById(painelId);
+ if(!b||!p)return;
+ b.onclick=function(){p.hidden=!p.hidden;b.setAttribute('aria-expanded',String(!p.hidden));
+  if(!p.hidden&&aoAbrir)aoAbrir();};}
+alternar('abrir-busca','busca-expandida',function(){var i=document.getElementById('busca-feed');if(i)i.focus();});
+alternar('abrir-premissas','premissas');
+var salvar=document.getElementById('salvar-premissas');
+if(salvar)salvar.onclick=function(){
+ var vals={};document.querySelectorAll('[data-premissa]').forEach(function(x){vals[x.dataset.premissa]=x.checked;});
+ try{localStorage.setItem('aagora-premissas',JSON.stringify(vals));}catch(_){}
+ var ok=document.getElementById('premissas-ok');if(ok)ok.textContent='Premissas salvas neste navegador.';};
+try{var salvas=JSON.parse(localStorage.getItem('aagora-premissas')||'null');
+ if(salvas)document.querySelectorAll('[data-premissa]').forEach(function(x){
+  if(x.dataset.premissa in salvas)x.checked=!!salvas[x.dataset.premissa];});}catch(_){}
+})();
