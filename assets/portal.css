@@ -602,3 +602,8 @@ body{padding-top:49px}
 /* Balao Prosa afastado do post conforme referencia Photoshop de Felipe (2026-12-22) */
 #balao-mensagem{right:max(16px,calc(50% - 431px))}
 #mini-direct{right:max(16px,calc(50% - 431px))}
+
+/* Lateral direita em janela estreita/tela dividida (Felipe 2026-12-22): regra antiga escondia a direita abaixo de 1020px; as duas laterais existem em qualquer largura, hover igual dos dois lados */
+.feed-shell>.direita-side{display:grid!important;align-content:start;right:0;pointer-events:auto;transform:translateX(calc(100% - 44px))}
+.feed-shell>.direita-side:hover,.feed-shell>.direita-side:focus-within{transform:translateX(0)}
+@media(max-width:1020px){.feed-shell>.direita-side{display:grid!important}}
