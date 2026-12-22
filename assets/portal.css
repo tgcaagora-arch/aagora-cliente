@@ -347,3 +347,8 @@ body.universo-solo{background:radial-gradient(circle at 50% 45%,#10234a,#040a18 
 .feed-toolbar .algo-explica{margin-top:8px}
 .premissas{margin-bottom:12px}
 @media(max-width:480px){.feed-titulo{font-size:18px}.feed-icones{gap:1px}.feed-icones .chip.icone-chip svg{width:15px;height:15px}.feed-icones .icone-btn{font-size:13px}}
+
+
+/* Header compacto: Compartilhe sobe, feed abaixo sobe um pouquinho, mesma conformidade */
+.feed-toolbar{margin-bottom:8px}
+.composer{margin-bottom:10px}
