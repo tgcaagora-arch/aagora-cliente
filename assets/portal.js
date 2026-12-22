@@ -206,7 +206,7 @@ document.querySelectorAll('[data-modo]').forEach(function(b){
     if(prem.seguindo&&seguindo.has(p.dataset.autor))ok=true;
     if(prem.jogos&&p.dataset.tags.includes('jogos'))ok=true;
     if(prem.regional&&(p.dataset.tags.includes('regional')||p.dataset.tags.includes('estado')))ok=true;
-    if(prem.nacoes&&['oposicao','frente-popular','aagora'].includes(p.dataset.autor))ok=true;
+    if(['marina-bh','rafael-sp','luiza-rj','aagora'].includes(p.dataset.autor)&&prem.seguindo===false)ok=false;
     if(p.classList.contains('empresa'))ok=!!prem.empresas&&seguindo.has(p.dataset.autor);
     p.style.display=ok?'':'none';
     var m=p.querySelector('.motivo');if(m&&ok)m.textContent='Por que aqui (meu feed): suas premissas decidiram. Sem invasão, sem anúncio imposto.';});
@@ -247,10 +247,10 @@ if(med)med.onsubmit=function(e){e.preventDefault();var v=document.getElementById
 var gate=document.getElementById('gate'),shell=document.getElementById('conteudo');
 if(!gate||!shell)return;
 function conta(){try{return JSON.parse(localStorage.getItem('aagora-conta')||'null');}catch(_){return null;}}
-function mostrar(){var c=conta();gate.hidden=!!c;shell.hidden=!c;
+function mostrar(){var c=conta();gate.hidden=!!c;shell.hidden=false;document.body.classList.toggle('sem-conta',!c);
  if(c){var t=document.getElementById('conta-titulo');
   if(t)t.textContent='Olá, '+c.nome+' (@'+c.arroba+')'+(c.privado?' · perfil privado':' · perfil público');
-  var priv=document.getElementById('conta-privado');if(priv)priv.checked=!!c.privado;}}
+  var priv=document.getElementById('conta-privado');if(priv)priv.checked=!!c.privado;var pn=document.getElementById('perfil-nome');if(pn)pn.textContent=c.nome;var pa=document.getElementById('perfil-arroba');if(pa)pa.textContent='@'+c.arroba+(c.privado?' · perfil privado':' · perfil público');}}
 document.getElementById('gate-form').onsubmit=function(e){e.preventDefault();
  var n=document.getElementById('gate-nome').value.trim();
  var a=document.getElementById('gate-arroba').value.trim().replace(/^@/,'').replace(/\s+/g,'').toLowerCase();
@@ -266,4 +266,48 @@ if(form)form.addEventListener('submit',function(){
  var c=conta()||{};c.privado=document.getElementById('conta-privado').checked;
  localStorage.setItem('aagora-conta',JSON.stringify(c));setTimeout(mostrar,0);});
 mostrar();
+})();
+
+(function(){
+// Status do perfil tipo Orkut: pessoas votam, perfil sobe/desce pelo feedback
+var base={amei:128,legal:96,simpatico:84,confiavel:71};
+var votos;try{votos=JSON.parse(localStorage.getItem('aagora-perfil-votos')||'null')||Object.assign({},base);}catch(_){votos=Object.assign({},base);}
+var meus;try{meus=new Set(JSON.parse(localStorage.getItem('aagora-meus-votos')||'[]'));}catch(_){meus=new Set();}
+function renderPerfil(){
+ var max=Math.max.apply(null,Object.values(votos).concat([1]));
+ Object.keys(votos).forEach(function(k){
+  var n=document.getElementById('votos-'+k),b=document.getElementById('barra-'+k);
+  if(n)n.textContent=votos[k];if(b)b.style.width=Math.round(votos[k]/max*100)+'%';});
+ var total=Object.values(votos).reduce(function(a,b){return a+b;},0);
+ var nivel=document.getElementById('perfil-nivel');
+ if(nivel)nivel.textContent='· '+(total>=400?'em alta na praça ↑':total>=390?'subindo ↑':'começando')+' ('+total+' votos)';
+ document.querySelectorAll('[data-voto]').forEach(function(btn){
+  btn.classList.toggle('votado',meus.has(btn.dataset.voto));
+  btn.textContent=meus.has(btn.dataset.voto)?'Votado ✓':'Votar';});}
+document.querySelectorAll('[data-voto]').forEach(function(btn){btn.onclick=function(){
+ var k=btn.dataset.voto;
+ if(meus.has(k)){meus.delete(k);votos[k]=Math.max(0,votos[k]-1);}else{meus.add(k);votos[k]++;}
+ localStorage.setItem('aagora-perfil-votos',JSON.stringify(votos));
+ localStorage.setItem('aagora-meus-votos',JSON.stringify([...meus]));
+ renderPerfil();};});
+renderPerfil();
+// Balãozinho de mensagem no canto inferior direito
+var balao=document.getElementById('balao-mensagem'),mini=document.getElementById('mini-direct');
+if(balao&&mini){
+ function renderMini(){var box=document.getElementById('mini-direct-msgs');box.innerHTML='';
+  var lista=[];try{lista=JSON.parse(localStorage.getItem('aagora-direct-Conta 0001')||'[]');}catch(_){}
+  if(!lista.length)lista=[{de:'Conta 0001',texto:'Bem-vindo à praça. Aqui a conversa nasce das pessoas.'}];
+  lista.slice(-8).forEach(function(m){var d=document.createElement('div');
+   d.className='msg'+(m.de==='Você'?' minha':'');d.textContent=m.de+': '+m.texto;box.appendChild(d);});
+  box.scrollTop=box.scrollHeight;}
+ balao.onclick=function(){mini.hidden=!mini.hidden;
+  balao.setAttribute('aria-expanded',String(!mini.hidden));
+  if(!mini.hidden){renderMini();document.getElementById('mini-direct-texto').focus();}};
+ document.getElementById('mini-direct-fechar').onclick=function(){mini.hidden=true;balao.setAttribute('aria-expanded','false');};
+ document.getElementById('mini-direct-form').onsubmit=function(e){e.preventDefault();
+  var inp=document.getElementById('mini-direct-texto'),v=inp.value.trim();if(!v)return;
+  var lista=[];try{lista=JSON.parse(localStorage.getItem('aagora-direct-Conta 0001')||'[]');}catch(_){}
+  lista.push({de:'Você',texto:v});
+  localStorage.setItem('aagora-direct-Conta 0001',JSON.stringify(lista.slice(-50)));
+  inp.value='';renderMini();};}
 })();

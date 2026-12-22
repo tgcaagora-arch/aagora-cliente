@@ -116,3 +116,19 @@ nav a{font-size:14px;padding:8px 2px}
 .gate-card input{background:#0d1a33;color:#fff;border:1px solid #c9a22744;border-radius:12px;padding:12px 14px;font:inherit}
 .gate-card .check,.conta-form .check{display:flex;gap:9px;align-items:center}
 .gate-nota,.gate-seo{font-size:13px;color:#93a2c4}
+
+/* Comunidade limpa + perfil Orkut + balão de mensagem (2026-12-21) */
+.orkut{text-align:left;margin:16px 0;border-top:1px solid #c9a22733;padding-top:12px}
+.orkut-titulo{color:#fff;font-weight:bold;margin:0 0 10px}.perfil-nivel{color:#e8c15a;font-weight:normal}
+.orkut-linha{display:grid;grid-template-columns:96px 1fr 30px auto;gap:8px;align-items:center;padding:5px 0;color:#dbe2f2;font-size:14px}
+.orkut-barra{height:10px;background:#0d1a33;border:1px solid #c9a22744;border-radius:999px;overflow:hidden}
+.orkut-barra i{display:block;height:100%;width:0;background:linear-gradient(90deg,#8a6d2f,#e8c15a);transition:width .4s}
+.orkut-votar{background:transparent;color:#e8c15a;border:1px solid #c9a22766;border-radius:999px;padding:4px 10px;font:inherit;font-size:12px;cursor:pointer}
+.orkut-votar:hover,.orkut-votar.votado{background:#c9a227;color:#0a1428;font-weight:bold}
+.orkut-nota{font-size:12px;color:#93a2c4;line-height:1.5}
+#balao-mensagem{position:fixed;right:22px;bottom:22px;z-index:30;width:60px;height:60px;border-radius:50%;border:2px solid #e8c15a;background:radial-gradient(circle at 35% 30%,#2b5f8a,#101e3d);font-size:26px;cursor:pointer;box-shadow:0 10px 28px rgba(0,0,0,.5)}
+#mini-direct{position:fixed;right:22px;bottom:94px;z-index:30;width:min(340px,calc(100vw - 32px));background:#101e3d;border:1px solid #c9a227;border-radius:18px;padding:16px;box-shadow:0 18px 44px rgba(0,0,0,.55)}
+#mini-direct header{position:static;background:none;border:0;display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;color:#fff}
+#mini-direct-fechar{background:none;border:0;color:#e8c15a;font-size:22px;cursor:pointer}
+body.sem-conta .post:not(.servidor),body.sem-conta .composer,body.sem-conta .premissas,body.sem-conta .algo-bar,body.sem-conta #direct,body.sem-conta .orkut-votar{display:none}
+body.sem-conta .gate{min-height:auto;padding:26px 18px 6px}
