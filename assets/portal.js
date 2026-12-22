@@ -142,3 +142,17 @@ document.querySelectorAll('.post').forEach(function(p){
   rea.closest('footer').after(r);};});
 botoesSeguir();ordenar('para-voce');
 })();
+(function(){
+var botoes=document.querySelectorAll('[data-explorar]');if(!botoes.length)return;
+var feito=new Set(JSON.parse(localStorage.getItem('aagora-exploracao')||'[]'));
+function render(){
+ botoes.forEach(function(b){var card=b.closest('.card'),on=feito.has(b.dataset.explorar);
+  b.textContent=on?'Região explorada ✓':'Explorar região';b.disabled=on;
+  var link=card.querySelector('.desbloqueado');if(link)link.hidden=!on;});
+ var pct=Math.round(feito.size/botoes.length*100);
+ document.getElementById('progresso-barra').style.width=pct+'%';
+ document.getElementById('progresso-texto').textContent='Exploração: '+feito.size+' de '+botoes.length+' regiões · '+pct+'% — cada região desbloqueia um jogo.';}
+botoes.forEach(function(b){b.onclick=function(){feito.add(b.dataset.explorar);
+ localStorage.setItem('aagora-exploracao',JSON.stringify([...feito]));render();};});
+render();
+})();

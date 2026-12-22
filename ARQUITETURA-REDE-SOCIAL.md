@@ -52,3 +52,13 @@ Feed travável/filtrável pela pessoa. Nenhum post sobe por pagamento.
 2. Criar bucket R2 quando a mídia crescer.
 3. Adicionar registros DNS da tabela, um subdomínio por serviço que nascer.
 Nenhuma conta criada, nenhum serviço contratado, nenhum DNS novo nesta etapa.
+
+
+## Mundo aberto e desbloqueio (correção de Felipe)
+Não é criar jogos na comunidade. O Universo é mundo aberto para entrar/explorar;
+conforme a exploração, a pessoa desbloqueia acesso e esse acesso cai num dos
+quatro jogos (Duelo, Autochess, Age Agora, Virada) e, futuramente, nos próximos
+jogos. `universo.` é o endereço dedicado desse mundo quando o serviço ligar;
+o botão na rede social principal entra nele. Progresso/desbloqueios sincronizam
+por conta entre web e cliente. Cliente baixa no domínio principal e abre na
+home da Community, com acesso a jogos e universo.

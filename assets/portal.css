@@ -86,3 +86,8 @@ nav a{font-size:14px;padding:8px 2px}
 .seguir.seguindo{background:transparent;color:#e8c15a;border:1px solid #c9a227}
 .pessoa{display:flex;gap:10px;align-items:center;padding:8px 0}.pessoa strong{display:block;color:#fff}.pessoa span{color:#93a2c4;font-size:13px}
 .post header .seguir{margin-left:auto}
+.cta-principal{background:linear-gradient(135deg,#16294f,#101e3d);border:1px solid #c9a227;border-radius:18px;padding:18px;margin-bottom:16px;text-align:center}
+.cta-principal .btn{margin:4px}.cta-principal p{color:#c6cee4;line-height:1.55;margin:12px 0 0}
+.exploracao{margin:34px 0}.progresso{height:14px;background:#0d1a33;border:1px solid #c9a22766;border-radius:999px;overflow:hidden}
+#progresso-barra{height:100%;width:0;background:linear-gradient(90deg,#8a6d2f,#e8c15a);transition:width .4s}
+.desbloqueios .btn{margin:10px 6px 0 0;padding:11px 20px}
