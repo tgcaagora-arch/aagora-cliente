@@ -512,18 +512,18 @@ body{padding-top:49px}
 .menu-topo{position:fixed;top:0;left:0;right:0;z-index:50;background:linear-gradient(180deg,rgba(7,15,34,.97) 55%,rgba(7,15,34,.88) 82%,transparent);border:0}
 .feed-rail{display:none!important}
 .feed-shell>.feed-side{width:min(300px,88vw);border:0!important;background:linear-gradient(90deg,rgba(7,15,34,.97),rgba(7,15,34,.94) 78%,transparent)}
-.feed-shell>.profile-side{padding-left:14px;transform:translateX(-100%)}
-.feed-shell>.feed-side:last-child{background:linear-gradient(270deg,rgba(7,15,34,.97),rgba(7,15,34,.94) 78%,transparent);transform:translateX(100%)}
-.feed-shell>.profile-side::after{content:"";position:absolute;right:-20px;top:0;bottom:0;width:20px;background:linear-gradient(90deg,rgba(201,162,39,.22),transparent)}
-.feed-shell>.feed-side:last-child::after{content:"";position:absolute;left:-20px;top:0;bottom:0;width:20px;background:linear-gradient(270deg,rgba(201,162,39,.22),transparent)}
+.feed-shell>.profile-side{padding-left:14px;transform:translateX(calc(-100% + 20px));scrollbar-width:none}
+.feed-shell>.feed-side:last-child{background:linear-gradient(270deg,rgba(7,15,34,.97),rgba(7,15,34,.94) 78%,transparent);transform:translateX(calc(100% - 20px));scrollbar-width:none}
+.feed-shell>.profile-side::before{content:"";position:absolute;right:0;top:0;bottom:0;width:20px;pointer-events:none;background:linear-gradient(90deg,rgba(201,162,39,.22),transparent)}
+.feed-shell>.feed-side:last-child::before{content:"";position:absolute;left:0;top:0;bottom:0;width:20px;pointer-events:none;background:linear-gradient(270deg,rgba(201,162,39,.22),transparent)}
 .feed-shell>.profile-side:hover,.feed-shell>.profile-side:focus-within,.feed-shell>.feed-side:last-child:hover,.feed-shell>.feed-side:last-child:focus-within{transform:translateX(0);box-shadow:none}
 .feed-shell>.feed-side{text-align:left}
 #balao-mensagem{right:max(16px,calc(50% - 448px));bottom:18px}
 #mini-direct{right:max(16px,calc(50% - 448px));bottom:64px;width:min(330px,calc(100vw - 32px));border:0;border-radius:22px;background:linear-gradient(180deg,rgba(16,30,61,.98),rgba(10,20,40,.98));box-shadow:0 22px 54px rgba(0,0,0,.55)}
-.universo-tarja{transform:translateX(-100%);border:0;background:linear-gradient(90deg,rgba(7,15,34,.97),rgba(7,15,34,.94) 80%,transparent);box-shadow:none}
-.universo-tarja::after{content:"";position:absolute;right:-20px;top:0;bottom:0;width:20px;background:linear-gradient(90deg,rgba(201,162,39,.22),transparent)}
+.universo-tarja{transform:translateX(calc(-100% + 20px));border:0;background:linear-gradient(90deg,rgba(7,15,34,.97),rgba(7,15,34,.94) 80%,transparent);box-shadow:none}
+.universo-tarja::before{content:"";position:absolute;right:0;top:0;bottom:0;width:20px;pointer-events:none;background:linear-gradient(90deg,rgba(201,162,39,.22),transparent)}
 .universo-tarja:hover,.universo-tarja:focus-within,.universo-tarja.aberta{transform:translateX(0);box-shadow:none}
-.ut-balao{position:absolute;right:-52px;bottom:18px;width:40px;height:40px;border-radius:50%;border:1px solid rgba(201,162,39,.6);background:radial-gradient(circle at 35% 30%,#2b5f8a,#101e3d);color:#ffe9a8;font-size:19px;cursor:pointer;box-shadow:0 10px 28px rgba(0,0,0,.5);display:grid;place-items:center;padding:0}
+.ut-balao{position:absolute;right:-32px;bottom:18px;width:40px;height:40px;border-radius:50%;border:1px solid rgba(201,162,39,.6);background:radial-gradient(circle at 35% 30%,#2b5f8a,#101e3d);color:#ffe9a8;font-size:19px;cursor:pointer;box-shadow:0 10px 28px rgba(0,0,0,.5);display:grid;place-items:center;padding:0}
 .ut-painel{padding:14px 14px 22px;text-align:left}
 .ut-img{width:54px;height:54px;flex:none;border-radius:12px;object-fit:cover}
 .globo-info{text-align:left;left:18px;transform:none}
@@ -546,3 +546,6 @@ body{padding-top:49px}
 #mini-direct.prosa-treme{animation:prosa-treme .45s ease 2}
 .direct-pessoa .avatar{position:relative}
 @media(prefers-reduced-motion:reduce){#mini-direct.prosa-treme{animation:none}}
+
+.feed-shell>.feed-side::-webkit-scrollbar,.ut-painel::-webkit-scrollbar{width:0;height:0}
+.ut-painel{scrollbar-width:none}
