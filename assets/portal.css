@@ -318,3 +318,16 @@ body.universo-solo{background:radial-gradient(circle at 50% 45%,#10234a,#040a18 
 .filters .busca-icone input{flex:1;min-width:0;width:100%;padding:0;border:0;background:transparent;color:#fff;font:inherit;font-size:14px;outline:none}
 .algo-bar{display:flex;align-items:flex-start;gap:6px;flex-wrap:wrap}
 .algo-bar .algo-explica{flex:1 1 100%}
+
+/* Filtros do feed: ícones numa linha só, distribuídos; busca na segunda linha */
+.feed-toolbar{display:flex;flex-direction:column;gap:8px;margin-bottom:10px}
+.feed-icones{display:flex;flex-wrap:nowrap;justify-content:space-between;align-items:center;width:100%;gap:4px}
+.feed-icones .filters,.feed-icones .algo-bar,.feed-icones .algo-modos{display:contents}
+.feed-icones .chip.icone-chip{flex:0 1 38px;min-width:0;width:38px}
+.feed-icones #como-algoritmo{flex:0 1 34px;min-width:0;width:34px;height:34px}
+.feed-toolbar .busca-icone{display:flex;align-items:center;gap:8px;width:100%;box-sizing:border-box;height:38px;padding:0 14px;border:1px solid #c9a22744;border-radius:999px;background:#0d1a33;color:#93a2c4}
+.feed-toolbar .busca-icone:focus-within{border-color:#e8c15a;color:#e8c15a}
+.feed-toolbar .busca-icone svg{width:17px;height:17px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.feed-toolbar .busca-icone input{flex:1;min-width:0;width:100%;padding:0;border:0;background:transparent;color:#fff;font:inherit;font-size:14px;outline:none}
+.feed-toolbar .algo-explica{margin:0}
+@media(max-width:480px){.feed-icones{gap:2px}.feed-icones .chip.icone-chip svg{width:16px;height:16px}}
