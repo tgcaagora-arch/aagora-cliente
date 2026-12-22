@@ -63,3 +63,28 @@ c.addEventListener('touchend',function(){pinch=0;});
 (function spin(){if(!drag){rot+=0.0016;draw();}requestAnimationFrame(spin);})();
 draw();
 })();
+(function(){
+var posts=document.getElementById('posts');if(!posts)return;
+document.querySelectorAll('.consagrar').forEach(function(b){b.onclick=function(){var n=b.querySelector('b');n.textContent=+n.textContent+1;b.disabled=true;};});
+document.querySelectorAll('.comentar').forEach(function(b){b.onclick=function(){document.getElementById('post-texto').focus();};});
+var txt=document.getElementById('post-texto'),cont=document.getElementById('contador');
+txt.addEventListener('input',function(){cont.textContent=300-txt.value.length;});
+document.getElementById('composer').addEventListener('submit',function(e){e.preventDefault();var v=txt.value.trim();if(!v)return;
+ var a=document.createElement('article');a.className='post';a.dataset.tags='pais tudo';
+ a.innerHTML='<header><div class="avatar small">À</div><div><strong>Você</strong><span>@voce · agora</span></div></header><p></p><footer><button type="button" class="acao consagrar">Consagrar <b>0</b></button></footer>';
+ a.querySelector('p').textContent=v;posts.prepend(a);
+ a.querySelector('.consagrar').onclick=function(){this.querySelector('b').textContent=1;this.disabled=true;};
+ try{var saved=JSON.parse(localStorage.getItem('aagora-feed')||'[]');saved.unshift(v);localStorage.setItem('aagora-feed',JSON.stringify(saved.slice(0,30)));}catch(_){}
+ txt.value='';cont.textContent=300;});
+try{(JSON.parse(localStorage.getItem('aagora-feed')||'[]')).reverse().forEach(function(v){
+ var a=document.createElement('article');a.className='post';a.dataset.tags='pais tudo';
+ a.innerHTML='<header><div class="avatar small">À</div><div><strong>Você</strong><span>@voce · neste navegador</span></div></header><p></p>';
+ a.querySelector('p').textContent=v;posts.prepend(a);});}catch(_){}
+function filtrar(){var f=document.querySelector('.chip.ativo').dataset.filtro,q=document.getElementById('busca-feed').value.toLowerCase();
+ posts.querySelectorAll('.post').forEach(function(p){p.style.display=((f==='tudo'||p.dataset.tags.includes(f))&&p.textContent.toLowerCase().includes(q))?'':'none';});}
+document.querySelectorAll('[data-filtro]').forEach(function(b){b.onclick=function(){
+ document.querySelectorAll('[data-filtro]').forEach(function(x){x.classList.remove('ativo')});b.classList.add('ativo');filtrar();};});
+document.getElementById('busca-feed').addEventListener('input',filtrar);
+var travado=false,btn=document.getElementById('travar-feed');
+btn.onclick=function(){travado=!travado;btn.textContent=travado?'Feed travado':'Travar feed';btn.classList.toggle('ativo',travado);};
+})();

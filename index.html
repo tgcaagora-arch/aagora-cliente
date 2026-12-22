@@ -1,23 +1,56 @@
 <!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Àagora Play — Universo explorável | card game político brasileiro</title><meta name="description" content="Àagora Play: TCG político brasileiro com quatro jogos — Duelo, Autochess, Age Agora e Virada —, universo explorável e comunidade. Baixe o cliente e jogue.">
+<title>Àagora — rede social e card game político brasileiro</title><meta name="description" content="Àagora é a rede social do card game político brasileiro: feed sem anúncios, vídeos, discussão, universo explorável e quatro jogos. Jogue e baixe o cliente pelo endereço principal.">
 <link rel="canonical" href="https://aagoraplay.com.br/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Àagora Play">
-<meta property="og:title" content="Àagora Play — card game político brasileiro | 4 jogos"><meta property="og:description" content="Àagora Play: TCG político brasileiro com quatro jogos — Duelo, Autochess, Age Agora e Virada —, universo explorável e comunidade. Baixe o cliente e jogue.">
+<meta property="og:title" content="Àagora Play — card game político brasileiro | 4 jogos"><meta property="og:description" content="Àagora é a rede social do card game político brasileiro: feed sem anúncios, vídeos, discussão, universo explorável e quatro jogos. Jogue e baixe o cliente pelo endereço principal.">
 <meta property="og:url" content="https://aagoraplay.com.br/">
 <meta name="twitter:card" content="summary_large_image"><meta property="og:image" content="https://aagoraplay.com.br/assets/og-aagora-play.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Àagora Play: Brasília, o centro do poder, no tapete do jogo"><meta name="twitter:image" content="https://aagoraplay.com.br/assets/og-aagora-play.jpg">
 <!-- Google Search Console: cole aqui a meta google-site-verification quando criar a propriedade.
      Google Analytics (GA4) e Google Ads: cole aqui as tags com os IDs reais da conta. Sem IDs inventados. -->
-<meta name="theme-color" content="#0a1428"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><meta property="og:locale" content="pt_BR"><link rel="stylesheet" href="/assets/portal.css"><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Àagora Play","url":"https://aagoraplay.com.br/","inLanguage":"pt-BR","description":"TCG político brasileiro com quatro jogos — Duelo, Autochess, Age Agora e Virada —, universo explorável e comunidade."}</script></head><body><a class="skip" href="#conteudo">Pular para o conteúdo</a><header><nav aria-label="Principal"><a class="logo" href="/">ÀAGORA PLAY</a><a href="/comunidade/">Comunidade</a><a href="/universo/" aria-current="page">Universo</a><a href="/jogar/">Jogar</a></nav></header><section class="universo-hero" aria-label="Universo Àagora explorável">
-<div class="universo-copy"><p class="kicker">O planeta Àagora</p><h1>Explore o Universo</h1>
-<p class="sub">Uma terra global de continentes e oceanos, retalhos de épocas que coexistem. Gire o globo, aproxime e descubra as nações — independente de jogar. Depois, baixe e entre na partida.</p>
-<a class="btn" href="/jogar/">Jogar e baixar</a><a class="btn ghost" href="/comunidade/">Comunidade</a></div>
-<div class="globo-wrap"><canvas id="globo" width="720" height="720" aria-label="Globo explorável do planeta Àagora. Arraste para girar, role para aproximar, toque nos marcadores."></canvas>
-<div class="globo-info" id="globo-info"><strong>Arraste para girar · role ou pinçe para aproximar</strong><span>Marcadores dourados: nações liberadas. Pontos claros: os 53 cards mestres, guia de exploração.</span></div></div>
+<meta name="theme-color" content="#0a1428"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><meta property="og:locale" content="pt_BR"><link rel="stylesheet" href="/assets/portal.css"><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Àagora Play","url":"https://aagoraplay.com.br/","inLanguage":"pt-BR","description":"TCG político brasileiro com quatro jogos — Duelo, Autochess, Age Agora e Virada —, universo explorável e comunidade."}</script></head><body><a class="skip" href="#conteudo">Pular para o conteúdo</a><header><nav aria-label="Principal"><a class="logo" href="/">ÀAGORA PLAY</a><a href="/" aria-current="page">Comunidade</a><a href="/universo/">Universo</a><a href="/jogar/">Jogar</a></nav></header><main class="feed-shell" id="conteudo">
+<aside class="feed-side profile-side" aria-label="Seu perfil">
+<div class="profile-card"><div class="avatar" aria-hidden="true">À</div><strong>Conta 0001</strong><span>@aagora · moderador principal</span>
+<p>A praça onde a discussão nasce do jogo, entra na política e volta para a partida.</p>
+<a class="btn" href="/jogar/">Jogar</a><a class="btn ghost" href="/baixar/">Baixar cliente</a></div>
+<nav class="side-links" aria-label="Rede social"><a href="#feed">Feed</a><a href="#canal">Canal do servidor</a><a href="/universo/">Explorar universo</a><a href="/jogar/">Jogos e download</a></nav>
+<p class="sem-ads">Sem anúncios no feed.<br>Quem mantém a praça são os jogos e os cosméticos.</p></aside>
+
+<section class="feed-main" id="feed" aria-label="Feed principal do Àagora">
+<div class="feed-head"><div><p class="kicker">Rede social Àagora</p><h1>Feed principal</h1></div><button class="chip" id="travar-feed" type="button">Travar feed</button></div>
+<div class="filters" role="group" aria-label="Filtros do feed">
+<button class="chip ativo" data-filtro="tudo" type="button">Tudo</button><button class="chip" data-filtro="pais" type="button">País</button><button class="chip" data-filtro="regional" type="button">Regional</button><button class="chip" data-filtro="estado" type="button">Estado</button><button class="chip" data-filtro="jogos" type="button">Jogos</button>
+<input id="busca-feed" type="search" placeholder="Buscar na praça" aria-label="Buscar no feed"></div>
+
+<form class="composer" id="composer"><div class="avatar small" aria-hidden="true">À</div>
+<div><label class="sr" for="post-texto">Escreva para a praça</label>
+<textarea id="post-texto" maxlength="300" rows="3" placeholder="O que está acontecendo no Àagora?"></textarea>
+<div class="composer-row"><span id="contador">300</span><span class="composer-tools">Foto · Vídeo em alta qualidade · Áudio · GIF</span><button class="btn" type="submit">Postar</button></div></div></form>
+
+<div id="posts">
+<article class="post servidor" id="canal" data-tags="pais jogos tudo">
+<header><div class="avatar small gold">▶</div><div><strong>Canal do servidor</strong><span>@aagora.play · publicação oficial · aparece em 100% dos feeds</span></div></header>
+<p>O Àagora abriu a praça na web. O endereço principal é a rede social: feed completo, vídeo em alta qualidade e acesso total à comunidade. Daqui você explora o universo, joga e baixa o cliente.</p>
+<div class="video-wrap"><iframe src="https://drive.google.com/file/d/1jX-ELNxu7hYRYi-hzpm35_1DdLYFEzIg/preview" title="Vídeo de apresentação do Àagora" allow="autoplay; fullscreen" allowfullscreen loading="lazy"></iframe></div>
+<footer><button type="button" class="acao consagrar">Consagrar <b>0</b></button><button type="button" class="acao comentar">Comentar</button><a href="/jogar/">Jogar e baixar</a></footer></article>
+
+<article class="post" data-tags="pais jogos tudo"><header><div class="avatar small">0001</div><div><strong>Conta 0001</strong><span>@aagora · fundadora da comunidade</span></div></header>
+<p>Primeira exploração registrada: o planeta é global, os continentes são retalhos de tempo e os 53 cards mestres marcam o caminho. Quem entra pelo feed pode sair explorando o globo sem precisar jogar.</p>
+<div class="post-media"><img data-img="tapete" alt="Brasília, centro do poder no tapete do Àagora" loading="lazy"></div>
+<footer><button type="button" class="acao consagrar">Consagrar <b>0</b></button><button type="button" class="acao comentar">Comentar</button><a href="/universo/">Explorar universo</a></footer></article>
+
+<article class="post" data-tags="regional estado jogos tudo"><header><div class="avatar small">OP</div><div><strong>Oposição</strong><span>@oposicao · Ruas</span></div></header>
+<p>Manifesto não é enfeite: é carta, é campeão e é acontecimento do universo. A ilustração que você vê no feed é a mesma alma dos cosméticos e das partidas.</p>
+<div class="post-media capas-feed"><img data-img="oposicao" alt="Capa da Oposição" loading="lazy"><img data-img="frente-popular" alt="Capa da Frente Popular" loading="lazy"><img data-img="frente-nacional" alt="Capa da Frente Nacional" loading="lazy"><img data-img="br1964" alt="Capa BR-1964" loading="lazy"></div>
+<footer><button type="button" class="acao consagrar">Consagrar <b>0</b></button><button type="button" class="acao comentar">Comentar</button><a href="/jogar/">Ver os jogos</a></footer></article>
+</div>
+<p class="feed-note">Feed web completo e sem anúncios. Contas e sincronização entre aparelhos entram com o servidor da comunidade; nesta abertura, seu post fica neste navegador.</p>
 </section>
-<main id="conteudo"><h2>Os quatro jogos</h2><div class="grid"><div class="card"><h3>Duelo</h3><p>Card game político brasileiro de tabuleiro: você é o analista, joga as cartas que ordenam a atmosfera e as peças se movem como consequência. Ocupar o Planalto é o coração da disputa — sem dado, com relógio e cartas mestres que montam o cenário a cada turno.</p><a href="/duelo/">Conhecer o Duelo →</a></div><div class="card"><h3>Autochess</h3><p>Monte sua composição de campeões das facções, posicione, equipe artefatos políticos e assista à batalha se resolver. Quatro jogadores, eliminação, fases de preparação e confronto.</p><a href="/autochess/">Conhecer o Autochess →</a></div><div class="card"><h3>Age Agora</h3><p>Herói e 39 cartas, sacrifício que vira recurso e aliados que atacam o líder supremo adversário. PvE em campanha e PvP local, com as cartas reais do universo.</p><a href="/age-agora/">Conhecer o Age Agora →</a></div><div class="card"><h3>Virada</h3><p>Naipes são as facções, números são as seções do poder — Ruas, Tribunais, Mídia, Congresso, Planalto e Corte. Combine, obstruia, inverta: quem esvaziar a mão primeiro, vence.</p><a href="/virada/">Conhecer o Virada →</a></div></div>
-<h2>As facções em jogo</h2><p class="lead">Os decks liberados do Àagora: cada capa é uma nação do universo, cada carta um campeão com história própria.</p>
-<div class="capas"><figure><img data-img="br1964" width="400" height="600" decoding="async" alt="Capa do deck BR-1964 do Àagora" loading="lazy"><figcaption>BR-1964</figcaption></figure><figure><img data-img="oposicao" width="400" height="600" decoding="async" alt="Capa do deck Oposição do Àagora" loading="lazy"><figcaption>Oposição</figcaption></figure><figure><img data-img="frente-nacional" width="400" height="600" decoding="async" alt="Capa do deck Frente Nacional do Àagora" loading="lazy"><figcaption>Frente Nacional</figcaption></figure><figure><img data-img="frente-popular" width="400" height="600" decoding="async" alt="Capa do deck Frente Popular do Àagora" loading="lazy"><figcaption>Frente Popular</figcaption></figure></div>
-<h2>Mais que jogos: uma praça</h2><p class="lead">O cliente do Àagora Play é uma rede social leve: feed, perfis, discussão política e os jogos dentro dela. Você pode só acompanhar a comunidade — ou entrar na partida.</p>
-<a class="btn ghost" href="/comunidade/">Conhecer a comunidade</a></main><footer>Àagora Play — um universo, quatro jogos, uma comunidade.<br>aagoraplay.com.br</footer>
+
+<aside class="feed-side" aria-label="Em alta e jogos">
+<div class="side-card"><h2>Em alta na praça</h2><a href="/universo/">#UniversoÀagora</a><a href="/jogar/">#QuatroJogos</a><a href="/jogar/">#Duelo</a><a href="/jogar/">#AgeAgora</a><a href="/jogar/">#Virada</a></div>
+<div class="side-card"><h2>Jogue daqui</h2><p>Duelo, Autochess, Age Agora e Virada, com download do cliente completo.</p><a class="btn" href="/jogar/">Abrir Jogar</a><a class="btn ghost" href="/baixar/">Baixar</a></div>
+<div class="side-card"><h2>Explore sem jogar</h2><p>Globo, nações e retalhos de tempo na aba Universo.</p><a href="/universo/">Abrir o globo →</a></div>
+</aside>
+</main><footer>Àagora Play — um universo, quatro jogos, uma comunidade.<br>aagoraplay.com.br</footer>
 <script src="/assets/imagens.js"></script><script src="/assets/portal.js"></script></body></html>
