@@ -352,3 +352,19 @@ body.universo-solo{background:radial-gradient(circle at 50% 45%,#10234a,#040a18 
 /* Header compacto: Compartilhe sobe, feed abaixo sobe um pouquinho, mesma conformidade */
 .feed-toolbar{margin-bottom:8px}
 .composer{margin-bottom:10px}
+.hero2x2{display:grid;grid-template-columns:1fr 1fr;gap:3px;background:#c9a227;aspect-ratio:16/10;overflow:hidden}
+.hero2x2 .quad{position:relative;overflow:hidden;background:#070f22;min-height:0}
+.hero2x2 .quad>img{width:100%;height:100%;object-fit:cover;display:block;animation:heroZoom 7s ease-in-out infinite alternate}
+.hero2x2 .quad:nth-child(2)>img{animation-delay:-2s}.hero2x2 .quad:nth-child(3)>img{animation-delay:-4s}.hero2x2 .quad:nth-child(4)>img{animation-delay:-1s}
+.hero2x2 .rotulo{position:absolute;left:10px;bottom:10px;z-index:3;background:rgba(5,10,24,.82);border:1px solid #c9a227;color:#f6e7b2;border-radius:999px;padding:4px 10px;font:700 13px/1.2 system-ui}
+.hero2x2 .fx{position:absolute;inset:auto 8% 18% 8%;z-index:2;display:flex;justify-content:space-around;pointer-events:none;font-size:clamp(18px,3vw,34px);filter:drop-shadow(0 4px 8px #000)}
+.hero2x2 .fx span{animation:heroBob 1.6s ease-in-out infinite alternate}
+.hero2x2 .fx span:nth-child(2){animation-delay:-.5s}.hero2x2 .fx span:nth-child(3){animation-delay:-1s}
+.hero2x2 .age .fx{animation:heroAttack 2.2s ease-in-out infinite}
+.hero2x2 .virada .fx{animation:heroSpin 5s linear infinite}
+.hero2x2 .centro{position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);z-index:4;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#ffe9a8,#c9a227 65%,#7a5b00);color:#10182e;font:900 34px Georgia;box-shadow:0 0 0 3px #070f22,0 10px 30px #000}
+@keyframes heroZoom{from{transform:scale(1.02)}to{transform:scale(1.14) translate(-1.5%,1%)}}
+@keyframes heroBob{from{transform:translateY(4px)}to{transform:translateY(-8px)}}
+@keyframes heroAttack{0%,100%{transform:translateX(-8px)}50%{transform:translateX(14px)}}
+@keyframes heroSpin{from{transform:rotate(-3deg)}50%{transform:rotate(3deg)}to{transform:rotate(-3deg)}}
+@media(prefers-reduced-motion:reduce){.hero2x2 *{animation:none!important}}
