@@ -45,6 +45,98 @@ var masters=masterNames.map(function(n,i){
  var a=regions[i%regions.length],slot=Math.floor(i/regions.length),
  ang=((slot*137.5+i*23)%360)*Math.PI/180,rad=8+slot*3.4;
  return{id:'mestre-'+i,name:n,region:a,lat:a.lat+Math.sin(ang)*rad*.7,lon:a.lon+Math.cos(ang)*rad};});
+/* 20 maravilhas atemporais do Àagora: monumentos de todas as épocas
+   coexistindo nos retalhos — Jardins da Babilônia ao lado do arranha-céu,
+   porque neste planeta o tempo é território. Surgem ao aproximar e são
+   desenhadas em pseudo-3D isométrico, ancoradas na coordenada. */
+var wonders=[
+{id:'maravilha-babilonia',name:'Jardins Suspensos da Babilônia',type:'terraco',region:'capital',lat:23.5,lon:8.5,txt:'Terraços verdes empilhados sobre arcos de tijolo, irrigados por parafusos de água do rio. Um retalho da Antiguidade florescendo a poucos quilômetros da Capital dourada — aqui, 600 a.C. é bairro.'},
+{id:'maravilha-zigurate',name:'Zigurate do Planalto',type:'zigurate',region:'capital',lat:16.5,lon:-4.5,txt:'Degraus de pedra subindo ao céu do continente central. Do topo, os sacerdotes do poder leem o humor das ruas antes de qualquer pesquisa.'},
+{id:'maravilha-relogio',name:'Torre do Relógio do Estado Novo',type:'torre',region:'frente-nacional',lat:45.5,lon:61,txt:'Relógio monumental das terras douradas: marca a hora oficial do retalho 1930–1945, que nunca atrasa porque nunca avança.'},
+{id:'maravilha-marcha',name:'Arco das Marchas',type:'arco',region:'frente-nacional',lat:38.5,lon:50,txt:'Arco triunfal por onde desfilam as colunas do norte. Cada governo grava seu nome; a pedra já está ficando sem espaço.'},
+{id:'maravilha-coliseu',name:'Coliseu das Ruas',type:'coliseu',region:'oposicao',lat:-20.5,lon:68,txt:'Arena de pedra na selva do sul onde a multidão decide no grito. Gladiadores de ontem, oradores de hoje — o espetáculo é o mesmo.'},
+{id:'maravilha-praca',name:'Praça das Greves Eternas',type:'colunas',region:'oposicao',lat:-28,lon:55,txt:'Colunata aberta onde toda paralisação começa e nenhuma termina de verdade. O chão guarda séculos de cartazes.'},
+{id:'maravilha-fortaleza',name:'Fortaleza do Golpe',type:'muralha',region:'br1964',lat:29.5,lon:-146,txt:'Muralhas de basalto vulcânico no continente do oeste. Dentro, o retalho 1964–1985 segue em formatura; fora, o mundo continua.'},
+{id:'maravilha-farol-oeste',name:'Farol da Censura',type:'torre',region:'br1964',lat:21,lon:-133,txt:'Farol que ilumina só o que pode ser visto. Navios aprendem a rota pelo que a luz esconde.'},
+{id:'maravilha-estadio',name:'Estádio do Povo',type:'coliseu',region:'frente-popular',lat:15.5,lon:116,txt:'Anel de arquibancadas nas cidades vermelhas do leste. Nos dias de jogo e nos de comício, a lotação é a mesma.'},
+{id:'maravilha-biblioteca',name:'Biblioteca das Bases',type:'cupula',region:'frente-popular',lat:8,lon:103,txt:'Cúpula de leitura coletiva: cada bairro mantém uma estante, cada estante mantém um bairro.'},
+{id:'maravilha-muralha',name:'Grande Muralha do Norte Roxo',type:'muralha',region:'comunista',lat:47.5,lon:-68,txt:'Serpente de pedra pelas montanhas roxas, construída para segurar o inverno e as ideias — falhou nos dois, gloriosamente.'},
+{id:'maravilha-templo',name:'Templo da Montanha Roxa',type:'terraco',region:'comunista',lat:40.5,lon:-55,txt:'Terraços de oração e assembleia acima das nuvens. A névoa guarda o caminho; só sobe quem é chamado.'},
+{id:'maravilha-palacio-inverno',name:'Palácio de Inverno',type:'cupula',region:'conservadora',lat:61,lon:-33,txt:'Fachada infinita nas terras altas e frias. Dentro, tudo permanece exatamente como sempre foi — por decreto e por costume.'},
+{id:'maravilha-catedral',name:'Catedral de Gelo e Vidro',type:'torre',region:'conservadora',lat:54.5,lon:-44,txt:'Torres translúcidas que cantam com o vento do norte. A luz entra filtrada, como convém.'},
+{id:'maravilha-porto',name:'Porto Franco',type:'arco',region:'liberal',lat:31,lon:124,txt:'Arco de entrada dos mercados do leste: nenhuma tarifa, nenhum carimbo, só maré e contrato.'},
+{id:'maravilha-bolsa',name:'Bolsa das Marés',type:'colunas',region:'liberal',lat:24.5,lon:111,txt:'Colunata onde o preço sobe e desce com o oceano. Corretores leem a tábua de marés como escritura.'},
+{id:'maravilha-observatorio',name:'Observatório Tecnocrata',type:'cupula',region:'tecnocrata',lat:27.5,lon:104,txt:'Domo de cálculo na planície dos laboratórios: mede o planeta, o clima e o humor do eleitorado com a mesma régua.'},
+{id:'maravilha-aqueduto',name:'Aqueduto dos Dados',type:'arco',region:'tecnocrata',lat:20.5,lon:91,txt:'Arcos romanos carregando fibra e água lado a lado. Roma caiu; a infraestrutura ficou.'},
+{id:'maravilha-siderurgica',name:'Siderúrgica Trabalhista',type:'torre',region:'trabalhista',lat:-28.5,lon:-84,txt:'Chaminés da selva do sudoeste que nunca esfriam. O apito marca o turno de três gerações.'},
+{id:'maravilha-universidade',name:'Universidade da Redemocratização',type:'colunas',region:'redemocratizacao',lat:-36.5,lon:60,txt:'Campus aberto na savana dourada onde as urnas voltaram. A primeira aula de todo ano é na rua.'}];
+wonders.forEach(function(w){w.regionObj=regions.filter(function(r){return r.id===w.region;})[0];});
+/* Monumento pseudo-3D isométrico: três faces sombreadas, tamanho em tela
+   cresce devagar com a aproximação (detalhe), nunca com o mapa inteiro. */
+function drawWonder(w){
+ var p=w._p;if(!p||p.z<=.08||p.x<-70||p.x>c.width+70||p.y<-70||p.y>c.height+70)return;
+ var s=(selected===w?1.25:1)*(zoom<1.7?.62:zoom<2.4?.85:1.1)*22;
+ var x=p.x,y=p.y,col=w.regionObj?w.regionObj.color:'#c9a227';
+ function poly(pts,fill){ox.beginPath();ox.moveTo(pts[0][0],pts[0][1]);
+  for(var i=1;i<pts.length;i++)ox.lineTo(pts[i][0],pts[i][1]);
+  ox.closePath();ox.fillStyle=fill;ox.fill();
+  ox.strokeStyle='rgba(10,16,32,.55)';ox.lineWidth=1;ox.stroke();}
+ function shade(hex,f){var n=parseInt(hex.slice(1),16),
+  r=Math.min(255,((n>>16)&255)*f),g=Math.min(255,((n>>8)&255)*f),b=Math.min(255,(n&255)*f);
+  return 'rgb('+(r|0)+','+(g|0)+','+(b|0)+')';}
+ /* sombra no chão */
+ ox.beginPath();ox.ellipse(x+s*.18,y+s*.06,s*.62,s*.16,0,0,7);
+ ox.fillStyle='rgba(0,0,0,.35)';ox.fill();
+ if(w.type==='terraco'||w.type==='zigurate'){
+  for(var i=0;i<3;i++){var ww=s*(1.15-i*.3),yy=y-i*s*.34,hh=s*.34;
+   poly([[x-ww/2,yy],[x,yy-ww*.24],[x+ww/2,yy],[x,yy+ww*.24]],shade(col,1.15-i*.12));
+   poly([[x-ww/2,yy],[x,yy+ww*.24],[x,yy+ww*.24+hh],[x-ww/2,yy+hh]],shade(col,.72));
+   poly([[x+ww/2,yy],[x,yy+ww*.24],[x,yy+ww*.24+hh],[x+ww/2,yy+hh]],shade(col,.92));}
+  if(w.type==='terraco'){ox.fillStyle='#3fae5a';
+   [[-0.3,-1.02],[0.05,-1.14],[0.34,-1.0],[-0.12,-0.68],[0.28,-0.62]].forEach(function(t){
+    ox.beginPath();ox.arc(x+t[0]*s,y+t[1]*s,s*.13,0,7);ox.fill();});}
+ }else if(w.type==='torre'){
+  poly([[x-s*.22,y],[x,y-s*1.5],[x+s*.22,y]],shade(col,1.05));
+  poly([[x,y-s*1.5],[x+s*.22,y],[x,y]],shade(col,.75));
+  ox.beginPath();ox.arc(x,y-s*1.08,s*.13,0,7);ox.fillStyle='#fff3cf';ox.fill();
+  ox.strokeStyle='rgba(10,16,32,.6)';ox.stroke();
+ }else if(w.type==='cupula'){
+  poly([[x-s*.55,y],[x-s*.55,y-s*.42],[x+s*.55,y-s*.42],[x+s*.55,y]],shade(col,.85));
+  ox.beginPath();ox.arc(x,y-s*.42,s*.5,Math.PI,0);
+  ox.fillStyle=shade(col,1.18);ox.fill();ox.strokeStyle='rgba(10,16,32,.55)';ox.stroke();
+  ox.beginPath();ox.moveTo(x,y-s*.92);ox.lineTo(x,y-s*1.18);
+  ox.strokeStyle='#fff3cf';ox.lineWidth=2;ox.stroke();
+ }else if(w.type==='arco'){
+  poly([[x-s*.6,y],[x-s*.6,y-s*1.05],[x+s*.6,y-s*1.05],[x+s*.6,y],[x+s*.24,y],[x+s*.24,y-s*.62],[x-s*.24,y-s*.62],[x-s*.24,y]],shade(col,1.02));
+  poly([[x+s*.6,y-s*1.05],[x+s*.78,y-s*1.2],[x+s*.78,y-s*.15],[x+s*.6,y]],shade(col,.7));
+ }else if(w.type==='muralha'){
+  for(var mI=0;mI<4;mI++){var mx=x-s*.75+mI*s*.5;
+   poly([[mx,y],[mx,y-s*.62],[mx+s*.34,y-s*.62],[mx+s*.34,y]],shade(col,mI%2?.82:1.0));
+   poly([[mx,y-s*.62],[mx+s*.12,y-s*.78],[mx+s*.46,y-s*.78],[mx+s*.34,y-s*.62]],shade(col,1.2));}
+ }else if(w.type==='coliseu'){
+  ox.beginPath();ox.ellipse(x,y-s*.3,s*.68,s*.34,0,0,7);
+  ox.fillStyle=shade(col,.9);ox.fill();ox.strokeStyle='rgba(10,16,32,.55)';ox.stroke();
+  ox.beginPath();ox.ellipse(x,y-s*.42,s*.68,s*.34,0,0,7);
+  ox.fillStyle=shade(col,1.15);ox.fill();ox.stroke();
+  ox.beginPath();ox.ellipse(x,y-s*.42,s*.42,s*.19,0,0,7);
+  ox.fillStyle='#2a2118';ox.fill();
+ }else{/* colunas */
+  poly([[x-s*.62,y-s*.92],[x,y-s*1.18],[x+s*.62,y-s*.92]],shade(col,1.2));
+  for(var ci=0;ci<4;ci++){var cxp=x-s*.48+ci*s*.32;
+   poly([[cxp,y],[cxp,y-s*.88],[cxp+s*.13,y-s*.88],[cxp+s*.13,y]],shade(col,.95));}
+  poly([[x-s*.66,y],[x+s*.66,y],[x+s*.66,y+s*.08],[x-s*.66,y+s*.08]],shade(col,.7));
+ }
+ if(zoom>=1.9||selected===w){
+  ox.font='600 12px Georgia';ox.textAlign='center';
+  ox.shadowColor='rgba(0,0,0,.92)';ox.shadowBlur=6;ox.fillStyle='#ffe9a8';
+  ox.fillText('★ '+w.name,x,y-s*1.32-6);ox.shadowBlur=0;}
+}
+function selectWonder(w){
+ selected=w;markVisited(w.id);if(w.regionObj)markVisited(w.regionObj.id);
+ showInfo('★ '+w.name,'Maravilha atemporal · '+(w.regionObj?w.regionObj.name:'')+
+  (w.regionObj?' · '+w.regionObj.era:''),w.txt,
+  w.regionObj?[{label:'Explorar '+w.regionObj.name,fn:function(){selectRegion(w.regionObj);}}]:[]);
+ flyTo(w.lon,w.lat,Math.max(zoom,2.7));}
 var centerLon=-26,centerLat=14,zoom=.92,drag=null,pinch=0,texReady=false,anim=null,selected=null;
 var ZMIN=.7,ZMAX=3.4;
 var visited={};try{visited=JSON.parse(localStorage.getItem('aagora-universo-visitados')||'{}');}catch(_){}
@@ -149,6 +241,8 @@ function draw(){
   if(zoom>=2.05||selected===l){ox.font='600 12px Georgia';ox.textAlign='center';
    ox.shadowColor='rgba(0,0,0,.9)';ox.shadowBlur=5;ox.fillStyle='#fff';
    ox.fillText(l.secao,p.x,p.y-11);ox.shadowBlur=0;}});
+ /* 20 maravilhas: monumentos 3D surgem na aproximação */
+ if(zoom>=1.25)wonders.forEach(function(w){w._p=proj(w.lon,w.lat,R,cx,cy);drawWonder(w);});
  /* Pins das regiões: ponta fixa na coordenada, tamanho constante */
  function pin(r){
   var p=r._p;if(!p||p.z<=.05||p.x<-80||p.x>W+80||p.y<-80||p.y>H+80)return;
@@ -172,7 +266,8 @@ function draw(){
   ox.strokeStyle='rgba(201,162,39,.8)';ox.lineWidth=2;ox.stroke();}
  var vr=regions.filter(function(r){return visited[r.id];}).length,
      vm=masters.filter(function(m){return visited[m.id];}).length;
- hud.textContent='◎ '+nivel()+' · '+vr+'/13 regiões · '+vm+'/53 mestres';
+ var vw=wonders.filter(function(w){return visited[w.id];}).length;
+ hud.textContent='◎ '+nivel()+' · '+vr+'/13 regiões · '+vm+'/53 mestres · ★ '+vw+'/20 maravilhas';
 }
 function pos(e){var r=c.getBoundingClientRect();
  return{x:(e.clientX-r.left)*c.width/r.width,y:(e.clientY-r.top)*c.height/r.height};}
@@ -250,7 +345,9 @@ c.addEventListener('pointerup',function(e){
   regions.forEach(function(r){consider(r,34);});
   if(zoom>=1.45)locais.forEach(function(l){consider(l,24);});
   masters.forEach(function(m){consider(m,20);});
-  if(best){if(best.region&&best.secao)selectLocal(best);
+  if(zoom>=1.25)wonders.forEach(function(w){consider(w,30);});
+  if(best){if(best.type&&best.regionObj!==undefined&&best.txt&&best.id.indexOf('maravilha-')===0)selectWonder(best);
+   else if(best.region&&best.secao)selectLocal(best);
    else if(best.region)selectMaster(best);else selectRegion(best);}
   else{var g=inv(p.x,p.y);if(g)flyTo(g.lon,g.lat,Math.min(ZMAX,Math.max(zoom*1.35,1.5)));}}
  drag=null;});
