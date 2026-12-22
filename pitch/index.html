@@ -17,12 +17,37 @@ th{color:#e8c15a;background:#101e3d}td{color:#dbe2f2}
 .check{list-style:none;padding-left:2px}.check li::before{content:"☐ ";color:#e8c15a}
 .loop{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:20px 0}
 .loop .card{text-align:center}.loop .seta{color:#e8c15a;font-size:22px}
+
+.hero-img{width:100%;border:1px solid #c9a227;border-radius:16px;display:block}
+figure{margin:0}figcaption{color:#93a2c4;font-size:13px;margin-top:8px;text-align:center}
+.numeros{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px;margin:22px 0}
+.numero{background:#101e3d;border:1px solid #c9a22744;border-radius:14px;padding:18px 10px;text-align:center}
+.numero b{display:block;font-size:40px;color:#e8c15a;line-height:1}
+.numero span{color:#c6cee4;font-size:14px}
+.capas4{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;margin:20px 0}
+.capas4 img{width:100%;border-radius:12px;border:1px solid #c9a22766;display:block}
+.prints{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:20px 0}
+.prints img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:12px;border:1px solid #c9a22766;display:block}
+.chip-tem{color:#7fd08a}.chip-parcial{color:#e8c15a}.chip-falta{color:#e08a7f}
+.passos{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin:20px 0;counter-reset:passo}
+.passo{background:#101e3d;border:1px solid #c9a22744;border-radius:14px;padding:18px}
+.passo b{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#c9a227;color:#0a1428;margin-bottom:10px}
+.passo p{color:#c6cee4;line-height:1.55;margin:0}
 </style></head>
 <body><header class="menu-topo"><nav class="menu-icones" aria-label="Principal"><a class="logo menu-a" href="/" title="Comunidade" aria-label="Comunidade"><span class="logo-icone" aria-hidden="true">À</span></a><a class="menu-icone" href="/universo/" title="Universo" aria-label="Universo"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.7 2.6 4 5.7 4 9s-1.3 6.4-4 9c-2.7-2.6-4-5.7-4-9s1.3-6.4 4-9Z"/></svg></a><a class="menu-icone menu-play" href="/jogar/" title="Jogar" aria-label="Jogar">▶</a></nav></header>
 <main>
 <p class="kicker">Documento de apresentação · pitch</p>
 <h1>Àagora</h1>
 <p class="lead"><strong>Tudo se decide no àagora.</strong> Uma rede social brasileira onde a discussão política vira universo explorável e quatro jogos — construída a partir de um card game político original, com 293 ilustrações que são personagens, lugares, itens e acontecimentos.</p>
+<figure><img class="hero-img" data-img="mundo-aagora-hero-20261221-2356-foda" alt="Ilustração do mundo do Àagora"><figcaption>O mundo do Àagora — outro planeta, retalhos de tempo coexistindo.</figcaption></figure>
+<div class="numeros" aria-label="O projeto em números reais">
+<div class="numero"><b>293</b><span>ilustrações com lore</span></div>
+<div class="numero"><b>12</b><span>facções · decks completos</span></div>
+<div class="numero"><b>53</b><span>cartas mestres</span></div>
+<div class="numero"><b>4</b><span>jogos, um universo</span></div>
+<div class="numero"><b>13</b><span>regiões no globo</span></div>
+<div class="numero"><b>20</b><span>maravilhas exploráveis</span></div>
+</div>
 <div class="pitch-note"><strong>Rascunho para revisão de Felipe (22/12/2026).</strong> Isto é o pitch: o documento que apresenta a ideia a parceiros e investidores. Está fora dos buscadores até Felipe revisar e aprovar a versão de apresentar. Nenhum número de mercado, usuário ou receita é afirmado aqui — só o que já foi criado e o que falta, com honestidade. Não é oferta pública de investimento.</div>
 <nav class="pitch-nav" aria-label="Neste documento">
 <a href="#resumo">Resumo</a><a href="#ideia">A ideia</a><a href="#conteudo">Conteúdo criado</a><a href="#jogos">Os quatro jogos</a><a href="#modelo">Modelo</a><a href="#estado">Estado atual</a><a href="#falta">O que falta</a><a href="#sugestoes">Sugestões</a><a href="#revisao">Revisão de Felipe</a>
@@ -50,6 +75,13 @@ th{color:#e8c15a;background:#101e3d}td{color:#dbe2f2}
 <div class="card"><h3>Identidade completa</h3><p>12 capas só-arte, medalhões oficiais das facções, tapetes 10×10 e 16×10, 6 versos de baralho e componentes do jogo físico desenhados.</p></div>
 <div class="card"><h3>Portal no ar</h3><p><a href="/">aagoraplay.com.br</a> com rede social, universo explorável e download do cliente. Domínio próprio registrado; HTTPS aguardando certificado do provedor de hospedagem.</p></div>
 </div>
+<div class="capas4">
+<figure><img data-img="br1964" alt="Capa do deck BR-1964"><figcaption>BR-1964</figcaption></figure>
+<figure><img data-img="oposicao" alt="Capa do deck Oposição"><figcaption>Oposição</figcaption></figure>
+<figure><img data-img="frente-nacional" alt="Capa do deck Frente Nacional"><figcaption>Frente Nacional</figcaption></figure>
+<figure><img data-img="frente-popular" alt="Capa do deck Frente Popular"><figcaption>Frente Popular</figcaption></figure>
+</div>
+<p class="lead">Os quatro decks liberados no demo. As outras oito facções já têm deck completo e aparecem como conceito no universo.</p>
 </section>
 
 <section id="jogos"><h2>Os quatro jogos</h2>
@@ -58,6 +90,12 @@ th{color:#e8c15a;background:#101e3d}td{color:#dbe2f2}
 <div class="card"><span class="tag">Autochess</span><h3>Autochess do Àagora</h3><p>Quatro jogadores com eliminação, arena 3D azul-marinho e dourado, composições facção × seção, itens como artefatos políticos forjáveis e personagens 3D nascidos das ilustrações, cada um indivíduo com vínculo próprio.</p></div>
 <div class="card"><span class="tag">TCG de batalha</span><h3>Age Agora</h3><p>PvP e PvE, loja de packs e avulsas, deck herói+39 com até 4 cópias, curva de custo baixa e campeão supremo cuja vida é o alvo. As 53 mestres viram itens acopláveis nos aliados.</p></div>
 <div class="card"><span class="tag">Cartas rápidas</span><h3>Virada</h3><p>Dinâmica rápida de combinar naipe e número, identidade visual só do Àagora: 20 cartas por naipe com números situacionais por seção, escândalos como efeitos e brilho especial nas últimas sete cartas de cada deck.</p></div>
+</div>
+<div class="prints">
+<figure><img data-img="print-duelo-20261222" alt="Tela real do Duelo"><figcaption>Duelo — mesa e hologramas</figcaption></figure>
+<figure><img data-img="print-autochess-20261222" alt="Tela real do Autochess"><figcaption>Autochess — arena e preparação</figcaption></figure>
+<figure><img data-img="print-age-20261222" alt="Tela real do Age Agora"><figcaption>Age Agora — batalha de cartas</figcaption></figure>
+<figure><img data-img="print-virada-20261222" alt="Tela real do Virada"><figcaption>Virada — partida de naipes</figcaption></figure>
 </div>
 <p class="lead">Estado honesto dos jogos: os quatro existem e são jogáveis em protótipo contra a máquina/bots locais. Nenhum tem ainda multiplayer online, save persistente ou partida completa aprovada pelo criador nesta versão — ver “O que falta”.</p>
 </section>
@@ -75,10 +113,10 @@ th{color:#e8c15a;background:#101e3d}td{color:#dbe2f2}
 <section id="estado"><h2>Estado atual, sem maquiagem</h2>
 <table>
 <tr><th>Frente</th><th>Existe hoje</th><th>Ainda não</th></tr>
-<tr><td>Portal / rede social</td><td>No ar em HTTP: login travado, feed, comunidade limpa, Prosa (chat), perfil com status e depoimentos, universo e download</td><td>Contas reais multiusuário, servidor, HTTPS com certificado, algoritmo com dados reais</td></tr>
-<tr><td>Universo</td><td>Globo explorável de outro mundo, 13 regiões, 53 mestres marcados, 20 maravilhas, lore das 293</td><td>Qual nação mora em cada território (a consignar), exploração ligada a progresso salvo</td></tr>
-<tr><td>Jogos</td><td>Quatro protótipos jogáveis contra máquina/bots; cliente Windows baixável pelo portal</td><td>Online, save persistente, separação fina de código, veredito final do criador jogo a jogo</td></tr>
-<tr><td>Conteúdo</td><td>12 decks, 53 mestres, capas, tapetes, versos, lore</td><td>Splashes individuais em série (só piloto), 8 decks liberados para jogar</td></tr>
+<tr><td>Portal / rede social</td><td><span class="chip-tem">● existe</span> — No ar em HTTP: login travado, feed, comunidade limpa, Prosa (chat), perfil com status e depoimentos, universo e download</td><td><span class="chip-falta">● falta</span> — Contas reais multiusuário, servidor, HTTPS com certificado, algoritmo com dados reais</td></tr>
+<tr><td>Universo</td><td><span class="chip-tem">● existe</span> — Globo explorável de outro mundo, 13 regiões, 53 mestres marcados, 20 maravilhas, lore das 293</td><td><span class="chip-parcial">● a consignar</span> — Qual nação mora em cada território (a consignar), exploração ligada a progresso salvo</td></tr>
+<tr><td>Jogos</td><td><span class="chip-parcial">● protótipo</span> — Quatro protótipos jogáveis contra máquina/bots; cliente Windows baixável pelo portal</td><td><span class="chip-falta">● falta</span> — Online, save persistente, separação fina de código, veredito final do criador jogo a jogo</td></tr>
+<tr><td>Conteúdo</td><td><span class="chip-tem">● existe</span> — 12 decks, 53 mestres, capas, tapetes, versos, lore</td><td><span class="chip-falta">● falta</span> — Splashes individuais em série (só piloto), 8 decks liberados para jogar</td></tr>
 </table>
 </section>
 
@@ -96,6 +134,13 @@ th{color:#e8c15a;background:#101e3d}td{color:#dbe2f2}
 
 <section id="sugestoes"><h2>Sugestões para revisar (não consignado)</h2>
 <p class="lead">Propostas para Felipe aprovar, cortar ou trocar antes de apresentar — nenhuma vira regra sem ele mandar:</p>
+<div class="passos">
+<div class="passo"><b>1</b><p><strong>Fonte única da verdade</strong><br>Sincronizar as cópias do motor; regra nova nasce num lugar só.</p></div>
+<div class="passo"><b>2</b><p><strong>Save persistente</strong><br>Progresso, coleção e placar sobrevivem ao fechar o jogo.</p></div>
+<div class="passo"><b>3</b><p><strong>Servidor e contas</strong><br>Feed multiusuário de verdade, conta 0001, mídia expirando em 6h.</p></div>
+<div class="passo"><b>4</b><p><strong>PvP online</strong><br>Partidas entre pessoas nos quatro jogos, lobby aprovado.</p></div>
+<div class="passo"><b>5</b><p><strong>Cosméticos e loja</strong><br>Posse registrada, packs e skins das ilustrações vendendo.</p></div>
+</div>
 <ul>
 <li><strong>Ordem de construção:</strong> fonte única da verdade → save persistente → servidor de contas/feed → PvP online. Sem save e conta, cosmético e coleção não têm onde morar.</li>
 <li><strong>Prova jogável curta:</strong> um roteiro de demonstração de poucos minutos por jogo, gravado, para o pitch não depender de instalar nada.</li>
@@ -117,4 +162,4 @@ th{color:#e8c15a;background:#101e3d}td{color:#dbe2f2}
 </ul>
 <a class="btn" href="/">Ver a rede social</a> <a class="btn ghost" href="/universo/">Explorar o universo</a> <a class="btn ghost" href="/jogar/">Baixar o cliente</a>
 </section>
-</main><footer>Àagora Play · <a href="/empresas/">Empresas</a> · <a href="/criadores/">Criadores</a> · <a href="/atualizacoes/">Atualizações</a></footer></body></html>
+</main><script src="/assets/imagens.js?v=20261222-prints-hero"></script><script>document.querySelectorAll("img[data-img]").forEach(function(i){i.src=(window.AAGORA_IMG||{})[i.dataset.img]||""});</script><footer>Àagora Play · <a href="/empresas/">Empresas</a> · <a href="/criadores/">Criadores</a> · <a href="/atualizacoes/">Atualizações</a></footer></body></html>
