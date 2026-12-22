@@ -14,9 +14,7 @@ var ox=ov.getContext('2d');
    ao lugar sem precisar dar zoom — o mapa é para visualizar. */
 var tarja=document.createElement('aside');
 tarja.className='universo-tarja';tarja.setAttribute('aria-label','Explorar o universo');
-tarja.innerHTML='<div class="ut-rail"><button type="button" class="ut-rail-btn" title="Regiões" aria-label="Regiões">◎<b data-ut-count="regioes"></b></button>'+
- '<button type="button" class="ut-rail-btn" title="Locais mestres" aria-label="Locais mestres">◆<b data-ut-count="mestres"></b></button>'+
- '<button type="button" class="ut-rail-btn" title="Maravilhas" aria-label="Maravilhas">★<b data-ut-count="maravilhas"></b></button></div>'+
+tarja.innerHTML='<button type="button" class="ut-balao" title="Regiões, locais mestres e maravilhas" aria-label="Abrir regiões, locais mestres e maravilhas">◎</button>'+
  '<div class="ut-painel"><div class="ut-topo"><strong>◎ <span id="ut-nivel">Planeta</span></strong>'+
  '<span id="ut-contagens"></span></div>'+
  '<div class="ut-abas" role="tablist">'+
@@ -35,9 +33,8 @@ function utAba(nome){
   l.hidden=l.dataset.utLista!==nome;});}
 tarja.querySelectorAll('[data-ut-aba]').forEach(function(b){
  b.onclick=function(){utAba(b.dataset.utAba);};});
-tarja.querySelectorAll('.ut-rail-btn').forEach(function(b,i){
- b.onclick=function(){utAba(['regioes','mestres','maravilhas'][i]);
-  tarja.classList.toggle('aberta');};});
+tarja.querySelector('.ut-balao').onclick=function(){
+  tarja.classList.toggle('aberta');};
 utAba('regioes');
 /* Universo explorável: regiões do planeta Àagora (outro mundo, continentes
    distribuídos, retalhos atemporais). Coordenadas conferidas sobre a textura
@@ -73,7 +70,7 @@ var masters=masterNames.map(function(n,i){
  var a=regions[i%regions.length],slot=Math.floor(i/regions.length),
  ang=((slot*137.5+i*23)%360)*Math.PI/180,rad=8+slot*3.4;
  var L=loreM[i]||[];
- return{id:'mestre-'+i,name:n,region:a,cat:L[2]||'',efeito:L[3]||'',virgula:L[4]||'',sabor:L[5]||'',
+ return{id:'mestre-'+i,idx:i,name:n,region:a,cat:L[2]||'',efeito:L[3]||'',virgula:L[4]||'',sabor:L[5]||'',
   lat:a.lat+Math.sin(ang)*rad*.7,lon:a.lon+Math.cos(ang)*rad};});
 /* Lore das 240 ilustrações dos decks: existem no universo, sem pin.
    Só os 53 mestres são marcadores-guia; o resto se descobre explorando. */
@@ -113,7 +110,7 @@ var wonders=[
 {id:'maravilha-aqueduto',name:'Aqueduto dos Dados',type:'arco',region:'tecnocrata',lat:20.5,lon:91,txt:'Arcos romanos carregando fibra e água lado a lado. Roma caiu; a infraestrutura ficou.'},
 {id:'maravilha-siderurgica',name:'Siderúrgica Trabalhista',type:'torre',region:'trabalhista',lat:-28.5,lon:-84,txt:'Chaminés da selva do sudoeste que nunca esfriam. O apito marca o turno de três gerações.'},
 {id:'maravilha-universidade',name:'Universidade da Redemocratização',type:'colunas',region:'redemocratizacao',lat:-36.5,lon:60,txt:'Campus aberto na savana dourada onde as urnas voltaram. A primeira aula de todo ano é na rua.'}];
-wonders.forEach(function(w){w.regionObj=regions.filter(function(r){return r.id===w.region;})[0];});
+wonders.forEach(function(w,i){w.idx=i;w.regionObj=regions.filter(function(r){return r.id===w.region;})[0];});
 /* Monumento pseudo-3D isométrico: três faces sombreadas, tamanho em tela
    cresce devagar com a aproximação (detalhe), nunca com o mapa inteiro. */
 function drawWonder(w){
@@ -178,7 +175,8 @@ function selectWonder(w){
  selected=w;markVisited(w.id);if(w.regionObj)markVisited(w.regionObj.id);
  showInfo('★ '+w.name,'Maravilha atemporal · '+(w.regionObj?w.regionObj.name:'')+
   (w.regionObj?' · '+w.regionObj.era:''),w.txt,
-  w.regionObj?[{label:'Explorar '+w.regionObj.name,fn:function(){selectRegion(w.regionObj);}}]:[]);
+  w.regionObj?[{label:'Explorar '+w.regionObj.name,fn:function(){selectRegion(w.regionObj);}}]:[],
+  (window.AAGORA_MARAVILHAS_IMG||[])[w.idx]);
  flyTo(w.lon,w.lat,Math.max(zoom,2.7));}
 var centerLon=-26,centerLat=14,zoom=.92,drag=null,pinch=0,texReady=false,anim=null,selected=null;
 var ZMIN=.7,ZMAX=3.4;
@@ -318,9 +316,6 @@ function draw(){
   var nv=document.getElementById('ut-nivel');if(nv)nv.textContent=nivel();
   var ct=document.getElementById('ut-contagens');
   if(ct)ct.textContent=vr+'/13 regiões · '+vm+'/53 mestres · ★ '+vw+'/20 maravilhas';
-  tarja.querySelector('[data-ut-count="regioes"]').textContent=vr+'/13';
-  tarja.querySelector('[data-ut-count="mestres"]').textContent=vm+'/53';
-  tarja.querySelector('[data-ut-count="maravilhas"]').textContent=vw+'/20';
   tarja.querySelectorAll('[data-ut-id]').forEach(function(b){
    b.classList.toggle('visitado',!!visited[b.dataset.utId]);});}
 }
@@ -347,9 +342,10 @@ function flyTo(lon,lat,targetZoom){
   zoom=Math.exp(Math.log(fromZoom)+(Math.log(targetZoom)-Math.log(fromZoom))*e);
   draw();if(t<1)anim=requestAnimationFrame(step);else anim=null;}
  anim=requestAnimationFrame(step);}
-function showInfo(title,era,txt,extra){
+function showInfo(title,era,txt,extra,img){
  if(!info)return;info.hidden=false;
- info.innerHTML='<strong></strong><span class="globo-era"></span><span></span><div class="globo-locais"></div>';
+ info.innerHTML=(img?'<img class="globo-info-img" alt="">':'')+'<strong></strong><span class="globo-era"></span><span></span><div class="globo-locais"></div>';
+ if(img)info.querySelector('.globo-info-img').src=img;
  info.querySelector('strong').textContent=title;
  info.querySelector('.globo-era').textContent=era;
  info.querySelectorAll('span')[1].textContent=txt;
@@ -385,25 +381,30 @@ function selectMaster(m){
   'Acontecimento: '+(m.efeito||'evento do retalho')+' Historicidade: em '+m.region.name+
   ', este fato retorna em cada ciclo do retalho com atores diferentes — é por isso que o pin está ativado, chamando para a região. '+
   (m.sabor?'“'+m.sabor+'” ':'')+(m.virgula?'“'+m.virgula+'”':''),
-  [{label:'Explorar '+m.region.name,fn:function(){selectRegion(m.region);}}]);
+  [{label:'Explorar '+m.region.name,fn:function(){selectRegion(m.region);}}],
+  (window.AAGORA_MESTRES_IMG||[])[m.idx]);
  flyTo(m.lon,m.lat,Math.max(zoom,2.2));}
 /* Cards da tarja: clicar vai ao lugar (voa e abre o conteúdo) sem zoom prévio */
-function utCard(lista,id,icone,cor,titulo,sub,fn){
+function utCard(lista,id,icone,cor,titulo,sub,fn,img){
  var b=document.createElement('button');b.type='button';b.className='ut-card';
  b.dataset.utId=id;
  b.innerHTML='<span class="ut-icone"></span><span class="ut-texto"><strong></strong><small></small></span><span class="ut-check">✓</span>';
- var ic=b.querySelector('.ut-icone');ic.textContent=icone;ic.style.color=cor||'#e8c15a';
+ var ic=b.querySelector('.ut-icone');
+ if(img){var im=document.createElement('img');im.className='ut-img';im.src=img;im.alt='';im.loading='lazy';
+  ic.replaceWith(im);}else{ic.textContent=icone;ic.style.color=cor||'#e8c15a';}
  b.querySelector('strong').textContent=titulo;
  b.querySelector('small').textContent=sub;
  b.onclick=function(){fn();if(window.innerWidth<=720)tarja.classList.remove('aberta');};
  tarja.querySelector('[data-ut-lista="'+lista+'"]').appendChild(b);}
 regions.forEach(function(r){utCard('regioes',r.id,'◎',r.color,r.name,
  (r.locked?'Névoa · ':'')+r.era,function(){selectRegion(r);});});
-masters.forEach(function(m){utCard('mestres',m.id,'◆',m.region.color,m.name,
- 'Local mestre · '+m.region.name,function(){selectMaster(m);});});
-wonders.forEach(function(w){utCard('maravilhas',w.id,'★',
+masters.forEach(function(m,i){utCard('mestres',m.id,'◆',m.region.color,m.name,
+ 'Local mestre · '+m.region.name,function(){selectMaster(m);},
+ (window.AAGORA_MESTRES_IMG||[])[i]);});
+wonders.forEach(function(w,i){utCard('maravilhas',w.id,'★',
  w.regionObj?w.regionObj.color:'#e8c15a',w.name,
- 'Maravilha · '+(w.regionObj?w.regionObj.name:''),function(){selectWonder(w);});});
+ 'Maravilha · '+(w.regionObj?w.regionObj.name:''),function(){selectWonder(w);},
+ (window.AAGORA_MARAVILHAS_IMG||[])[i]);});
 c.addEventListener('pointerdown',function(e){var p=pos(e);
  if(anim){cancelAnimationFrame(anim);anim=null;}
  drag={p:p,lon:centerLon,lat:centerLat,moved:false,grab:inv(p.x,p.y)};
