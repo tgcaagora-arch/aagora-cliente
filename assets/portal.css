@@ -549,3 +549,20 @@ body{padding-top:49px}
 
 .feed-shell>.feed-side::-webkit-scrollbar,.ut-painel::-webkit-scrollbar{width:0;height:0}
 .ut-painel{scrollbar-width:none}
+
+/* Restaurar bonito: feed nao esticado, menus laterais aparecem, sem rodape (Felipe 2026-12-22) */
+.feed-shell{max-width:840px}
+.feed-main{width:min(100%,760px);max-width:760px}
+.feed-shell+footer{display:none}
+.feed-rail{display:grid!important;left:7px;bottom:76px;z-index:47}
+.feed-shell>.profile-side{padding-left:54px;transform:translateX(calc(-100% + 44px))}
+.feed-shell>.feed-side:last-child{transform:translateX(calc(100% - 44px))}
+.feed-shell>.profile-side::before{width:44px;background:linear-gradient(90deg,rgba(201,162,39,.22),transparent)}
+.feed-shell>.feed-side:last-child::before{width:44px;background:linear-gradient(270deg,rgba(201,162,39,.22),transparent)}
+.feed-shell>.profile-side:hover,.feed-shell>.profile-side:focus-within,.feed-shell>.feed-side:last-child:hover,.feed-shell>.feed-side:last-child:focus-within{transform:translateX(0)}
+.universo-tarja{transform:translateX(calc(-100% + 44px))}
+.universo-tarja::before{width:44px}
+.universo-tarja:hover,.universo-tarja:focus-within,.universo-tarja.aberta{transform:translateX(0)}
+.ut-balao{right:-8px}
+#balao-mensagem{right:max(16px,calc(50% - 396px));bottom:18px}
+#mini-direct{right:max(16px,calc(50% - 396px));bottom:64px}
