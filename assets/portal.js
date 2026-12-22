@@ -156,7 +156,7 @@ if(med)med.onsubmit=function(e){e.preventDefault();var v=document.getElementById
 var gate=document.getElementById('gate'),shell=document.getElementById('conteudo');
 if(!gate||!shell)return;
 function conta(){try{return JSON.parse(localStorage.getItem('aagora-conta')||'null');}catch(_){return null;}}
-function mostrar(){var c=conta();gate.hidden=!!c;shell.hidden=false;document.body.classList.toggle('sem-conta',!c);
+function mostrar(){var c=conta();gate.hidden=!!c;shell.hidden=!c;document.body.classList.toggle('sem-conta',!c);document.documentElement.style.overflow=c?'':'hidden';if(!c)window.scrollTo(0,0);
  if(c){var t=document.getElementById('conta-titulo');
   if(t)t.textContent='Olá, '+c.nome+' (@'+c.arroba+')'+(c.privado?' · perfil privado':' · perfil público');
   var priv=document.getElementById('conta-privado');if(priv)priv.checked=!!c.privado;var pn=document.getElementById('perfil-nome');if(pn)pn.textContent=c.nome;var pa=document.getElementById('perfil-arroba');if(pa)pa.textContent='@'+c.arroba+(c.privado?' · perfil privado':' · perfil público');}}
@@ -170,7 +170,11 @@ document.getElementById('gate-form').onsubmit=function(e){e.preventDefault();
  localStorage.setItem('aagora-conta',JSON.stringify({nome:base,arroba:a,privado:false}));
  mostrar();window.scrollTo(0,0);};
 document.getElementById('gate-fechar').onclick=function(){
- document.getElementById('gate-aviso').textContent='Feed completo é só com usuário. Universo e Jogar seguem livres nos links abaixo e no menu.';};
+ document.getElementById('gate-aviso').textContent='Registre sua conta para entrar na praça. No demo, dá para entrar como convidado pelo link discreto abaixo. Universo e Jogar seguem livres.';};
+var conv=document.getElementById('gate-convidado');
+if(conv)conv.onclick=function(){
+ localStorage.setItem('aagora-conta',JSON.stringify({nome:'Convidado',arroba:'convidado',privado:false,convidado:true}));
+ mostrar();window.scrollTo(0,0);};
 var sair=document.getElementById('sair-conta');
 if(sair)sair.onclick=function(){localStorage.removeItem('aagora-conta');mostrar();window.scrollTo(0,0);};
 var form=document.getElementById('conta-form');

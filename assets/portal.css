@@ -166,3 +166,11 @@ body>header{position:relative;z-index:60}
 
 .login-meta{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.login-meta button{border:1px solid #c9a22766;border-radius:999px;background:#16294f;color:#fff;padding:9px 4px;font:inherit;font-size:13px;cursor:pointer}.login-meta button:hover{background:#c9a227;color:#0a1428;font-weight:700}
 @media(max-width:480px){.login-meta{grid-template-columns:repeat(2,1fr)}.login-card{padding:28px 22px 22px}}
+
+/* Gate fechado: nada do feed visível sem conta/convidado (2026-12-21) */
+html:has(body.sem-conta),body.sem-conta{overflow:hidden!important;height:100dvh;overscroll-behavior:none}
+body.sem-conta{position:fixed;inset:0;width:100%}
+body.sem-conta>header,body.sem-conta .feed-shell,body.sem-conta #balao-mensagem,body.sem-conta #mini-direct{visibility:hidden!important;pointer-events:none!important}
+.gate{z-index:1000!important;background:radial-gradient(circle at 50% 18%,#1b3260,#040a18 72%)!important;overflow-y:auto;overscroll-behavior:contain}
+.login-convidado{display:block;margin:14px auto 0;background:none;border:0;color:#93a2c4;font:inherit;font-size:13px;text-decoration:underline;cursor:pointer;padding:6px}
+.login-convidado:hover{color:#e8c15a}
