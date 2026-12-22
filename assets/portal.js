@@ -227,3 +227,19 @@ setInterval(function(){
  servidor?servidor.after(art):postsEl.prepend(art);
 },45000);
 })();
+(function(){
+var busca=document.getElementById('busca-empresa');
+if(busca){function filtrar(){var q=busca.value.toLowerCase(),area=document.querySelector('[data-area].ativo').dataset.area;
+ document.querySelectorAll('.empresa-card').forEach(function(c){
+  c.style.display=((area==='tudo'||c.dataset.area===area)&&c.textContent.toLowerCase().includes(q))?'':'none';});}
+ busca.addEventListener('input',filtrar);
+ document.querySelectorAll('[data-area]').forEach(function(b){b.onclick=function(){
+  document.querySelectorAll('[data-area]').forEach(function(x){x.classList.remove('ativo')});
+  b.classList.add('ativo');filtrar();};});}
+var med=document.getElementById('mediacao-form');
+if(med)med.onsubmit=function(e){e.preventDefault();var v=document.getElementById('mediacao-texto').value.trim();if(!v)return;
+ var casos=JSON.parse(localStorage.getItem('aagora-mediacao')||'[]');casos.unshift(v);
+ localStorage.setItem('aagora-mediacao',JSON.stringify(casos.slice(0,20)));
+ document.getElementById('mediacao-ok').textContent='Caso registrado neste navegador. Com contas reais, a empresa responde na página e a reputação registra a solução.';
+ document.getElementById('mediacao-texto').value='';};
+})();

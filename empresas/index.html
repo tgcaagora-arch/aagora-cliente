@@ -1,8 +1,22 @@
 <!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Empresas e cosméticos — Àagora</title><meta name="description" content="Monetização do Àagora sem poluir o feed: cosméticos das ilustrações, eventos e contratos com empresas identificados.">
+<title>Empresas no Àagora — busca, reputação e mediação</title><meta name="description" content="Empresas existem na rede social Àagora porque as pessoas as procuram: páginas buscáveis, reputação, atendimento e mediação usuário x prestador, sem anúncio imposto no feed pessoal.">
 <link rel="canonical" href="https://aagoraplay.com.br/empresas/"><meta name="theme-color" content="#0a1428"><link rel="icon" href="/assets/favicon.svg"><link rel="stylesheet" href="/assets/portal.css"></head>
-<body><header><nav aria-label="Principal"><a class="logo" href="/">ÀAGORA PLAY</a><a href="/">Comunidade</a><a href="/universo/">Universo</a><a href="/jogar/">Jogar</a></nav></header>
-<main><h1>Empresas e cosméticos</h1><p class="lead">O Àagora se mantém pelos jogos: cosméticos nascidos das ilustrações, packs, itens e perfil. Contratos com empresas e patrocínios vivem aqui e em eventos, sempre identificados — nunca como post impulsionado no feed.</p>
-<p class="lead">Interesse comercial entra pelo canal oficial quando a empresa do Àagora abrir atendimento. O feed da comunidade continua sem anúncios.</p>
-<a class="btn" href="/jogar/">Conhecer os jogos</a></main>
-<footer>Àagora Play · <a href="/privacidade/">Privacidade</a> · <a href="/termos/">Termos</a></footer></body></html>
+<body><header><nav aria-label="Principal"><a class="logo" href="/"><span class="logo-icone">À</span>ÀAGORA PLAY</a><a href="/">Comunidade</a><a href="/universo/">Universo</a><a href="/jogar/">Jogar</a></nav></header>
+<main><h1>Empresas na praça</h1>
+<p class="lead">A rede social é procurada para as empresas existirem nela — e as pessoas procuram as empresas. Todas as áreas, inclusive banco digital, comércio, serviços, mídia e tecnologia. Empresa não invade feed pessoal: só aparece para quem segue a página, ativa nas premissas e procura ativamente.</p>
+<div class="filters"><input id="busca-empresa" type="search" placeholder="Buscar empresa, área ou serviço" aria-label="Buscar empresas">
+<button class="chip ativo" data-area="tudo" type="button">Tudo</button><button class="chip" data-area="banco" type="button">Banco digital</button><button class="chip" data-area="comercio" type="button">Comércio</button><button class="chip" data-area="servicos" type="button">Serviços</button><button class="chip" data-area="midia" type="button">Mídia</button></div>
+<div class="grid" id="empresas">
+<div class="card empresa-card" data-area="banco"><h3>Banco digital parceiro</h3><p>Conta, Pix e atendimento dentro da praça, com reputação pública e mediação registrada.</p><p><strong>Reputação:</strong> aguardando primeiras avaliações consagradas.</p><button type="button" class="seguir" data-seguir="empresa-banco">Seguir página</button></div>
+<div class="card empresa-card" data-area="comercio"><h3>Comércio local</h3><p>Loja buscável por bairro e estado, vitrine de cosméticos e produtos, sem anúncio imposto.</p><p><strong>Reputação:</strong> tempo de resposta e solução contam.</p><button type="button" class="seguir" data-seguir="empresa-comercio">Seguir página</button></div>
+<div class="card empresa-card" data-area="servicos"><h3>Prestador de serviços</h3><p>Atendimento, orçamento e mediação usuário x prestador com histórico público consentido.</p><p><strong>Reputação:</strong> casos resolvidos valem mais que propaganda.</p><button type="button" class="seguir" data-seguir="empresa-servicos">Seguir página</button></div>
+<div class="card empresa-card" data-area="midia"><h3>Mídia e criadores</h3><p>Canais, parceiros e criadores valorizados pelo conteúdo consagrado pela comunidade.</p><p><strong>Reputação:</strong> audiência que procura, não que é invadida.</p><button type="button" class="seguir" data-seguir="empresa-midia">Seguir página</button></div>
+</div>
+<h2>Mediação melhor que reclamação solta</h2>
+<p class="lead">Usuário abre caso, empresa responde na página, prazos e solução ficam registrados, reputação sobe por resolver — não por pagar para aparecer. A comunidade consagra o que foi bem resolvido. Dados do caso só com consentimento das partes.</p>
+<form class="composer" id="mediacao-form"><div style="flex:1"><strong>Abrir mediação (protótipo local)</strong>
+<textarea id="mediacao-texto" maxlength="300" rows="3" placeholder="Descreva o caso em até 300 caracteres"></textarea>
+<div class="composer-row"><span>Caso fica neste navegador até o servidor de contas ligar.</span><button class="btn" type="submit">Registrar caso</button></div>
+<div id="mediacao-ok" role="status"></div></div></form>
+</main><footer>Àagora Play · <a href="/criadores/">Criadores</a> · <a href="/privacidade/">Privacidade</a> · <a href="/termos/">Termos</a></footer>
+<script src="/assets/portal.js"></script></body></html>
