@@ -73,9 +73,6 @@ nav a{font-size:14px;padding:8px 2px}
 .feed-note{color:#93a2c4;line-height:1.55}
 @media(max-width:1020px){.feed-shell{grid-template-columns:220px minmax(0,1fr)}.feed-shell>.feed-side:last-child{display:none}}
 @media(max-width:720px){.feed-shell{grid-template-columns:1fr;padding:16px 12px 48px}.feed-side{position:static}.profile-side{display:none}.feed-head h1{font-size:34px}.composer-tools{display:none}}
-.stories{display:flex;gap:14px;overflow-x:auto;padding:4px 2px 14px}
-.stories button{background:none;border:0;color:#eef1f8;font:inherit;font-size:13px;display:grid;gap:6px;justify-items:center;cursor:pointer;min-width:76px}
-.stories span{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#2b5f8a,#101e3d);border:2px solid #e8c15a;font-weight:bold;color:#e8c15a}
 .algo-bar{margin-bottom:16px}.algo-modos{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
 .algo-explica{background:#0d1a33;border:1px solid #c9a22744;border-radius:14px;padding:14px 16px;line-height:1.6;color:#dbe2f2}
 .motivo{color:#93a2c4;font-size:13px;margin-top:10px}
@@ -131,7 +128,13 @@ nav a{font-size:14px;padding:8px 2px}
 #mini-direct header{position:static;background:none;border:0;display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;color:#fff}
 #mini-direct-fechar{background:none;border:0;color:#e8c15a;font-size:22px;cursor:pointer}
 body.sem-conta .post:not(.servidor),body.sem-conta .composer,body.sem-conta .premissas,body.sem-conta .algo-bar,body.sem-conta #direct,body.sem-conta .orkut-votar{display:none}
-body.sem-conta .gate{min-height:auto;padding:26px 18px 6px}
+/* Balão da praça: pop-up sobrepondo o feed atrás */
+.gate{position:fixed;inset:0;z-index:50;min-height:100dvh;padding:22px 16px;background:rgba(4,10,24,.58);backdrop-filter:blur(7px) saturate(.85);-webkit-backdrop-filter:blur(7px) saturate(.85);overflow:auto}
+.gate[hidden]{display:none}
+.gate-card{box-shadow:0 28px 80px rgba(0,0,0,.65);border-radius:28px}
+body.sem-conta{overflow:hidden}
+body.sem-conta .feed-shell{filter:blur(3px);pointer-events:none;user-select:none}
+body.sem-conta .post:not(.servidor){display:block}
 
 /* Uma mídia por vez + reações em balões filtráveis */
 .midia-unica{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin-top:10px;color:#93a2c4;font-size:13px}
