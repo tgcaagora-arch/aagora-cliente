@@ -305,3 +305,16 @@ body.universo-solo{background:radial-gradient(circle at 50% 45%,#10234a,#040a18 
 .globo-info{position:absolute;left:50%;bottom:4%;transform:translateX(-50%);width:min(88%,480px);margin:0}
 .globo-info[hidden]{display:none}
 @media(max-width:640px){.globo-wrap.solo{width:min(96vw,calc(100dvh - 84px))}.globo-comandos{right:0}.globo-comandos button{width:42px;height:42px}}
+
+/* Filtros do feed: só ícones, minimalista */
+.filters,.algo-modos{gap:6px;align-items:center}
+.chip.icone-chip{display:inline-grid;place-items:center;width:38px;height:34px;padding:0;border-radius:999px;flex:0 0 auto}
+.chip.icone-chip svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.chip.icone-chip:hover{border-color:#e8c15a;color:#e8c15a}
+.chip.icone-chip.ativo:hover{color:#0a1428}
+.filters .busca-icone{display:flex;align-items:center;gap:5px;flex:0 1 150px;min-width:42px;height:34px;padding:0 10px;border:1px solid #c9a22744;border-radius:999px;background:#0d1a33;color:#93a2c4;transition:flex-basis .2s ease,border-color .2s ease}
+.filters .busca-icone:focus-within{flex-basis:210px;border-color:#e8c15a;color:#e8c15a}
+.filters .busca-icone svg{width:17px;height:17px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.filters .busca-icone input{flex:1;min-width:0;width:100%;padding:0;border:0;background:transparent;color:#fff;font:inherit;font-size:14px;outline:none}
+.algo-bar{display:flex;align-items:flex-start;gap:6px;flex-wrap:wrap}
+.algo-bar .algo-explica{flex:1 1 100%}

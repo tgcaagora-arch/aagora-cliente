@@ -37,7 +37,7 @@ var gl=c.getContext('webgl',{alpha:true,antialias:true}),prog=null,uLoc={};
 if(gl){
  var vs='attribute vec2 p;varying vec2 vP;void main(){vP=p;gl_Position=vec4(p,0.,1.);}';
  var fs=['precision highp float;uniform sampler2D uTex;uniform vec2 uCenter;uniform float uZoom;varying vec2 vP;',
- 'void main(){float R=.88*uZoom;vec2 q=vec2(vP.x,-vP.y)/R;float rho=length(q);',
+ 'void main(){float R=.88*uZoom;vec2 q=vec2(vP.x,vP.y)/R;float rho=length(q);',
  'if(rho>1.12){gl_FragColor=vec4(0.);return;}',
  'float rim=smoothstep(1.12,1.,rho)*step(1.,rho);',
  'vec2 qd=rho>1.?q/rho:q;float rd=min(rho,1.);float cc=asin(rd);float la0=uCenter.y*0.0174533;',
@@ -115,13 +115,32 @@ function draw(){
 }
 function pos(e){var r=c.getBoundingClientRect();
  return{x:(e.clientX-r.left)*c.width/r.width,y:(e.clientY-r.top)*c.height/r.height};}
-c.addEventListener('pointerdown',function(e){
- drag={p:pos(e),lon:centerLon,lat:centerLat,moved:false};c.setPointerCapture(e.pointerId);});
+function inv(px,py){var R=Math.min(c.width,c.height)*.44*zoom,
+ qx=(px-c.width/2)/R,qy=(c.height/2-py)/R,rho=Math.hypot(qx,qy);
+ if(rho>1)return null;
+ var cc=Math.asin(rho),la0=centerLat*D;
+ var lat=Math.asin(Math.max(-1,Math.min(1,Math.cos(cc)*Math.sin(la0)+
+  (rho?qy*Math.sin(cc)*Math.cos(la0)/rho:0))))/D;
+ var lon=centerLon+Math.atan2(qx*Math.sin(cc),
+  rho*Math.cos(la0)*Math.cos(cc)-qy*Math.sin(la0)*Math.sin(cc))/D;
+ return{lon:lon,lat:lat};}
+c.addEventListener('pointerdown',function(e){var p=pos(e);
+ drag={p:p,lon:centerLon,lat:centerLat,moved:false,grab:inv(p.x,p.y)};
+ c.setPointerCapture(e.pointerId);});
 c.addEventListener('pointermove',function(e){if(!drag)return;var p=pos(e),
  dx=p.x-drag.p.x,dy=p.y-drag.p.y;
  if(Math.abs(dx)+Math.abs(dy)>4)drag.moved=true;
- centerLon=drag.lon-dx*.28;
- centerLat=Math.max(-72,Math.min(72,drag.lat+dy*.22));draw();});
+ var R=Math.min(c.width,c.height)*.44*zoom,deg=57.2958/R;
+ if(drag.grab){/* ponto agarrado fica preso ao cursor: marcadores fixos no globo */
+  for(var i=0;i<5;i++){var q=proj(drag.grab.lon,drag.grab.lat,R,c.width/2,c.height/2);
+   var ex=p.x-q.x,ey=p.y-q.y;
+   if(Math.abs(ex)+Math.abs(ey)<.5)break;
+   centerLon-=ex*deg/Math.max(.35,Math.cos(centerLat*D));
+   centerLat=Math.max(-72,Math.min(72,centerLat+ey*deg));}
+ }else{
+  centerLon=drag.lon-dx*deg/Math.max(.35,Math.cos(drag.lat*D));
+  centerLat=Math.max(-72,Math.min(72,drag.lat+dy*deg));}
+ draw();});
 c.addEventListener('pointerup',function(e){
  if(drag&&!drag.moved){var p=pos(e),all=nations.concat([CAPITAL]);
   for(var i=0;i<all.length;i++){var n=all[i];
@@ -135,9 +154,7 @@ c.addEventListener('touchmove',function(e){if(e.touches.length===2){e.preventDef
   e.touches[0].clientY-e.touches[1].clientY);
  if(pinch)zoom=Math.max(.7,Math.min(1.6,zoom*d/pinch));pinch=d;draw();}},{passive:false});
 c.addEventListener('touchend',function(){pinch=0;});
-var reduced=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-(function spin(){if(!drag&&!reduced){centerLon+=.035;draw();}
- requestAnimationFrame(spin);})();
+/* Sem giro livre: globo e marcadores fixos nas coordenadas; só move arrastando. */
 draw();
 var bm=document.getElementById('globo-menos'),bp=document.getElementById('globo-mais'),br=document.getElementById('globo-reset');
 if(bm)bm.onclick=function(){zoom=Math.max(.7,zoom*.88);draw();};
@@ -164,7 +181,7 @@ try{(JSON.parse(localStorage.getItem('aagora-feed')||'[]')).reverse().forEach(fu
 function filtrar(){var f=document.querySelector('.chip.ativo').dataset.filtro,q=document.getElementById('busca-feed').value.toLowerCase();
  posts.querySelectorAll('.post').forEach(function(p){p.style.display=((f==='tudo'||p.dataset.tags.includes(f))&&p.textContent.toLowerCase().includes(q))?'':'none';});}
 document.querySelectorAll('[data-filtro]').forEach(function(b){b.onclick=function(){
- document.querySelectorAll('[data-filtro]').forEach(function(x){x.classList.remove('ativo')});b.classList.add('ativo');filtrar();};});
+ document.querySelectorAll('[data-filtro]').forEach(function(x){x.classList.remove('ativo');x.setAttribute('aria-pressed','false')});b.classList.add('ativo');b.setAttribute('aria-pressed','true');filtrar();};});
 document.getElementById('busca-feed').addEventListener('input',filtrar);
 var travado=false,btn=document.getElementById('travar-feed');
 btn.onclick=function(){travado=!travado;btn.textContent=travado?'🔒':'🔓';btn.title=travado?'Feed travado':'Travar feed';btn.classList.toggle('ativo',travado);};
@@ -197,8 +214,8 @@ function ordenar(modo){modoAtual=modo;
   p.style.display=(modo==='seguindo'&&pontos(p,modo)<0)?'none':'';
   var m=p.querySelector('.motivo');if(m)m.textContent=motivo(p,modo);});}
 document.querySelectorAll('[data-modo]').forEach(function(b){b.onclick=function(){
- document.querySelectorAll('[data-modo]').forEach(function(x){x.classList.remove('ativo')});
- b.classList.add('ativo');ordenar(b.dataset.modo);};});
+ document.querySelectorAll('[data-modo]').forEach(function(x){x.classList.remove('ativo');x.setAttribute('aria-pressed','false')});
+ b.classList.add('ativo');b.setAttribute('aria-pressed','true');ordenar(b.dataset.modo);};});
 var explica=document.getElementById('algo-explica');
 document.getElementById('como-algoritmo').onclick=function(){explica.hidden=!explica.hidden;};
 // Geral em tempo real (abertura simulada declarada): acontecimento entra no topo
