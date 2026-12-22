@@ -578,3 +578,7 @@ body{padding-top:49px}
 .side-card.side-menu-feed a:hover{color:#e8c15a;border-color:#e8c15a}
 #balao-mensagem{right:max(16px,calc(50% - 406px))}
 #mini-direct{right:max(16px,calc(50% - 406px))}
+
+/* Sem degrade nas laterais: escuro solido dos dois lados (Felipe 2026-12-22) */
+.feed-shell>.feed-side,.feed-shell>.feed-side:last-child,.universo-tarja{background:rgba(7,15,34,.97)}
+.feed-shell>.profile-side::before,.feed-shell>.feed-side:last-child::before,.universo-tarja::before{display:none!important;background:none!important}
