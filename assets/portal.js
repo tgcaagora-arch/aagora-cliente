@@ -68,14 +68,14 @@ var posts=document.getElementById('posts');if(!posts)return;
 document.querySelectorAll('.consagrar').forEach(function(b){b.onclick=function(){var n=b.querySelector('b');n.textContent=+n.textContent+1;b.disabled=true;};});
 document.querySelectorAll('.comentar').forEach(function(b){b.onclick=function(){document.getElementById('post-texto').focus();};});
 var txt=document.getElementById('post-texto'),cont=document.getElementById('contador');
-txt.addEventListener('input',function(){cont.textContent=300-txt.value.length;});
+txt.addEventListener('input',function(){cont.textContent=200-txt.value.length;});
 document.getElementById('composer').addEventListener('submit',function(e){e.preventDefault();var v=txt.value.trim();if(!v)return;
  var a=document.createElement('article');a.className='post';a.dataset.tags='pais tudo';
  a.innerHTML='<header><div class="avatar small">À</div><div><strong>Você</strong><span>@voce · agora</span></div></header><p></p><footer><button type="button" class="acao consagrar">Consagrar <b>0</b></button></footer>';
  a.querySelector('p').textContent=v;posts.prepend(a);
  a.querySelector('.consagrar').onclick=function(){this.querySelector('b').textContent=1;this.disabled=true;};
  try{var saved=JSON.parse(localStorage.getItem('aagora-feed')||'[]');saved.unshift(v);localStorage.setItem('aagora-feed',JSON.stringify(saved.slice(0,30)));}catch(_){}
- txt.value='';cont.textContent=300;});
+ txt.value='';cont.textContent=200;});
 try{(JSON.parse(localStorage.getItem('aagora-feed')||'[]')).reverse().forEach(function(v){
  var a=document.createElement('article');a.className='post';a.dataset.tags='pais tudo';
  a.innerHTML='<header><div class="avatar small">À</div><div><strong>Você</strong><span>@voce · neste navegador</span></div></header><p></p>';
@@ -128,18 +128,11 @@ document.querySelectorAll('.post').forEach(function(p){
  var com=p.querySelector('.comentar'),box=p.querySelector('.comentarios');
  if(com&&box)com.onclick=function(){
   if(box.querySelector('form'))return;
-  var f=document.createElement('form');f.innerHTML='<input maxlength="300" placeholder="Comentar (300 caracteres)" style="width:100%;background:#0d1a33;color:#fff;border:1px solid #c9a22744;border-radius:999px;padding:10px 14px;font:inherit">';
+  var f=document.createElement('form');f.innerHTML='<input maxlength="200" placeholder="Comentar (200 caracteres)" style="width:100%;background:#0d1a33;color:#fff;border:1px solid #c9a22744;border-radius:999px;padding:10px 14px;font:inherit">';
   box.prepend(f);f.querySelector('input').focus();
   f.onsubmit=function(e){e.preventDefault();var v=f.querySelector('input').value.trim();if(!v)return;
    var d=document.createElement('div');d.className='comentario';d.textContent='Você: '+v;box.appendChild(d);f.remove();};};
- var rea=p.querySelector('.reagir');
- if(rea)rea.onclick=function(){
-  if(p.querySelector('.reacoes'))return;
-  var r=document.createElement('div');r.className='reacoes';
-  [['🖼','imagem'],['▶','vídeo'],['♪','áudio'],['GIF','gif'],['★','figurinha']].forEach(function(it){
-   var b=document.createElement('button');b.type='button';b.className='balao';b.textContent=it[0];b.title='Reagir com '+it[1]+' — abrir é consagrar';
-   b.onclick=function(){b.style.background='#c9a227';b.style.color='#0a1428';};r.appendChild(b);});
-  rea.closest('footer').after(r);};});
+});
 botoesSeguir();ordenar('para-voce');
 })();
 (function(){
@@ -310,4 +303,87 @@ if(balao&&mini){
   lista.push({de:'Você',texto:v});
   localStorage.setItem('aagora-direct-Conta 0001',JSON.stringify(lista.slice(-50)));
   inp.value='';renderMini();};}
+})();
+
+(function(){
+// 200 caracteres, uma mídia por publicação, reações = balões de mídia filtráveis
+var tipos={video:{icone:'▶',nome:'Vídeo',accept:'video/*'},imagem:{icone:'🖼',nome:'Imagem',accept:'image/*'},
+ audio:{icone:'♪',nome:'Áudio',accept:'audio/*'},gif:{icone:'GIF',nome:'GIF',accept:'image/gif'},
+ figurinha:{icone:'★',nome:'Figurinha',accept:'image/*'}};
+var midiaEscolhida=null; // {tipo, nome} — uma só por vez
+var arquivo=document.getElementById('midia-arquivo'),rotulo=document.getElementById('midia-escolhida'),
+    remover=document.getElementById('midia-remover');
+function mostrarMidia(){
+ document.querySelectorAll('.midia-tipo').forEach(function(b){
+  b.classList.toggle('ativo',!!midiaEscolhida&&b.dataset.midia===midiaEscolhida.tipo);});
+ if(rotulo)rotulo.textContent=midiaEscolhida?tipos[midiaEscolhida.tipo].icone+' '+midiaEscolhida.nome+' (uma mídia)':'';
+ if(remover)remover.hidden=!midiaEscolhida;}
+document.querySelectorAll('.midia-tipo').forEach(function(b){b.onclick=function(){
+ var tipo=b.dataset.midia;
+ midiaEscolhida={tipo:tipo,nome:tipos[tipo].nome+' da praça'}; // simulação local, sem upload fingido
+ if(arquivo){arquivo.accept=tipos[tipo].accept;}
+ mostrarMidia();};});
+if(arquivo)arquivo.onchange=function(){
+ if(arquivo.files&&arquivo.files[0]&&midiaEscolhida){midiaEscolhida.nome=arquivo.files[0].name;mostrarMidia();}};
+if(remover)remover.onclick=function(){midiaEscolhida=null;if(arquivo)arquivo.value='';mostrarMidia();};
+// Ao publicar, anexa no máximo uma mídia (balão) ao post novo
+var composer=document.getElementById('composer');
+if(composer)composer.addEventListener('submit',function(){
+ if(!midiaEscolhida)return;var m=midiaEscolhida;
+ setTimeout(function(){var post=document.querySelector('#posts .post');
+  if(post&&!post.querySelector('.midia-balao')){
+   var b=document.createElement('button');b.type='button';b.className='midia-balao';
+   b.textContent=tipos[m.tipo].icone+' '+m.nome+' · abrir é consagrar';
+   b.onclick=function(){abrirMidia(post,m.tipo,'Você',m.nome);};
+   post.querySelector('p').after(b);}
+  midiaEscolhida=null;mostrarMidia();},0);});
+// Simulação de reações em mídia (reels/status/WhatsApp): balões por pessoa e tipo
+var pessoas=['Marina','Rafael','Luiza','Conta 0001','Diego','Ana'];
+function reacoesSimuladas(post){
+ var autor=post.dataset.autor||'praca',seed=0;
+ for(var i=0;i<autor.length;i++)seed+=autor.charCodeAt(i);
+ var ordem=['video','imagem','audio','gif','figurinha','video','imagem','audio'];
+ return ordem.map(function(tipo,i){return {tipo:tipo,pessoa:pessoas[(seed+i)%pessoas.length],
+  rotulo:{video:'vídeo · 0:'+(12+i*3),imagem:'imagem',audio:'áudio · 0:'+(8+i*2),gif:'GIF',figurinha:'figurinha'}[tipo]};});}
+function fecharViewers(){document.querySelectorAll('.midia-viewer').forEach(function(v){v.remove();});}
+function abrirMidia(post,tipo,pessoa,rotuloTexto){
+ fecharViewers(); // uma mídia aberta por vez
+ var v=document.createElement('div');v.className='midia-viewer';
+ v.innerHTML='<div class="palco'+(tipo==='audio'?' audio':'')+'"></div><p></p>';
+ v.querySelector('.palco').textContent=tipos[tipo].icone;
+ v.querySelector('p').textContent=pessoa+' reagiu em '+tipos[tipo].nome.toLowerCase()+' ('+rotuloTexto+'). Simulação local da reação; abrir consagrou.';
+ post.appendChild(v);v.scrollIntoView({block:'nearest',behavior:'smooth'});}
+window.__aagoraAbrirMidia=abrirMidia;
+function montarReacoes(post){
+ if(post.dataset.reacoesProntas)return;post.dataset.reacoesProntas='1';
+ var rea=post.querySelector('.reagir');if(!rea)return;
+ var dados=reacoesSimuladas(post);
+ rea.onclick=function(){
+  if(post.querySelector('.reacoes-area')){post.querySelector('.reacoes-area').remove();fecharViewers();return;}
+  var area=document.createElement('div');area.className='reacoes-area';
+  var filtros=document.createElement('div');filtros.className='reacoes-filtros';
+  [['todos','Todas'],['video','▶ Vídeo'],['imagem','🖼 Imagem'],['audio','♪ Áudio'],['gif','GIF'],['figurinha','★ Figurinha']]
+  .forEach(function(f){var b=document.createElement('button');b.type='button';
+   b.className='chip'+(f[0]==='todos'?' ativo':'');b.textContent=f[1];b.dataset.filtroReacao=f[0];
+   b.onclick=function(){filtros.querySelectorAll('.chip').forEach(function(x){x.classList.remove('ativo');});
+    b.classList.add('ativo');
+    area.querySelectorAll('.reacao-balao').forEach(function(bal){
+     bal.style.display=(f[0]==='todos'||bal.dataset.tipo===f[0])?'grid':'none';});};
+   filtros.appendChild(b);});
+  var baloes=document.createElement('div');baloes.className='reacoes-baloes';
+  dados.forEach(function(r){var b=document.createElement('button');b.type='button';
+   b.className='reacao-balao';b.dataset.tipo=r.tipo;
+   b.title=r.pessoa+' · '+r.rotulo+' — abrir é consagrar';
+   b.innerHTML=tipos[r.tipo].icone+'<small>'+r.pessoa+'</small>';
+   b.onclick=function(){b.classList.add('consagrada');abrirMidia(post,r.tipo,r.pessoa,r.rotulo);};
+   baloes.appendChild(b);});
+  var nota=document.createElement('p');nota.className='motivo';
+  nota.textContent='Reações em mídia da praça (simulação local): escolha ver só vídeo, imagem, áudio, GIF ou figurinha. Uma mídia aberta por vez.';
+  area.appendChild(filtros);area.appendChild(baloes);area.appendChild(nota);
+  rea.closest('footer').after(area);};}
+document.querySelectorAll('#posts .post').forEach(montarReacoes);
+var postsEl=document.getElementById('posts');
+if(postsEl)new MutationObserver(function(){postsEl.querySelectorAll('.post').forEach(montarReacoes);})
+ .observe(postsEl,{childList:true});
+mostrarMidia();
 })();

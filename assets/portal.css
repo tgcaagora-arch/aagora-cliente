@@ -132,3 +132,19 @@ nav a{font-size:14px;padding:8px 2px}
 #mini-direct-fechar{background:none;border:0;color:#e8c15a;font-size:22px;cursor:pointer}
 body.sem-conta .post:not(.servidor),body.sem-conta .composer,body.sem-conta .premissas,body.sem-conta .algo-bar,body.sem-conta #direct,body.sem-conta .orkut-votar{display:none}
 body.sem-conta .gate{min-height:auto;padding:26px 18px 6px}
+
+/* Uma mídia por vez + reações em balões filtráveis */
+.midia-unica{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin-top:10px;color:#93a2c4;font-size:13px}
+.midia-unica .chip{padding:6px 12px;font-size:13px}
+#midia-escolhida{color:#e8c15a}
+.midia-balao{display:inline-flex;gap:8px;align-items:center;margin-top:12px;background:#16294f;color:#e8c15a;border:1px solid #c9a227;border-radius:999px;padding:10px 16px;font:inherit;cursor:pointer}
+.reacoes-filtros{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+.reacoes-filtros .chip{padding:6px 12px;font-size:13px}
+.reacoes-balões,.reacoes-baloes{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.reacao-balao{width:58px;height:58px;border-radius:50%;border:2px solid #c9a227;background:radial-gradient(circle at 35% 30%,#2b5f8a,#101e3d);color:#fff;cursor:pointer;display:grid;place-items:center;font-size:20px;position:relative}
+.reacao-balao small{position:absolute;bottom:-16px;left:50%;transform:translateX(-50%);font-size:10px;color:#93a2c4;white-space:nowrap}
+.reacao-balao.consagrada{background:#c9a227;color:#0a1428}
+.midia-viewer{margin-top:22px;background:#081426;border:1px solid #c9a227;border-radius:18px;padding:18px;text-align:center;color:#dbe2f2}
+.midia-viewer .palco{aspect-ratio:9/16;max-height:420px;margin:auto;display:grid;place-items:center;background:radial-gradient(circle at 50% 30%,#2b5f8a,#081426);border-radius:16px;font-size:64px;color:#e8c15a;padding:20px}
+.midia-viewer .palco.audio{aspect-ratio:auto;min-height:120px;font-size:44px}
+.midia-viewer p{font-size:15px}

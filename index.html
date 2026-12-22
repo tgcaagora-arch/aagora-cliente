@@ -63,8 +63,18 @@
 <button class="chip" id="salvar-premissas" type="button">Salvar premissas</button>
 <span id="premissas-ok" role="status"></span></details><form class="composer" id="composer"><div class="avatar small" aria-hidden="true">À</div>
 <div><label class="sr" for="post-texto">Àagora, agora — compartilhe no Àagora</label>
-<textarea id="post-texto" maxlength="300" rows="3" placeholder="Compartilhe no Àagora"></textarea>
-<div class="composer-row"><span id="contador">300</span><span class="composer-tools">Foto · Vídeo em alta qualidade · Áudio · GIF</span><button class="btn" type="submit">Postar</button></div></div></form>
+<textarea id="post-texto" maxlength="200" rows="3" placeholder="Compartilhe no Àagora"></textarea>
+<div class="midia-unica" aria-label="Uma mídia por publicação">
+<span>Uma mídia por vez:</span>
+<button type="button" class="chip midia-tipo" data-midia="imagem">🖼 Imagem</button>
+<button type="button" class="chip midia-tipo" data-midia="video">▶ Vídeo</button>
+<button type="button" class="chip midia-tipo" data-midia="audio">♪ Áudio</button>
+<button type="button" class="chip midia-tipo" data-midia="gif">GIF</button>
+<button type="button" class="chip midia-tipo" data-midia="figurinha">★ Figurinha</button>
+<input type="file" id="midia-arquivo" hidden>
+<span id="midia-escolhida" role="status"></span>
+<button type="button" class="chip" id="midia-remover" hidden>Remover mídia</button></div>
+<div class="composer-row"><span><span id="contador">200</span> caracteres</span><span class="composer-tools">Expressão local: publica na hora, neste navegador</span><button class="btn" type="submit">Postar</button></div></div></form>
 
 <div id="posts">
 <article class="post servidor" id="canal" data-tags="pais jogos tudo" data-autor="aagora.play" data-score="1000" data-consagracoes="128" data-comentarios="24" data-horas="1">
@@ -93,7 +103,7 @@
 <p>Cosmético patrocinado identificado. Só aparece no seu feed pessoal porque você seguiu esta página e ativou empresas nas premissas.</p>
 <footer><button type="button" class="acao consagrar">Consagrar <b>5</b></button><a href="/empresas/">Empresas</a> · <a href="/criadores/">Criadores</a> · <a href="/atualizacoes/">Atualizações</a></footer><div class="motivo"></div><div class="comentarios"></div></article>
 </div>
-<p class="feed-note">Postagem autêntica no seu feed entra no feed geral em tempo real. Feed pessoal só pelas suas premissas, sem invasão nem anúncio imposto; empresa só com opt-in. Sem impulsionamento pago. Contas reais e sincronização entre aparelhos entram com o servidor da comunidade (arquitetura pronta); nesta abertura, seguir, postar e reagir ficam neste navegador, sem login fingido.</p>
+<p class="feed-note">Postagem autêntica de até 200 caracteres, com uma mídia por vez, entra no feed geral em tempo real. Reações são balões de mídia: filtre para ver só reações em vídeo, imagem, áudio, GIF ou figurinha; abrir uma reação é consagrar. Feed pessoal só pelas suas premissas, sem invasão nem anúncio imposto; empresa só com opt-in. Sem impulsionamento pago. Contas reais e sincronização entre aparelhos entram com o servidor da comunidade (arquitetura pronta); nesta abertura, seguir, postar e reagir ficam neste navegador, sem login fingido.</p>
 </section>
 
 <aside class="feed-side" aria-label="Em alta e jogos">
