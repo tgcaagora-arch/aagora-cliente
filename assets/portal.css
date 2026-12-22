@@ -582,3 +582,11 @@ body{padding-top:49px}
 /* Sem degrade nas laterais: escuro solido dos dois lados (Felipe 2026-12-22) */
 .feed-shell>.feed-side,.feed-shell>.feed-side:last-child,.universo-tarja{background:rgba(7,15,34,.97)}
 .feed-shell>.profile-side::before,.feed-shell>.feed-side:last-child::before,.universo-tarja::before{display:none!important;background:none!important}
+
+/* Laterais suaves sem faixa: desliza por cima, borda interna mais escura (Felipe 2026-12-22) */
+.feed-shell>.feed-side,.universo-tarja{transition:transform .38s cubic-bezier(.22,.61,.36,1);will-change:transform}
+.feed-shell>.profile-side{box-shadow:inset -14px 0 18px -12px rgba(0,0,0,.55)}
+.feed-shell>.feed-side:last-child{box-shadow:inset 14px 0 18px -12px rgba(0,0,0,.55)}
+.universo-tarja{box-shadow:inset -14px 0 18px -12px rgba(0,0,0,.55)}
+.feed-shell>.profile-side:hover,.feed-shell>.profile-side:focus-within,.universo-tarja:hover,.universo-tarja:focus-within,.universo-tarja.aberta{box-shadow:inset -14px 0 18px -12px rgba(0,0,0,.55),24px 0 60px rgba(0,0,0,.45)}
+.feed-shell>.feed-side:last-child:hover,.feed-shell>.feed-side:last-child:focus-within{box-shadow:inset 14px 0 18px -12px rgba(0,0,0,.55),-24px 0 60px rgba(0,0,0,.45)}
