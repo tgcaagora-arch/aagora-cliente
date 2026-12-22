@@ -521,7 +521,7 @@ var sair=document.getElementById('sair-conta');
 if(sair)sair.onclick=function(){localStorage.removeItem('aagora-conta');location.reload();};
 var form=document.getElementById('conta-form');
 if(form)form.addEventListener('submit',function(){
- var c=conta()||{};c.privado=document.getElementById('conta-privado').checked;
+ var c=conta()||{};var privEl=document.getElementById('conta-privado');if(privEl)c.privado=privEl.checked;
  localStorage.setItem('aagora-conta',JSON.stringify(c));setTimeout(mostrar,0);});
 mostrar();
 // Slides atras do login: capas dos 4 decks + globo do universo + tapete, passando sozinhos
@@ -565,16 +565,21 @@ modal.setAttribute('role','dialog');modal.setAttribute('aria-modal','true');
 document.body.appendChild(modal);
 var sil='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.6-4 4.6-6 8-6s6.4 2 8 6z"/></svg>';
 function abrirPerfil(nome,arroba,inicial){
+ inicial=inicial?inicial.trim().charAt(0).toUpperCase():'';
  var proprio=(nome===meuNome||nome==='Você');
+ var contaCfg=contaAtual()||{};
  var deps=ler('aagora-depoimentos',{})[nome]||[];
  if(!deps.length)deps=[{de:'Conta 0001',texto:'Chegou na praça e já entendeu o espírito: discutir sem impor nada a ninguém.'},
   {de:'Marina',texto:'Depoimento de verdade, daqueles que a gente guardava no perfil.'}];
  modal.innerHTML='<div class="perfil-caixa"><button type="button" class="perfil-fechar" aria-label="Fechar">×</button>'+
  '<div class="avatar'+(inicial?'':' padrao')+'">'+(inicial||sil)+'</div><strong></strong><span class="arroba"></span>'+
  '<div class="orkut"><p class="orkut-titulo">Como a praça vê <span class="perfil-nivel">'+nivel(nome)+'</span></p><div class="orkut-linhas">'+linhasHTML(nome,proprio)+'</div></div>'+
+ (proprio&&c?'<label class="perfil-privado-config"><input type="checkbox" id="perfil-privado-toggle"'+(c.privado?' checked':'')+'> Perfil privado</label>':'')+
  '<div class="depoimentos"><p class="orkut-titulo">💬 Depoimentos</p><div class="dep-lista"></div>'+
  (proprio?'':'<form class="dep-form"><input maxlength="200" placeholder="Escreva um depoimento…" aria-label="Escreva um depoimento"><button type="submit" class="icone-btn" title="Enviar depoimento" aria-label="Enviar depoimento">➤</button></form>')+
- '</div></div>';
+ (proprio?'<div class="perfil-config"><p class="orkut-titulo">⚙ Configuração do perfil</p><label class="check config-privado"><input type="checkbox" id="config-privado"'+(contaCfg.privado?' checked':'')+'> Perfil privado</label></div>':'')+'</div></div>';
+ var cfgPriv=modal.querySelector('#config-privado');
+ if(cfgPriv)cfgPriv.onchange=function(){var cc=contaAtual()||{};cc.privado=cfgPriv.checked;localStorage.setItem('aagora-conta',JSON.stringify(cc));var pa=document.getElementById('perfil-arroba');if(pa)pa.textContent='@'+(cc.arroba||'')+(cc.privado?' · perfil privado':' · perfil público');};
  var dl=modal.querySelector('.dep-lista');
  deps.forEach(function(d){var el=document.createElement('div');el.className='dep';
   el.innerHTML='<strong></strong><p></p>';el.querySelector('strong').textContent=d.de;
@@ -585,6 +590,10 @@ function abrirPerfil(nome,arroba,inicial){
   todos[nome].unshift({de:meuNome,texto:v});
   localStorage.setItem('aagora-depoimentos',JSON.stringify(todos));
   abrirPerfil(nome,arroba,inicial);};
+ var privToggle=modal.querySelector('#perfil-privado-toggle');
+ if(privToggle)privToggle.onchange=function(){var cc=contaAtual()||{};cc.privado=privToggle.checked;localStorage.setItem('aagora-conta',JSON.stringify(cc));c=cc;
+  var pa=document.getElementById('perfil-arroba');if(pa)pa.textContent='@'+cc.arroba+(cc.privado?' · perfil privado':' · perfil público');
+  var t=document.getElementById('conta-titulo');if(t)t.textContent='Olá, '+cc.nome+' (@'+cc.arroba+')'+(cc.papel?' · '+cc.papel:'')+(cc.privado?' · perfil privado':' · perfil público');};
  modal.querySelector('strong').textContent=nome;
  modal.querySelector('.arroba').textContent=arroba||'';
  modal.hidden=false;
@@ -605,15 +614,16 @@ document.querySelectorAll('#posts .post').forEach(function(post){
  var nome=(post.querySelector('header strong')||{}).textContent;if(!nome)return;
  var arroba=(post.querySelector('header span')||{}).textContent||'';
  var av=post.querySelector('header .avatar');
- var inicial=av&&av.textContent.trim().length<=4?av.textContent.trim():'';
+ var inicial=nome==='Canal do servidor'?'▶':nome.trim().charAt(0).toUpperCase();
  ligar(post.querySelector('header strong'),nome,arroba,inicial);
  ligar(av,nome,arroba,inicial);});
 document.querySelectorAll('.pessoa').forEach(function(p){
  var nome=(p.querySelector('strong')||{}).textContent;if(!nome)return;
  var arroba=(p.querySelector('span')||{}).textContent||'';
  var av=p.querySelector('.avatar');
- ligar(p.querySelector('strong'),nome,arroba,av?av.textContent.trim():'');
- ligar(av,nome,arroba,av?av.textContent.trim():'');});
+ var inicialPessoa=nome.trim().charAt(0).toUpperCase();
+ ligar(p.querySelector('strong'),nome,arroba,inicialPessoa);
+ ligar(av,nome,arroba,inicialPessoa);});
 ligar(document.getElementById('perfil-avatar'),meuNome,c?'@'+c.arroba:'',c&&!c.convidado?meuNome.charAt(0).toUpperCase():'');
 ligar(document.getElementById('perfil-nome'),meuNome,c?'@'+c.arroba:'',c&&!c.convidado?meuNome.charAt(0).toUpperCase():'');
 // Balãozinho de mensagem no canto inferior direito
