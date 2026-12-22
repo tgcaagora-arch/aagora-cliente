@@ -574,7 +574,6 @@ function abrirPerfil(nome,arroba,inicial){
  modal.innerHTML='<div class="perfil-caixa"><button type="button" class="perfil-fechar" aria-label="Fechar">×</button>'+
  '<div class="avatar'+(inicial?'':' padrao')+'">'+(inicial||sil)+'</div><strong></strong><span class="arroba"></span>'+
  '<div class="orkut"><p class="orkut-titulo">Como a praça vê <span class="perfil-nivel">'+nivel(nome)+'</span></p><div class="orkut-linhas">'+linhasHTML(nome,proprio)+'</div></div>'+
- (proprio&&c?'<label class="perfil-privado-config"><input type="checkbox" id="perfil-privado-toggle"'+(c.privado?' checked':'')+'> Perfil privado</label>':'')+
  '<div class="depoimentos"><p class="orkut-titulo">💬 Depoimentos</p><div class="dep-lista"></div>'+
  (proprio?'':'<form class="dep-form"><input maxlength="200" placeholder="Escreva um depoimento…" aria-label="Escreva um depoimento"><button type="submit" class="icone-btn" title="Enviar depoimento" aria-label="Enviar depoimento">➤</button></form>')+
  (proprio?'<div class="perfil-config"><p class="orkut-titulo">⚙ Configuração do perfil</p><label class="check config-privado"><input type="checkbox" id="config-privado"'+(contaCfg.privado?' checked':'')+'> Perfil privado</label></div>':'')+'</div></div>';
@@ -590,10 +589,6 @@ function abrirPerfil(nome,arroba,inicial){
   todos[nome].unshift({de:meuNome,texto:v});
   localStorage.setItem('aagora-depoimentos',JSON.stringify(todos));
   abrirPerfil(nome,arroba,inicial);};
- var privToggle=modal.querySelector('#perfil-privado-toggle');
- if(privToggle)privToggle.onchange=function(){var cc=contaAtual()||{};cc.privado=privToggle.checked;localStorage.setItem('aagora-conta',JSON.stringify(cc));c=cc;
-  var pa=document.getElementById('perfil-arroba');if(pa)pa.textContent='@'+cc.arroba+(cc.privado?' · perfil privado':' · perfil público');
-  var t=document.getElementById('conta-titulo');if(t)t.textContent='Olá, '+cc.nome+' (@'+cc.arroba+')'+(cc.papel?' · '+cc.papel:'')+(cc.privado?' · perfil privado':' · perfil público');};
  modal.querySelector('strong').textContent=nome;
  modal.querySelector('.arroba').textContent=arroba||'';
  modal.hidden=false;

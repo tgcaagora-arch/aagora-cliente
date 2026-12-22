@@ -476,3 +476,5 @@ main:has(.cliente-hero){max-width:1340px}
 .perfil-privado-config input{width:auto;margin:0}
 @media(max-width:720px){.feed-shell{padding:10px 10px 40px 52px}.feed-shell>.profile-side{display:grid}.feed-shell>.feed-side{top:50px}}
 @media(prefers-reduced-motion:reduce){.feed-shell>.feed-side,.feed-shell>.feed-side>*{transition:none}}
+
+.feed-shell{max-width:900px}.feed-main{width:min(100%,820px);max-width:820px}
