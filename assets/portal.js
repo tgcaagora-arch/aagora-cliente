@@ -156,3 +156,29 @@ botoes.forEach(function(b){b.onclick=function(){feito.add(b.dataset.explorar);
  localStorage.setItem('aagora-exploracao',JSON.stringify([...feito]));render();};});
 render();
 })();
+(function(){
+var form=document.getElementById('conta-form');
+if(form){var nome=document.getElementById('conta-nome'),arr=document.getElementById('conta-arroba');
+ try{var c=JSON.parse(localStorage.getItem('aagora-conta')||'null');
+  if(c){nome.value=c.nome;arr.value=c.arroba;document.getElementById('conta-titulo').textContent='Olá, '+c.nome+' (@'+c.arroba+')';}}catch(_){}
+ form.onsubmit=function(e){e.preventDefault();var n=nome.value.trim(),a=arr.value.trim().replace(/^@/,'').replace(/\s+/g,'').toLowerCase();
+  if(!n||!a)return;localStorage.setItem('aagora-conta',JSON.stringify({nome:n,arroba:a}));
+  document.getElementById('conta-titulo').textContent='Olá, '+n+' (@'+a+')';};}
+var msgs=document.getElementById('direct-msgs');if(!msgs)return;
+var atual='Conta 0001';
+function chave(){return 'aagora-direct-'+atual;}
+function render(){msgs.innerHTML='';var lista=[];
+ try{lista=JSON.parse(localStorage.getItem(chave())||'[]');}catch(_){}
+ if(!lista.length)lista=[{de:atual,texto:'Bem-vindo à praça. Aqui a conversa nasce do jogo e entra no universo.'}];
+ lista.forEach(function(m){var d=document.createElement('div');d.className='msg'+(m.de==='Você'?' minha':'');
+  d.textContent=m.de+': '+m.texto;msgs.appendChild(d);});msgs.scrollTop=msgs.scrollHeight;}
+document.querySelectorAll('[data-direct]').forEach(function(b){b.onclick=function(){
+ document.querySelectorAll('[data-direct]').forEach(function(x){x.classList.remove('ativo')});
+ b.classList.add('ativo');atual=b.dataset.direct;render();};});
+document.getElementById('direct-form').onsubmit=function(e){e.preventDefault();
+ var inp=document.getElementById('direct-texto'),v=inp.value.trim();if(!v)return;
+ var lista=[];try{lista=JSON.parse(localStorage.getItem(chave())||'[]');}catch(_){}
+ lista.push({de:'Você',texto:v});localStorage.setItem(chave(),JSON.stringify(lista.slice(-50)));
+ inp.value='';render();};
+render();
+})();

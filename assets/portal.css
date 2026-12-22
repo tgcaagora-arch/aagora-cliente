@@ -91,3 +91,16 @@ nav a{font-size:14px;padding:8px 2px}
 .exploracao{margin:34px 0}.progresso{height:14px;background:#0d1a33;border:1px solid #c9a22766;border-radius:999px;overflow:hidden}
 #progresso-barra{height:100%;width:0;background:linear-gradient(90deg,#8a6d2f,#e8c15a);transition:width .4s}
 .desbloqueios .btn{margin:10px 6px 0 0;padding:11px 20px}
+.logo-icone{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e8c15a,#8a6d2f);color:#0a1428;margin-right:9px;vertical-align:-9px;font-size:19px}
+.conta-form{background:#101e3d;border:1px solid #c9a22744;border-radius:18px;padding:18px;display:grid;gap:10px}
+.conta-form strong{color:#fff}.conta-form label{color:#c6cee4;font-size:14px;display:grid;gap:5px}
+.conta-form input,.direct-form input{background:#0d1a33;color:#fff;border:1px solid #c9a22744;border-radius:12px;padding:10px 12px;font:inherit;width:100%}
+.conta-form span,.direct-nota{color:#93a2c4;font-size:13px;line-height:1.5}
+.direct-lista{display:grid;gap:6px;margin-bottom:12px}
+.direct-pessoa{display:flex;gap:10px;align-items:center;text-align:left;background:transparent;border:1px solid transparent;border-radius:14px;padding:8px;color:#eef1f8;font:inherit;cursor:pointer}
+.direct-pessoa.ativo,.direct-pessoa:hover{background:#16294f;border-color:#c9a22744}
+.direct-pessoa strong{display:block}.direct-pessoa small{color:#93a2c4}
+.direct-msgs{display:grid;gap:8px;max-height:240px;overflow:auto;margin-bottom:10px}
+.msg{background:#0d1a33;border-radius:14px;padding:9px 12px;color:#dbe2f2;line-height:1.45}
+.msg.minha{background:#2a2110;border:1px solid #c9a22755;margin-left:28px}
+.direct-form{display:flex;gap:8px}.direct-form .btn{margin:0;padding:10px 16px}
