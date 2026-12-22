@@ -529,3 +529,20 @@ body{padding-top:49px}
 .globo-info{text-align:left;left:18px;transform:none}
 .globo-info-img{width:100%;height:150px;object-fit:cover;border-radius:12px;margin-bottom:10px;display:block}
 .globo-locais{justify-content:flex-start}
+
+/* Prosa: Messenger/MSN ressuscitado (Felipe, 2026-12-22) */
+#mini-direct header strong{color:#bfe3ff}
+.prosa-status{display:flex;align-items:center;gap:6px;margin-left:auto}
+.prosa-presenca{width:11px;height:11px;border-radius:50%;background:#43d17c;box-shadow:0 0 0 2px rgba(67,209,124,.25);flex:none}
+.prosa-presenca[data-status="Ocupado"]{background:#e05a4e;box-shadow:0 0 0 2px rgba(224,90,78,.25)}
+.prosa-presenca[data-status="Ausente"],.prosa-presenca[data-status="Volto já"]{background:#e8b923;box-shadow:0 0 0 2px rgba(232,185,35,.25)}
+.prosa-status select{background:rgba(255,255,255,.08);color:#dbe2f2;border:0;border-radius:999px;padding:3px 8px;font-size:12px}
+.prosa-frase{color:#9fb6dd;font-size:12px;font-style:italic;margin:-4px 0 10px}
+.prosa-barra{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0}
+.prosa-nudge{border:0;border-radius:999px;padding:6px 12px;background:linear-gradient(180deg,#3f8fd2,#1f5c8a);color:#fff;font:600 12px Georgia,serif;cursor:pointer}
+.prosa-emoticons{display:flex;gap:2px}
+.prosa-emoticons button{background:none;border:0;font-size:16px;cursor:pointer;padding:2px}
+@keyframes prosa-treme{0%,100%{transform:translate(0,0)}20%{transform:translate(-7px,3px)}40%{transform:translate(6px,-4px)}60%{transform:translate(-5px,-3px)}80%{transform:translate(4px,3px)}}
+#mini-direct.prosa-treme{animation:prosa-treme .45s ease 2}
+.direct-pessoa .avatar{position:relative}
+@media(prefers-reduced-motion:reduce){#mini-direct.prosa-treme{animation:none}}

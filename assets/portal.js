@@ -687,6 +687,34 @@ if(balao&&mini){
   lista.slice(-8).forEach(function(m){var d=document.createElement('div');
    d.className='msg'+(m.de==='Você'?' minha':'');d.textContent=m.de+': '+m.texto;box.appendChild(d);});
   box.scrollTop=box.scrollHeight;}
+ /* Prosa: Messenger/MSN ressuscitado — presença, status, chamar atenção, emoticons */
+ var cab=mini.querySelector('header');
+ if(cab&&!mini.querySelector('.prosa-status')){
+  var st=document.createElement('span');st.className='prosa-status';
+  st.innerHTML='<i class="prosa-presenca" aria-hidden="true"></i><select aria-label="Seu status na Prosa">'+
+   '<option>Disponível</option><option>Ocupado</option><option>Ausente</option><option>Volto já</option></select>';
+  cab.insertBefore(st,cab.querySelector('#mini-direct-fechar'));
+  var frase=document.createElement('div');frase.className='prosa-frase';
+  frase.textContent='“tudo se decide no àagora”';
+  cab.after(frase);
+  var barra=document.createElement('div');barra.className='prosa-barra';
+  barra.innerHTML='<button type="button" class="prosa-nudge" title="Chamar atenção">📳 Chamar atenção</button>'+
+   '<span class="prosa-emoticons"></span>';
+  mini.querySelector('#mini-direct-form').before(barra);
+  ['😀','😉','😛','😎','❤️','👍','🎲','★'].forEach(function(e){
+   var b=document.createElement('button');b.type='button';b.textContent=e;
+   b.title='Emoticon';b.onclick=function(){var inp=document.getElementById('mini-direct-texto');
+    inp.value+=e;inp.focus();};
+   barra.querySelector('.prosa-emoticons').appendChild(b);});
+  barra.querySelector('.prosa-nudge').onclick=function(){
+   mini.classList.remove('prosa-treme');void mini.offsetWidth;
+   mini.classList.add('prosa-treme');
+   var lista=[];try{lista=JSON.parse(localStorage.getItem('aagora-direct-Conta 0001')||'[]');}catch(_){}
+   lista.push({de:'Você',texto:'📳 chamou a atenção!'});
+   localStorage.setItem('aagora-direct-Conta 0001',JSON.stringify(lista.slice(-50)));
+   renderMini();};
+  st.querySelector('select').onchange=function(){
+   st.querySelector('.prosa-presenca').dataset.status=this.value;};}
  balao.onclick=function(){mini.hidden=!mini.hidden;
   balao.setAttribute('aria-expanded',String(!mini.hidden));
   if(!mini.hidden){renderMini();document.getElementById('mini-direct-texto').focus();}};
