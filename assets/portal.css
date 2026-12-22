@@ -401,3 +401,33 @@ body.universo-solo{background:radial-gradient(circle at 50% 45%,#10234a,#040a18 
 #balao-mensagem{width:48px;height:48px;font-size:20px}
 @media(max-width:640px){.menu-icones .logo,.menu-icone{width:var(--icone-btn);height:var(--icone-btn)}.menu-icones .logo-icone{width:var(--icone-btn);height:var(--icone-btn);font-size:21px}.globo-comandos button{width:var(--icone-btn);height:var(--icone-btn)}}
 @media(max-width:480px){.feed-icones .chip.icone-chip svg,.feed-icones .icone-btn svg{width:16px;height:16px}.feed-icones .icone-btn{font-size:16px}}
+
+/* Ícones: padrão único do Feed, menor e com respiro (2026-12-22) */
+:root{--icone:32px;--icone-glifo:16px;--icone-btn:32px;--icone-btn-pequeno:32px;--icone-glifo-pequeno:16px}
+.menu-icones{padding-top:8px;padding-bottom:8px}
+.menu-icones .logo,.menu-icone,.menu-icones .logo-icone,.icone-btn,.feed-icones .chip.icone-chip,.feed-icones .icone-btn,.side-links.icones a,.livre-icones a,.globo-comandos button,#balao-mensagem,.reacao-balao,.avatar,.avatar.small,.perfil-fechar,#mini-direct-fechar{width:var(--icone);height:var(--icone);min-width:var(--icone);min-height:var(--icone);box-sizing:border-box;font-size:var(--icone-glifo);line-height:1}
+.feed-icones .chip.icone-chip,.feed-icones .icone-btn{flex:0 1 var(--icone)}
+.menu-icones .logo-icone{font-size:16px}
+.menu-play{font-size:14px;padding-left:2px}
+.menu-icone svg,.icone-btn svg,.feed-icones .chip.icone-chip svg,.feed-icones .icone-btn svg,.filters .busca-icone svg,.feed-toolbar .busca-icone svg{width:var(--icone-glifo);height:var(--icone-glifo)}
+.avatar{font-size:13px}.avatar.padrao svg{width:56%;height:56%}
+.acao,.midia-unica .chip,.midia-balao,.chip{min-height:var(--icone);height:var(--icone);box-sizing:border-box;font-size:var(--icone-glifo)}
+.acao{min-width:var(--icone);padding:0 4px}
+.midia-unica .chip{min-width:var(--icone);padding:0 7px}
+.midia-balao{padding:0 11px}
+.chip{padding-top:0;padding-bottom:0}
+.feed-toolbar .busca-icone,.filters .busca-icone{height:var(--icone)}
+.login-icone{display:inline-grid;place-items:center;width:var(--icone);height:var(--icone);flex-basis:var(--icone);font-size:var(--icone-glifo)}
+.login-seta{font-size:var(--icone-glifo)}
+.perfil-fechar,#mini-direct-fechar{display:grid;place-items:center;padding:0}
+#balao-mensagem{right:16px;bottom:16px}
+#mini-direct{bottom:58px}
+.universo-main{min-height:calc(100dvh - 49px)}
+.globo-wrap.solo{width:min(94vw,calc(100dvh - 82px),860px)}
+@media(max-width:640px){.menu-icones{padding:8px 12px}.menu-icones .logo,.menu-icone,.menu-icones .logo-icone,.globo-comandos button{width:var(--icone);height:var(--icone)}.globo-wrap.solo{width:min(96vw,calc(100dvh - 76px))}}
+@media(max-width:480px){.feed-icones .chip.icone-chip svg,.feed-icones .icone-btn svg{width:var(--icone-glifo);height:var(--icone-glifo)}.feed-icones .icone-btn{font-size:var(--icone-glifo)}}
+/* Universo explorável: painel do lugar, locais clicáveis */
+.globo-info .globo-era{display:block;color:#e8c15a;font-size:12px;letter-spacing:.04em;margin:2px 0 6px}
+.globo-locais{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+.globo-locais button{background:rgba(201,162,39,.16);border:1px solid rgba(201,162,39,.55);color:#f3e5bb;border-radius:999px;padding:5px 12px;font:600 12px Georgia,serif;cursor:pointer}
+.globo-locais button:hover{background:rgba(201,162,39,.34)}

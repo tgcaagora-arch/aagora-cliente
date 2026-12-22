@@ -8,23 +8,48 @@ ov.setAttribute('aria-hidden','true');
 ov.style.cssText='position:absolute;inset:0;width:100%;height:100%;pointer-events:none';
 wrap.appendChild(ov);
 var ox=ov.getContext('2d');
-/* Geografia canônica do Àagora (Space Universo consignado): textura mundo.webp,
-   continentes distribuídos separados por oceanos — outro mundo, não a Terra,
-   nada de pangeia. Capital dourada no continente central, terras vulcânicas a
-   oeste, selva do sul, terras douradas do norte, cidades vermelhas do leste. */
-var CAPITAL={name:'Brasília · capital dourada',lat:20,lon:2,txt:'Capital dourada no continente central. O Planalto é o centro do poder do planeta.'};
-var nations=[
-{name:'BR-1964',lat:26,lon:-140,color:'#8a9a5b',txt:'Retalho da Ordem Fardada · 1964–1985. Terras vulcânicas do continente do oeste, do outro lado do oceano.'},
-{name:'Oposição',lat:-24,lon:62,color:'#e05a4e',txt:'Retalho da Rua Atemporal · 1917 · 1968 · 2013 · sempre. Continente de selva do sul, separado da capital pelo mar.'},
-{name:'Frente Nacional',lat:42,lon:56,color:'#e8c15a',txt:'Retalho do Estado Novo · 1930–1945. Terras douradas do norte do continente central.'},
-{name:'Frente Popular',lat:12,lon:110,color:'#3fae8a',txt:'Retalho da Base que Subiu · 1945 · 2002–2016. Cidades vermelhas do leste, além do mar interior.'}];
-var locked=[['Comunista',44,-62],['Conservadora',58,-38],['Liberal',38,140],['Tecnocrata',24,98],['Trabalhista',-32,-78],['Social-Democrata',-42,-58],['Redemocratização',-40,54],['Herdeiro',40,-154]];
-/* 53 cards mestres: únicos marcadores-guia, ancorados nas nações e na capital */
-var masters=[],anchors=nations.concat([CAPITAL]).concat(locked.map(function(l){return{lat:l[1],lon:l[2]};}));
-for(var i=0;i<53;i++){var a=anchors[i%anchors.length],slot=Math.floor(i/anchors.length),
-ang=((slot*137.5+i*23)%360)*Math.PI/180,rad=7+slot*2.6;
-masters.push({lat:a.lat+Math.sin(ang)*rad*.7,lon:a.lon+Math.cos(ang)*rad});}
-var centerLon=-26,centerLat=14,zoom=.92,drag=null,pinch=0,texReady=false;
+/* HUD de exploração: nível de aproximação + descobertas */
+var hud=document.createElement('div');
+hud.style.cssText='position:absolute;left:10px;top:10px;z-index:3;background:rgba(8,17,36,.78);border:1px solid rgba(201,162,39,.45);border-radius:999px;padding:5px 12px;color:#f3e5bb;font:600 12px Georgia,serif;pointer-events:none';
+wrap.appendChild(hud);
+/* Universo explorável: regiões do planeta Àagora (outro mundo, continentes
+   distribuídos, retalhos atemporais). Coordenadas conferidas sobre a textura
+   canônica: cada pin cai em terra, na geografia do seu retalho. */
+var regions=[
+{id:'capital',name:'Capital dourada',lat:20,lon:2,color:'#ffd75e',big:true,era:'Centro do poder',txt:'Capital dourada no continente central. O Planalto é o centro do poder do planeta — quem o ocupa, governa o retalho inteiro.'},
+{id:'br1964',name:'BR-1964',lat:26,lon:-140,color:'#8a9a5b',era:'Retalho da Ordem Fardada · 1964–1985',txt:'Terras vulcânicas do continente do oeste, do outro lado do oceano. Aqui o tempo parou no golpe: quartéis, censura e ordem.'},
+{id:'oposicao',name:'Oposição',lat:-24,lon:62,color:'#e05a4e',era:'Retalho da Rua Atemporal · 1917 · 1968 · 2013 · sempre',txt:'Continente de selva do sul, separado da capital pelo mar. A rua nunca dorme: todo ano é ano de levante.'},
+{id:'frente-nacional',name:'Frente Nacional',lat:42,lon:56,color:'#e8c15a',era:'Retalho do Estado Novo · 1930–1945',txt:'Terras douradas do norte do continente central. Marchas, bandeiras e o Estado abraçando a nação.'},
+{id:'frente-popular',name:'Frente Popular',lat:12,lon:110,color:'#3fae8a',era:'Retalho da Base que Subiu · 1945 · 2002–2016',txt:'Cidades vermelhas do leste, além do mar interior. A base chegou ao poder — e aprendeu o preço de ficar.'},
+{id:'comunista',name:'Comunista',lat:44,lon:-62,color:'#b03a48',locked:true,era:'Névoa · retalho não liberado',txt:'Montanhas roxas do norte. Dizem que lá o inverno e a revolução chegam juntos. Região ainda em névoa.'},
+{id:'conservadora',name:'Conservadora',lat:58,lon:-38,color:'#4a6fa5',locked:true,era:'Névoa · retalho não liberado',txt:'Terras altas e frias do extremo norte, onde nada muda depressa. Região ainda em névoa.'},
+{id:'liberal',name:'Liberal',lat:28,lon:118,color:'#e8c832',locked:true,era:'Névoa · retalho não liberado',txt:'Costa de mercados do leste, portos abertos para todos os mares. Região ainda em névoa.'},
+{id:'tecnocrata',name:'Tecnocrata',lat:24,lon:98,color:'#2bb3a3',locked:true,era:'Névoa · retalho não liberado',txt:'Planície de laboratórios entre o deserto e o mar interior. Região ainda em névoa.'},
+{id:'trabalhista',name:'Trabalhista',lat:-32,lon:-78,color:'#d46a4e',locked:true,era:'Névoa · retalho não liberado',txt:'Selva do continente do sudoeste, rios largos e sindicatos de porto. Região ainda em névoa.'},
+{id:'social-democrata',name:'Social-Democrata',lat:-42,lon:-58,color:'#e08a3c',locked:true,era:'Névoa · retalho não liberado',txt:'Terras temperadas do sul do continente verde. Região ainda em névoa.'},
+{id:'redemocratizacao',name:'Redemocratização',lat:-40,lon:54,color:'#9a6fc0',locked:true,era:'Névoa · retalho não liberado',txt:'Savana dourada do sul do continente da selva, onde as urnas voltaram. Região ainda em névoa.'},
+{id:'herdeiro',name:'Herdeiro',lat:44,lon:-148,color:'#c9a227',locked:true,era:'Névoa · retalho não liberado',txt:'Encostas vulcânicas do norte do continente do oeste, heranças antigas sob cinza. Região ainda em névoa.'}];
+/* Locais de cada região: as seções do poder existem em todo retalho.
+   Aparecem ao aproximar — explorar é descer do planeta ao local. */
+var secoes=['Ruas','Congresso','Mídia','Tribunais','Planalto','Corte'];
+var locais=[];
+regions.forEach(function(r,ri){
+ for(var k=0;k<3;k++){
+  var ang=(ri*67+k*121)*Math.PI/180,dist=5.5+k*2.2;
+  locais.push({id:r.id+'-local-'+k,region:r,name:secoes[(ri+k*2)%6]+' de '+r.name,
+   secao:secoes[(ri+k*2)%6],lat:r.lat+Math.sin(ang)*dist*.72,lon:r.lon+Math.cos(ang)*dist});}});
+/* 53 cards mestres reais: únicos marcadores-guia do mapa, nomeados,
+   ancorados nas regiões. Clicar num mestre revela o acontecimento. */
+var masterNames=['E-01 Crise Econômica','E-02 Greve ou Paralisação','E-03 Eleição Surpresa','E-04 Plebiscito','E-05 Mobilização Nacional','E-06 Panelaço Digital','E-07 Reforma Institucional','E-08 Decisão Judicial','E-09 Escassez de Recursos','E-10 Cadê o Dinheiro?','E-11 Acordo de Bastidores','E-12 Vazamento em Massa','S-01 Documento Vazado','S-02 Contradição Pública','S-03 Conflito de Interesses','S-04 Operação Investigativa','S-05 Depoimento Explosivo','S-06 Denúncia Anônima','S-07 Acusação Cruzada','S-08 Repercussão Nacional','S-09 Aliança Rompida','S-10 Interceptação','R-01 Virada de Base','R-02 Dissidência Interna','R-03 Frente Única','R-04 Mudança de Regra','R-05 Mandato Questionado','R-06 Eleição Antecipada','R-07 Anistia Política','R-08 Pauta Bomba','R-09 Contraofensiva Midiática','R-10 Reconfiguração Institucional','R-11 Reviravolta de Última Hora','R-12 Bad Trip Institucional','D-01 Reforma Administrativa','D-02 Acordo Partidário','D-03 Ampliação de Base','D-04 Campanha Nacional','D-05 Rede de Comunicação','D-06 Assessoria de Imprensa','D-07 Corpo Jurídico','D-08 Operação de Inteligência','D-09 Fundo de Campanha','D-10 Emergência Institucional','A-01 Levantamento','A-02 Mobilização Rápida','A-03 Reforço Institucional','A-04 Articulação','A-05 Fact-checking','A-06 Contra-ataque','A-07 Recurso Jurídico','A-08 Campanha Territorial','A-09 Auditoria'];
+var masters=masterNames.map(function(n,i){
+ var a=regions[i%regions.length],slot=Math.floor(i/regions.length),
+ ang=((slot*137.5+i*23)%360)*Math.PI/180,rad=8+slot*3.4;
+ return{id:'mestre-'+i,name:n,region:a,lat:a.lat+Math.sin(ang)*rad*.7,lon:a.lon+Math.cos(ang)*rad};});
+var centerLon=-26,centerLat=14,zoom=.92,drag=null,pinch=0,texReady=false,anim=null,selected=null;
+var ZMIN=.7,ZMAX=3.4;
+var visited={};try{visited=JSON.parse(localStorage.getItem('aagora-universo-visitados')||'{}');}catch(_){}
+function markVisited(id){if(!visited[id]){visited[id]=1;
+ try{localStorage.setItem('aagora-universo-visitados',JSON.stringify(visited));}catch(_){}}}
 var D=Math.PI/180;
 function proj(lon,lat,R,cx,cy){
  var lo=(lon-centerLon)*D,la=lat*D,la0=centerLat*D;
@@ -32,6 +57,15 @@ function proj(lon,lat,R,cx,cy){
  var Y=Math.sin(la)*Math.cos(la0)-Math.cos(la)*Math.cos(lo)*Math.sin(la0);
  var Z=Math.sin(la)*Math.sin(la0)+Math.cos(la)*Math.cos(lo)*Math.cos(la0);
  return{x:cx+X*R,y:cy-Y*R,z:Z};}
+function inv(px,py){var R=Math.min(c.width,c.height)*.44*zoom,
+ qx=(px-c.width/2)/R,qy=(c.height/2-py)/R,rho=Math.hypot(qx,qy);
+ if(rho>1)return null;
+ var cc=Math.asin(rho),la0=centerLat*D;
+ var lat=Math.asin(Math.max(-1,Math.min(1,Math.cos(cc)*Math.sin(la0)+
+  (rho?qy*Math.sin(cc)*Math.cos(la0)/rho:0))))/D;
+ var lon=centerLon+Math.atan2(qx*Math.sin(cc),
+  rho*Math.cos(la0)*Math.cos(cc)-qy*Math.sin(la0)*Math.sin(cc))/D;
+ return{lon:lon,lat:lat};}
 /* WebGL: projeta a textura equiretangular do mundo Àagora na esfera */
 var gl=c.getContext('webgl',{alpha:true,antialias:true}),prog=null,uLoc={};
 if(gl){
@@ -73,6 +107,7 @@ if(gl){
   texReady=true;draw();};
  img.src=window.AAGORA_MUNDO||'';
 }
+function nivel(){return zoom<1.15?'Planeta':zoom<1.7?'Continente':zoom<2.4?'Região':'Local';}
 function draw(){
  var W=c.width,H=c.height,cx=W/2,cy=H/2,R=Math.min(W,H)*.44*zoom;
  if(gl&&prog){gl.viewport(0,0,W,H);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
@@ -84,82 +119,153 @@ function draw(){
   ox.fillStyle='#123a6e';ox.fillRect(cx-R,cy-R,R*2,R*2);
   if(fi.complete&&fi.naturalWidth)ox.drawImage(fi,cx-R,cy-R,R*2,R*2);
   ox.restore();}
-
- ox.save();ox.beginPath();ox.arc(cx,cy,R,0,7);ox.clip();
- /* névoa sobre as 8 regiões não liberadas */
- locked.forEach(function(l){var p=proj(l[2],l[1],R,cx,cy);if(p.z>0){
-  var g=ox.createRadialGradient(p.x,p.y,0,p.x,p.y,R*.30);
-  g.addColorStop(0,'rgba(10,18,38,.82)');g.addColorStop(1,'rgba(10,18,38,0)');
-  ox.fillStyle=g;ox.beginPath();ox.arc(p.x,p.y,R*.30,0,7);ox.fill();
-  ox.font='12px Georgia';ox.fillStyle='rgba(219,226,242,.75)';ox.textAlign='center';
-  ox.fillText('névoa',p.x,p.y);}});
- /* costuras dos retalhos atemporais */
- nations.forEach(function(n){var p=proj(n.lon,n.lat,R,cx,cy);n._p=p;if(p.z>0){
-  ox.beginPath();ox.setLineDash([6,5]);ox.arc(p.x,p.y,R*.20,0,7);
-  ox.strokeStyle=n.color;ox.globalAlpha=.75;ox.lineWidth=1.6;ox.stroke();
-  ox.globalAlpha=1;ox.setLineDash([]);}});
- /* guia: só os 53 mestres marcados */
- masters.forEach(function(m){var p=proj(m.lon,m.lat,R,cx,cy);if(p.z>.12){
-  ox.beginPath();ox.arc(p.x,p.y,2.4,0,7);ox.fillStyle='rgba(255,243,207,.9)';ox.fill();}});
- function marker(o,label,color,big){var p=proj(o.lon,o.lat,R,cx,cy);o._p=p;if(p.z<=.05)return;
-  ox.beginPath();ox.arc(p.x,p.y,big?13:10,0,7);ox.fillStyle='rgba(201,162,39,.30)';ox.fill();
-  ox.beginPath();ox.arc(p.x,p.y,big?6:5,0,7);ox.fillStyle=color;ox.fill();
-  ox.strokeStyle='#fff3cf';ox.lineWidth=1.4;ox.stroke();
-  ox.font='bold 15px Georgia';ox.textAlign='center';
-  ox.shadowColor='rgba(0,0,0,.85)';ox.shadowBlur=5;ox.fillStyle='#fff';
-  ox.fillText(label,p.x,p.y-17);ox.shadowBlur=0;}
- nations.forEach(function(n){marker(n,n.name,n.color,false);});
- marker(CAPITAL,'Capital dourada','#ffd75e',true);
+ ox.save();
+ if(R<W*.62){ox.beginPath();ox.arc(cx,cy,R,0,7);ox.clip();}
+ /* Névoa e costuras: raio em tela com teto — acompanham o zoom sem
+    expandir até engolir o mapa; quem cresce é a geografia, não o pin. */
+ var fogR=Math.min(150,118*Math.sqrt(zoom/.92)),seamR=Math.min(128,92*Math.sqrt(zoom/.92));
+ regions.forEach(function(r){var p=proj(r.lon,r.lat,R,cx,cy);r._p=p;
+  if(p.z<=0||p.x<-220||p.x>W+220||p.y<-220||p.y>H+220)return;
+  if(r.locked){var g=ox.createRadialGradient(p.x,p.y,0,p.x,p.y,fogR);
+   g.addColorStop(0,'rgba(10,18,38,.80)');g.addColorStop(1,'rgba(10,18,38,0)');
+   ox.fillStyle=g;ox.beginPath();ox.arc(p.x,p.y,fogR,0,7);ox.fill();}
+  else if(!r.big){ox.beginPath();ox.setLineDash([6,5]);ox.arc(p.x,p.y,seamR,0,7);
+   ox.strokeStyle=r.color;ox.globalAlpha=.7;ox.lineWidth=1.6;ox.stroke();
+   ox.globalAlpha=1;ox.setLineDash([]);}});
+ /* 53 mestres-guia: losango de tamanho constante em qualquer zoom */
+ masters.forEach(function(m){var p=proj(m.lon,m.lat,R,cx,cy);m._p=p;
+  if(p.z<=.1||p.x<-30||p.x>W+30||p.y<-30||p.y>H+30)return;
+  var s=selected===m?7:4.6;
+  ox.beginPath();ox.moveTo(p.x,p.y-s);ox.lineTo(p.x+s*.72,p.y);
+  ox.lineTo(p.x,p.y+s);ox.lineTo(p.x-s*.72,p.y);ox.closePath();
+  ox.fillStyle=visited[m.id]?'rgba(120,220,160,.95)':'rgba(255,243,207,.92)';ox.fill();
+  ox.strokeStyle='rgba(90,64,10,.85)';ox.lineWidth=1;ox.stroke();});
+ /* Locais: surgem ao aproximar (nível Região/Local) */
+ if(zoom>=1.45)locais.forEach(function(l){var p=proj(l.lon,l.lat,R,cx,cy);l._p=p;
+  if(p.z<=.08||p.x<-40||p.x>W+40||p.y<-40||p.y>H+40)return;
+  ox.beginPath();ox.arc(p.x,p.y,selected===l?6:4.2,0,7);
+  ox.fillStyle=visited[l.id]?'#78dca0':'#dbe2f2';ox.fill();
+  ox.strokeStyle=l.region.color;ox.lineWidth=2;ox.stroke();
+  if(zoom>=2.05||selected===l){ox.font='600 12px Georgia';ox.textAlign='center';
+   ox.shadowColor='rgba(0,0,0,.9)';ox.shadowBlur=5;ox.fillStyle='#fff';
+   ox.fillText(l.secao,p.x,p.y-11);ox.shadowBlur=0;}});
+ /* Pins das regiões: ponta fixa na coordenada, tamanho constante */
+ function pin(r){
+  var p=r._p;if(!p||p.z<=.05||p.x<-80||p.x>W+80||p.y<-80||p.y>H+80)return;
+  var h=r.big?30:25,w=h*.62,headY=p.y-h+w/2;
+  ox.beginPath();
+  ox.moveTo(p.x,p.y);
+  ox.quadraticCurveTo(p.x-w/2,headY+w*.28,p.x-w/2,headY);
+  ox.arc(p.x,headY,w/2,Math.PI,0);
+  ox.quadraticCurveTo(p.x+w/2,headY+w*.28,p.x,p.y);
+  ox.fillStyle=r.locked?'rgba(70,84,110,.92)':r.color;ox.fill();
+  ox.strokeStyle=selected===r?'#fff':'#fff3cf';ox.lineWidth=selected===r?2.4:1.5;ox.stroke();
+  ox.beginPath();ox.arc(p.x,headY,w*.21,0,7);
+  ox.fillStyle=visited[r.id]?'#123a2a':'#0a1428';ox.fill();
+  ox.font='bold '+(r.big?16:14)+'px Georgia';ox.textAlign='center';
+  ox.shadowColor='rgba(0,0,0,.9)';ox.shadowBlur=6;
+  ox.fillStyle=r.locked?'rgba(219,226,242,.85)':'#fff';
+  ox.fillText(r.locked&&zoom<1.7?'névoa':r.name,p.x,headY-w/2-7);ox.shadowBlur=0;}
+ regions.forEach(pin);
  ox.restore();
- ox.beginPath();ox.arc(cx,cy,R,0,7);ox.strokeStyle='rgba(201,162,39,.8)';ox.lineWidth=2;ox.stroke();
+ if(R<W*.62){ox.beginPath();ox.arc(cx,cy,R,0,7);
+  ox.strokeStyle='rgba(201,162,39,.8)';ox.lineWidth=2;ox.stroke();}
+ var vr=regions.filter(function(r){return visited[r.id];}).length,
+     vm=masters.filter(function(m){return visited[m.id];}).length;
+ hud.textContent='◎ '+nivel()+' · '+vr+'/13 regiões · '+vm+'/53 mestres';
 }
 function pos(e){var r=c.getBoundingClientRect();
  return{x:(e.clientX-r.left)*c.width/r.width,y:(e.clientY-r.top)*c.height/r.height};}
-function inv(px,py){var R=Math.min(c.width,c.height)*.44*zoom,
- qx=(px-c.width/2)/R,qy=(c.height/2-py)/R,rho=Math.hypot(qx,qy);
- if(rho>1)return null;
- var cc=Math.asin(rho),la0=centerLat*D;
- var lat=Math.asin(Math.max(-1,Math.min(1,Math.cos(cc)*Math.sin(la0)+
-  (rho?qy*Math.sin(cc)*Math.cos(la0)/rho:0))))/D;
- var lon=centerLon+Math.atan2(qx*Math.sin(cc),
-  rho*Math.cos(la0)*Math.cos(cc)-qy*Math.sin(la0)*Math.sin(cc))/D;
- return{lon:lon,lat:lat};}
+/* Zoom ancorado num ponto da tela: o lugar sob o cursor fica sob o cursor,
+   pins acompanham a geografia sem fugir nem expandir. */
+function zoomAt(px,py,factor){
+ var anchor=inv(px,py);
+ zoom=Math.max(ZMIN,Math.min(ZMAX,zoom*factor));
+ if(anchor){var R=Math.min(c.width,c.height)*.44*zoom,deg=57.2958/R;
+  for(var i=0;i<6;i++){var q=proj(anchor.lon,anchor.lat,R,c.width/2,c.height/2);
+   var ex=px-q.x,ey=py-q.y;if(Math.abs(ex)+Math.abs(ey)<.5)break;
+   centerLon-=ex*deg/Math.max(.35,Math.cos(centerLat*D));
+   centerLat=Math.max(-78,Math.min(78,centerLat+ey*deg));}}
+ draw();}
+function flyTo(lon,lat,targetZoom){
+ if(anim)cancelAnimationFrame(anim);
+ var fromLon=centerLon,fromLat=centerLat,fromZoom=zoom,t0=null;
+ var dLon=((lon-fromLon+540)%360)-180;
+ function step(ts){if(!t0)t0=ts;var t=Math.min(1,(ts-t0)/750);
+  var e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+  centerLon=fromLon+dLon*e;centerLat=fromLat+(lat-fromLat)*e;
+  zoom=Math.exp(Math.log(fromZoom)+(Math.log(targetZoom)-Math.log(fromZoom))*e);
+  draw();if(t<1)anim=requestAnimationFrame(step);else anim=null;}
+ anim=requestAnimationFrame(step);}
+function showInfo(title,era,txt,extra){
+ if(!info)return;info.hidden=false;
+ info.innerHTML='<strong></strong><span class="globo-era"></span><span></span><div class="globo-locais"></div>';
+ info.querySelector('strong').textContent=title;
+ info.querySelector('.globo-era').textContent=era;
+ info.querySelectorAll('span')[1].textContent=txt;
+ var box=info.querySelector('.globo-locais');
+ (extra||[]).forEach(function(b){var btn=document.createElement('button');
+  btn.type='button';btn.textContent=b.label;btn.onclick=b.fn;box.appendChild(btn);});}
+function selectRegion(r){
+ selected=r;markVisited(r.id);
+ var ms=masters.filter(function(m){return m.region===r;});
+ var ls=locais.filter(function(l){return l.region===r;});
+ showInfo(r.name,r.era+' · '+ms.length+' mestres-guia',r.txt,
+  ls.map(function(l){return{label:l.secao,fn:function(){selectLocal(l);}};}));
+ flyTo(r.lon,r.lat,Math.max(zoom,1.9));}
+function selectLocal(l){
+ selected=l;markVisited(l.id);markVisited(l.region.id);
+ showInfo(l.name,l.region.era,'Local de '+l.region.name+' onde a seção '+l.secao+
+  ' decide o rumo do retalho. Acontecimentos dos cards mestres ao redor marcam o que já se passou aqui.',
+  [{label:'← '+l.region.name,fn:function(){selectRegion(l.region);}}]);
+ flyTo(l.lon,l.lat,Math.max(zoom,2.6));}
+function selectMaster(m){
+ selected=m;markVisited(m.id);
+ showInfo(m.name,'Card mestre · guia em '+m.region.name,
+  'Acontecimento marcado no mapa-mundo: é assim que o evento da ilustração existe no planeta. Explore a região para descobrir os outros mestres.',
+  [{label:'Explorar '+m.region.name,fn:function(){selectRegion(m.region);}}]);
+ flyTo(m.lon,m.lat,Math.max(zoom,2.2));}
 c.addEventListener('pointerdown',function(e){var p=pos(e);
+ if(anim){cancelAnimationFrame(anim);anim=null;}
  drag={p:p,lon:centerLon,lat:centerLat,moved:false,grab:inv(p.x,p.y)};
  c.setPointerCapture(e.pointerId);});
 c.addEventListener('pointermove',function(e){if(!drag)return;var p=pos(e),
  dx=p.x-drag.p.x,dy=p.y-drag.p.y;
  if(Math.abs(dx)+Math.abs(dy)>4)drag.moved=true;
  var R=Math.min(c.width,c.height)*.44*zoom,deg=57.2958/R;
- if(drag.grab){/* ponto agarrado fica preso ao cursor: marcadores fixos no globo */
+ if(drag.grab){
   for(var i=0;i<5;i++){var q=proj(drag.grab.lon,drag.grab.lat,R,c.width/2,c.height/2);
    var ex=p.x-q.x,ey=p.y-q.y;
    if(Math.abs(ex)+Math.abs(ey)<.5)break;
    centerLon-=ex*deg/Math.max(.35,Math.cos(centerLat*D));
-   centerLat=Math.max(-72,Math.min(72,centerLat+ey*deg));}
+   centerLat=Math.max(-78,Math.min(78,centerLat+ey*deg));}
  }else{
   centerLon=drag.lon-dx*deg/Math.max(.35,Math.cos(drag.lat*D));
-  centerLat=Math.max(-72,Math.min(72,drag.lat+dy*deg));}
+  centerLat=Math.max(-78,Math.min(78,drag.lat+dy*deg));}
  draw();});
 c.addEventListener('pointerup',function(e){
- if(drag&&!drag.moved){var p=pos(e),all=nations.concat([CAPITAL]);
-  for(var i=0;i<all.length;i++){var n=all[i];
-   if(n._p&&n._p.z>.05&&Math.hypot(p.x-n._p.x,p.y-n._p.y)<30){
-    if(info){info.hidden=false;info.innerHTML='<strong>'+n.name+'</strong><span>'+n.txt+'</span>';}break;}}}
+ if(drag&&!drag.moved){var p=pos(e),best=null,bestD=30;
+  function consider(o,d){if(o._p&&o._p.z>.05){var dist=Math.hypot(p.x-o._p.x,p.y-o._p.y);
+   if(dist<d&&dist<bestD){bestD=dist;best=o;}}}
+  regions.forEach(function(r){consider(r,34);});
+  if(zoom>=1.45)locais.forEach(function(l){consider(l,24);});
+  masters.forEach(function(m){consider(m,20);});
+  if(best){if(best.region&&best.secao)selectLocal(best);
+   else if(best.region)selectMaster(best);else selectRegion(best);}
+  else{var g=inv(p.x,p.y);if(g)flyTo(g.lon,g.lat,Math.min(ZMAX,Math.max(zoom*1.35,1.5)));}}
  drag=null;});
 c.addEventListener('wheel',function(e){e.preventDefault();
- zoom=Math.max(.7,Math.min(1.6,zoom*(e.deltaY<0?1.09:.92)));draw();},{passive:false});
+ var p=pos(e);zoomAt(p.x,p.y,e.deltaY<0?1.13:.885);},{passive:false});
 c.addEventListener('touchmove',function(e){if(e.touches.length===2){e.preventDefault();
  var d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,
   e.touches[0].clientY-e.touches[1].clientY);
- if(pinch)zoom=Math.max(.7,Math.min(1.6,zoom*d/pinch));pinch=d;draw();}},{passive:false});
+ if(pinch)zoomAt(c.width/2,c.height/2,d/pinch);pinch=d;}},{passive:false});
 c.addEventListener('touchend',function(){pinch=0;});
-/* Sem giro livre: globo e marcadores fixos nas coordenadas; só move arrastando. */
 draw();
 var bm=document.getElementById('globo-menos'),bp=document.getElementById('globo-mais'),br=document.getElementById('globo-reset');
-if(bm)bm.onclick=function(){zoom=Math.max(.7,zoom*.88);draw();};
-if(bp)bp.onclick=function(){zoom=Math.min(1.6,zoom*1.14);draw();};
-if(br)br.onclick=function(){zoom=.92;centerLon=-26;centerLat=14;draw();};
+if(bm)bm.onclick=function(){zoomAt(c.width/2,c.height/2,.8);};
+if(bp)bp.onclick=function(){zoomAt(c.width/2,c.height/2,1.25);};
+if(br)br.onclick=function(){selected=null;if(info)info.hidden=true;flyTo(-26,14,.92);};
 })();
 (function(){
 var posts=document.getElementById('posts');if(!posts)return;
