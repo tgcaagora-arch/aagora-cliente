@@ -174,3 +174,23 @@ body.sem-conta>header,body.sem-conta .feed-shell,body.sem-conta #balao-mensagem,
 .gate{z-index:1000!important;background:radial-gradient(circle at 50% 18%,#1b3260,#040a18 72%)!important;overflow-y:auto;overscroll-behavior:contain}
 .login-convidado{display:block;margin:14px auto 0;background:none;border:0;color:#93a2c4;font:inherit;font-size:13px;text-decoration:underline;cursor:pointer;padding:6px}
 .login-convidado:hover{color:#e8c15a}
+
+/* Entrada profissional tipo X (2026-12-21) */
+.login-card{max-width:420px;width:100%}
+.login-principal{background:#e8c15a!important;color:#0a1428!important;font-size:17px;padding:15px 18px!important}
+.login-principal:hover{background:#fff!important}
+.login-opcoes{display:grid;gap:12px}
+.login-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:48px;box-sizing:border-box}
+.login-icone{width:22px;text-align:center;font-size:18px;flex:0 0 22px}
+.login-icone.google{font-weight:900;color:#4285f4}
+.meta-icone{color:#1877f2;font-weight:900}
+.login-meta-box{width:100%}
+.login-meta-box summary{list-style:none;cursor:pointer;position:relative}
+.login-meta-box summary::-webkit-details-marker{display:none}
+.login-seta{position:absolute;right:18px;font-size:22px;transition:transform .2s}
+.login-meta-box[open] .login-seta{transform:rotate(90deg)}
+.login-meta-lista{display:grid;gap:8px;margin-top:10px}
+.login-meta-lista button{width:100%;min-height:44px;border:1px solid #c9a22766;border-radius:999px;background:#16294f;color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.login-meta-lista button:hover{background:#e8c15a;color:#0a1428}
+.gate-demo{font-size:13px;color:#93a2c4;margin:14px 0 0}
+.gate-demo b{color:#e8c15a}

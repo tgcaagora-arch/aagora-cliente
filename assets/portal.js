@@ -155,25 +155,32 @@ if(med)med.onsubmit=function(e){e.preventDefault();var v=document.getElementById
 (function(){
 var gate=document.getElementById('gate'),shell=document.getElementById('conteudo');
 if(!gate||!shell)return;
+var CONTAS_PADRAO=[
+ {id:'0001',nome:'Administrador Master',arroba:'master0001',email:'master@aagoraplay.com.br',papel:'master',permissoes:['tudo','administrar','moderar','publicar-servidor','gerenciar-contas']},
+ {id:'0002',nome:'Administrador',arroba:'admin',email:'admin@aagoraplay.com.br',papel:'administrador',permissoes:['moderar','publicar-servidor','gerenciar-conteudo']},
+ {id:'0003',nome:'Usuário Comum',arroba:'comum',email:'comum@aagoraplay.com.br',papel:'usuario',permissoes:['postar','comentar','reagir','seguir']}];
+try{if(!localStorage.getItem('aagora-contas-padrao'))localStorage.setItem('aagora-contas-padrao',JSON.stringify(CONTAS_PADRAO));}catch(_){}
 function conta(){try{return JSON.parse(localStorage.getItem('aagora-conta')||'null');}catch(_){return null;}}
 function mostrar(){var c=conta();gate.hidden=!!c;shell.hidden=!c;document.body.classList.toggle('sem-conta',!c);document.documentElement.style.overflow=c?'':'hidden';if(!c)window.scrollTo(0,0);
  if(c){var t=document.getElementById('conta-titulo');
-  if(t)t.textContent='Olá, '+c.nome+' (@'+c.arroba+')'+(c.privado?' · perfil privado':' · perfil público');
+  if(t)t.textContent='Olá, '+c.nome+' (@'+c.arroba+')'+(c.papel?' · '+c.papel:'')+(c.privado?' · perfil privado':' · perfil público');
   var priv=document.getElementById('conta-privado');if(priv)priv.checked=!!c.privado;var pn=document.getElementById('perfil-nome');if(pn)pn.textContent=c.nome;var pa=document.getElementById('perfil-arroba');if(pa)pa.textContent='@'+c.arroba+(c.privado?' · perfil privado':' · perfil público');}}
 document.querySelectorAll('[data-login-social]').forEach(function(b){b.onclick=function(){
  document.getElementById('gate-aviso').textContent='Continuar com '+b.dataset.loginSocial+' está preparado e entra com o servidor de contas. Por enquanto, continue com e-mail ou nome de usuário — sem login social fingido.';
  document.getElementById('gate-identidade').focus();};});
 document.getElementById('gate-form').onsubmit=function(e){e.preventDefault();
  var id=document.getElementById('gate-identidade').value.trim();if(!id)return;
- var base=id.includes('@')?id.split('@')[0]:id.replace(/^@/,'');
+ var padrao=CONTAS_PADRAO.find(function(x){return x.arroba===id.toLowerCase().replace(/^@/,'')||x.email===id.toLowerCase()||x.id===id;});
+ if(padrao){localStorage.setItem('aagora-conta',JSON.stringify(Object.assign({privado:false},padrao)));}
+ else{var base=id.includes('@')?id.split('@')[0]:id.replace(/^@/,'');
  var a=base.toLowerCase().replace(/[^a-z0-9._-]/g,'').slice(0,24)||'aagora';
- localStorage.setItem('aagora-conta',JSON.stringify({nome:base,arroba:a,privado:false}));
+ localStorage.setItem('aagora-conta',JSON.stringify({nome:base,arroba:a,privado:false,papel:'usuario',permissoes:['postar','comentar','reagir','seguir']}));}
  mostrar();window.scrollTo(0,0);};
-document.getElementById('gate-fechar').onclick=function(){
- document.getElementById('gate-aviso').textContent='Registre sua conta para entrar na praça. No demo, dá para entrar como convidado pelo link discreto abaixo. Universo e Jogar seguem livres.';};
+var entrar=document.getElementById('gate-entrar');
+if(entrar)entrar.onclick=function(){document.getElementById('gate-inicio').hidden=true;document.getElementById('gate-opcoes').hidden=false;document.getElementById('gate-aviso').textContent='Escolha como entrar. Login social entra com o servidor de contas, sem login fingido.';};
 var conv=document.getElementById('gate-convidado');
 if(conv)conv.onclick=function(){
- localStorage.setItem('aagora-conta',JSON.stringify({nome:'Convidado',arroba:'convidado',privado:false,convidado:true}));
+ localStorage.setItem('aagora-conta',JSON.stringify({nome:'Convidado',arroba:'convidado',privado:false,convidado:true,papel:'convidado-demo',permissoes:['ver-feed']}));
  mostrar();window.scrollTo(0,0);};
 var sair=document.getElementById('sair-conta');
 if(sair)sair.onclick=function(){localStorage.removeItem('aagora-conta');mostrar();window.scrollTo(0,0);};
