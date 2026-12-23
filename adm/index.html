@@ -53,6 +53,7 @@ code{background:rgba(10,20,40,.9);padding:1px 7px;border-radius:6px;color:#e8c15
 <button type="button" data-aba="patch" aria-pressed="false">Patch notes</button>
 <button type="button" data-aba="lore" aria-pressed="false">Lore</button>
 <button type="button" data-aba="wiki" aria-pressed="false">Wiki</button>
+<button type="button" data-aba="foruns" aria-pressed="false">Fóruns</button>
 <button type="button" data-aba="portal" aria-pressed="false">Portal</button>
 <button type="button" data-aba="controle" aria-pressed="false">Deliberar</button>
 </nav>
@@ -144,6 +145,26 @@ code{background:rgba(10,20,40,.9);padding:1px 7px;border-radius:6px;color:#e8c15
 </div>
 </section>
 
+<section class="painel" id="painel-foruns">
+<div class="cartao">
+<h2>Fóruns dos quatro jogos <span class="selo">onde a atualização nasce</span></h2>
+<p>Um espaço para cada jogo, endereçado aqui no ADM. <b>Atualização geral da Wiki vale para os quatro jogos</b> e aparece em cada fórum. <b>Atualização só de um jogo nasce no fórum dele</b> e depois entra na Wiki como registro — os outros jogos não mudam. O fórum é onde cada atualização é criada e discutida antes de virar registro.</p>
+<div class="grade">
+<a class="atalho" href="/foruns/"><b>Hub dos fóruns</b><span>Os quatro espaços num lugar só. aagoraplay.com.br/foruns/</span></a>
+<a class="atalho" href="/foruns/duelo/"><b>Fórum do Duelo</b><span>aagoraplay.com.br/foruns/duelo/</span></a>
+<a class="atalho" href="/foruns/age-agora/"><b>Fórum do Age Agora</b><span>aagoraplay.com.br/foruns/age-agora/</span></a>
+<a class="atalho" href="/foruns/autochess/"><b>Fórum do Autochess</b><span>aagoraplay.com.br/foruns/autochess/</span></a>
+<a class="atalho" href="/foruns/virada/"><b>Fórum do Virada</b><span>aagoraplay.com.br/foruns/virada/</span></a>
+</div>
+<ul class="lista">
+<li>Cada fórum tem filtro: <b>Da Wiki (vale p/ todos)</b> · <b>Só do jogo (vai p/ Wiki)</b> · <b>Discussão</b>, criar tópico e responder.</li>
+<li>Estado honesto: sem servidor ainda, tópico criado fica salvo no navegador de quem criou; com a conta real (Supabase), o fórum vira multiusuário.</li>
+<li>Conteúdo original (carta, texto, lore, regra) proposto no fórum só entra no jogo/Wiki com aprovação de Felipe.</li>
+<li>Cada página de jogo também linka o próprio fórum, para o jogador achar o espaço.</li>
+</ul>
+</div>
+</section>
+
 <section class="painel" id="painel-portal">
 <div class="cartao">
 <h2>Gerenciamento do Portal</h2>
@@ -195,7 +216,7 @@ function abrir(nome){
 }
 botoes.forEach(function(b){b.addEventListener('click',function(){abrir(b.dataset.aba);});});
 var inicial=(location.hash||'').replace('#','');
-if(['dashboard','paper','patch','lore','wiki','portal','controle'].indexOf(inicial)>=0)abrir(inicial);
+if(['dashboard','paper','patch','lore','wiki','foruns','portal','controle'].indexOf(inicial)>=0)abrir(inicial);
 var notas=document.getElementById('notas');
 try{notas.value=localStorage.getItem('aagora-adm-notas')||'';}catch(e){}
 notas.addEventListener('input',function(){try{localStorage.setItem('aagora-adm-notas',notas.value);}catch(e){}});
