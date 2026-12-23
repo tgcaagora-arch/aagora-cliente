@@ -635,8 +635,11 @@ body{padding-top:49px}
    mesma circunferencia 32px/glifo 16px, mesmo gap/padding/fundo/borda, sticky no fim das duas.
    Laterais em flex-coluna para o margin-top:auto + sticky bottom valerem igual dos dois lados
    (em grid o sticky fica preso a linha do item); hover/peek 44px, feed 760px e Prosa intactos. */
-.feed-shell>.profile-side,.feed-shell>.direita-side{display:flex!important;flex-direction:column}
-.side-card.side-barra-unica{position:sticky;bottom:0;margin-top:auto;display:flex;justify-content:center;align-items:center;gap:20px;padding:10px;background:rgba(7,15,34,.97);border:1px solid #c9a22744;border-radius:14px}
+.feed-shell>.profile-side,.feed-shell>.direita-side{display:flex!important;flex-direction:column;gap:12px}
+/* Quarta caixa (Felipe 2026-12-22): a barra de icones e uma secao a mais da lateral,
+   ultima caixa no fluxo normal dos dois lados, com o MESMO espaco de 12px entre caixas.
+   Nada de sticky/margin-top:auto: grudada no fim ela ficava por cima da caixa anterior. */
+.side-card.side-barra-unica{position:static;flex:none;margin:0;display:flex;justify-content:center;align-items:center;gap:20px;padding:14px;background:#101e3d;border:1px solid #c9a22744;border-radius:14px}
 .side-card.side-barra-unica a{display:grid;place-items:center;flex:none;width:var(--icone,32px);height:var(--icone,32px);min-width:var(--icone,32px);min-height:var(--icone,32px);box-sizing:border-box;padding:0;border:1px solid rgba(201,162,39,.55);border-radius:50%;background:rgba(16,30,61,.88);color:#eef1f8;text-decoration:none}
 .side-card.side-barra-unica a:hover,.side-card.side-barra-unica a:focus-visible{color:#e8c15a;border-color:#e8c15a}
 .side-card.side-barra-unica svg{width:var(--icone-glifo,16px);height:var(--icone-glifo,16px);fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
