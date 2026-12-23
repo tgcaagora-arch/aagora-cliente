@@ -163,7 +163,34 @@ code{background:rgba(10,20,40,.9);padding:1px 7px;border-radius:6px;color:#e8c15
 <label>Decaimento por passo (0–1)<input id="calc-dif-dec" type="number" value="0.65" step="0.01" min="0" max="1"></label>
 <label>Passos<input id="calc-dif-passos" type="number" value="3" min="0"></label>
 <output id="calc-dif-out"></output></div>
+<div class="calc"><h3>Render — frame e overdraw</h3><code>ms/frame=1000÷fps; fragmentos=pixels×overdraw</code>
+<label>FPS alvo<input id="calc-render-fps" type="number" value="60" min="1"></label>
+<label>Largura CSS<input id="calc-render-w" type="number" value="1920" min="1"></label>
+<label>Altura CSS<input id="calc-render-h" type="number" value="1080" min="1"></label>
+<label>DPR<input id="calc-render-dpr" type="number" value="2" min="0.1" step="0.1"></label>
+<label>Camadas médias (overdraw)<input id="calc-render-over" type="number" value="2" min="0" step="0.1"></label>
+<output id="calc-render-out"></output></div>
+<div class="calc"><h3>Textura — VRAM e LOD</h3><code>VRAM≈w×h×4×4/3 com mips; px=h·H/(2·d·tan(FOV/2))</code>
+<label>Largura da textura<input id="calc-tex-w" type="number" value="2048" min="1"></label>
+<label>Altura da textura<input id="calc-tex-h" type="number" value="2048" min="1"></label>
+<label>Altura do objeto (m)<input id="calc-tex-obj" type="number" value="1.8" min="0.01" step="0.1"></label>
+<label>Distância (m)<input id="calc-tex-dist" type="number" value="10" min="0.1" step="0.5"></label>
+<output id="calc-tex-out"></output></div>
+<div class="calc"><h3>Universo — tiles do viewport</h3><code>tiles=(⌈largura/tile⌉+1+2·anel)×(⌈altura/tile⌉+1+2·anel)</code>
+<label>Largura do mundo visível<input id="calc-tile-w" type="number" value="1600" min="1"></label>
+<label>Altura do mundo visível<input id="calc-tile-h" type="number" value="900" min="1"></label>
+<label>Tamanho do tile<input id="calc-tile-size" type="number" value="256" min="1"></label>
+<label>Anel de pré-carga<input id="calc-tile-ring" type="number" value="1" min="0"></label>
+<output id="calc-tile-out"></output></div>
+<div class="calc"><h3>Rede social — score explicável</h3><code>0,42 afinidade+0,28 Wilson+0,22 frescor+0,08 exploração</code>
+<label>Afinidade (0–1)<input id="calc-social-aff" type="number" value="0.9" min="0" max="1" step="0.01"></label>
+<label>Reações positivas<input id="calc-social-pos" type="number" value="90" min="0"></label>
+<label>Reações totais<input id="calc-social-total" type="number" value="100" min="0"></label>
+<label>Idade (horas)<input id="calc-social-age" type="number" value="2" min="0" step="0.5"></label>
+<label>Vezes mostrado<input id="calc-social-shown" type="number" value="20" min="0"></label>
+<output id="calc-social-out"></output></div>
 </div>
+<p><b>Regra do algoritmo:</b> bloqueio/privacidade e canal do servidor são regra dura antes do score; diversidade MMR reorganiza o resto. Pesos são proposta testada, não consignado.</p>
 </div>
 </section>
 
@@ -448,6 +475,22 @@ function calcular(){
  var forca=inicial*Math.pow(dec,passos);
  var totalDif=dec===1?inicial*(passos+1):inicial*(1-Math.pow(dec,passos+1))/(1-dec);
  document.getElementById('calc-dif-out').textContent='No passo '+passos+': '+fmt(forca)+' · acumulado: '+fmt(totalDif)+'.';
+ var fps=num('calc-render-fps'),rw=num('calc-render-w'),rh=num('calc-render-h'),dpr=num('calc-render-dpr'),over=num('calc-render-over');
+ var pixels=Math.round(rw*dpr)*Math.round(rh*dpr);
+ document.getElementById('calc-render-out').textContent=(fps>0&&pixels>0&&over>=0)?fmt(1000/fps)+' ms/frame · '+fmt(pixels)+' pixels · '+fmt(pixels*over)+' fragmentos sombreados.':'Confira FPS, tela, DPR e overdraw.';
+ var tw=num('calc-tex-w'),th=num('calc-tex-h'),obj=num('calc-tex-obj'),dist=num('calc-tex-dist');
+ var vram=tw*th*4*(4/3)/1048576;
+ var projetado=obj*1080/(2*dist*Math.tan(Math.PI/6));
+ var lod=projetado>=256?0:projetado>=96?1:projetado>=32?2:3;
+ document.getElementById('calc-tex-out').textContent=(tw>0&&th>0&&obj>0&&dist>0)?fmt(vram)+' MiB com mips · objeto ≈'+fmt(projetado)+' px em 1080p/FOV 60° · LOD '+lod+'.':'Confira textura, objeto e distância.';
+ var vw=num('calc-tile-w'),vh=num('calc-tile-h'),ts=num('calc-tile-size'),anel=Math.max(0,Math.floor(num('calc-tile-ring')));
+ var tilesX=Math.ceil(vw/ts)+1+2*anel,tilesY=Math.ceil(vh/ts)+1+2*anel;
+ document.getElementById('calc-tile-out').textContent=(vw>0&&vh>0&&ts>0)?fmt(tilesX*tilesY)+' tiles carregados ('+fmt(tilesX)+'×'+fmt(tilesY)+'), resto da região fora da memória.':'Confira viewport e tile.';
+ var aff=Math.max(0,Math.min(1,num('calc-social-aff'))),spos=num('calc-social-pos'),stot=num('calc-social-total'),idade=Math.max(0,num('calc-social-age')),mostrado=Math.max(0,num('calc-social-shown'));
+ var sw=wilson(spos,stot),qualidade=sw?sw[0]:0,frescor=Math.pow(0.5,idade/12);
+ var exploracao=Math.min(1,Math.sqrt(Math.log(1002)/(mostrado+1))/3);
+ var score=0.42*aff+0.28*qualidade+0.22*frescor+0.08*exploracao;
+ document.getElementById('calc-social-out').textContent='Score '+fmt(score)+' = afinidade '+fmt(0.42*aff)+' + qualidade '+fmt(0.28*qualidade)+' + frescor '+fmt(0.22*frescor)+' + exploração '+fmt(0.08*exploracao)+'.';
 }
 document.querySelectorAll('.calc input').forEach(function(i){i.addEventListener('input',calcular);});
 calcular();

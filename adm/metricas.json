@@ -1,7 +1,7 @@
 {
-  "atualizado_em": "2026-12-23T18:20:00-03:00",
+  "atualizado_em": "2026-12-23T18:24:00-03:00",
   "titulo": "Métricas e fórmulas das aplicações",
-  "resumo": "Cada número tem fórmula, resultado, fonte, estado e limite. Local isolado não é jogo publicado; proposta não é consignado.",
+  "resumo": "Cada número tem fórmula, resultado, fonte, estado e limite. Render, regiões, motores e rede social medidos sem inventar usuário nem FPS. Local isolado não é jogo publicado; proposta não é consignado.",
   "aplicacoes": [
     {
       "id": "euler-forma",
@@ -262,6 +262,97 @@
       "fonte": "lote-b-imagens-staging-20261223/RELATORIO.md",
       "link": "/cartas/",
       "testes": "4/4"
+    },
+    {
+      "id": "render-orcamento-frame",
+      "area": "Render",
+      "titulo": "Render — orçamento de frame e overdraw",
+      "estado": "proposta testada",
+      "formula": "tempo/frame=1000÷fps; fragmentos=pixels×DPR²×overdraw",
+      "resultado": "60 fps = 16,667 ms/frame; 30 fps = 33,333 ms. 1920×1080 em DPR 2 com overdraw 2 sombreia 16.588.800 fragmentos por frame no modelo.",
+      "leitura": "Performance vira orçamento: CPU, GPU, transparência e camadas precisam caber no frame. DPR dobra largura e altura, logo multiplica pixels por 4.",
+      "limite": "Modelo combinatório local, não FPS medido em aparelho. Godot/navegador precisam de profiler na cena real antes de prometer ganho.",
+      "fonte": "adm-algoritmos-20261223/algoritmos.py + testes.py",
+      "link": "/universo/",
+      "testes": "43/43"
+    },
+    {
+      "id": "render-vram-lod-instancing",
+      "area": "Render",
+      "titulo": "Render — VRAM, mipmaps, LOD e instancing",
+      "estado": "proposta testada",
+      "formula": "VRAM≈largura×altura×bytes/pixel×4/3 com mips; altura_px=h·H÷(2·d·tan(FOV/2)); draws com instancing=grupos",
+      "resultado": "Textura RGBA 2048² com mips ≈21,33 MiB; 512² ≈1,33 MiB (1/16). Personagem de 1,8 m a 10 m, tela 1080p/FOV 60° ≈168 px. 1.000 objetos em 12 grupos: 1.000→12 draws (−98,8%).",
+      "leitura": "Imagem longe não precisa textura/geometria de perto. LOD pelo tamanho projetado, mip pelo tamanho na tela e MultiMesh/material compartilhado cortam trabalho invisível.",
+      "limite": "Bytes/pixel variam com compressão da plataforma; LOD automático/instancing dependem do renderer e da cena. Não integrado aos jogos publicados.",
+      "fonte": "adm-algoritmos-20261223/algoritmos.py + testes.py",
+      "link": "/universo/",
+      "testes": "43/43"
+    },
+    {
+      "id": "imagem-responsiva-bytes",
+      "area": "Render",
+      "titulo": "Imagens — menor arquivo que cobre a tela",
+      "estado": "proposta testada",
+      "formula": "alvo=largura CSS×DPR; escolher menor candidato ≥ alvo (srcset/sizes)",
+      "resultado": "Feed de 760 CSS em DPR 2 pede 1.520 px e escolhe candidato de 1.600; celular 360 CSS/DPR 2 escolhe 800, não 2.400.",
+      "leitura": "Cada aparelho baixa só os pixels que consegue mostrar. Hero/LCP carrega cedo; imagem fora da tela espera; largura/altura reservam espaço e evitam salto de layout.",
+      "limite": "Candidatos/bytes do cenário são fixture de cálculo. Aplicar exige gerar variantes reais e medir LCP/CLS no portal, sem trocar ilustração original.",
+      "fonte": "adm-algoritmos-20261223/algoritmos.py + testes.py",
+      "link": "/",
+      "testes": "43/43"
+    },
+    {
+      "id": "universo-streaming-tiles",
+      "area": "Ambientes",
+      "titulo": "Universo — streaming de tiles, cache e histerese",
+      "estado": "proposta testada",
+      "formula": "carregar tiles(viewport)+anel; cache LRU limitado; trocar zoom só fora de limiar±margem",
+      "resultado": "Viewport 1600×900, tile 256 e anel 1 = 60 tiles (32 sem anel). Repetir a mesma vista 3 vezes no cache: 120 acertos, 60 faltas, 66,7% de acerto.",
+      "leitura": "Região grande não entra inteira na memória: só o visível e a borda de pré-carga. LRU põe teto de memória; histerese impede zoom piscando na fronteira.",
+      "limite": "Coordenadas/tamanho de tile são cenário; mapa Godot consignado não foi alterado. Integração precisa medir tempo de carga e memória no navegador/aparelho.",
+      "fonte": "adm-algoritmos-20261223/algoritmos.py + testes.py",
+      "link": "/universo/",
+      "testes": "43/43"
+    },
+    {
+      "id": "rede-social-funil-score",
+      "area": "Rede social",
+      "titulo": "Algoritmo social — funil e score explicável",
+      "estado": "proposta testada",
+      "formula": "score=0,42·afinidade+0,28·Wilson+0,22·frescor(0,5^(idade/12h))+0,08·exploração UCB; score caro só nos candidatos",
+      "resultado": "Acervo fixture de 100.000: score caro em 500 candidatos e entrega 20, redução de 99,5% no trabalho caro. Wilson: 9/10=0,5958; 900/1000=0,8798, amostra grande não perde por sorte.",
+      "leitura": "Algoritmo poderoso não é caixa-preta: cada post mostra de onde veio o score. Afinidade, qualidade com incerteza, frescor e chance para item novo entram com peso visível e ajustável.",
+      "limite": "Pesos são proposta, sem usuário/dado real e sem servidor. Não inferir atributo sensível; conta real, consentimento, denúncia/bloqueio e teste online vêm antes de valer no feed.",
+      "fonte": "adm-algoritmos-20261223/algoritmos.py + testes.py",
+      "link": "/prosa/",
+      "testes": "43/43"
+    },
+    {
+      "id": "rede-social-mmr-regras",
+      "area": "Rede social",
+      "titulo": "Feed — diversidade MMR sem furar regra dura",
+      "estado": "proposta testada",
+      "formula": "próximo=argmax[λ·score−(1−λ)·similaridade com escolhidos], λ=0,78; bloqueio/privado fora; canal do servidor primeiro",
+      "resultado": "Fixture ordenou servidor → a1 → b1 → c1 → a2: mesmo autor/tema repetido (a2, score 0,8456) desceu atrás de temas diferentes; bloqueado/privado com score máximo não entraram.",
+      "leitura": "Feed não vira eco de um autor/tema só, mas diversidade nunca fura privacidade, bloqueio nem o canal do servidor em 100% dos feeds.",
+      "limite": "Similaridade autor/tema é fixture simples. Similaridade real de conteúdo, pesos e λ são decisão de produto e precisam de dado real consentido/servidor.",
+      "fonte": "adm-algoritmos-20261223/algoritmos.py + testes.py",
+      "link": "/",
+      "testes": "43/43"
+    },
+    {
+      "id": "motores-elo-entropia",
+      "area": "Motores",
+      "titulo": "Motores — Elo esperado e entropia de diversidade",
+      "estado": "proposta testada",
+      "formula": "Elo esperado=1÷(1+10^((Rb−Ra)/400)); entropia=−Σ p·log2(p)",
+      "resultado": "1600 contra 1400 vence 75,97% no modelo Elo. Quatro temas igualmente presentes = 2 bits; tema único = 0 bit.",
+      "leitura": "Pareamento e balanceamento ganham régua: força esperada antes da partida e diversidade medida sem achismo, para lobby, deck e feed.",
+      "limite": "Elo não prova balanceamento do Àagora nem substitui Monte Carlo/partida real; rating inicial, K e uso em lobby são proposta.",
+      "fonte": "adm-algoritmos-20261223/algoritmos.py + testes.py",
+      "link": "/jogar/",
+      "testes": "43/43"
     }
   ]
 }
