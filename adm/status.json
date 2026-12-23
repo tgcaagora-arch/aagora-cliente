@@ -1,18 +1,14 @@
 {
-  "agora_fazendo": "Felipe aprovou a conferência visual do Duelo e disse que quer jogar. Nesta rodada, conferi os destinos de deliberação do painel e todos os endereços locais existem, sem link quebrado. Em seguida, o próximo passo é preparar a forma jogável dessa mesa aprovada, sem alterar o conteúdo original.",
+  "agora_fazendo": "Terminei de promover o Duelo ao projeto oficial do Godot, com a mesa e o layout consignados da beta.3, ilustrações reais, moldura completa das cartas e holograma do personagem. Em seguida, repito o fechamento nos outros três jogos, um por vez, sem promover nenhum antes do veredito de Felipe.",
   "aguardando_felipe": [
     "O seu olho sobre as quatro partidas de protótipo no Godot continua sendo necessário para decidir se a dinâmica está no caminho certo antes de promover os protótipos aos projetos oficiais.",
     "O Search Console e a medição de visitas continuam dependendo da sua conta, e os anúncios, as mensagens de confirmação e a conferência forte de CPF envolvem pagamento.",
     "O teste de um executável num Windows de verdade e qualquer exclusão permanente continuam dependendo da sua presença."
   ],
-  "atualizado_em": "2026-12-23T20:10:00-03:00",
+  "atualizado_em": "2026-12-23T20:12:00-03:00",
   "deliberar": [
     {
-      "item": "Conferência visual do Duelo aproximada da mesa consignada da beta.3",
-      "link": "/paper/"
-    },
-    {
-      "item": "Duelo no Godot isolado, com cartas reais, prévia, fases do pleito, Coleção e partida completa",
+      "item": "Duelo promovido ao projeto oficial do Godot, com mesa consignada, moldura completa e holograma",
       "link": "/paper/"
     },
     {
@@ -110,6 +106,10 @@
   ],
   "notificacoes": [
     {
+      "quando": "20h12",
+      "texto": "Felipe aprovou a conferência visual do Duelo com entusiasmo e disse que ficou querendo jogar. Promovi o Duelo ao projeto oficial do Godot, preservando a mesa consignada e a dinâmica do analista que joga cartas e vê a prévia antes de confirmar. A partida foi jogada até o fim no autoteste e aprovada. O conteúdo original do Google Drive não foi tocado."
+    },
+    {
       "quando": "20h10",
       "texto": "Felipe aprovou a conferência visual do Duelo, chamou o resultado de excelente e disse que quer jogar. Nesta rodada, conferi os doze destinos de deliberação do painel e todos existem no portal local, sem link quebrado. Nenhum conteúdo original foi alterado."
     },
@@ -160,14 +160,14 @@
       "hora": "19:28",
       "link": "/paper/",
       "texto": "A correção de desempenho foi publicada e os quatro protótipos terminaram uma partida dentro do Godot. O fechamento extraordinário do Paper registra os resultados, os problemas de equilíbrio e as ressalvas."
-    },
-    {
-      "hora": "19:19",
-      "link": "/adm/#jogos-godot",
-      "texto": "Os códigos locais parados foram executados. O leitor do Universo e a Prosa de teste passaram nas conferências, mas as variantes de balanceamento ainda não têm implementação para produzir números novos."
     }
   ],
   "patch_notes": [
+    {
+      "data": "2026-12-23",
+      "link": "/paper/",
+      "titulo": "Duelo promovido ao projeto oficial do Godot"
+    },
     {
       "data": "2026-12-23",
       "link": "/prosa/",
