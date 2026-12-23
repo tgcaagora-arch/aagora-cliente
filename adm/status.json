@@ -1,11 +1,11 @@
 {
-  "agora_fazendo": "Terminei as conferências isoladas do Age Agora e da Virada no Godot, com a linguagem visual das versões aprovadas nos Spaces, no cliente unificado e nos clientes separados. Nada foi promovido aos projetos oficiais. Em seguida, Felipe delibera sobre as duas telas e joga com o mouse, enquanto o trabalho continua nos painéis laterais do Duelo e na recuperação visual do Autochess antigo.",
+  "agora_fazendo": "Terminei a reconstrução dos painéis laterais do Duelo, extraindo a linguagem visual da mesa consignada da beta.3 e representando turno, relógio e velocidade, e a reconstrução da apresentação do Autochess a partir do print antigo bonito de 22/12. Nada foi promovido antes do veredito de Felipe. Em seguida, ele delibera sobre as duas telas e joga com o mouse.",
   "aguardando_felipe": [
     "O seu olho sobre as quatro partidas de protótipo no Godot continua sendo necessário para decidir se a dinâmica está no caminho certo antes de promover os protótipos aos projetos oficiais.",
     "O Search Console e a medição de visitas continuam dependendo da sua conta, e os anúncios, as mensagens de confirmação e a conferência forte de CPF envolvem pagamento.",
     "O teste de um executável num Windows de verdade e qualquer exclusão permanente continuam dependendo da sua presença."
   ],
-  "atualizado_em": "2026-12-23T20:32:00-03:00",
+  "atualizado_em": "2026-12-23T20:34:00-03:00",
   "deliberar": [
     {
       "item": "Age Agora em conferência isolada no Godot, com mesa aprovada e partida até o fim",
@@ -20,12 +20,12 @@
       "link": "/paper/#aaa-exploracao-2026-12-23"
     },
     {
-      "item": "Autochess antigo como referência visual a recuperar, com as peças corrigidas conforme o pedido de Felipe",
-      "link": "/paper/"
+      "item": "Autochess reconstruído a partir do print antigo bonito, em conferência isolada",
+      "link": "/paper/#duelo-paineis-autochess-2026-12-23"
     },
     {
-      "item": "Duelo com tabuleiro e mão aprovados, painéis laterais a refazer incluindo a velocidade",
-      "link": "/paper/"
+      "item": "Duelo com painéis laterais reconstruídos na linguagem da beta.3, incluindo velocidade",
+      "link": "/paper/#duelo-paineis-autochess-2026-12-23"
     },
     {
       "item": "Tela da Prosa ligada às contas fictícias, com entrar, conversar e bloquear provados",
@@ -122,6 +122,10 @@
   ],
   "notificacoes": [
     {
+      "hora": "20:34",
+      "texto": "Painéis do Duelo reconstruídos com a linguagem da beta.3, incluindo velocidade, e Autochess reconstruído a partir do print antigo bonito. Partidas até o fim aprovadas nos dois autotestes. Nada promovido antes do veredito de Felipe."
+    },
+    {
       "quando": "2026-12-23T20:32:00-03:00",
       "texto": "Terminei as conferências isoladas do Age Agora e da Virada no Godot. As duas extraíram a linguagem visual das versões aprovadas, usaram cartas e ilustrações reais e passaram nos autotestes com partidas até o fim. Nada foi promovido aos projetos oficiais, e o conteúdo original do Google Drive não foi tocado. Falta Felipe olhar as fotos, jogar com o mouse e deliberar."
     },
@@ -164,11 +168,6 @@
     {
       "quando": "19h58",
       "texto": "O Duelo foi fechado no Godot isolado e a partida terminou dentro do motor. A promoção ao projeto oficial depende do veredito de Felipe sobre a dinâmica."
-    },
-    {
-      "hora": "19:56",
-      "link": "/prosa/",
-      "texto": "A tela da Prosa foi ligada às contas fictícias do Supabase gratuito de teste. O caminho de entrar, conversar e bloquear passou nas treze conferências do cliente usado pela tela. As contas A e B conversaram, a conta C não recebeu a conversa alheia e o bloqueio impediu novo envio antes de ser removido. Nenhuma senha foi embutida na página e nenhum dado real foi usado."
     }
   ],
   "patch_notes": [
