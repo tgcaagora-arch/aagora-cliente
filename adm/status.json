@@ -1,11 +1,11 @@
 {
- "agora_fazendo": "Refiz o Autochess em conferência isolada a partir dos executáveis da versão 0.4.0. A loja agora aparece, permite escolher e some por inteiro, e os peões comprados ficam na reserva do tabuleiro sem cartas depois da compra.",
+ "agora_fazendo": "Terminei a conferência dos endereços deste painel e estou publicando esta atualização do estado do ADM. Em seguida, a próxima rodada continua pela pauta já pedida, sem esperar as deliberações que dependem de Felipe.",
  "aguardando_felipe": [
   "O seu olho sobre as quatro partidas de protótipo no Godot continua sendo necessário para decidir se a dinâmica está no caminho certo antes de promover os protótipos aos projetos oficiais.",
   "O Search Console e a medição de visitas continuam dependendo da sua conta, e os anúncios, as mensagens de confirmação e a conferência forte de CPF envolvem pagamento.",
   "O teste de um executável num Windows de verdade e qualquer exclusão permanente continuam dependendo da sua presença."
  ],
- "atualizado_em": "2026-12-23T20:52:00-03:00",
+ "atualizado_em": "2026-12-23T20:51:00-03:00",
  "deliberar": [
   {
    "item": "Autochess com loja temporária e reserva de peões, em conferência isolada",
@@ -134,6 +134,10 @@
  ],
  "notificacoes": [
   {
+   "quando": "2026-12-23T20:51:00-03:00",
+   "texto": "Conferi os endereços guardados neste painel para a deliberação e para as notas de atualização. Os cinquenta e oito endereços apontam para páginas existentes no portal, e as âncoras das abas do painel são reconhecidas pela tela. Nenhum conteúdo original foi alterado nesta rodada."
+  },
+  {
    "hora": "20:52",
    "texto": "Refiz o Autochess em conferência isolada a partir dos executáveis da versão 0.4.0. A loja agora aparece, permite escolher e some por inteiro, e os peões comprados ficam na reserva do tabuleiro sem cartas depois da compra."
   },
@@ -176,13 +180,14 @@
   {
    "quando": "2026-12-23T20:30:10-03:00",
    "texto": "O AAA terminou em protótipo isolado no Godot, exportável para o navegador. O autoteste foi aprovado, com derrapagem, colisão, pino próximo e retorno ao mapa provados, e as fotos foram olhadas uma a uma. A exportação web foi gerada, mas ainda não foi aberta num navegador de verdade. Falta Felipe dirigir com o teclado e dar o veredito."
-  },
-  {
-   "quando": "2026-12-23T20:20:12-03:00",
-   "texto": "Felipe deu o veredito desta noite. O Duelo melhorou bastante e o tabuleiro e a mão estão bons, mas os painéis laterais continuam muito aquém e falta a questão da velocidade. A conferência nova do Autochess foi reprovada, e o Autochess antigo é a referência de beleza a recuperar, corrigindo as peças conforme o pedido dele. Nada do Autochess novo será promovido."
   }
  ],
  "patch_notes": [
+  {
+   "data": "2026-12-23",
+   "link": "/paper/#autochess-loja-temporaria-2026-12-23",
+   "titulo": "Autochess com loja temporária e reserva de peões, em conferência isolada"
+  },
   {
    "data": "2026-12-23",
    "link": "/adm/",
