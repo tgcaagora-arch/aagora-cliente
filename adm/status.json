@@ -1,13 +1,17 @@
 {
-  "agora_fazendo": "Conferi o projeto gratuito de teste do Supabase com a chave pública e preparei o bloco único de SQL da Prosa. Agora aguardo Felipe colar esse bloco no editor do projeto e clicar em Run para as tabelas e as contas fictícias existirem.",
+  "agora_fazendo": "Terminei a síntese operacional e o protótipo isolado de exploração como carro ou pessoa no Godot. Em seguida, vou publicar este registro no ADM e no Paper e conferir o endereço público.",
   "aguardando_felipe": [
     "O próximo clique é abrir o SQL Editor do projeto gratuito de teste, colar o bloco único preparado para a Prosa e clicar em Run. Depois disso, a integração real pode ser testada com as contas fictícias.",
     "O seu olho sobre as quatro partidas de protótipo no Godot continua sendo necessário para decidir se a dinâmica está no caminho certo antes de promover os protótipos aos projetos oficiais.",
     "O Search Console e a medição de visitas continuam dependendo da sua conta, e os anúncios, as mensagens de confirmação e a conferência forte de CPF envolvem pagamento.",
     "O teste de um executável num Windows de verdade e qualquer exclusão permanente continuam dependendo da sua presença."
   ],
-  "atualizado_em": "2026-12-23T19:44:00-03:00",
+  "atualizado_em": "2026-12-23T19:48:00-03:00",
   "deliberar": [
+    {
+      "item": "Exploração da região como carro ou pessoa, em protótipo isolado no Godot",
+      "link": "/paper/"
+    },
     {
       "item": "Prosa no Supabase de teste: colar o SQL único e clicar em Run",
       "link": "/paper/"
@@ -95,6 +99,11 @@
   ],
   "notificacoes": [
     {
+      "hora": "19:48",
+      "link": "/paper/",
+      "texto": "Terminei a síntese operacional e o protótipo de exploração como carro ou pessoa no Godot. O teste passou, as fotos foram olhadas e o mapa consignado ficou preservado. Em seguida, publico este registro e confiro o endereço público. O checklist restante começa pelo SQL da Prosa no Supabase, depois a prova das contas fictícias e o fechamento do Duelo."
+    },
+    {
       "hora": "19:44",
       "link": "/paper/",
       "texto": "O projeto gratuito de teste do Supabase respondeu com a chave pública, e a tabela de perfis ainda não existe. Preparei um bloco único de SQL com as tabelas, as regras de acesso por linha, os espaços privados de mídia e três contas fictícias. A sintaxe e os testes locais passaram, sem dado real e sem tocar no conteúdo original do Google Drive. O próximo clique é colar o bloco no SQL Editor e clicar em Run."
@@ -148,14 +157,14 @@
       "hora": "18:50",
       "link": "/universo/",
       "texto": "Explorar região agora abre o mapa 2D inteiro com cartas como pinos, fronteira do recorte conhecido e resto do continente não reconhecido."
-    },
-    {
-      "hora": "18:49",
-      "link": "/adm/",
-      "texto": "Rodada das 18:48: todos os links para deliberar conferidos no ar, nenhum quebrado; painel atualizado."
     }
   ],
   "patch_notes": [
+    {
+      "data": "2026-12-23",
+      "link": "/paper/",
+      "titulo": "Síntese operacional e exploração como carro ou pessoa"
+    },
     {
       "data": "2026-12-23",
       "link": "/paper/",
