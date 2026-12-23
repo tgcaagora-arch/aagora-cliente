@@ -1,13 +1,25 @@
 {
-  "agora_fazendo": "Conferi todos os endereços que este painel oferece para você deliberar e todos eles levam a uma página que existe no portal. Também confirmei que as páginas internas continuam fora do índice público de busca, e agora estou publicando esta atualização do painel.",
+  "agora_fazendo": "Publiquei a correção de desempenho do portal e executei uma partida completa de cada protótipo dentro do Godot. Agora estou registrando o resultado no ADM e no Paper para você deliberar.",
   "aguardando_felipe": [
-    "A frase exata para liberar a execução local do código já existente continua pendente, e ela foi trazida no chat sem travar o restante do trabalho.",
+    "O seu olho sobre as quatro partidas de protótipo no Godot continua sendo necessário para decidir se a dinâmica está no caminho certo antes de promover os protótipos aos projetos oficiais.",
     "A conta gratuita de teste do Supabase continua dependendo de você criar o projeto e passar somente o endereço público e a chave pública, para a Prosa funcionar de verdade.",
     "O Search Console e a medição de visitas continuam dependendo da sua conta, e os anúncios, as mensagens de confirmação e a conferência forte de CPF envolvem pagamento.",
-    "Os vereditos sobre os jogos, um por um e começando pelo Duelo, continuam dependendo do seu olho, assim como qualquer mudança no conteúdo original."
+    "O teste de um executável num Windows de verdade e qualquer exclusão permanente continuam dependendo da sua presença."
   ],
-  "atualizado_em": "2026-12-23T19:18:00-03:00",
+  "atualizado_em": "2026-12-23T19:28:00-03:00",
   "deliberar": [
+    {
+      "item": "Desempenho do portal publicado sem alterar o conteúdo original",
+      "link": "/"
+    },
+    {
+      "item": "Quatro partidas completas dos protótipos dentro do Godot",
+      "link": "/paper/"
+    },
+    {
+      "item": "Pacote local de executáveis de protótipo, ainda sem teste em Windows real",
+      "link": "/adm/#jogos-godot"
+    },
     {
       "item": "Pente fino das últimas 2 horas — nota ~72/100 e dívida de deliberação",
       "link": "/paper/"
@@ -75,6 +87,16 @@
   ],
   "notificacoes": [
     {
+      "hora": "19:28",
+      "link": "/paper/",
+      "texto": "A correção de desempenho foi publicada e os quatro protótipos terminaram uma partida dentro do Godot. O fechamento extraordinário do Paper registra os resultados, os problemas de equilíbrio e as ressalvas."
+    },
+    {
+      "hora": "19:19",
+      "link": "/adm/#jogos-godot",
+      "texto": "Os códigos locais parados foram executados. O leitor do Universo e a Prosa de teste passaram nas conferências, mas as variantes de balanceamento ainda não têm implementação para produzir números novos."
+    },
+    {
       "hora": "19:18",
       "link": "/adm/",
       "texto": "Conferi os endereços de deliberação deste painel um a um e nenhum deles está quebrado. As páginas internas do painel, do Paper, do pitch e do espelho web continuam fora do índice público de busca, como foi combinado."
@@ -123,19 +145,19 @@
       "hora": "18:39",
       "link": "/wiki/#cards-por-jogo",
       "texto": "Rodada das 18:39: painel atualizado com Wiki cartas por jogo e Lore quatro gerações (proposta) para você deliberar."
-    },
-    {
-      "hora": "18:29",
-      "link": "/adm/",
-      "texto": "Rodada das 18:28: links de ADM/Paper/Fóruns/Wiki/Prosa conferidos, nenhum quebrado; painel atualizado."
-    },
-    {
-      "hora": "18:26",
-      "link": "/wiki/#jogos",
-      "texto": "Wiki continua no ar e navegável; botão do fórum de cada jogo ficou visível dentro dela."
     }
   ],
   "patch_notes": [
+    {
+      "data": "2026-12-23",
+      "link": "/paper/",
+      "titulo": "Desempenho publicado e partidas completas no Godot"
+    },
+    {
+      "data": "2026-12-23",
+      "link": "/",
+      "titulo": "Páginas principais sem o arquivo pesado de imagens embutidas"
+    },
     {
       "data": "2026-12-23",
       "link": "/paper/",
