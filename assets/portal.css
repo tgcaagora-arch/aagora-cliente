@@ -657,9 +657,15 @@ body{padding-top:49px}
 .midia-viewer .palco .icone-svg{width:42px;height:42px}
 .prosa-nudge{display:inline-flex;align-items:center;gap:6px}
 
-/* Prosa arrastavel (Felipe 2026-12-23, local aguardando aprovacao p/ publicar):
-   balao flutuante movel p/ nao ficar escondido atras da lateral em janela pequena. */
-#balao-mensagem{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
-#mini-direct header{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+/* Prosa arrastável (Felipe 2026-12-23): balão e janelinha são popup
+   flutuante movível, para não ficarem escondidos atrás da lateral em
+   janela pequena. Clique curto abre; segurar e arrastar move. */
+#balao-mensagem{cursor:grab!important;touch-action:none;user-select:none;-webkit-user-select:none;transition:transform .15s ease,box-shadow .15s ease}
+#balao-mensagem::after{content:"";position:absolute;inset:-9px;border-radius:50%}
+#balao-mensagem:hover{transform:scale(1.1);box-shadow:0 12px 34px rgba(0,0,0,.6),0 0 0 3px rgba(232,193,90,.35)}
+#mini-direct header{cursor:grab!important;touch-action:none;user-select:none;-webkit-user-select:none;min-height:38px;padding:2px 4px;border-radius:12px}
+#mini-direct header:hover{background:rgba(255,255,255,.06)}
+.prosa-alca{color:#e8c15a;font-size:18px;line-height:1;letter-spacing:2px;flex:none}
 #balao-mensagem.prosa-arrastando,#mini-direct.prosa-arrastando,#mini-direct.prosa-arrastando header{cursor:grabbing!important}
-#balao-mensagem.prosa-posicionado,#mini-direct.prosa-posicionado{right:auto;bottom:auto}
+#balao-mensagem.prosa-arrastando{transform:scale(1.14)}
+#balao-mensagem.prosa-posicionado,#mini-direct.prosa-posicionado{right:auto!important;bottom:auto!important}
