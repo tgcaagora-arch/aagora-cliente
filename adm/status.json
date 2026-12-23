@@ -1,12 +1,12 @@
 {
-  "agora_fazendo": "Integrei o espelho web dos 4 jogos em /jogos-web/ e a aba Jogos Godot neste ADM, com a gestão da fonte da verdade — é abrir, jogar contra o bot e deliberar.",
+  "agora_fazendo": "Acelerei em 3 frentes paralelas e integrei no ADM: pesquisa externa, desempenho medido e matriz real dos motores/Godot — abre Métricas e delibera.",
   "aguardando_felipe": [
     "Frase para liberar rodar código local parado (variantes, Godot, Prosa) — trazida no chat, sem travar o resto.",
     "Conta Supabase Free de teste (só URL pública + chave anon) para Prosa de verdade.",
     "Search Console/GA4 na conta dele; Ads/SMS/SMTP/CPF forte são pagamento.",
     "Vereditos: jogos um por um (Duelo primeiro), conteúdo original, olho no portal."
   ],
-  "atualizado_em": "2026-12-23T18:40:56-03:00",
+  "atualizado_em": "2026-12-23T18:41:12-03:00",
   "deliberar": [
     {
       "item": "Espelho web dos 4 jogos (protótipo, sem cartas reais)",
@@ -58,6 +58,11 @@
     }
   ],
   "notificacoes": [
+    {
+      "hora": "18:41",
+      "link": "/adm/#metricas",
+      "texto": "Aceleração: 3 frentes paralelas (pesquisa externa 9 achados, desempenho medido com gargalo da home localizado, matriz motores/Godot) integradas nas Métricas, 27→30 aplicações."
+    },
     {
       "hora": "18:40",
       "link": "/jogos-web/",
@@ -112,11 +117,6 @@
       "hora": "18:08",
       "link": "/prosa/",
       "texto": "Prosa com amigos e tela própria publicada; balão arrastável corrigido."
-    },
-    {
-      "hora": "18:03",
-      "link": "/",
-      "texto": "Balão da Prosa arrastável implementado; 293 são cartas, não decisões."
     }
   ],
   "patch_notes": [

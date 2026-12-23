@@ -1,7 +1,7 @@
 {
-  "atualizado_em": "2026-12-23T18:29:00-03:00",
+  "atualizado_em": "2026-12-23T18:41:10-03:00",
   "titulo": "Métricas e fórmulas das aplicações",
-  "resumo": "Pente fino 23/12 18:29: cada taxa de partida vem com N e intervalo de Wilson 95%; tiles viraram faixa por alinhamento; calculadora e cartão concordam. Local isolado não é jogo publicado; proposta não é consignado.",
+  "resumo": "Aceleração 23/12 18:41: 3 frentes paralelas entraram — pesquisa externa primária (9 achados), desempenho do portal medido (home fora do orçamento, gargalo localizado) e matriz real motores/Godot (lógica existe, Godot oficial dos 4 jogos é esqueleto). Pente fino 23/12 18:29: cada taxa de partida vem com N e intervalo de Wilson 95%; tiles viraram faixa por alinhamento; calculadora e cartão concordam. Local isolado não é jogo publicado; proposta não é consignado.",
   "aplicacoes": [
     {
       "id": "euler-forma",
@@ -353,6 +353,45 @@
       "fonte": "adm-algoritmos-20261223/algoritmos.py + testes.py",
       "link": "/jogar/",
       "testes": "43/43"
+    },
+    {
+      "id": "aceleracao-pesquisa-externa",
+      "area": "Render",
+      "titulo": "Aceleração — pesquisa externa primária aplicada (Godot web, tiles, social)",
+      "estado": "proposta testada",
+      "formula": "Godot web=Compatibility/WebGL2 single-thread; MultiMesh manual em chunks; spatial hash célula=floor(x/l); tiles n=2^zoom viewport+anel; Wilson inferior + MMR λ·score−(1−λ)·similaridade",
+      "resultado": "9 achados com fonte oficial/primária: instancing automático não existe na web (só Forward+), logo MultiMesh manual; LOD por pixels; HLOD/visibility ranges; ILD@k+cobertura como régua social. Ganho = contagem determinística (draws/tiles) ou diferença a medir em profiler.",
+      "leitura": "Ambiente externo não é enfeite: cada técnica entra com onde aplica (motor/render/Universo/social), como medir e limite. Nada de FPS inventado.",
+      "limite": "Doc Godot 4.4 conferida; revalidar na 4.8 instalada. Pesos sociais proposta até servidor+dado consentido+deliberação.",
+      "fonte": "aceleracao-pesquisa-externa-20261223/PESQUISA.md + pesquisa.json (URLs exatas)",
+      "link": "/adm/#metricas",
+      "testes": "JSON validado + asserts campos/URLs"
+    },
+    {
+      "id": "aceleracao-desempenho-portal",
+      "area": "Portal",
+      "titulo": "Aceleração — desempenho do portal medido (bytes/gzip, gargalos)",
+      "estado": "local testado",
+      "formula": "peso página=HTML+JS+CSS gzip; orçamento proposta: home/wiki/cartas ≤350 KB, lore/prosa ≤300, adm/foruns ≤250",
+      "resultado": "Home 1.263,4 KB gzip (fora do orçamento; imagens.js base64 1.214,1 gzip) × wiki 32,6, lore 17,7, prosa 16,5, adm 24,2, foruns 15,9, cartas 27,7. Universo pasta 16.102,2 KB runtime; ~12,7 MB duplicados exatos universo×beta. Links 8 páginas-chave: 0 quebrados.",
+      "leitura": "Gargalo localizado: base64 em JS na home e Godot duplicado. Correção: .webp lazy com URL, cópia única carregando ao clicar, defer/virtualizar grades.",
+      "limite": "Mede disco/referências estáticas; não mede rede, Brotli/cache do host, parse/render nem fetch runtime. Orçamento é proposta.",
+      "fonte": "aceleracao-desempenho-20261223/auditar.py + RESULTADO.json (reproduzível)",
+      "link": "/adm/#metricas",
+      "testes": "script rodado 2× + JSON validado"
+    },
+    {
+      "id": "aceleracao-matriz-motores",
+      "area": "Motores",
+      "titulo": "Aceleração — matriz real motores/Godot (não é zero, buraco localizado)",
+      "estado": "local testado",
+      "formula": "estado por jogo=evidência (arquivos/bytes/cena/script/dados) × testes relatados; fonte única contada no JSON",
+      "resultado": "Motores isolados relatam Duelo 31, Age 33, Autochess 31, Virada 38 testes; Godot oficial dos 4 jogos é esqueleto vazio (2 arq., ~600 B, 0 cena/script), staging main.gd 17–23 KB/jogo não executado; Universo Godot real 285 arq./1,95 MB + exports. cartas.json=293 cartas/293 ids/133 liberadas conferido agora.",
+      "leitura": "Não está no zero: lógica existe e mede; falta promover staging Godot, ligar cartas.json e provar 1 partida completa de cada jogo no Godot 4.8 com log.",
+      "limite": "Testes de motor são relatados, não reexecutados nesta frente; integração relatou regressão exit 1 num comando; partida Godot até o fim não provada.",
+      "fonte": "aceleracao-motores-20261223/MATRIZ.md + matriz.json",
+      "link": "/adm/#metricas",
+      "testes": "matriz.json validado + contagem cartas.json via Python"
     }
   ]
 }
