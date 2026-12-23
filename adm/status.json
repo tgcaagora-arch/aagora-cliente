@@ -1,12 +1,17 @@
 {
-  "agora_fazendo": "Terminei de ligar a tela da Prosa às contas fictícias do Supabase gratuito de teste. Em seguida, vou publicar esta atualização e seguir o checklist sem usar dado real.",
+  "agora_fazendo": "Terminei de fechar o Duelo num protótipo isolado do Godot, com cartas reais, prévia, fases do pleito, Coleção e partida completa testada. Em seguida, aguardo o veredito de Felipe sobre a dinâmica antes de promover o jogo ao projeto oficial.",
   "aguardando_felipe": [
+    "O veredito sobre a dinâmica do Duelo no Godot isolado é necessário antes de promover o jogo ao projeto oficial.",
     "O seu olho sobre as quatro partidas de protótipo no Godot continua sendo necessário para decidir se a dinâmica está no caminho certo antes de promover os protótipos aos projetos oficiais.",
     "O Search Console e a medição de visitas continuam dependendo da sua conta, e os anúncios, as mensagens de confirmação e a conferência forte de CPF envolvem pagamento.",
     "O teste de um executável num Windows de verdade e qualquer exclusão permanente continuam dependendo da sua presença."
   ],
-  "atualizado_em": "2026-12-23T19:56:00-03:00",
+  "atualizado_em": "2026-12-23T19:58:00-03:00",
   "deliberar": [
+    {
+      "item": "Duelo no Godot isolado, com cartas reais, prévia, fases do pleito, Coleção e partida completa",
+      "link": "/paper/"
+    },
     {
       "item": "Tela da Prosa ligada às contas fictícias, com entrar, conversar e bloquear provados",
       "link": "/prosa/"
@@ -102,6 +107,10 @@
   ],
   "notificacoes": [
     {
+      "quando": "19h58",
+      "texto": "O Duelo foi fechado no Godot isolado e a partida terminou dentro do motor. A promoção ao projeto oficial depende do veredito de Felipe sobre a dinâmica."
+    },
+    {
       "hora": "19:56",
       "link": "/prosa/",
       "texto": "A tela da Prosa foi ligada às contas fictícias do Supabase gratuito de teste. O caminho de entrar, conversar e bloquear passou nas treze conferências do cliente usado pela tela. As contas A e B conversaram, a conta C não recebeu a conversa alheia e o bloqueio impediu novo envio antes de ser removido. Nenhuma senha foi embutida na página e nenhum dado real foi usado."
@@ -155,11 +164,6 @@
       "hora": "19:09",
       "link": "/adm/",
       "texto": "Links das páginas principais conferidos um a um: nenhum quebrado, e o índice do site continua íntegro."
-    },
-    {
-      "hora": "19:00",
-      "link": "/prosa/",
-      "texto": "Índice do site conferido: nenhuma página quebrada; a Prosa entrou no índice para também aparecer na busca."
     }
   ],
   "patch_notes": [
