@@ -1,13 +1,17 @@
 {
-  "agora_fazendo": "Conferi matemática, motores, dinâmicas e ambientes e montei no ADM a aba Métricas e fórmulas para Felipe medir cada aplicação.",
+  "agora_fazendo": "Conferi os links das páginas novas (ADM, Paper, Fóruns, Wiki e Prosa) — nenhum quebrado — e atualizei este painel com o que entrou desde 18:21.",
   "aguardando_felipe": [
     "Frase para liberar rodar código local parado (variantes, Godot, Prosa) — trazida no chat, sem travar o resto.",
     "Conta Supabase Free de teste (só URL pública + chave anon) para Prosa de verdade.",
     "Search Console/GA4 na conta dele; Ads/SMS/SMTP/CPF forte são pagamento.",
     "Vereditos: jogos um por um (Duelo primeiro), conteúdo original, olho no portal."
   ],
-  "atualizado_em": "2026-12-23T18:21:00-03:00",
+  "atualizado_em": "2026-12-23T18:29:00-03:00",
   "deliberar": [
+    {
+      "item": "Wiki com fórum visível de cada jogo",
+      "link": "/wiki/#jogos"
+    },
     {
       "item": "Métricas e fórmulas do ADM",
       "link": "/adm/#metricas"
@@ -38,6 +42,21 @@
     }
   ],
   "notificacoes": [
+    {
+      "hora": "18:29",
+      "link": "/adm/",
+      "texto": "Rodada das 18:28: links de ADM/Paper/Fóruns/Wiki/Prosa conferidos, nenhum quebrado; painel atualizado."
+    },
+    {
+      "hora": "18:26",
+      "link": "/wiki/#jogos",
+      "texto": "Wiki continua no ar e navegável; botão do fórum de cada jogo ficou visível dentro dela."
+    },
+    {
+      "hora": "18:24",
+      "link": "/foruns/",
+      "texto": "Fóruns com entrada pública só pela Wiki de cada jogo e páginas prontas para busca."
+    },
     {
       "hora": "18:21",
       "link": "/adm/#metricas",
@@ -75,6 +94,11 @@
     }
   ],
   "patch_notes": [
+    {
+      "data": "2026-12-23",
+      "link": "/wiki/#jogos",
+      "titulo": "Wiki navegável com fórum de cada jogo visível"
+    },
     {
       "data": "2026-12-23",
       "link": "/adm/#metricas",
