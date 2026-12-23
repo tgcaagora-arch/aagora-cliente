@@ -1,5 +1,5 @@
 window.AAGORA_ICONE=function(p){return '<svg class="icone-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false">'+p+'</svg>';};
-document.querySelectorAll('img[data-img]').forEach(i=>{i.src=(window.AAGORA_IMG||{})[i.dataset.img]||''});
+document.querySelectorAll('img[data-img]').forEach(i=>{const u=(window.AAGORA_IMG||{})[i.dataset.img];if(u)i.src=u;});
 (function(){
 var c=document.getElementById('globo');if(!c)return;
 var info=document.getElementById('globo-info');
