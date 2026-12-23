@@ -1,12 +1,12 @@
 {
-  "agora_fazendo": "Terminei a síntese operacional e o protótipo isolado de exploração como carro ou pessoa no Godot. Em seguida, vou publicar este registro no ADM e no Paper e conferir o endereço público.",
+  "agora_fazendo": "Terminei a síntese operacional e o protótipo de exploração com botão de automóvel ao lado do botão À e escolha de veículo. Em seguida, vou conferir a publicação no endereço público e seguir para a próxima frente do checklist.",
   "aguardando_felipe": [
     "O próximo clique é abrir o SQL Editor do projeto gratuito de teste, colar o bloco único preparado para a Prosa e clicar em Run. Depois disso, a integração real pode ser testada com as contas fictícias.",
     "O seu olho sobre as quatro partidas de protótipo no Godot continua sendo necessário para decidir se a dinâmica está no caminho certo antes de promover os protótipos aos projetos oficiais.",
     "O Search Console e a medição de visitas continuam dependendo da sua conta, e os anúncios, as mensagens de confirmação e a conferência forte de CPF envolvem pagamento.",
     "O teste de um executável num Windows de verdade e qualquer exclusão permanente continuam dependendo da sua presença."
   ],
-  "atualizado_em": "2026-12-23T19:48:00-03:00",
+  "atualizado_em": "2026-12-23T19:50:00-03:00",
   "deliberar": [
     {
       "item": "Exploração da região como carro ou pessoa, em protótipo isolado no Godot",
@@ -99,6 +99,11 @@
   ],
   "notificacoes": [
     {
+      "hora": "19:50",
+      "link": "/paper/",
+      "texto": "Acrescentei ao protótipo o botão com a frente de um automóvel ao lado do botão À. Ao clicar, abre a escolha entre três veículos próprios e a pessoa entra explorando a região de carro. O teste passou e as fotos foram olhadas. Em seguida, confiro a publicação e sigo o checklist, que começa pelo SQL da Prosa no Supabase."
+    },
+    {
       "hora": "19:48",
       "link": "/paper/",
       "texto": "Terminei a síntese operacional e o protótipo de exploração como carro ou pessoa no Godot. O teste passou, as fotos foram olhadas e o mapa consignado ficou preservado. Em seguida, publico este registro e confiro o endereço público. O checklist restante começa pelo SQL da Prosa no Supabase, depois a prova das contas fictícias e o fechamento do Duelo."
@@ -152,11 +157,6 @@
       "hora": "18:52",
       "link": "/universo/",
       "texto": "Universo reorganizado: barra principal acima do explorar, personagens como pinos transitando no mapa 2D e detalhes/itens na biblioteca da Wiki."
-    },
-    {
-      "hora": "18:50",
-      "link": "/universo/",
-      "texto": "Explorar região agora abre o mapa 2D inteiro com cartas como pinos, fronteira do recorte conhecido e resto do continente não reconhecido."
     }
   ],
   "patch_notes": [
