@@ -1,12 +1,20 @@
 {
-  "agora_fazendo": "Estou reconstruindo os painéis laterais do Duelo no projeto oficial do Godot, preservando o tabuleiro e a mão que Felipe aprovou. O painel esquerdo passa a representar o rival, o turno, o relógio, a velocidade do jogo e as fases do pleito. O painel direito passa a representar a carta mestre, a velocidade da marcha do turno, o registro da partida e os controles. Em seguida, o Autochess antigo será recuperado como referência visual, com as peças corrigidas conforme o pedido de Felipe.",
+  "agora_fazendo": "Terminei as conferências isoladas do Age Agora e da Virada no Godot, com a linguagem visual das versões aprovadas nos Spaces, no cliente unificado e nos clientes separados. Nada foi promovido aos projetos oficiais. Em seguida, Felipe delibera sobre as duas telas e joga com o mouse, enquanto o trabalho continua nos painéis laterais do Duelo e na recuperação visual do Autochess antigo.",
   "aguardando_felipe": [
     "O seu olho sobre as quatro partidas de protótipo no Godot continua sendo necessário para decidir se a dinâmica está no caminho certo antes de promover os protótipos aos projetos oficiais.",
     "O Search Console e a medição de visitas continuam dependendo da sua conta, e os anúncios, as mensagens de confirmação e a conferência forte de CPF envolvem pagamento.",
     "O teste de um executável num Windows de verdade e qualquer exclusão permanente continuam dependendo da sua presença."
   ],
-  "atualizado_em": "2026-12-23T20:30:10-03:00",
+  "atualizado_em": "2026-12-23T20:32:00-03:00",
   "deliberar": [
+    {
+      "item": "Age Agora em conferência isolada no Godot, com mesa aprovada e partida até o fim",
+      "link": "/paper/#age-virada-conferencia-godot-2026-12-23"
+    },
+    {
+      "item": "Virada em conferência isolada no Godot, preservando dinâmica e visual aprovados",
+      "link": "/paper/#age-virada-conferencia-godot-2026-12-23"
+    },
     {
       "item": "Àagora Automóvel (AAA) em protótipo isolado, com holograma compartilhado entre Duelo e Autochess",
       "link": "/paper/#aaa-exploracao-2026-12-23"
@@ -114,6 +122,14 @@
   ],
   "notificacoes": [
     {
+      "quando": "2026-12-23T20:32:00-03:00",
+      "texto": "Terminei as conferências isoladas do Age Agora e da Virada no Godot. As duas extraíram a linguagem visual das versões aprovadas, usaram cartas e ilustrações reais e passaram nos autotestes com partidas até o fim. Nada foi promovido aos projetos oficiais, e o conteúdo original do Google Drive não foi tocado. Falta Felipe olhar as fotos, jogar com o mouse e deliberar."
+    },
+    {
+      "quando": "2026-12-23T20:31:00-03:00",
+      "texto": "Terminei a correção do mapa do Estado no Universo. O mapa bidimensional aberto agora ocupa toda a área disponível, sem divisão em quadrantes, sem marcações amarelas em grade, sem fundo do globo e sem dedicar a tela à região inexplorada. Os pinos de personagens do portal passaram a morar junto ao pino do acontecimento da carta de cada um. A foto da Frente Nacional foi registrada e falta o olho de Felipe na tela corrigida."
+    },
+    {
       "quando": "2026-12-23T20:30:10-03:00",
       "texto": "A reconstrução dos painéis laterais do Duelo está em andamento no projeto oficial do Godot. A foto do estado anterior foi guardada num commit local antes da mudança, para poder voltar se a nova versão piorar. Nesta rodada, conferi também as páginas principais do portal em HTTPS, e todas responderam normalmente. Nenhum conteúdo original foi alterado, e o Autochess novo reprovado não será promovido."
     },
@@ -153,19 +169,14 @@
       "hora": "19:56",
       "link": "/prosa/",
       "texto": "A tela da Prosa foi ligada às contas fictícias do Supabase gratuito de teste. O caminho de entrar, conversar e bloquear passou nas treze conferências do cliente usado pela tela. As contas A e B conversaram, a conta C não recebeu a conversa alheia e o bloqueio impediu novo envio antes de ser removido. Nenhuma senha foi embutida na página e nenhum dado real foi usado."
-    },
-    {
-      "hora": "19:54",
-      "link": "/paper/",
-      "texto": "A Prosa foi ligada ao Supabase gratuito de teste. As dezoito conferências passaram com três contas fictícias. Duas participantes conversaram, e a terceira conta não leu a conversa, não leu as mensagens e não conseguiu enviar mensagem para a conversa alheia. Em seguida, vou ligar a tela da Prosa às contas fictícias de teste."
-    },
-    {
-      "hora": "19:50",
-      "link": "/paper/",
-      "texto": "Acrescentei ao protótipo o botão com a frente de um automóvel ao lado do botão À. Ao clicar, abre a escolha entre três veículos próprios e a pessoa entra explorando a região de carro. O teste passou e as fotos foram olhadas. Em seguida, confiro a publicação e sigo o checklist, que começa pelo SQL da Prosa no Supabase."
     }
   ],
   "patch_notes": [
+    {
+      "data": "2026-12-23",
+      "link": "/paper/#age-virada-conferencia-godot-2026-12-23",
+      "titulo": "Age Agora e Virada em conferência isolada no Godot"
+    },
     {
       "data": "2026-12-23",
       "link": "/paper/",
