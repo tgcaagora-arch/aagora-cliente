@@ -1,13 +1,17 @@
 {
-  "agora_fazendo": "Publiquei a correção de desempenho do portal e executei uma partida completa de cada protótipo dentro do Godot. Agora estou registrando o resultado no ADM e no Paper para você deliberar.",
+  "agora_fazendo": "Implementei as compensações de balanceamento como proposta isolada e testada, sem alterar nenhuma regra consignada. Agora estou publicando esta atualização do painel e conferindo o endereço público, que ainda servia a versão das 19:09.",
   "aguardando_felipe": [
     "O seu olho sobre as quatro partidas de protótipo no Godot continua sendo necessário para decidir se a dinâmica está no caminho certo antes de promover os protótipos aos projetos oficiais.",
     "A conta gratuita de teste do Supabase continua dependendo de você criar o projeto e passar somente o endereço público e a chave pública, para a Prosa funcionar de verdade.",
     "O Search Console e a medição de visitas continuam dependendo da sua conta, e os anúncios, as mensagens de confirmação e a conferência forte de CPF envolvem pagamento.",
     "O teste de um executável num Windows de verdade e qualquer exclusão permanente continuam dependendo da sua presença."
   ],
-  "atualizado_em": "2026-12-23T19:28:00-03:00",
+  "atualizado_em": "2026-12-23T19:31:00-03:00",
   "deliberar": [
+    {
+      "item": "Compensações de balanceamento como proposta testada, ainda sem aplicação nos motores",
+      "link": "/adm/"
+    },
     {
       "item": "Desempenho do portal publicado sem alterar o conteúdo original",
       "link": "/"
@@ -87,6 +91,11 @@
   ],
   "notificacoes": [
     {
+      "hora": "19:31",
+      "link": "/adm/",
+      "texto": "As compensações de balanceamento foram implementadas como proposta testada, com oito testes aprovados. No modelo, o viés de lado do Duelo cai de cerca de sessenta e nove por cento para perto da metade das vitórias. Nenhuma regra foi alterada, e a aplicação depende da sua deliberação. O endereço público deste painel ainda servia a versão das 19:09, então estou conferindo a propagação de novo."
+    },
+    {
       "hora": "19:28",
       "link": "/paper/",
       "texto": "A correção de desempenho foi publicada e os quatro protótipos terminaram uma partida dentro do Godot. O fechamento extraordinário do Paper registra os resultados, os problemas de equilíbrio e as ressalvas."
@@ -140,11 +149,6 @@
       "hora": "18:40",
       "link": "/jogos-web/",
       "texto": "Rodada das 18:40: espelho web dos 4 jogos no ar em /jogos-web/ (protótipo fora da busca) e aba Jogos Godot no ADM com fonte da verdade, links e Drive antigo sem apagar."
-    },
-    {
-      "hora": "18:39",
-      "link": "/wiki/#cards-por-jogo",
-      "texto": "Rodada das 18:39: painel atualizado com Wiki cartas por jogo e Lore quatro gerações (proposta) para você deliberar."
     }
   ],
   "patch_notes": [
