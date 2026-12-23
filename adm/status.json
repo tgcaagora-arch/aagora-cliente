@@ -1,12 +1,12 @@
 {
-  "agora_fazendo": "Pente fino das últimas 2 horas fechado: conferi commits, publicações, pitch e roadmaps; nota de execução ~72/100, com a dívida principal sendo tua deliberação do que já está no ar.",
+  "agora_fazendo": "Conferi o índice do site para o Google: nenhuma página quebrada e incluí a Prosa, que estava fora dele; agora ela também pode ser encontrada na busca.",
   "aguardando_felipe": [
     "Frase para liberar rodar código local parado (variantes, Godot, Prosa) — trazida no chat, sem travar o resto.",
     "Conta Supabase Free de teste (só URL pública + chave anon) para Prosa de verdade.",
     "Search Console/GA4 na conta dele; Ads/SMS/SMTP/CPF forte são pagamento.",
     "Vereditos: jogos um por um (Duelo primeiro), conteúdo original, olho no portal."
   ],
-  "atualizado_em": "2026-12-23T18:56:00-03:00",
+  "atualizado_em": "2026-12-23T19:00:00-03:00",
   "deliberar": [
     {
       "item": "Pente fino das últimas 2 horas — nota ~72/100 e dívida de deliberação",
@@ -75,6 +75,11 @@
   ],
   "notificacoes": [
     {
+      "hora": "19:00",
+      "link": "/prosa/",
+      "texto": "Índice do site conferido: nenhuma página quebrada; a Prosa entrou no índice para também aparecer na busca."
+    },
+    {
       "hora": "18:56",
       "link": "/paper/",
       "texto": "Pente fino 16:54–18:54: ~20 frentes na rajada, verificação técnica forte, nota ~72/100 com teto por dívida de deliberação; Paper ganhou fechamento extraordinário."
@@ -128,11 +133,6 @@
       "hora": "18:21",
       "link": "/adm/#metricas",
       "texto": "ADM ganhou Métricas e fórmulas: 20 aplicações com resultado, fonte, estado, limite e calculadoras."
-    },
-    {
-      "hora": "18:20",
-      "link": "/foruns/",
-      "texto": "Fóruns dos quatro jogos no ar e conferidos; este painel agora mostra o trabalho de 10 em 10 minutos."
     }
   ],
   "patch_notes": [
