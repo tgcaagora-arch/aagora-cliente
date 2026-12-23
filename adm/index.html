@@ -176,13 +176,13 @@ code{background:rgba(10,20,40,.9);padding:1px 7px;border-radius:6px;color:#e8c15
 <label>Altura do objeto (m)<input id="calc-tex-obj" type="number" value="1.8" min="0.01" step="0.1"></label>
 <label>Distância (m)<input id="calc-tex-dist" type="number" value="10" min="0.1" step="0.5"></label>
 <output id="calc-tex-out"></output></div>
-<div class="calc"><h3>Universo — tiles do viewport</h3><code>tiles=(⌈largura/tile⌉+1+2·anel)×(⌈altura/tile⌉+1+2·anel)</code>
+<div class="calc"><h3>Universo — tiles do viewport</h3><code>faixa por alinhamento: mín ⌈tamanho/tile⌉+2·anel · máx ⌊(tamanho−1)/tile⌋+2+2·anel</code>
 <label>Largura do mundo visível<input id="calc-tile-w" type="number" value="1600" min="1"></label>
 <label>Altura do mundo visível<input id="calc-tile-h" type="number" value="900" min="1"></label>
 <label>Tamanho do tile<input id="calc-tile-size" type="number" value="256" min="1"></label>
 <label>Anel de pré-carga<input id="calc-tile-ring" type="number" value="1" min="0"></label>
 <output id="calc-tile-out"></output></div>
-<div class="calc"><h3>Rede social — score explicável</h3><code>0,42 afinidade+0,28 Wilson+0,22 frescor+0,08 exploração</code>
+<div class="calc"><h3>Rede social — score explicável</h3><code>0,42 afinidade+0,28 Wilson inferior+0,22 frescor+0,08 exploração UCB normalizada</code>
 <label>Afinidade (0–1)<input id="calc-social-aff" type="number" value="0.9" min="0" max="1" step="0.01"></label>
 <label>Reações positivas<input id="calc-social-pos" type="number" value="90" min="0"></label>
 <label>Reações totais<input id="calc-social-total" type="number" value="100" min="0"></label>
@@ -463,15 +463,16 @@ function wilson(v,n){
 }
 function calcular(){
  var chi=num('calc-euler-v')-num('calc-euler-a')+num('calc-euler-f');
- document.getElementById('calc-euler-out').textContent='χ = '+fmt(chi)+(chi===2?' — fecha como esfera/mapa plano.':chi===0?' — fecha como toro/anel.':' — conferir buraco, alça ou cruzamento.');
+ document.getElementById('calc-euler-out').textContent='χ = '+fmt(chi)+(chi===2?' — fecha como esfera (ou mapa plano contando a face externa).':chi===0?' — fecha como toro/anel.':' — conferir buraco, alça ou cruzamento (diagonal de rei quebra a conta ingênua).');
  var ciclos=num('calc-grafo-a')-num('calc-grafo-v')+num('calc-grafo-c');
  document.getElementById('calc-grafo-out').textContent=fmt(ciclos)+' ciclos independentes.';
  var v=num('calc-mc-v'),n=num('calc-mc-n'),justa=num('calc-mc-justa')/100,w=wilson(v,n);
  document.getElementById('calc-mc-out').textContent=w?fmt(100*v/n)+'% · Wilson 95%: '+fmt(100*w[0])+'%–'+fmt(100*w[1])+'% · '+(justa<w[0]||justa>w[1]?'exclui a taxa justa: viés medido.':'inclui a taxa justa: sem viés provado.'):'Confira vitórias e partidas.';
- document.getElementById('calc-rei-out').textContent=fmt(Math.max(Math.abs(num('calc-rei-x')),Math.abs(num('calc-rei-y'))))+' casas, sem obstáculo.';
+ var rdx=num('calc-rei-x'),rdy=num('calc-rei-y');
+ document.getElementById('calc-rei-out').textContent=(Number.isInteger(rdx)&&Number.isInteger(rdy))?fmt(Math.max(Math.abs(rdx),Math.abs(rdy)))+' casas, sem obstáculo. Com obstáculo, BFS/A*.':'dx e dy são casas inteiras.';
  var feito=num('calc-cob-feito'),total=num('calc-cob-total');
- document.getElementById('calc-cob-out').textContent=total>0?fmt(100*feito/total)+'% de cobertura.':'Total precisa ser maior que zero.';
- var inicial=num('calc-dif-inicial'),dec=num('calc-dif-dec'),passos=Math.max(0,Math.floor(num('calc-dif-passos')));
+ document.getElementById('calc-cob-out').textContent=!(total>0)?'Total precisa ser maior que zero.':feito<0?'Feito não pode ser negativo.':feito>total?fmt(100*feito/total)+'% — acima de 100%: conferir feito/total.':fmt(100*feito/total)+'% de cobertura.';
+ var inicial=num('calc-dif-inicial'),dec=Math.min(1,Math.max(0,num('calc-dif-dec'))),passos=Math.max(0,Math.floor(num('calc-dif-passos')));
  var forca=inicial*Math.pow(dec,passos);
  var totalDif=dec===1?inicial*(passos+1):inicial*(1-Math.pow(dec,passos+1))/(1-dec);
  document.getElementById('calc-dif-out').textContent='No passo '+passos+': '+fmt(forca)+' · acumulado: '+fmt(totalDif)+'.';
@@ -484,8 +485,10 @@ function calcular(){
  var lod=projetado>=256?0:projetado>=96?1:projetado>=32?2:3;
  document.getElementById('calc-tex-out').textContent=(tw>0&&th>0&&obj>0&&dist>0)?fmt(vram)+' MiB com mips · objeto ≈'+fmt(projetado)+' px em 1080p/FOV 60° · LOD '+lod+'.':'Confira textura, objeto e distância.';
  var vw=num('calc-tile-w'),vh=num('calc-tile-h'),ts=num('calc-tile-size'),anel=Math.max(0,Math.floor(num('calc-tile-ring')));
- var tilesX=Math.ceil(vw/ts)+1+2*anel,tilesY=Math.ceil(vh/ts)+1+2*anel;
- document.getElementById('calc-tile-out').textContent=(vw>0&&vh>0&&ts>0)?fmt(tilesX*tilesY)+' tiles carregados ('+fmt(tilesX)+'×'+fmt(tilesY)+'), resto da região fora da memória.':'Confira viewport e tile.';
+ var minX=Math.ceil(vw/ts)+2*anel,minY=Math.ceil(vh/ts)+2*anel;
+ var maxX=Math.floor((vw-1)/ts)+2+2*anel,maxY=Math.floor((vh-1)/ts)+2+2*anel;
+ var tilesMin=minX*minY,tilesMax=maxX*maxY;
+ document.getElementById('calc-tile-out').textContent=(vw>0&&vh>0&&ts>0)?'faixa de '+fmt(tilesMin)+'–'+fmt(tilesMax)+' tiles conforme o alinhamento ('+fmt(minX)+'×'+fmt(minY)+' a '+fmt(maxX)+'×'+fmt(maxY)+'), resto da região fora da memória.':'Confira viewport e tile.';
  var aff=Math.max(0,Math.min(1,num('calc-social-aff'))),spos=num('calc-social-pos'),stot=num('calc-social-total'),idade=Math.max(0,num('calc-social-age')),mostrado=Math.max(0,num('calc-social-shown'));
  var sw=wilson(spos,stot),qualidade=sw?sw[0]:0,frescor=Math.pow(0.5,idade/12);
  var exploracao=Math.min(1,Math.sqrt(Math.log(1002)/(mostrado+1))/3);
