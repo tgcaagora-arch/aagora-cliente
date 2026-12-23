@@ -1,12 +1,12 @@
 {
-  "agora_fazendo": "Implementei as compensações de balanceamento como proposta isolada e testada, sem alterar nenhuma regra consignada. Agora estou publicando esta atualização do painel e conferindo o endereço público, que ainda servia a versão das 19:09.",
+  "agora_fazendo": "Conferi o endereço público deste painel e ele já mostra a atualização das 19:31, depois do atraso de propagação relatado na rodada anterior. Agora estou publicando esta nova atualização e conferindo o endereço público de novo.",
   "aguardando_felipe": [
     "O seu olho sobre as quatro partidas de protótipo no Godot continua sendo necessário para decidir se a dinâmica está no caminho certo antes de promover os protótipos aos projetos oficiais.",
     "A conta gratuita de teste do Supabase continua dependendo de você criar o projeto e passar somente o endereço público e a chave pública, para a Prosa funcionar de verdade.",
     "O Search Console e a medição de visitas continuam dependendo da sua conta, e os anúncios, as mensagens de confirmação e a conferência forte de CPF envolvem pagamento.",
     "O teste de um executável num Windows de verdade e qualquer exclusão permanente continuam dependendo da sua presença."
   ],
-  "atualizado_em": "2026-12-23T19:31:00-03:00",
+  "atualizado_em": "2026-12-23T19:41:00-03:00",
   "deliberar": [
     {
       "item": "Compensações de balanceamento como proposta testada, ainda sem aplicação nos motores",
@@ -91,6 +91,11 @@
   ],
   "notificacoes": [
     {
+      "hora": "19:41",
+      "link": "/adm/",
+      "texto": "O endereço público deste painel já mostra a atualização das 19:31, então o atraso de propagação da rodada anterior terminou. Conferi também a página inicial, o Paper, o Universo, a biblioteca da Wiki, a Prosa e o espelho web dos jogos, e todas responderam normalmente em HTTPS. Os oito testes da proposta de compensações de balanceamento passaram de novo, sem alterar nenhuma regra consignada. A aplicação dessa proposta continua dependendo da sua deliberação."
+    },
+    {
       "hora": "19:31",
       "link": "/adm/",
       "texto": "As compensações de balanceamento foram implementadas como proposta testada, com oito testes aprovados. No modelo, o viés de lado do Duelo cai de cerca de sessenta e nove por cento para perto da metade das vitórias. Nenhuma regra foi alterada, e a aplicação depende da sua deliberação. O endereço público deste painel ainda servia a versão das 19:09, então estou conferindo a propagação de novo."
@@ -144,11 +149,6 @@
       "hora": "18:41",
       "link": "/adm/#metricas",
       "texto": "Aceleração: 3 frentes paralelas (pesquisa externa 9 achados, desempenho medido com gargalo da home localizado, matriz motores/Godot) integradas nas Métricas, 27→30 aplicações."
-    },
-    {
-      "hora": "18:40",
-      "link": "/jogos-web/",
-      "texto": "Rodada das 18:40: espelho web dos 4 jogos no ar em /jogos-web/ (protótipo fora da busca) e aba Jogos Godot no ADM com fonte da verdade, links e Drive antigo sem apagar."
     }
   ],
   "patch_notes": [
