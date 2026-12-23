@@ -1,19 +1,18 @@
 {
-  "agora_fazendo": "Terminei a síntese operacional e o protótipo de exploração com botão de automóvel ao lado do botão À e escolha de veículo. Em seguida, vou conferir a publicação no endereço público e seguir para a próxima frente do checklist.",
+  "agora_fazendo": "Terminei a ligação da Prosa ao Supabase gratuito de teste. Em seguida, vou ligar a tela da Prosa às contas fictícias de teste e seguir o checklist sem usar dado real.",
   "aguardando_felipe": [
-    "O próximo clique é abrir o SQL Editor do projeto gratuito de teste, colar o bloco único preparado para a Prosa e clicar em Run. Depois disso, a integração real pode ser testada com as contas fictícias.",
     "O seu olho sobre as quatro partidas de protótipo no Godot continua sendo necessário para decidir se a dinâmica está no caminho certo antes de promover os protótipos aos projetos oficiais.",
     "O Search Console e a medição de visitas continuam dependendo da sua conta, e os anúncios, as mensagens de confirmação e a conferência forte de CPF envolvem pagamento.",
     "O teste de um executável num Windows de verdade e qualquer exclusão permanente continuam dependendo da sua presença."
   ],
-  "atualizado_em": "2026-12-23T19:50:00-03:00",
+  "atualizado_em": "2026-12-23T19:54:00-03:00",
   "deliberar": [
     {
-      "item": "Exploração da região como carro ou pessoa, em protótipo isolado no Godot",
+      "item": "Prosa ligada ao Supabase de teste, com isolamento provado entre contas fictícias",
       "link": "/paper/"
     },
     {
-      "item": "Prosa no Supabase de teste: colar o SQL único e clicar em Run",
+      "item": "Exploração da região como carro ou pessoa, em protótipo isolado no Godot",
       "link": "/paper/"
     },
     {
@@ -99,6 +98,11 @@
   ],
   "notificacoes": [
     {
+      "hora": "19:54",
+      "link": "/paper/",
+      "texto": "A Prosa foi ligada ao Supabase gratuito de teste. As dezoito conferências passaram com três contas fictícias. Duas participantes conversaram, e a terceira conta não leu a conversa, não leu as mensagens e não conseguiu enviar mensagem para a conversa alheia. Em seguida, vou ligar a tela da Prosa às contas fictícias de teste."
+    },
+    {
       "hora": "19:50",
       "link": "/paper/",
       "texto": "Acrescentei ao protótipo o botão com a frente de um automóvel ao lado do botão À. Ao clicar, abre a escolha entre três veículos próprios e a pessoa entra explorando a região de carro. O teste passou e as fotos foram olhadas. Em seguida, confiro a publicação e sigo o checklist, que começa pelo SQL da Prosa no Supabase."
@@ -152,14 +156,14 @@
       "hora": "18:56",
       "link": "/paper/",
       "texto": "Pente fino 16:54–18:54: ~20 frentes na rajada, verificação técnica forte, nota ~72/100 com teto por dívida de deliberação; Paper ganhou fechamento extraordinário."
-    },
-    {
-      "hora": "18:52",
-      "link": "/universo/",
-      "texto": "Universo reorganizado: barra principal acima do explorar, personagens como pinos transitando no mapa 2D e detalhes/itens na biblioteca da Wiki."
     }
   ],
   "patch_notes": [
+    {
+      "data": "2026-12-23",
+      "link": "/paper/",
+      "titulo": "Prosa ligada ao Supabase de teste"
+    },
     {
       "data": "2026-12-23",
       "link": "/paper/",
