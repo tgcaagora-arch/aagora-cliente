@@ -18,7 +18,17 @@
 .prosa-tela .prosa-conversa{padding:16px;display:flex;flex-direction:column}
 .prosa-tela .direct-msgs{flex:1;max-height:none;align-content:start}
 .prosa-voltar{color:#e8c15a;text-decoration:none}
+.prosa-login{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;align-items:end;background:rgba(16,30,61,.92);border:1px solid rgba(201,162,39,.4);border-radius:18px;padding:16px;margin:0 0 16px;color:#dbe7ff}
+.prosa-login label{display:grid;gap:6px;font-size:14px}
+.prosa-login select,.prosa-login input{background:#0a1428;color:#fff;border:1px solid rgba(159,182,221,.45);border-radius:10px;padding:10px}
+.prosa-login button,.prosa-acoes button{background:#c9a227;color:#0a1428;border:0;border-radius:999px;padding:10px 16px;font-weight:700;cursor:pointer}
+.prosa-login p{grid-column:1/-1;margin:0;color:#9fb6dd;line-height:1.5}
+.prosa-erro{grid-column:1/-1;color:#ffb4b4;margin:0}
+.prosa-acoes{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.prosa-acoes button{background:rgba(10,20,40,.9);color:#dbe7ff;border:1px solid rgba(201,162,39,.55)}
+[hidden]{display:none!important}
 @media(max-width:640px){.prosa-tela{grid-template-columns:72px 1fr;min-height:480px}
+ .prosa-login{grid-template-columns:1fr}
  .prosa-tela .prosa-amigo-texto,.prosa-tela .prosa-amigos-nota{display:none}
  .prosa-tela .prosa-amigo{justify-content:center}}
 </style>
@@ -33,7 +43,20 @@
 <p><a class="prosa-voltar" href="/">← Voltar para a praça</a></p>
 <h1>Prosa</h1>
 <p class="sub">“tudo se decide no àagora” — seus amigos da praça, numa tela só.</p>
-<section class="prosa-tela" aria-label="Tela da Prosa">
+
+<form class="prosa-login" id="prosa-login">
+<label>Conta fictícia de teste
+<select id="prosa-conta" aria-label="Conta fictícia de teste"></select>
+</label>
+<label>Senha da conta fictícia
+<input id="prosa-senha" type="password" autocomplete="current-password" aria-label="Senha da conta fictícia">
+</label>
+<button type="submit" id="prosa-entrar">Entrar</button>
+<p>Esta tela está ligada ao Supabase gratuito de teste. Use somente as contas fictícias. Não use e-mail, telefone, CPF nem senha de verdade aqui.</p>
+<p class="prosa-erro" id="prosa-login-erro" role="alert" hidden></p>
+</form>
+
+<section class="prosa-tela" id="prosa-tela" aria-label="Tela da Prosa" hidden>
 <aside class="prosa-amigos" id="prosa-amigos" aria-label="Amigos adicionados">
 <p class="prosa-amigos-titulo">Amigos</p>
 </aside>
@@ -42,9 +65,14 @@
 <p class="prosa-conversa-titulo" id="prosa-titulo" style="margin:0"></p>
 <span class="prosa-status" style="margin-left:auto"><i class="prosa-presenca" id="prosa-presenca" aria-hidden="true"></i>
 <select id="prosa-status" aria-label="Seu status na Prosa">
-<option>Disponível</option><option>Ocupado</option><option>Ausente</option><option>Volto já</option>
+<option value="disponivel">Disponível</option><option value="ocupado">Ocupado</option><option value="ausente">Ausente</option><option value="volto">Volto já</option>
 </select></span>
 </header>
+<p class="prosa-amigos-nota" id="prosa-identidade"></p>
+<div class="prosa-acoes">
+<button type="button" id="prosa-bloquear">Bloquear</button>
+<button type="button" id="prosa-sair">Sair da conta de teste</button>
+</div>
 <div class="direct-msgs" id="prosa-msgs" aria-live="polite"></div>
 <div class="prosa-barra">
 <button type="button" class="prosa-nudge" id="prosa-nudge" title="Chamar atenção">Chamar atenção</button>
@@ -54,71 +82,280 @@
 <input id="prosa-texto" placeholder="Prosear…" aria-label="Escreva sua prosa" autocomplete="off">
 <button class="icone-btn destaque" type="submit" title="Enviar" aria-label="Enviar"><svg class="icone-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/></svg></button>
 </form>
-<p class="prosa-amigos-nota">Conversa da demo guardada neste navegador, igual à do balãozinho na praça. Conta real, amigos de verdade e mídia no feed entram com o servidor — nada aqui finge que já é conta real.</p>
+<p class="prosa-amigos-nota" id="prosa-aviso">Conversa do Supabase gratuito de teste, somente com contas fictícias. Conta real, confirmações e mídia no feed ainda dependem das próximas etapas.</p>
 </div>
 </section>
 </main>
+<script src="/assets/prosa-supabase.js?v=20261223-prosa-supabase-teste-v1"></script>
 <script>
 (function(){
-var amigos=[
- {nome:'Conta 0001',detalhe:'moderadora da praça',status:'Disponível'},
- {nome:'Marina',detalhe:'Belo Horizonte',status:'Disponível'},
- {nome:'Rafael',detalhe:'São Paulo',status:'Ocupado'},
- {nome:'Luiza',detalhe:'Rio de Janeiro',status:'Ausente'}];
-var atual='Conta 0001';
-var com=new URLSearchParams(location.search).get('com');
-if(com&&amigos.some(function(a){return a.nome===com;}))atual=com;
-else try{var salvo=localStorage.getItem('aagora-prosa-amigo');
- if(salvo&&amigos.some(function(a){return a.nome===salvo;}))atual=salvo;}catch(_){}
+'use strict';
+var cliente=window.ProsaSupabase.criarCliente();
+var estado=null;
+var conversaAtual=null;
+var outroAtual=null;
+var mensagens=[];
+var temporizador=null;
+
+var login=document.getElementById('prosa-login');
+var tela=document.getElementById('prosa-tela');
+var seletorConta=document.getElementById('prosa-conta');
+var campoSenha=document.getElementById('prosa-senha');
+var erroLogin=document.getElementById('prosa-login-erro');
 var lateral=document.getElementById('prosa-amigos');
-function lerMsgs(nome){var l=[];try{l=JSON.parse(localStorage.getItem('aagora-direct-'+nome)||'[]');}catch(_){}
- if(!l.length&&nome==='Conta 0001')l=[{de:'Conta 0001',texto:'Bem-vindo à praça. Aqui a conversa nasce das pessoas.'}];
- return l;}
-function render(){
- document.getElementById('prosa-titulo').textContent=atual;
- lateral.querySelectorAll('.prosa-amigo').forEach(function(b){
-  b.classList.toggle('ativo',b.dataset.amigo===atual);});
- var box=document.getElementById('prosa-msgs');box.innerHTML='';
- var lista=lerMsgs(atual);
- if(!lista.length){var v=document.createElement('div');v.className='msg prosa-vazia';
-  v.textContent='Nenhuma conversa com '+atual+' ainda. Manda a primeira prosa.';box.appendChild(v);}
- lista.forEach(function(m){var d=document.createElement('div');
-  d.className='msg'+(m.de==='Você'?' minha':'');d.textContent=m.de+': '+m.texto;box.appendChild(d);});
- box.scrollTop=box.scrollHeight;}
-amigos.forEach(function(a){
- var b=document.createElement('button');b.type='button';b.className='prosa-amigo';
- b.dataset.amigo=a.nome;b.title=a.nome+' · '+a.status;
- b.innerHTML='<span class="avatar small">'+a.nome.charAt(0)+
-  '<i class="prosa-presenca" data-status="'+a.status+'" aria-hidden="true"></i></span>'+
-  '<span class="prosa-amigo-texto"><strong></strong><small></small></span>';
- b.querySelector('strong').textContent=a.nome;
- b.querySelector('small').textContent=a.detalhe+' · '+a.status;
- b.onclick=function(){atual=a.nome;
-  try{localStorage.setItem('aagora-prosa-amigo',atual);}catch(_){}
-  history.replaceState(null,'','/prosa/?com='+encodeURIComponent(atual));
-  render();document.getElementById('prosa-texto').focus();};
- lateral.appendChild(b);});
-var nota=document.createElement('p');nota.className='prosa-amigos-nota';
-nota.textContent='Amigos da demo neste navegador. Conta real entra com o servidor.';
-lateral.appendChild(nota);
-document.getElementById('prosa-form').onsubmit=function(e){e.preventDefault();
- var inp=document.getElementById('prosa-texto'),v=inp.value.trim();if(!v)return;
- var lista=lerMsgs(atual);lista.push({de:'Você',texto:v});
- try{localStorage.setItem('aagora-direct-'+atual,JSON.stringify(lista.slice(-50)));}catch(_){}
- inp.value='';render();};
-document.getElementById('prosa-nudge').onclick=function(){
- var tela=document.querySelector('.prosa-tela');
- tela.classList.remove('prosa-treme');void tela.offsetWidth;tela.classList.add('prosa-treme');
- var lista=lerMsgs(atual);lista.push({de:'Você',texto:'📳 chamou a atenção!'});
- try{localStorage.setItem('aagora-direct-'+atual,JSON.stringify(lista.slice(-50)));}catch(_){}
- render();};
-['😀','😉','😛','😎','❤️','👍','🎲','★'].forEach(function(e){
- var b=document.createElement('button');b.type='button';b.textContent=e;b.title='Emoticon';
- b.onclick=function(){var i=document.getElementById('prosa-texto');i.value+=e;i.focus();};
- document.getElementById('prosa-emoticons').appendChild(b);});
-document.getElementById('prosa-status').onchange=function(){
- document.getElementById('prosa-presenca').dataset.status=this.value;};
-render();
+var caixaMsgs=document.getElementById('prosa-msgs');
+var aviso=document.getElementById('prosa-aviso');
+
+window.ProsaSupabase.CONFIG.contasTeste.forEach(function(conta){
+ var opcao=document.createElement('option');
+ opcao.value=conta.email;
+ opcao.textContent=conta.rotulo;
+ seletorConta.appendChild(opcao);
+});
+
+function mostrarErro(erro){
+ erroLogin.textContent=erro&&erro.message?erro.message:String(erro);
+ erroLogin.hidden=false;
+}
+function limparErro(){
+ erroLogin.textContent='';
+ erroLogin.hidden=true;
+}
+function nomePerfil(id){
+ var perfil=estado&&estado.perfis.find(function(p){return p.id===id;});
+ return perfil?perfil.display_name:'Conta fictícia';
+}
+function presenca(id){
+ var item=estado&&estado.presencas.find(function(p){return p.user_id===id;});
+ var nomes={disponivel:'Disponível',ocupado:'Ocupado',ausente:'Ausente',volto:'Volto já'};
+ return item?(nomes[item.status]||item.status):'Disponível';
+}
+function conversaCom(outroId){
+ if(!estado)return null;
+ var minhas=estado.participantes.filter(function(p){return p.user_id===estado.perfil.id;})
+  .map(function(p){return p.conversation_id;});
+ return estado.conversas.find(function(conversa){
+  return minhas.indexOf(conversa.id)>=0&&estado.participantes.some(function(p){
+   return p.conversation_id===conversa.id&&p.user_id===outroId;
+  });
+ })||null;
+}
+function bloqueadoPorMim(outroId){
+ return !!(estado&&estado.bloqueios.some(function(b){
+  return b.blocker_id===estado.perfil.id&&b.blocked_id===outroId;
+ }));
+}
+function renderAmigos(){
+ lateral.querySelectorAll('.prosa-amigo,.prosa-amigos-nota').forEach(function(el){el.remove();});
+ estado.perfis.filter(function(p){return p.id!==estado.perfil.id;}).forEach(function(perfil){
+  var conversa=conversaCom(perfil.id);
+  var botao=document.createElement('button');
+  botao.type='button';
+  botao.className='prosa-amigo'+(outroAtual&&outroAtual.id===perfil.id?' ativo':'');
+  botao.title=perfil.display_name+' · '+presenca(perfil.id);
+  botao.innerHTML='<span class="avatar small">'+perfil.display_name.charAt(0)+
+   '<i class="prosa-presenca" data-status="'+presenca(perfil.id)+'" aria-hidden="true"></i></span>'+
+   '<span class="prosa-amigo-texto"><strong></strong><small></small></span>';
+  botao.querySelector('strong').textContent=perfil.display_name;
+  botao.querySelector('small').textContent=(conversa?'Conversa de teste':'Sem conversa com você')+' · '+presenca(perfil.id);
+  botao.onclick=function(){selecionarOutro(perfil);};
+  lateral.appendChild(botao);
+ });
+ var nota=document.createElement('p');
+ nota.className='prosa-amigos-nota';
+ nota.textContent='Somente contas fictícias do ambiente de teste.';
+ lateral.appendChild(nota);
+}
+function renderMensagens(){
+ caixaMsgs.innerHTML='';
+ if(!conversaAtual){
+  var vazia=document.createElement('div');
+  vazia.className='msg prosa-vazia';
+  vazia.textContent=outroAtual?
+   'Você não participa de uma conversa com '+outroAtual.display_name+'. As regras do Supabase não mostram conversa alheia aqui.':
+   'Nenhuma conversa disponível para esta conta fictícia.';
+  caixaMsgs.appendChild(vazia);
+  return;
+ }
+ if(!mensagens.length){
+  var sem=document.createElement('div');
+  sem.className='msg prosa-vazia';
+  sem.textContent='Nenhuma mensagem ainda. Manda a primeira prosa.';
+  caixaMsgs.appendChild(sem);
+ }
+ mensagens.forEach(function(mensagem){
+  var linha=document.createElement('div');
+  linha.className='msg'+(mensagem.sender_id===estado.perfil.id?' minha':'');
+  linha.textContent=nomePerfil(mensagem.sender_id)+': '+(mensagem.body||'');
+  caixaMsgs.appendChild(linha);
+ });
+ caixaMsgs.scrollTop=caixaMsgs.scrollHeight;
+}
+function renderCabecalho(){
+ document.getElementById('prosa-titulo').textContent=outroAtual?outroAtual.display_name:'Prosa de teste';
+ document.getElementById('prosa-identidade').textContent=
+  'Você entrou como '+estado.perfil.display_name+' (@'+estado.perfil.username+').';
+ var minhaPresenca=estado.presencas.find(function(p){return p.user_id===estado.perfil.id;});
+ if(minhaPresenca)document.getElementById('prosa-status').value=minhaPresenca.status;
+ var botaoBloquear=document.getElementById('prosa-bloquear');
+ botaoBloquear.disabled=!outroAtual||!conversaAtual;
+ botaoBloquear.textContent=outroAtual&&bloqueadoPorMim(outroAtual.id)?'Desbloquear':'Bloquear';
+ document.getElementById('prosa-texto').disabled=!conversaAtual;
+ document.getElementById('prosa-nudge').disabled=!conversaAtual;
+}
+async function carregarMensagens(){
+ mensagens=conversaAtual?await cliente.listarMensagens(conversaAtual.id):[];
+ renderMensagens();
+}
+async function selecionarOutro(perfil){
+ outroAtual=perfil;
+ conversaAtual=conversaCom(perfil.id);
+ renderAmigos();
+ renderCabecalho();
+ await carregarMensagens();
+ if(conversaAtual)document.getElementById('prosa-texto').focus();
+}
+async function atualizarTela(manterOutro){
+ estado=await cliente.carregarTela();
+ var outroAnterior=manterOutro&&outroAtual?outroAtual.id:null;
+ var candidatos=estado.perfis.filter(function(p){return p.id!==estado.perfil.id;});
+ outroAtual=candidatos.find(function(p){return p.id===outroAnterior;})||
+  candidatos.find(function(p){return conversaCom(p.id);})||candidatos[0]||null;
+ conversaAtual=outroAtual?conversaCom(outroAtual.id):null;
+ login.hidden=true;
+ tela.hidden=false;
+ renderAmigos();
+ renderCabecalho();
+ await carregarMensagens();
+}
+function guardarSessao(){
+ try{sessionStorage.setItem('aagora-prosa-supabase-teste',JSON.stringify(cliente.sessao()));}catch(_){}
+}
+function apagarSessao(){
+ try{sessionStorage.removeItem('aagora-prosa-supabase-teste');}catch(_){}
+}
+function iniciarAtualizacao(){
+ if(temporizador)clearInterval(temporizador);
+ temporizador=setInterval(async function(){
+  if(!estado||!conversaAtual)return;
+  try{await carregarMensagens();}catch(_){}
+ },3000);
+}
+
+login.onsubmit=async function(evento){
+ evento.preventDefault();
+ limparErro();
+ var botao=document.getElementById('prosa-entrar');
+ botao.disabled=true;
+ botao.textContent='Entrando…';
+ try{
+  await cliente.entrar(seletorConta.value,campoSenha.value);
+  campoSenha.value='';
+  guardarSessao();
+  await atualizarTela(false);
+  iniciarAtualizacao();
+ }catch(erro){
+  mostrarErro(erro);
+ }finally{
+  botao.disabled=false;
+  botao.textContent='Entrar';
+ }
+};
+
+document.getElementById('prosa-form').onsubmit=async function(evento){
+ evento.preventDefault();
+ var campo=document.getElementById('prosa-texto');
+ var texto=campo.value.trim();
+ if(!texto||!conversaAtual)return;
+ try{
+  await cliente.enviarMensagem(conversaAtual.id,texto);
+  campo.value='';
+  aviso.textContent='Mensagem enviada para a conversa fictícia de teste.';
+  await carregarMensagens();
+ }catch(erro){
+  aviso.textContent='Não foi possível enviar. '+erro.message;
+ }
+};
+
+document.getElementById('prosa-nudge').onclick=async function(){
+ if(!conversaAtual)return;
+ tela.classList.remove('prosa-treme');
+ void tela.offsetWidth;
+ tela.classList.add('prosa-treme');
+ try{
+  await cliente.enviarMensagem(conversaAtual.id,'📳 chamou a atenção!');
+  await carregarMensagens();
+ }catch(erro){
+  aviso.textContent='Não foi possível chamar atenção. '+erro.message;
+ }
+};
+
+document.getElementById('prosa-bloquear').onclick=async function(){
+ if(!outroAtual)return;
+ try{
+  if(bloqueadoPorMim(outroAtual.id)){
+   await cliente.desbloquear(outroAtual.id);
+   aviso.textContent=outroAtual.display_name+' foi desbloqueada nesta conta de teste.';
+  }else{
+   await cliente.bloquear(outroAtual.id);
+   aviso.textContent=outroAtual.display_name+' foi bloqueada. Novo envio nesta conversa direta deve ser barrado.';
+  }
+  await atualizarTela(true);
+ }catch(erro){
+  aviso.textContent='Não foi possível mudar o bloqueio. '+erro.message;
+ }
+};
+
+document.getElementById('prosa-sair').onclick=function(){
+ if(temporizador)clearInterval(temporizador);
+ cliente.definirSessao(null);
+ apagarSessao();
+ estado=null;
+ conversaAtual=null;
+ outroAtual=null;
+ mensagens=[];
+ tela.hidden=true;
+ login.hidden=false;
+ limparErro();
+};
+
+document.getElementById('prosa-status').onchange=async function(){
+ try{
+  await cliente.atualizarPresenca(this.value);
+  document.getElementById('prosa-presenca').dataset.status=this.options[this.selectedIndex].textContent;
+  await atualizarTela(true);
+ }catch(erro){
+  aviso.textContent='Não foi possível mudar o status. '+erro.message;
+ }
+};
+
+['😀','😉','😛','😎','❤️','👍','🎲','★'].forEach(function(emoticon){
+ var botao=document.createElement('button');
+ botao.type='button';
+ botao.textContent=emoticon;
+ botao.title='Emoticon';
+ botao.onclick=function(){
+  var campo=document.getElementById('prosa-texto');
+  campo.value+=emoticon;
+  campo.focus();
+ };
+ document.getElementById('prosa-emoticons').appendChild(botao);
+});
+
+(async function restaurar(){
+ try{
+  var salva=JSON.parse(sessionStorage.getItem('aagora-prosa-supabase-teste')||'null');
+  if(!salva||!salva.token||!salva.usuario)return;
+  cliente.definirSessao(salva);
+  await atualizarTela(false);
+  iniciarAtualizacao();
+ }catch(_){
+  apagarSessao();
+  cliente.definirSessao(null);
+  tela.hidden=true;
+  login.hidden=false;
+ }
+})();
 })();
 </script>
 </body>

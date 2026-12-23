@@ -1,12 +1,16 @@
 {
-  "agora_fazendo": "Terminei a ligação da Prosa ao Supabase gratuito de teste. Em seguida, vou ligar a tela da Prosa às contas fictícias de teste e seguir o checklist sem usar dado real.",
+  "agora_fazendo": "Terminei de ligar a tela da Prosa às contas fictícias do Supabase gratuito de teste. Em seguida, vou publicar esta atualização e seguir o checklist sem usar dado real.",
   "aguardando_felipe": [
     "O seu olho sobre as quatro partidas de protótipo no Godot continua sendo necessário para decidir se a dinâmica está no caminho certo antes de promover os protótipos aos projetos oficiais.",
     "O Search Console e a medição de visitas continuam dependendo da sua conta, e os anúncios, as mensagens de confirmação e a conferência forte de CPF envolvem pagamento.",
     "O teste de um executável num Windows de verdade e qualquer exclusão permanente continuam dependendo da sua presença."
   ],
-  "atualizado_em": "2026-12-23T19:54:00-03:00",
+  "atualizado_em": "2026-12-23T19:56:00-03:00",
   "deliberar": [
+    {
+      "item": "Tela da Prosa ligada às contas fictícias, com entrar, conversar e bloquear provados",
+      "link": "/prosa/"
+    },
     {
       "item": "Prosa ligada ao Supabase de teste, com isolamento provado entre contas fictícias",
       "link": "/paper/"
@@ -98,6 +102,11 @@
   ],
   "notificacoes": [
     {
+      "hora": "19:56",
+      "link": "/prosa/",
+      "texto": "A tela da Prosa foi ligada às contas fictícias do Supabase gratuito de teste. O caminho de entrar, conversar e bloquear passou nas treze conferências do cliente usado pela tela. As contas A e B conversaram, a conta C não recebeu a conversa alheia e o bloqueio impediu novo envio antes de ser removido. Nenhuma senha foi embutida na página e nenhum dado real foi usado."
+    },
+    {
       "hora": "19:54",
       "link": "/paper/",
       "texto": "A Prosa foi ligada ao Supabase gratuito de teste. As dezoito conferências passaram com três contas fictícias. Duas participantes conversaram, e a terceira conta não leu a conversa, não leu as mensagens e não conseguiu enviar mensagem para a conversa alheia. Em seguida, vou ligar a tela da Prosa às contas fictícias de teste."
@@ -151,14 +160,14 @@
       "hora": "19:00",
       "link": "/prosa/",
       "texto": "Índice do site conferido: nenhuma página quebrada; a Prosa entrou no índice para também aparecer na busca."
-    },
-    {
-      "hora": "18:56",
-      "link": "/paper/",
-      "texto": "Pente fino 16:54–18:54: ~20 frentes na rajada, verificação técnica forte, nota ~72/100 com teto por dívida de deliberação; Paper ganhou fechamento extraordinário."
     }
   ],
   "patch_notes": [
+    {
+      "data": "2026-12-23",
+      "link": "/prosa/",
+      "titulo": "Tela da Prosa ligada às contas fictícias de teste"
+    },
     {
       "data": "2026-12-23",
       "link": "/paper/",
