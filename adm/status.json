@@ -1,18 +1,18 @@
 {
-  "agora_fazendo": "Terminei o Autochess em conferência isolada no Godot, com arena tridimensional, personagens com ilustração real, facção, seção e vínculo, loja, forja, artefatos, respiro e partida até o fim no autoteste. Em seguida, aguardo o veredito de Felipe antes de promover o Autochess e repetir o fechamento no Age Agora.",
+  "agora_fazendo": "Estou corrigindo o que Felipe reprovou nesta noite. No Duelo, o tabuleiro e a mão foram aprovados, mas os painéis laterais direito e esquerdo precisam representar tudo o que o jogo precisa, incluindo a questão da velocidade. No Autochess, a conferência nova foi reprovada e a referência visual a recuperar é o Autochess antigo, que ele considerou muito mais bonito.",
   "aguardando_felipe": [
     "O seu olho sobre as quatro partidas de protótipo no Godot continua sendo necessário para decidir se a dinâmica está no caminho certo antes de promover os protótipos aos projetos oficiais.",
     "O Search Console e a medição de visitas continuam dependendo da sua conta, e os anúncios, as mensagens de confirmação e a conferência forte de CPF envolvem pagamento.",
     "O teste de um executável num Windows de verdade e qualquer exclusão permanente continuam dependendo da sua presença."
   ],
-  "atualizado_em": "2026-12-23T20:20:00-03:00",
+  "atualizado_em": "2026-12-23T20:20:12-03:00",
   "deliberar": [
     {
-      "item": "Autochess em conferência isolada no Godot, com arena, loja, forja, artefatos e respiro para deliberar",
+      "item": "Autochess antigo como referência visual a recuperar, com as peças corrigidas conforme o pedido de Felipe",
       "link": "/paper/"
     },
     {
-      "item": "Duelo oficial corrigido pela referência que Felipe amou, com foto lado a lado para deliberar",
+      "item": "Duelo com tabuleiro e mão aprovados, painéis laterais a refazer incluindo a velocidade",
       "link": "/paper/"
     },
     {
@@ -110,6 +110,10 @@
   ],
   "notificacoes": [
     {
+      "quando": "2026-12-23T20:20:12-03:00",
+      "texto": "Felipe deu o veredito desta noite. O Duelo melhorou bastante e o tabuleiro e a mão estão bons, mas os painéis laterais continuam muito aquém e falta a questão da velocidade. A conferência nova do Autochess foi reprovada, e o Autochess antigo é a referência de beleza a recuperar, corrigindo as peças conforme o pedido dele. Nada do Autochess novo será promovido."
+    },
+    {
       "quando": "2026-12-23T20:20:00-03:00",
       "texto": "Autochess fechado em conferência isolada no Godot. A arena azul-marinho e dourada tem personagens com corpo e ilustração real, sem pino Pinóquio. A partida do autoteste terminou na rodada treze, e nada foi promovido ao projeto oficial."
     },
@@ -157,11 +161,6 @@
       "hora": "19:44",
       "link": "/paper/",
       "texto": "O projeto gratuito de teste do Supabase respondeu com a chave pública, e a tabela de perfis ainda não existe. Preparei um bloco único de SQL com as tabelas, as regras de acesso por linha, os espaços privados de mídia e três contas fictícias. A sintaxe e os testes locais passaram, sem dado real e sem tocar no conteúdo original do Google Drive. O próximo clique é colar o bloco no SQL Editor e clicar em Run."
-    },
-    {
-      "hora": "19:41",
-      "link": "/adm/",
-      "texto": "O endereço público deste painel já mostra a atualização das 19:31, então o atraso de propagação da rodada anterior terminou. Conferi também a página inicial, o Paper, o Universo, a biblioteca da Wiki, a Prosa e o espelho web dos jogos, e todas responderam normalmente em HTTPS. Os oito testes da proposta de compensações de balanceamento passaram de novo, sem alterar nenhuma regra consignada. A aplicação dessa proposta continua dependendo da sua deliberação."
     }
   ],
   "patch_notes": [
