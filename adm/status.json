@@ -1,12 +1,16 @@
 {
-  "agora_fazendo": "Estou corrigindo o que Felipe reprovou nesta noite. No Duelo, o tabuleiro e a mão foram aprovados, mas os painéis laterais direito e esquerdo precisam representar tudo o que o jogo precisa, incluindo a questão da velocidade. No Autochess, a conferência nova foi reprovada e a referência visual a recuperar é o Autochess antigo, que ele considerou muito mais bonito.",
+  "agora_fazendo": "Terminei o protótipo isolado do Àagora Automóvel, o AAA, modo opcional ao lado da exploração normal do Universo. A carruzinha fica ao lado do botão principal À, a pessoa escolhe um veículo e explora de carro a região em que estiver, com câmera de perseguição, minimapa, derrapagem, colisões e vinte pinos de acontecimentos. O holograma de personagem virou componente compartilhado: a mesma peça do Duelo principal compõe as peças do Autochess na conferência, sem pino Pinóquio. Nada foi promovido antes do veredito de Felipe, e as correções dos painéis do Duelo e da beleza do Autochess antigo continuam na pauta.",
   "aguardando_felipe": [
     "O seu olho sobre as quatro partidas de protótipo no Godot continua sendo necessário para decidir se a dinâmica está no caminho certo antes de promover os protótipos aos projetos oficiais.",
     "O Search Console e a medição de visitas continuam dependendo da sua conta, e os anúncios, as mensagens de confirmação e a conferência forte de CPF envolvem pagamento.",
     "O teste de um executável num Windows de verdade e qualquer exclusão permanente continuam dependendo da sua presença."
   ],
-  "atualizado_em": "2026-12-23T20:20:12-03:00",
+  "atualizado_em": "2026-12-23T20:30:10-03:00",
   "deliberar": [
+    {
+      "item": "Àagora Automóvel (AAA) em protótipo isolado, com holograma compartilhado entre Duelo e Autochess",
+      "link": "/paper/#aaa-exploracao-2026-12-23"
+    },
     {
       "item": "Autochess antigo como referência visual a recuperar, com as peças corrigidas conforme o pedido de Felipe",
       "link": "/paper/"
@@ -110,6 +114,10 @@
   ],
   "notificacoes": [
     {
+      "quando": "2026-12-23T20:30:10-03:00",
+      "texto": "O AAA terminou em protótipo isolado no Godot, exportável para o navegador. O autoteste foi aprovado, com derrapagem, colisão, pino próximo e retorno ao mapa provados, e as fotos foram olhadas uma a uma. A exportação web foi gerada, mas ainda não foi aberta num navegador de verdade. Falta Felipe dirigir com o teclado e dar o veredito."
+    },
+    {
       "quando": "2026-12-23T20:20:12-03:00",
       "texto": "Felipe deu o veredito desta noite. O Duelo melhorou bastante e o tabuleiro e a mão estão bons, mas os painéis laterais continuam muito aquém e falta a questão da velocidade. A conferência nova do Autochess foi reprovada, e o Autochess antigo é a referência de beleza a recuperar, corrigindo as peças conforme o pedido dele. Nada do Autochess novo será promovido."
     },
@@ -156,11 +164,6 @@
       "hora": "19:48",
       "link": "/paper/",
       "texto": "Terminei a síntese operacional e o protótipo de exploração como carro ou pessoa no Godot. O teste passou, as fotos foram olhadas e o mapa consignado ficou preservado. Em seguida, publico este registro e confiro o endereço público. O checklist restante começa pelo SQL da Prosa no Supabase, depois a prova das contas fictícias e o fechamento do Duelo."
-    },
-    {
-      "hora": "19:44",
-      "link": "/paper/",
-      "texto": "O projeto gratuito de teste do Supabase respondeu com a chave pública, e a tabela de perfis ainda não existe. Preparei um bloco único de SQL com as tabelas, as regras de acesso por linha, os espaços privados de mídia e três contas fictícias. A sintaxe e os testes locais passaram, sem dado real e sem tocar no conteúdo original do Google Drive. O próximo clique é colar o bloco no SQL Editor e clicar em Run."
     }
   ],
   "patch_notes": [
