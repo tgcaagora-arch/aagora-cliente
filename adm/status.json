@@ -5,7 +5,7 @@
     "O Search Console e a medição de visitas continuam dependendo da sua conta, e os anúncios, as mensagens de confirmação e a conferência forte de CPF envolvem pagamento.",
     "O teste de um executável num Windows de verdade e qualquer exclusão permanente continuam dependendo da sua presença."
   ],
-  "atualizado_em": "2026-12-23T20:31:00-03:00",
+  "atualizado_em": "2026-12-23T20:30:10-03:00",
   "deliberar": [
     {
       "item": "Àagora Automóvel (AAA) em protótipo isolado, com holograma compartilhado entre Duelo e Autochess",
@@ -114,10 +114,6 @@
   ],
   "notificacoes": [
     {
-      "quando": "2026-12-23T20:31:00-03:00",
-      "texto": "Terminei a correção do mapa do Estado no Universo. O mapa bidimensional aberto agora ocupa toda a área disponível, sem divisão em quadrantes, sem marcações amarelas em grade, sem fundo do globo e sem dedicar a tela à região inexplorada. Os pinos de personagens do portal passaram a morar junto ao pino do acontecimento da carta de cada um. A foto da Frente Nacional foi registrada e falta o olho de Felipe na tela corrigida."
-    },
-    {
       "quando": "2026-12-23T20:30:10-03:00",
       "texto": "A reconstrução dos painéis laterais do Duelo está em andamento no projeto oficial do Godot. A foto do estado anterior foi guardada num commit local antes da mudança, para poder voltar se a nova versão piorar. Nesta rodada, conferi também as páginas principais do portal em HTTPS, e todas responderam normalmente. Nenhum conteúdo original foi alterado, e o Autochess novo reprovado não será promovido."
     },
@@ -162,6 +158,11 @@
       "hora": "19:54",
       "link": "/paper/",
       "texto": "A Prosa foi ligada ao Supabase gratuito de teste. As dezoito conferências passaram com três contas fictícias. Duas participantes conversaram, e a terceira conta não leu a conversa, não leu as mensagens e não conseguiu enviar mensagem para a conversa alheia. Em seguida, vou ligar a tela da Prosa às contas fictícias de teste."
+    },
+    {
+      "hora": "19:50",
+      "link": "/paper/",
+      "texto": "Acrescentei ao protótipo o botão com a frente de um automóvel ao lado do botão À. Ao clicar, abre a escolha entre três veículos próprios e a pessoa entra explorando a região de carro. O teste passou e as fotos foram olhadas. Em seguida, confiro a publicação e sigo o checklist, que começa pelo SQL da Prosa no Supabase."
     }
   ],
   "patch_notes": [
