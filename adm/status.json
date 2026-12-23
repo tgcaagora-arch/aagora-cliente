@@ -1,12 +1,12 @@
 {
-  "agora_fazendo": "Conferi o índice do site para o Google: nenhuma página quebrada e incluí a Prosa, que estava fora dele; agora ela também pode ser encontrada na busca.",
+  "agora_fazendo": "Conferi os links das páginas principais do portal e o índice do site: nenhum link quebrado. Agora acompanho a publicação deste painel e sigo para a próxima frente de funcionamento.",
   "aguardando_felipe": [
     "Frase para liberar rodar código local parado (variantes, Godot, Prosa) — trazida no chat, sem travar o resto.",
     "Conta Supabase Free de teste (só URL pública + chave anon) para Prosa de verdade.",
     "Search Console/GA4 na conta dele; Ads/SMS/SMTP/CPF forte são pagamento.",
     "Vereditos: jogos um por um (Duelo primeiro), conteúdo original, olho no portal."
   ],
-  "atualizado_em": "2026-12-23T19:00:00-03:00",
+  "atualizado_em": "2026-12-23T19:09:00-03:00",
   "deliberar": [
     {
       "item": "Pente fino das últimas 2 horas — nota ~72/100 e dívida de deliberação",
@@ -75,6 +75,11 @@
   ],
   "notificacoes": [
     {
+      "hora": "19:09",
+      "link": "/adm/",
+      "texto": "Links das páginas principais conferidos um a um: nenhum quebrado, e o índice do site continua íntegro."
+    },
+    {
       "hora": "19:00",
       "link": "/prosa/",
       "texto": "Índice do site conferido: nenhuma página quebrada; a Prosa entrou no índice para também aparecer na busca."
@@ -128,11 +133,6 @@
       "hora": "18:24",
       "link": "/foruns/",
       "texto": "Fóruns com entrada pública só pela Wiki de cada jogo e páginas prontas para busca."
-    },
-    {
-      "hora": "18:21",
-      "link": "/adm/#metricas",
-      "texto": "ADM ganhou Métricas e fórmulas: 20 aplicações com resultado, fonte, estado, limite e calculadoras."
     }
   ],
   "patch_notes": [
