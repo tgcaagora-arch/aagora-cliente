@@ -1,13 +1,21 @@
 {
-  "agora_fazendo": "Conferi os links das páginas novas (ADM, Paper, Fóruns, Wiki e Prosa) — nenhum quebrado — e atualizei este painel com o que entrou desde 18:21.",
+  "agora_fazendo": "Atualizei este painel com a Wiki de cartas por jogo e a Lore das quatro gerações que entraram às 18:34 — é só abrir e deliberar.",
   "aguardando_felipe": [
     "Frase para liberar rodar código local parado (variantes, Godot, Prosa) — trazida no chat, sem travar o resto.",
     "Conta Supabase Free de teste (só URL pública + chave anon) para Prosa de verdade.",
     "Search Console/GA4 na conta dele; Ads/SMS/SMTP/CPF forte são pagamento.",
     "Vereditos: jogos um por um (Duelo primeiro), conteúdo original, olho no portal."
   ],
-  "atualizado_em": "2026-12-23T18:29:00-03:00",
+  "atualizado_em": "2026-12-23T18:39:28-03:00",
   "deliberar": [
+    {
+      "item": "Lore das quatro gerações (proposta)",
+      "link": "/lore/#geracoes"
+    },
+    {
+      "item": "Wiki — cartas de cada jogo",
+      "link": "/wiki/#cards-por-jogo"
+    },
     {
       "item": "Wiki com fórum visível de cada jogo",
       "link": "/wiki/#jogos"
@@ -42,6 +50,11 @@
     }
   ],
   "notificacoes": [
+    {
+      "hora": "18:39",
+      "link": "/wiki/#cards-por-jogo",
+      "texto": "Rodada das 18:39: painel atualizado com Wiki cartas por jogo e Lore quatro gerações (proposta) para você deliberar."
+    },
     {
       "hora": "18:29",
       "link": "/adm/",
@@ -94,6 +107,11 @@
     }
   ],
   "patch_notes": [
+    {
+      "data": "2026-12-23",
+      "link": "/lore/#geracoes",
+      "titulo": "Lore quatro gerações + Wiki cartas por jogo"
+    },
     {
       "data": "2026-12-23",
       "link": "/wiki/#jogos",
