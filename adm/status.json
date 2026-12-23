@@ -1,12 +1,11 @@
 {
-  "agora_fazendo": "Preparei uma conferência visual isolada do Duelo aproximada da mesa e do layout consignados da beta.3, com tapete real de Brasília, mão ilustrada e hologramas translúcidos. Em seguida, aguardo o veredito de Felipe antes de promover o jogo ao projeto oficial.",
+  "agora_fazendo": "Felipe aprovou a conferência visual do Duelo e disse que quer jogar. Nesta rodada, conferi os destinos de deliberação do painel e todos os endereços locais existem, sem link quebrado. Em seguida, o próximo passo é preparar a forma jogável dessa mesa aprovada, sem alterar o conteúdo original.",
   "aguardando_felipe": [
-    "O veredito sobre a conferência visual do Duelo é necessário antes de promover o jogo ao projeto oficial.",
     "O seu olho sobre as quatro partidas de protótipo no Godot continua sendo necessário para decidir se a dinâmica está no caminho certo antes de promover os protótipos aos projetos oficiais.",
     "O Search Console e a medição de visitas continuam dependendo da sua conta, e os anúncios, as mensagens de confirmação e a conferência forte de CPF envolvem pagamento.",
     "O teste de um executável num Windows de verdade e qualquer exclusão permanente continuam dependendo da sua presença."
   ],
-  "atualizado_em": "2026-12-23T20:05:00-03:00",
+  "atualizado_em": "2026-12-23T20:10:00-03:00",
   "deliberar": [
     {
       "item": "Conferência visual do Duelo aproximada da mesa consignada da beta.3",
@@ -111,6 +110,10 @@
   ],
   "notificacoes": [
     {
+      "quando": "20h10",
+      "texto": "Felipe aprovou a conferência visual do Duelo, chamou o resultado de excelente e disse que quer jogar. Nesta rodada, conferi os doze destinos de deliberação do painel e todos existem no portal local, sem link quebrado. Nenhum conteúdo original foi alterado."
+    },
+    {
       "quando": "20h05",
       "texto": "Felipe estranhou a foto do protótipo de dinâmica do Duelo, que parecia simulação ou infográfico. Preparei uma conferência visual isolada aproximada da mesa consignada da beta.3, com mão ilustrada e hologramas, mantendo a prévia e a confirmação. Nada foi promovido, e o veredito dele decide o próximo passo."
     },
@@ -162,11 +165,6 @@
       "hora": "19:19",
       "link": "/adm/#jogos-godot",
       "texto": "Os códigos locais parados foram executados. O leitor do Universo e a Prosa de teste passaram nas conferências, mas as variantes de balanceamento ainda não têm implementação para produzir números novos."
-    },
-    {
-      "hora": "19:18",
-      "link": "/adm/",
-      "texto": "Conferi os endereços de deliberação deste painel um a um e nenhum deles está quebrado. As páginas internas do painel, do Paper, do pitch e do espelho web continuam fora do índice público de busca, como foi combinado."
     }
   ],
   "patch_notes": [
