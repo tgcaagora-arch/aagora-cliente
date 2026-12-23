@@ -1,14 +1,18 @@
 {
-  "agora_fazendo": "Terminei de promover o Duelo ao projeto oficial do Godot, com a mesa e o layout consignados da beta.3, ilustrações reais, moldura completa das cartas e holograma do personagem. Em seguida, repito o fechamento nos outros três jogos, um por vez, sem promover nenhum antes do veredito de Felipe.",
+  "agora_fazendo": "Terminei o Autochess em conferência isolada no Godot, com arena tridimensional, personagens com ilustração real, facção, seção e vínculo, loja, forja, artefatos, respiro e partida até o fim no autoteste. Em seguida, aguardo o veredito de Felipe antes de promover o Autochess e repetir o fechamento no Age Agora.",
   "aguardando_felipe": [
     "O seu olho sobre as quatro partidas de protótipo no Godot continua sendo necessário para decidir se a dinâmica está no caminho certo antes de promover os protótipos aos projetos oficiais.",
     "O Search Console e a medição de visitas continuam dependendo da sua conta, e os anúncios, as mensagens de confirmação e a conferência forte de CPF envolvem pagamento.",
     "O teste de um executável num Windows de verdade e qualquer exclusão permanente continuam dependendo da sua presença."
   ],
-  "atualizado_em": "2026-12-23T20:12:00-03:00",
+  "atualizado_em": "2026-12-23T20:20:00-03:00",
   "deliberar": [
     {
-      "item": "Duelo promovido ao projeto oficial do Godot, com mesa consignada, moldura completa e holograma",
+      "item": "Autochess em conferência isolada no Godot, com arena, loja, forja, artefatos e respiro para deliberar",
+      "link": "/paper/"
+    },
+    {
+      "item": "Duelo oficial corrigido pela referência que Felipe amou, com foto lado a lado para deliberar",
       "link": "/paper/"
     },
     {
@@ -106,6 +110,14 @@
   ],
   "notificacoes": [
     {
+      "quando": "2026-12-23T20:20:00-03:00",
+      "texto": "Autochess fechado em conferência isolada no Godot. A arena azul-marinho e dourada tem personagens com corpo e ilustração real, sem pino Pinóquio. A partida do autoteste terminou na rodada treze, e nada foi promovido ao projeto oficial."
+    },
+    {
+      "quando": "2026-12-23T20:20:00-03:00",
+      "texto": "Felipe corrigiu a leitura da comparação do Duelo: o lado amado foi o print rico da mesa consignada. O Duelo oficial no Godot foi corrigido preservando essa referência, com autoteste aprovado e foto lado a lado registrada."
+    },
+    {
       "quando": "20h12",
       "texto": "Felipe aprovou a conferência visual do Duelo com entusiasmo e disse que ficou querendo jogar. Promovi o Duelo ao projeto oficial do Godot, preservando a mesa consignada e a dinâmica do analista que joga cartas e vê a prévia antes de confirmar. A partida foi jogada até o fim no autoteste e aprovada. O conteúdo original do Google Drive não foi tocado."
     },
@@ -150,19 +162,14 @@
       "hora": "19:41",
       "link": "/adm/",
       "texto": "O endereço público deste painel já mostra a atualização das 19:31, então o atraso de propagação da rodada anterior terminou. Conferi também a página inicial, o Paper, o Universo, a biblioteca da Wiki, a Prosa e o espelho web dos jogos, e todas responderam normalmente em HTTPS. Os oito testes da proposta de compensações de balanceamento passaram de novo, sem alterar nenhuma regra consignada. A aplicação dessa proposta continua dependendo da sua deliberação."
-    },
-    {
-      "hora": "19:31",
-      "link": "/adm/",
-      "texto": "As compensações de balanceamento foram implementadas como proposta testada, com oito testes aprovados. No modelo, o viés de lado do Duelo cai de cerca de sessenta e nove por cento para perto da metade das vitórias. Nenhuma regra foi alterada, e a aplicação depende da sua deliberação. O endereço público deste painel ainda servia a versão das 19:09, então estou conferindo a propagação de novo."
-    },
-    {
-      "hora": "19:28",
-      "link": "/paper/",
-      "texto": "A correção de desempenho foi publicada e os quatro protótipos terminaram uma partida dentro do Godot. O fechamento extraordinário do Paper registra os resultados, os problemas de equilíbrio e as ressalvas."
     }
   ],
   "patch_notes": [
+    {
+      "data": "2026-12-23",
+      "link": "/paper/",
+      "titulo": "Autochess em conferência isolada no Godot"
+    },
     {
       "data": "2026-12-23",
       "link": "/paper/",
