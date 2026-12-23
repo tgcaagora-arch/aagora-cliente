@@ -573,9 +573,6 @@ body{padding-top:49px}
 .universo-tarja::before{background:linear-gradient(90deg,rgba(43,95,138,.55),rgba(7,15,34,0))}
 .feed-rail{display:none!important}
 .feed-shell>.profile-side{padding-left:14px}
-.side-card.side-menu-feed{display:flex;justify-content:center;align-items:center;gap:20px}
-.side-card.side-menu-feed a{display:grid;place-items:center;width:var(--icone);height:var(--icone);padding:0;border:1px solid rgba(201,162,39,.55);border-radius:50%;background:rgba(16,30,61,.88);color:#eef1f8;font-size:var(--icone-glifo);line-height:1;text-decoration:none}
-.side-card.side-menu-feed a:hover{color:#e8c15a;border-color:#e8c15a}
 #balao-mensagem{right:max(16px,calc(50% - 411px))}
 #mini-direct{right:max(16px,calc(50% - 411px))}
 
@@ -633,8 +630,13 @@ body{padding-top:49px}
 /* Pente fino 22/12: icone tarja universo na circunferencia unica 32px */
 .ut-balao{width:var(--icone,32px);height:var(--icone,32px);font-size:var(--icone-glifo,16px)}
 
-/* Wiki/Lore: unicos acessos na rede social, fim da lateral direita (Felipe 2026-12-22) */
-.side-card.side-wiki-lore{position:sticky;bottom:0;display:flex;justify-content:center;align-items:center;gap:20px;padding:10px;background:rgba(7,15,34,.97)}
-.side-card.side-wiki-lore a{display:grid;place-items:center;width:var(--icone,32px);height:var(--icone,32px);padding:0;border:1px solid rgba(201,162,39,.55);border-radius:50%;background:rgba(16,30,61,.88);color:#eef1f8;text-decoration:none}
-.side-card.side-wiki-lore a:hover,.side-card.side-wiki-lore a:focus-visible{color:#e8c15a;border-color:#e8c15a}
-.side-card.side-wiki-lore svg{width:var(--icone-glifo,16px);height:var(--icone-glifo,16px);fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+/* Barra unica das laterais (Felipe 2026-12-22): MESMA barra Feed/Canal/Wiki/Lore nas DUAS laterais,
+   mesmos botoes dos dois lados, acessivel indo para qualquer lado. Uma classe so = uma identidade so:
+   mesma circunferencia 32px/glifo 16px, mesmo gap/padding/fundo/borda, sticky no fim das duas.
+   Laterais em flex-coluna para o margin-top:auto + sticky bottom valerem igual dos dois lados
+   (em grid o sticky fica preso a linha do item); hover/peek 44px, feed 760px e Prosa intactos. */
+.feed-shell>.profile-side,.feed-shell>.direita-side{display:flex!important;flex-direction:column}
+.side-card.side-barra-unica{position:sticky;bottom:0;margin-top:auto;display:flex;justify-content:center;align-items:center;gap:20px;padding:10px;background:rgba(7,15,34,.97);border:1px solid #c9a22744;border-radius:14px}
+.side-card.side-barra-unica a{display:grid;place-items:center;flex:none;width:var(--icone,32px);height:var(--icone,32px);min-width:var(--icone,32px);min-height:var(--icone,32px);box-sizing:border-box;padding:0;border:1px solid rgba(201,162,39,.55);border-radius:50%;background:rgba(16,30,61,.88);color:#eef1f8;text-decoration:none}
+.side-card.side-barra-unica a:hover,.side-card.side-barra-unica a:focus-visible{color:#e8c15a;border-color:#e8c15a}
+.side-card.side-barra-unica svg{width:var(--icone-glifo,16px);height:var(--icone-glifo,16px);fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
