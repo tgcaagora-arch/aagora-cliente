@@ -44,18 +44,60 @@ code{background:rgba(10,20,40,.9);padding:1px 7px;border-radius:6px;color:#e8c15
 </header>
 <main class="adm">
 <h1>ADM Àagora</h1>
-<p class="sub">Paper, Lore, Wiki e Portal num lugar só — para Felipe deliberar e Muse controlar.</p>
+<p class="sub">Dashboard do estúdio: o que Muse está fazendo agora, notificações de 10 em 10 minutos, patch notes geral, Paper e deliberação — monitorar por aqui, sem depender do chat.</p>
 <div class="aviso"><b>Segurança honesta:</b> esta área é <b>oculta</b> (nenhum link público aponta para cá e ela pede para não ser indexada), mas o portal atual é estático e <b>não tem senha de servidor</b> — quem tiver este endereço, abre. Não guarde segredo aqui. Senha de verdade entra com servidor/conta (Supabase) ou com o subdomínio <code>adm.aagoraplay.com.br</code> quando Felipe liberar o DNS. Nada aqui edita conteúdo original: editar carta/texto/lore continua só com aprovação dele.</div>
 
 <nav class="abas" aria-label="Áreas do ADM">
-<button type="button" data-aba="paper" aria-pressed="true">Paper</button>
+<button type="button" data-aba="dashboard" aria-pressed="true">Dashboard</button>
+<button type="button" data-aba="paper" aria-pressed="false">Paper</button>
+<button type="button" data-aba="patch" aria-pressed="false">Patch notes</button>
 <button type="button" data-aba="lore" aria-pressed="false">Lore</button>
 <button type="button" data-aba="wiki" aria-pressed="false">Wiki</button>
 <button type="button" data-aba="portal" aria-pressed="false">Portal</button>
-<button type="button" data-aba="controle" aria-pressed="false">Controle</button>
+<button type="button" data-aba="controle" aria-pressed="false">Deliberar</button>
 </nav>
 
-<section class="painel ativo" id="painel-paper">
+<section class="painel ativo" id="painel-dashboard">
+<div class="cartao">
+<h2>Agora <span class="selo" id="dash-atualizado">carregando…</span></h2>
+<p id="dash-agora" style="font-size:19px">Buscando o status do estúdio…</p>
+<p id="dash-proxima"></p>
+<button class="botao" type="button" id="dash-recarregar">Atualizar agora</button>
+</div>
+<div class="cartao">
+<h2>Notificações — de 10 em 10 minutos</h2>
+<p>O que o estúdio fez em cada rodada. Esta tela se atualiza sozinha a cada minuto; o status novo entra a cada rodada de 10 minutos.</p>
+<ul class="lista" id="dash-notificacoes"></ul>
+</div>
+<div class="cartao">
+<h2>Patch notes geral</h2>
+<ul class="lista" id="dash-patch"></ul>
+<p><a href="/atualizacoes/">Todas as atualizações</a> · <a href="/paper/">Fechamentos do Paper (4 em 4 horas)</a></p>
+</div>
+<div class="cartao">
+<h2>Para deliberar</h2>
+<p>Marque aprovado, barrar ou corrigir. Fica salvo neste navegador; copie e cole no chat para Muse executar.</p>
+<div id="dash-deliberar"></div>
+<textarea id="dash-resumo" readonly aria-label="Resumo da deliberação do dashboard"></textarea>
+<button class="botao" type="button" id="dash-copiar">Copiar deliberação</button>
+<p id="dash-copiado" role="status" aria-live="polite"></p>
+</div>
+<div class="cartao">
+<h2>Aguardando Felipe (sem travar o resto)</h2>
+<ul class="lista" id="dash-aguardando"></ul>
+</div>
+</section>
+
+<section class="painel" id="painel-patch">
+<div class="cartao">
+<h2>Patch notes — geral</h2>
+<p>Todas as atualizações publicadas, da mais nova para a mais antiga. O fechamento deliberável de 4 em 4 horas fica no Paper.</p>
+<ul class="lista" id="patch-lista"></ul>
+<p><a href="/atualizacoes/">Página pública de atualizações</a></p>
+</div>
+</section>
+
+<section class="painel" id="painel-paper">
 <div class="cartao">
 <h2>Paper — fechamentos a cada quatro horas <span class="selo">deliberar aqui</span></h2>
 <p>Tudo que foi feito entra no fechamento, com prints, endereços das telas e links. Felipe visita pelo Paper e delibera em cada item: aprovado, barrar ou corrigir.</p>
@@ -153,7 +195,7 @@ function abrir(nome){
 }
 botoes.forEach(function(b){b.addEventListener('click',function(){abrir(b.dataset.aba);});});
 var inicial=(location.hash||'').replace('#','');
-if(['paper','lore','wiki','portal','controle'].indexOf(inicial)>=0)abrir(inicial);
+if(['dashboard','paper','patch','lore','wiki','portal','controle'].indexOf(inicial)>=0)abrir(inicial);
 var notas=document.getElementById('notas');
 try{notas.value=localStorage.getItem('aagora-adm-notas')||'';}catch(e){}
 notas.addEventListener('input',function(){try{localStorage.setItem('aagora-adm-notas',notas.value);}catch(e){}});
@@ -163,6 +205,57 @@ document.getElementById('copiar').addEventListener('click',function(){
   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(texto).then(feito,function(){notas.select();document.execCommand('copy');feito();});}
   else{notas.select();document.execCommand('copy');feito();}
 });
+})();
+
+// Dashboard: status ao vivo de status.json (atualizado a cada rodada de 10 min)
+(function(){
+function esc(t){var d=document.createElement('div');d.textContent=t==null?'':String(t);return d.innerHTML;}
+function li(html){var e=document.createElement('li');e.innerHTML=html;return e;}
+var votos={};try{votos=JSON.parse(localStorage.getItem('aagora-adm-dashboard-votos')||'{}');}catch(e){}
+function resumo(itens){
+  var linhas=['Deliberação do dashboard ADM Àagora:'];
+  (itens||[]).forEach(function(it){linhas.push('- '+it.item+': '+(votos[it.item]||'sem deliberação'));});
+  var r=document.getElementById('dash-resumo');if(r)r.value=linhas.join('\n');
+  try{localStorage.setItem('aagora-adm-dashboard-votos',JSON.stringify(votos));}catch(e){}
+}
+function render(d){
+  document.getElementById('dash-agora').textContent=d.agora_fazendo||'';
+  var q=new Date(d.atualizado_em);
+  document.getElementById('dash-atualizado').textContent='atualizado '+q.toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
+  document.getElementById('dash-proxima').textContent='Próxima atualização: '+(d.proxima_atualizacao||'')+' · Próximo fechamento do Paper: '+(d.proximo_fechamento_paper||'');
+  var n=document.getElementById('dash-notificacoes');n.innerHTML='';
+  (d.notificacoes||[]).forEach(function(x){n.appendChild(li('<b>'+esc(x.hora)+'</b> — '+esc(x.texto)+(x.link?' <a href="'+esc(x.link)+'">abrir</a>':'')));});
+  var pl=document.getElementById('dash-patch');pl.innerHTML='';
+  var pl2=document.getElementById('patch-lista');pl2.innerHTML='';
+  (d.patch_notes||[]).forEach(function(x){var h='<b>'+esc(x.data)+'</b> — <a href="'+esc(x.link)+'">'+esc(x.titulo)+'</a>';pl.appendChild(li(h));pl2.appendChild(li(h));});
+  var ag=document.getElementById('dash-aguardando');ag.innerHTML='';
+  (d.aguardando_felipe||[]).forEach(function(x){ag.appendChild(li(esc(x)));});
+  var caixa=document.getElementById('dash-deliberar');caixa.innerHTML='';
+  (d.deliberar||[]).forEach(function(it){
+    var div=document.createElement('div');div.style.margin='10px 0';
+    div.innerHTML='<b>'+esc(it.item)+'</b> <a href="'+esc(it.link||'#')+'">abrir</a> ';
+    ['aprovado','barrar','corrigir'].forEach(function(op){
+      var b=document.createElement('button');b.type='button';b.textContent=op;b.className='botao';b.style.margin='2px';
+      b.setAttribute('aria-pressed',votos[it.item]===op?'true':'false');
+      if(votos[it.item]!==op){b.style.background='rgba(10,20,40,.9)';b.style.color='#dbe7ff';b.style.border='1px solid rgba(201,162,39,.55)';}
+      b.addEventListener('click',function(){votos[it.item]=op;render(d);});
+      div.appendChild(b);
+    });
+    caixa.appendChild(div);
+  });
+  resumo(d.deliberar||[]);
+}
+function carregar(){
+  fetch('/adm/status.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(render)
+  .catch(function(){document.getElementById('dash-agora').textContent='Não consegui buscar o status agora — tenta Atualizar.';});
+}
+document.getElementById('dash-recarregar').addEventListener('click',carregar);
+document.getElementById('dash-copiar').addEventListener('click',function(){
+  var r=document.getElementById('dash-resumo');r.select();
+  if(navigator.clipboard)navigator.clipboard.writeText(r.value);
+  document.getElementById('dash-copiado').textContent='Copiado. Cola no chat para Muse executar.';
+});
+carregar();setInterval(carregar,60000);
 })();
 </script>
 </body>
