@@ -643,3 +643,16 @@ body{padding-top:49px}
 .side-card.side-barra-unica a{display:grid;place-items:center;flex:none;width:var(--icone,32px);height:var(--icone,32px);min-width:var(--icone,32px);min-height:var(--icone,32px);box-sizing:border-box;padding:0;border:1px solid rgba(201,162,39,.55);border-radius:50%;background:rgba(16,30,61,.88);color:#eef1f8;text-decoration:none}
 .side-card.side-barra-unica a:hover,.side-card.side-barra-unica a:focus-visible{color:#e8c15a;border-color:#e8c15a}
 .side-card.side-barra-unica svg{width:var(--icone-glifo,16px);height:var(--icone-glifo,16px);fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+
+/* Identidade de ícones: mesmo traço SVG, circunferência 32px, glifo 16px */
+.icone-svg{width:var(--icone-glifo,16px);height:var(--icone-glifo,16px);flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;vertical-align:-3px;pointer-events:none}
+.menu-icone .icone-svg,.icone-btn .icone-svg,.chip .icone-svg,.acao .icone-svg,#balao-mensagem .icone-svg,.reacao-balao .icone-svg,.avatar .icone-svg{width:var(--icone-glifo,16px);height:var(--icone-glifo,16px)}
+.acao{display:inline-flex;align-items:center;justify-content:center;gap:5px}
+.chip{display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.post footer>a{display:inline-grid;place-items:center;width:var(--icone,32px);height:var(--icone,32px);border-radius:50%;color:#e8c15a}
+.post footer>a:hover{border-color:#e8c15a;text-decoration:none}
+.side-card h2,.orkut-titulo,#mini-direct header strong,.orkut-linha>span{display:flex;align-items:center;gap:7px}
+.orkut-linha>span .icone-svg{color:#e8c15a}
+.login-icone .icone-svg{width:var(--icone-glifo,16px);height:var(--icone-glifo,16px)}
+.midia-viewer .palco .icone-svg{width:42px;height:42px}
+.prosa-nudge{display:inline-flex;align-items:center;gap:6px}
