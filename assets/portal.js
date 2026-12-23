@@ -1061,3 +1061,54 @@ try{var salvas=JSON.parse(localStorage.getItem('aagora-premissas')||'null');
  if(salvas)document.querySelectorAll('[data-premissa]').forEach(function(x){
   if(x.dataset.premissa in salvas)x.checked=!!salvas[x.dataset.premissa];});}catch(_){}
 })();
+
+/* Prosa arrastavel (Felipe 2026-12-23): balao popup flutuante que ele tira de onde
+   esta e poe onde quiser, inclusive janela diminuida no canto. Clique curto abre/
+   fecha como antes; arrastar move, limita dentro da tela e lembra a posicao. */
+(function(){
+ var balao=document.getElementById('balao-mensagem'),mini=document.getElementById('mini-direct');
+ if(!balao||!mini)return;
+ function clamp(v,min,max){return Math.min(Math.max(v,min),Math.max(min,max));}
+ function limitarPosicao(x,y,w,h){return{x:clamp(x,8,innerWidth-w-8),y:clamp(y,8,innerHeight-h-8)};}
+ function posicaoPopup(b,p){var x=clamp(b.x+b.width-p.width,8,innerWidth-p.width-8);
+  var acima=b.y-p.height-10;var y=acima>=8?acima:b.y+b.height+10;
+  return{x:x,y:clamp(y,8,innerHeight-p.height-8)};}
+ function aplicar(el,x,y){var r=el.getBoundingClientRect();var p=limitarPosicao(x,y,r.width,r.height);
+  el.classList.add('prosa-posicionado');el.style.left=p.x+'px';el.style.top=p.y+'px';return p;}
+ function ancorarPopup(){if(mini.hidden)return;var b=balao.getBoundingClientRect();
+  mini.classList.add('prosa-posicionado');mini.style.visibility='hidden';
+  var r=mini.getBoundingClientRect();var p=posicaoPopup({x:b.left,y:b.top,width:b.width,height:b.height},{width:r.width,height:r.height});
+  mini.style.left=p.x+'px';mini.style.top=p.y+'px';mini.style.visibility='';}
+ function salvar(){var r=balao.getBoundingClientRect();
+  try{localStorage.setItem('aagora-prosa-posicao',JSON.stringify({x:r.left,y:r.top}));}catch(_){}}
+ try{var salva=JSON.parse(localStorage.getItem('aagora-prosa-posicao')||'null');
+  if(salva&&isFinite(salva.x)&&isFinite(salva.y))aplicar(balao,salva.x,salva.y);}catch(_){}
+ balao.title='Prosa — clique abre, arraste para mover (Shift+setas também)';
+ var suprimirClique=false;
+ balao.addEventListener('click',function(e){if(suprimirClique){e.preventDefault();e.stopImmediatePropagation();suprimirClique=false;}},true);
+ balao.addEventListener('click',function(){requestAnimationFrame(ancorarPopup);});
+ function arrastar(el,aoMover){
+  el.addEventListener('pointerdown',function(e){
+   if(e.button!==undefined&&e.button!==0)return;
+   if(el===mini&&e.target.closest('button,select,input,a,textarea'))return;
+   var r=el.getBoundingClientRect(),sx=e.clientX,sy=e.clientY,ox=r.left,oy=r.top,mexeu=false;
+   try{el.setPointerCapture(e.pointerId);}catch(_){}
+   function mover(ev){var dx=ev.clientX-sx,dy=ev.clientY-sy;
+    if(!mexeu&&Math.hypot(dx,dy)<=6)return;mexeu=true;
+    el.classList.add('prosa-arrastando');aplicar(el,ox+dx,oy+dy);if(aoMover)aoMover();}
+   function soltar(){el.removeEventListener('pointermove',mover);
+    el.removeEventListener('pointerup',soltar);el.removeEventListener('pointercancel',soltar);
+    el.classList.remove('prosa-arrastando');
+    if(mexeu){suprimirClique=true;salvar();ancorarPopup();}}
+   el.addEventListener('pointermove',mover);
+   el.addEventListener('pointerup',soltar);el.addEventListener('pointercancel',soltar);});}
+ arrastar(balao,ancorarPopup);
+ var cab=mini.querySelector('header');if(cab)arrastar(mini,null);
+ balao.addEventListener('keydown',function(e){
+  if(!e.shiftKey||!e.key.startsWith('Arrow'))return;e.preventDefault();
+  var r=balao.getBoundingClientRect(),d=24;
+  aplicar(balao,r.left+(e.key==='ArrowRight'?d:e.key==='ArrowLeft'?-d:0),
+   r.top+(e.key==='ArrowDown'?d:e.key==='ArrowUp'?-d:0));salvar();ancorarPopup();});
+ addEventListener('resize',function(){var r=balao.getBoundingClientRect();
+  if(balao.classList.contains('prosa-posicionado'))aplicar(balao,r.left,r.top);ancorarPopup();});
+})();

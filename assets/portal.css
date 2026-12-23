@@ -656,3 +656,10 @@ body{padding-top:49px}
 .login-icone .icone-svg{width:var(--icone-glifo,16px);height:var(--icone-glifo,16px)}
 .midia-viewer .palco .icone-svg{width:42px;height:42px}
 .prosa-nudge{display:inline-flex;align-items:center;gap:6px}
+
+/* Prosa arrastavel (Felipe 2026-12-23, local aguardando aprovacao p/ publicar):
+   balao flutuante movel p/ nao ficar escondido atras da lateral em janela pequena. */
+#balao-mensagem{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+#mini-direct header{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+#balao-mensagem.prosa-arrastando,#mini-direct.prosa-arrastando,#mini-direct.prosa-arrastando header{cursor:grabbing!important}
+#balao-mensagem.prosa-posicionado,#mini-direct.prosa-posicionado{right:auto;bottom:auto}
