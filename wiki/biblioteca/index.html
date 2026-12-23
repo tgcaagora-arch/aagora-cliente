@@ -3,80 +3,82 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Biblioteca da Wiki Àagora — personagens, cartas e capacidades dos quatro jogos | Àagora Play</title>
-<meta name="description" content="Biblioteca única da Wiki do Àagora: todos os personagens, cartas, dados e capacidades dos quatro jogos. Sem modelo 3D — holograma/peça no Duelo, personagem na arena no Autochess, card campeão no Age Agora, naipe numerado na Virada.">
+<title>Biblioteca da Wiki Àagora — catálogo de personagens, cartas e capacidades dos quatro jogos | Àagora Play</title>
+<meta name="description" content="Catálogo completo da Wiki do Àagora: os 293 registros catalogados jogo a jogo — Duelo, Autochess, Age Agora e Virada — com família, classe, custo, capacidade, ambiente, lore e o papel de cada personagem em cada jogo.">
 <link rel="canonical" href="https://aagoraplay.com.br/wiki/biblioteca/">
 <meta name="robots" content="index,follow,max-image-preview:large">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Àagora Play">
-<meta property="og:title" content="Biblioteca da Wiki Àagora — personagens, cartas e capacidades">
-<meta property="og:description" content="Todos os personagens e cartas do Àagora, jogo a jogo: Duelo, Autochess, Age Agora e Virada.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Àagora Play">
+<meta property="og:title" content="Biblioteca da Wiki Àagora — catálogo dos quatro jogos">
+<meta property="og:description" content="Todos os personagens, cartas, dados e capacidades do Àagora, catalogados jogo a jogo.">
 <meta property="og:url" content="https://aagoraplay.com.br/wiki/biblioteca/">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:image" content="https://aagoraplay.com.br/assets/og-aagora-play.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0a1428">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","@id":"https://aagoraplay.com.br/wiki/biblioteca/#webpage","url":"https://aagoraplay.com.br/wiki/biblioteca/","name":"Biblioteca da Wiki Àagora","description":"Personagens, cartas, dados e capacidades dos quatro jogos do Àagora.","inLanguage":"pt-BR","isPartOf":{"@type":"WebSite","name":"Àagora Play","url":"https://aagoraplay.com.br/"},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Àagora Play","item":"https://aagoraplay.com.br/"},{"@type":"ListItem","position":2,"name":"Wiki","item":"https://aagoraplay.com.br/wiki/"},{"@type":"ListItem","position":3,"name":"Biblioteca","item":"https://aagoraplay.com.br/wiki/biblioteca/"}]}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","@id":"https://aagoraplay.com.br/wiki/biblioteca/#webpage","url":"https://aagoraplay.com.br/wiki/biblioteca/","name":"Biblioteca da Wiki Àagora","description":"Catálogo de personagens, cartas, dados e capacidades dos quatro jogos do Àagora.","inLanguage":"pt-BR","isPartOf":{"@type":"WebSite","name":"Àagora Play","url":"https://aagoraplay.com.br/"},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Àagora Play","item":"https://aagoraplay.com.br/"},{"@type":"ListItem","position":2,"name":"Wiki","item":"https://aagoraplay.com.br/wiki/"},{"@type":"ListItem","position":3,"name":"Biblioteca","item":"https://aagoraplay.com.br/wiki/biblioteca/"}]}}</script>
 <style>
 :root{--fundo:#0a1428;--painel:#101d38;--painel2:#0d1830;--linha:#c9a22755;--ouro:#c9a227;--texto:#eef2fb;--suave:#a9b7d4;--ciano:#7fe7ff}
 *{box-sizing:border-box}body{margin:0;background:var(--fundo);color:var(--texto);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
 a{color:#ffd968}header.topo{display:flex;align-items:center;gap:14px;padding:14px 20px;border-bottom:1px solid var(--linha);flex-wrap:wrap}
 header.topo .marca{font-size:28px;font-weight:800;color:var(--ouro);text-decoration:none}
 header.topo nav{display:flex;gap:8px;flex-wrap:wrap}header.topo nav a{border:1px solid var(--linha);border-radius:999px;padding:6px 13px;text-decoration:none;background:var(--painel2);color:var(--texto);font-size:14px}
-main{max-width:1280px;margin:0 auto;padding:20px}
-h1{margin:6px 0 4px;font-size:30px}.sub{color:var(--suave);max-width:860px;line-height:1.5}
-.jogos{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 12px}
-.jogos button{border:1px solid var(--linha);background:var(--painel2);color:var(--texto);border-radius:12px;padding:10px 16px;cursor:pointer;text-align:left;font-size:15px}
-.jogos button small{display:block;color:var(--suave);font-size:12px;margin-top:2px}
-.jogos button[aria-pressed="true"]{background:#1b2c52;border-color:var(--ouro);box-shadow:0 0 0 1px var(--ouro) inset}
-.filtros{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin:10px 0 16px}
+main{max-width:1340px;margin:0 auto;padding:20px}
+.migalha{color:var(--suave);font-size:13px}.migalha a{color:var(--suave)}
+h1{margin:6px 0 4px;font-size:30px}.sub{color:var(--suave);max-width:920px;line-height:1.55}
+.catalogo{display:grid;grid-template-columns:250px minmax(0,1fr) 380px;gap:18px;align-items:start;margin-top:18px}
+@media(max-width:1120px){.catalogo{grid-template-columns:220px minmax(0,1fr)}#ficha{grid-column:1/-1;position:static}}
+@media(max-width:760px){.catalogo{grid-template-columns:1fr}}
+.indice{border:1px solid var(--linha);border-radius:14px;background:var(--painel);padding:14px;position:sticky;top:14px}
+@media(max-width:760px){.indice{position:static}}
+.indice h2{font-size:13px;text-transform:uppercase;letter-spacing:.07em;color:var(--ouro);margin:14px 0 7px}
+.indice h2:first-child{margin-top:0}
+.indice button{display:flex;justify-content:space-between;gap:8px;width:100%;text-align:left;border:0;border-radius:8px;background:transparent;color:var(--texto);padding:7px 9px;cursor:pointer;font-size:14px}
+.indice button:hover{background:#16264a}.indice button[aria-pressed="true"]{background:#1b2c52;box-shadow:inset 0 0 0 1px var(--ouro)}
+.indice button span{color:var(--suave);font-size:12px}
+.indice .nota{color:var(--suave);font-size:12px;line-height:1.45}
+.filtros{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin:0 0 12px}
 .filtros label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--suave)}
-.filtros input,.filtros select{background:var(--painel2);color:var(--texto);border:1px solid var(--linha);border-radius:9px;padding:9px 11px;font-size:15px;min-width:170px}
+.filtros input,.filtros select{background:var(--painel2);color:var(--texto);border:1px solid var(--linha);border-radius:9px;padding:9px 11px;font-size:15px;min-width:160px}
+.filtros .check{flex-direction:row;align-items:center;font-size:13px;color:var(--texto);padding-bottom:10px}
+.filtros .check input{min-width:0;width:18px;height:18px}
 #contagem{color:var(--suave);font-size:14px;padding-bottom:9px}
-.grade{display:grid;grid-template-columns:minmax(300px,1fr) minmax(340px,520px);gap:20px;align-items:start}
-@media(max-width:900px){.grade{grid-template-columns:1fr}}
-#lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:10px;max-height:78vh;overflow:auto;padding-right:4px}
-@media(max-width:900px){#lista{max-height:46vh}}
-.item{border:1px solid #ffffff22;background:var(--painel2);border-radius:12px;padding:8px;cursor:pointer;color:var(--texto);text-align:left}
-.item img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;display:block;background:#16264a}
-.item .sem{width:100%;aspect-ratio:4/3;border-radius:8px;background:repeating-linear-gradient(45deg,#16264a,#16264a 8px,#101d38 8px,#101d38 16px);display:grid;place-items:center;color:var(--suave);font-size:12px;text-align:center;padding:6px}
-.item b{display:block;font-size:13px;margin-top:7px;line-height:1.25}
-.item span{display:block;font-size:11px;color:var(--suave);margin-top:2px}
-.item[aria-current="true"]{border-color:var(--ouro);box-shadow:0 0 0 1px var(--ouro) inset}
-#palco{position:sticky;top:14px;border:1px solid var(--linha);border-radius:18px;background:var(--painel);overflow:hidden}
-.cena{position:relative;min-height:340px;display:grid;place-items:center;padding:26px 18px 34px;overflow:hidden}
-.cena .rep{position:absolute;top:12px;left:14px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--suave);z-index:3}
-.cena img.arte{max-width:min(300px,78%);max-height:330px;border-radius:14px;position:relative;z-index:2;box-shadow:0 18px 44px #000a}
-.cena .semarte{width:min(260px,78%);aspect-ratio:3/4;border:1px dashed var(--linha);border-radius:14px;display:grid;place-items:center;color:var(--suave);text-align:center;padding:18px;position:relative;z-index:2;background:#0d1830cc}
-/* Duelo: mesa 17x10 + holograma */
+.cabecalho-jogo{border:1px solid var(--linha);border-radius:14px;background:var(--painel);padding:14px 16px;margin-bottom:12px}
+.cabecalho-jogo h2{margin:0 0 3px;font-size:22px}.cabecalho-jogo p{margin:0;color:var(--suave);line-height:1.5}
+table.catalogo-tabela{width:100%;border-collapse:collapse;background:var(--painel2);border:1px solid var(--linha);border-radius:12px;overflow:hidden}
+table.catalogo-tabela th{text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--ouro);padding:10px;border-bottom:1px solid var(--linha);background:var(--painel)}
+table.catalogo-tabela td{padding:8px 10px;border-bottom:1px solid #ffffff14;vertical-align:middle;font-size:14px}
+table.catalogo-tabela tr[data-id]{cursor:pointer}table.catalogo-tabela tr[data-id]:hover td{background:#16264a}
+table.catalogo-tabela tr[aria-current="true"] td{background:#1b2c52}
+td img.mini{width:54px;height:40px;object-fit:cover;border-radius:6px;display:block;background:#16264a}
+td .sem{width:54px;height:40px;border-radius:6px;background:repeating-linear-gradient(45deg,#16264a,#16264a 7px,#101d38 7px,#101d38 14px);display:grid;place-items:center;color:var(--suave);font-size:9px;text-align:center}
+td .codigo{color:var(--suave);font-size:12px;white-space:nowrap}
+td .cap{color:var(--suave);font-size:13px;line-height:1.4}
+@media(max-width:760px){th.cap,td.cap{display:none}}
+#ficha{position:sticky;top:14px;border:1px solid var(--linha);border-radius:16px;background:var(--painel);overflow:hidden}
+.cena{position:relative;min-height:250px;display:grid;place-items:center;padding:34px 16px 26px;overflow:hidden}
+.cena .rep{position:absolute;top:10px;left:12px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--suave);z-index:3}
+.cena img.arte{max-width:min(230px,76%);max-height:250px;border-radius:12px;position:relative;z-index:2;box-shadow:0 16px 38px #000a}
+.cena .semarte{width:min(210px,76%);aspect-ratio:3/4;border:1px dashed var(--linha);border-radius:12px;display:grid;place-items:center;color:var(--suave);text-align:center;padding:16px;position:relative;z-index:2;background:#0d1830cc}
 .cena-duelo{background:linear-gradient(#0b1c3d,#081226)}
-.cena-duelo::before{content:"";position:absolute;inset:52px -10% -30% -10%;background:repeating-linear-gradient(90deg,#7fe7ff22 0 1px,transparent 1px calc(100%/17)),repeating-linear-gradient(0deg,#7fe7ff22 0 1px,transparent 1px calc(100%/10));transform:perspective(520px) rotateX(58deg);transform-origin:top}
-.cena-duelo img.arte{border:2px solid var(--ciano);filter:saturate(1.15) brightness(1.06);box-shadow:0 0 34px #7fe7ff88,0 18px 44px #000a}
-.cena-duelo::after{content:"";position:absolute;bottom:22px;left:50%;transform:translateX(-50%);width:210px;height:34px;border:2px solid var(--ciano);border-radius:50%;box-shadow:0 0 26px #7fe7ff99 inset,0 0 26px #7fe7ff66;z-index:1}
-/* Autochess: arena */
+.cena-duelo::before{content:"";position:absolute;inset:44px -10% -30% -10%;background:repeating-linear-gradient(90deg,#7fe7ff22 0 1px,transparent 1px calc(100%/17)),repeating-linear-gradient(0deg,#7fe7ff22 0 1px,transparent 1px calc(100%/10));transform:perspective(520px) rotateX(58deg);transform-origin:top}
+.cena-duelo img.arte{border:2px solid var(--ciano);box-shadow:0 0 30px #7fe7ff88,0 16px 38px #000a}
 .cena-autochess{background:radial-gradient(ellipse at 50% 78%,#27457e 0,#13264d 46%,#0a1428 78%)}
-.cena-autochess::before{content:"";position:absolute;inset:auto -8% -34% -8%;height:72%;background:repeating-linear-gradient(90deg,#c9a22730 0 1px,transparent 1px 64px),repeating-linear-gradient(0deg,#c9a22730 0 1px,transparent 1px 44px);transform:perspective(520px) rotateX(60deg);transform-origin:top}
 .cena-autochess img.arte{border:2px solid var(--ouro)}
-.cena-autochess::after{content:"";position:absolute;bottom:24px;left:50%;transform:translateX(-50%);width:190px;height:30px;border:2px solid var(--ouro);border-radius:50%;box-shadow:0 0 22px #c9a22766 inset;z-index:1}
-/* Age: card campeao */
 .cena-age{background:radial-gradient(ellipse at 50% 40%,#3a2c10 0,#16264a 58%,#0a1428 88%)}
 .cena-age img.arte{border:3px solid var(--ouro);outline:6px solid #0d1830;outline-offset:-12px}
-/* Virada: naipe */
 .cena-virada{background:linear-gradient(160deg,#13264d,#0a1428)}
 .cena-virada img.arte{border:2px solid #ffffff55}
-.naipe-num{position:absolute;top:38px;right:18px;font-size:64px;font-weight:800;color:#ffd968;z-index:3;text-shadow:0 4px 18px #000}
-.detalhe{padding:18px 20px 22px}
-.detalhe h2{margin:0 0 2px;font-size:25px}.detalhe .frase{color:var(--suave);font-style:italic;margin:0 0 12px}
-.chips{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}
-.chips span{border:1px solid var(--linha);border-radius:999px;padding:4px 11px;font-size:12.5px;background:var(--painel2)}
-.detalhe h3{margin:16px 0 5px;font-size:14px;text-transform:uppercase;letter-spacing:.06em;color:var(--ouro)}
+.naipe-num{position:absolute;top:34px;right:16px;font-size:52px;font-weight:800;color:#ffd968;z-index:3;text-shadow:0 4px 18px #000}
+.detalhe{padding:16px 18px 20px}.detalhe h2{margin:0 0 2px;font-size:24px}
+.detalhe .frase{color:var(--suave);font-style:italic;margin:0 0 10px}
+.detalhe h3{margin:15px 0 5px;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--ouro)}
 .detalhe p{line-height:1.55;margin:4px 0}
-.papeis{width:100%;border-collapse:collapse;font-size:14px}
-.papeis td{border-top:1px solid #ffffff1c;padding:7px 6px;vertical-align:top;line-height:1.45}
-.papeis td:first-child{white-space:nowrap;color:#ffd968;width:96px}
-.links{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
-.links a{border:1px solid var(--linha);border-radius:999px;padding:7px 14px;text-decoration:none;background:var(--painel2);font-size:14px}
+table.ficha-tabela{width:100%;border-collapse:collapse;font-size:14px}
+table.ficha-tabela th,table.ficha-tabela td{border-top:1px solid #ffffff1c;padding:6px 7px;vertical-align:top;line-height:1.45;text-align:left}
+table.ficha-tabela th{color:#ffd968;font-weight:600;width:112px}
+.links{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}
+.links a{border:1px solid var(--linha);border-radius:999px;padding:7px 13px;text-decoration:none;background:var(--painel2);font-size:13.5px}
 footer{color:var(--suave);text-align:center;padding:26px 16px;font-size:13px}
 </style>
 </head>
@@ -85,42 +87,55 @@ footer{color:var(--suave);text-align:center;padding:26px 16px;font-size:13px}
 <a class="marca" href="/" aria-label="Àagora">À</a>
 <nav aria-label="Principal">
 <a href="/wiki/">Wiki</a><a href="/wiki/biblioteca/" aria-current="page">Biblioteca</a>
-<a href="/lore/">Lore</a><a href="/universo/">Universo</a><a href="/cartas/">Cartas</a><a href="/jogar/">Jogar</a>
+<a href="/lore/">Lore</a><a href="/universo/">Universo</a><a href="/universo/mapas/">Mapas dos Estados</a>
+<a href="/cartas/">Cartas</a><a href="/jogar/">Jogar</a>
 </nav>
 </header>
 <main>
-<h1>Biblioteca da Wiki</h1>
-<p class="sub">Todos os personagens, cartas, dados e capacidades do Àagora, jogo a jogo — <b>sem modelo 3D</b>:
-no <b>Duelo</b> você vê o holograma/peça na mesa, no <b>Autochess</b> o personagem na arena por família × classe,
+<p class="migalha"><a href="/">Àagora Play</a> › <a href="/wiki/">Wiki</a> › Biblioteca</p>
+<h1>Biblioteca da Wiki — catálogo</h1>
+<p class="sub">A biblioteca de verdade do Àagora: os <b>293 registros</b> catalogados com índice, coleções e ficha completa —
+personagem, carta, família, classe, custo, capacidade, ambiente, lore e o papel em <b>cada jogo</b>.
+Sem modelo 3D: no <b>Duelo</b> é holograma/peça na mesa, no <b>Autochess</b> o personagem na arena por família × classe,
 no <b>Age Agora</b> o card campeão (e o item mestre), na <b>Virada</b> o card de naipe numerado.
-São os 293 registros da fonte única: 80 liberados com ilustração, 53 mestres e 160 em névoa (registro completo, ilustração ainda não liberada).</p>
+Valor ausente na fonte fica <b>indefinido</b>, nunca inventado.</p>
 
-<div class="jogos" role="group" aria-label="Jogo">
-<button type="button" data-jogo="duelo" aria-pressed="true">Duelo<small>1ª geração · holograma/peça na mesa</small></button>
-<button type="button" data-jogo="autochess" aria-pressed="false">Autochess<small>2ª geração · personagem na arena</small></button>
-<button type="button" data-jogo="age" aria-pressed="false">Age Agora<small>3ª geração · card campeão/item</small></button>
-<button type="button" data-jogo="virada" aria-pressed="false">Virada<small>4ª geração · naipe numerado</small></button>
-</div>
+<div class="catalogo">
+<aside class="indice" aria-label="Índice do catálogo">
+<h2>Catálogo por jogo</h2>
+<div id="indice-jogos"></div>
+<h2>Coleções</h2>
+<div id="indice-colecoes"></div>
+<h2>Famílias / decks</h2>
+<div id="indice-familias"></div>
+<h2>Classes / seções</h2>
+<div id="indice-classes"></div>
+<p class="nota">Índice do catálogo: escolha um jogo para ver só o que entra nele, ou uma coleção/família/classe para cruzar os quatro jogos. A ficha ao lado traz todas as informações do registro.</p>
+</aside>
 
+<section aria-label="Registros catalogados">
+<div class="cabecalho-jogo" id="cabecalho-jogo"></div>
 <div class="filtros">
-<label>Buscar<input id="busca" type="search" placeholder="nome, efeito, família…" autocomplete="off"></label>
-<label>Família / deck<select id="familia"><option value="">Todas</option></select></label>
-<label>Classe / seção<select id="classe"><option value="">Todas</option></select></label>
-<label>Estado<select id="estado">
-<option value="">Todos (293)</option>
-<option value="liberado">Liberados (80)</option>
-<option value="mestre">Mestres (53)</option>
-<option value="nevoa">Em névoa (160)</option>
+<label>Buscar no catálogo<input id="busca" type="search" placeholder="nome, código, efeito, família…" autocomplete="off"></label>
+<label>Ordenar<select id="ordem">
+<option value="catalogo">Ordem do catálogo</option>
+<option value="nome">Nome A–Z</option>
+<option value="familia">Família, depois número</option>
+<option value="classe">Classe, depois nome</option>
 </select></label>
+<label class="check"><input id="incluir-fora" type="checkbox"> incluir névoa / fora do jogo</label>
 <span id="contagem" role="status"></span>
 </div>
+<table class="catalogo-tabela" aria-label="Tabela do catálogo">
+<thead><tr><th>Arte</th><th>Registro</th><th>Família · classe</th><th>Custo</th><th class="cap">Capacidade / efeito</th></tr></thead>
+<tbody id="lista"></tbody>
+</table>
+</section>
 
-<div class="grade">
-<div id="lista" aria-label="Personagens e cartas"></div>
-<section id="palco" aria-live="polite"></section>
+<section id="ficha" aria-live="polite" aria-label="Ficha do registro"></section>
 </div>
 </main>
-<footer>Biblioteca da Wiki Àagora · dados da fonte única de cartas · valor ausente na fonte fica indefinido, nunca inventado</footer>
-<script src="/wiki/biblioteca/biblioteca.js"></script>
+<footer>Biblioteca da Wiki Àagora · catálogo da fonte única de cartas · <a href="/wiki/">voltar à Wiki</a></footer>
+<script src="/wiki/biblioteca/biblioteca.js?v=20261223-catalogo"></script>
 </body>
 </html>
