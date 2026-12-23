@@ -34,6 +34,29 @@ textarea{width:100%;min-height:110px;background:rgba(10,20,40,.9);color:#dbe7ff;
 .botao{background:#c9a227;color:#0a1428;border:0;border-radius:999px;padding:9px 20px;cursor:pointer;font-weight:700;font-size:15px;margin-top:10px}
 ul.lista{line-height:1.7;padding-left:20px}
 code{background:rgba(10,20,40,.9);padding:1px 7px;border-radius:6px;color:#e8c15a}
+
+.metricas-resumo{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.metrica-numero{background:rgba(10,20,40,.88);border:1px solid rgba(201,162,39,.45);border-radius:14px;padding:14px}
+.metrica-numero b{display:block;color:#fff;font-size:30px;line-height:1}
+.metrica-numero span{color:#9fb6dd;font-size:14px}
+.metricas-controles{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px;margin:14px 0}
+.metricas-controles input,.metricas-controles select,.calc input{width:100%;box-sizing:border-box;background:rgba(10,20,40,.92);color:#dbe7ff;border:1px solid rgba(201,162,39,.45);border-radius:10px;padding:10px;font-size:15px}
+.metricas-grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+.aplicacao{background:rgba(10,20,40,.88);border:1px solid rgba(159,182,221,.3);border-radius:16px;padding:16px}
+.aplicacao h3{color:#fff;margin:0 0 8px;font-size:19px}
+.aplicacao .formula{display:block;white-space:normal;line-height:1.5;padding:10px;margin:10px 0}
+.aplicacao p{font-size:15px}
+.aplicacao .rotulo{color:#e8c15a;font-weight:700}
+.aplicacao .fonte{color:#9fb6dd;font-size:13px;word-break:break-word}
+.aplicacao .votos{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.aplicacao .votos button{background:rgba(16,30,61,.95);color:#dbe7ff;border:1px solid rgba(201,162,39,.55);border-radius:999px;padding:7px 13px;cursor:pointer}
+.aplicacao .votos button[aria-pressed="true"]{background:#c9a227;color:#0a1428;font-weight:700}
+.calc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.calc{background:rgba(10,20,40,.88);border:1px solid rgba(159,182,221,.3);border-radius:16px;padding:16px}
+.calc h3{color:#fff;margin-top:0}
+.calc label{display:block;color:#9fb6dd;font-size:14px;margin:8px 0 3px}
+.calc output{display:block;color:#e8c15a;font-size:19px;font-weight:700;line-height:1.45;margin-top:12px}
+@media(max-width:720px){.metricas-controles{grid-template-columns:1fr}.adm h1{font-size:29px}}
 </style>
 </head>
 <body>
@@ -44,11 +67,12 @@ code{background:rgba(10,20,40,.9);padding:1px 7px;border-radius:6px;color:#e8c15
 </header>
 <main class="adm">
 <h1>ADM Àagora</h1>
-<p class="sub">Dashboard do estúdio: o que Muse está fazendo agora, notificações de 10 em 10 minutos, patch notes geral, Paper e deliberação — monitorar por aqui, sem depender do chat.</p>
+<p class="sub">Dashboard do estúdio: o que Muse está fazendo agora, métricas e fórmulas das aplicações, notificações de 10 em 10 minutos, patch notes geral, Paper e deliberação — monitorar por aqui, sem depender do chat.</p>
 <div class="aviso"><b>Segurança honesta:</b> esta área é <b>oculta</b> (nenhum link público aponta para cá e ela pede para não ser indexada), mas o portal atual é estático e <b>não tem senha de servidor</b> — quem tiver este endereço, abre. Não guarde segredo aqui. Senha de verdade entra com servidor/conta (Supabase) ou com o subdomínio <code>adm.aagoraplay.com.br</code> quando Felipe liberar o DNS. Nada aqui edita conteúdo original: editar carta/texto/lore continua só com aprovação dele.</div>
 
 <nav class="abas" aria-label="Áreas do ADM">
 <button type="button" data-aba="dashboard" aria-pressed="true">Dashboard</button>
+<button type="button" data-aba="metricas" aria-pressed="false">Métricas e fórmulas</button>
 <button type="button" data-aba="paper" aria-pressed="false">Paper</button>
 <button type="button" data-aba="patch" aria-pressed="false">Patch notes</button>
 <button type="button" data-aba="lore" aria-pressed="false">Lore</button>
@@ -86,6 +110,60 @@ code{background:rgba(10,20,40,.9);padding:1px 7px;border-radius:6px;color:#e8c15
 <div class="cartao">
 <h2>Aguardando Felipe (sem travar o resto)</h2>
 <ul class="lista" id="dash-aguardando"></ul>
+</div>
+</section>
+
+
+<section class="painel" id="painel-metricas">
+<div class="cartao">
+<h2>Métricas e fórmulas <span class="selo">medir, não chutar</span></h2>
+<p id="metricas-resumo-texto">Carregando as aplicações medidas…</p>
+<div class="metricas-resumo" id="metricas-numeros" aria-label="Resumo das métricas"></div>
+<div class="metricas-controles">
+<label>Buscar aplicação, fórmula ou resultado<input id="metricas-busca" type="search" placeholder="Ex.: Euler, Duelo, ambiente, Wilson"></label>
+<label>Área<select id="metricas-area"><option value="">Todas</option></select></label>
+<label>Estado<select id="metricas-estado"><option value="">Todos</option></select></label>
+</div>
+<p id="metricas-contagem" role="status" aria-live="polite"></p>
+<div class="metricas-grade" id="metricas-grade"></div>
+<label for="metricas-deliberacao">Deliberação das métricas (salva neste navegador)</label>
+<textarea id="metricas-deliberacao" readonly></textarea>
+<button class="botao" type="button" id="metricas-copiar">Copiar deliberação</button>
+<p id="metricas-copiado" role="status" aria-live="polite"></p>
+</div>
+<div class="cartao">
+<h2>Calculadoras do estúdio</h2>
+<p>Troque os números e veja a fórmula responder na hora. Os valores iniciais são os medidos no Àagora.</p>
+<div class="calc-grid">
+<div class="calc"><h3>Euler — forma</h3><code>χ = V − A + F</code>
+<label>Vértices V<input id="calc-euler-v" type="number" value="170"></label>
+<label>Arestas A<input id="calc-euler-a" type="number" value="313"></label>
+<label>Faces F<input id="calc-euler-f" type="number" value="145"></label>
+<output id="calc-euler-out"></output></div>
+<div class="calc"><h3>Grafo — ciclos</h3><code>ciclos = A − V + componentes</code>
+<label>Nós V<input id="calc-grafo-v" type="number" value="453"></label>
+<label>Arestas A<input id="calc-grafo-a" type="number" value="1428"></label>
+<label>Componentes<input id="calc-grafo-c" type="number" value="1"></label>
+<output id="calc-grafo-out"></output></div>
+<div class="calc"><h3>Monte Carlo — viés</h3><code>taxa = vitórias ÷ partidas; Wilson 95%</code>
+<label>Vitórias<input id="calc-mc-v" type="number" value="414"></label>
+<label>Partidas<input id="calc-mc-n" type="number" value="600"></label>
+<label>Taxa justa (%)<input id="calc-mc-justa" type="number" value="50" step="0.1"></label>
+<output id="calc-mc-out"></output></div>
+<div class="calc"><h3>Duelo — distância de rei</h3><code>d = max(|dx|, |dy|)</code>
+<label>dx<input id="calc-rei-x" type="number" value="8"></label>
+<label>dy<input id="calc-rei-y" type="number" value="4"></label>
+<output id="calc-rei-out"></output></div>
+<div class="calc"><h3>Cobertura</h3><code>cobertura = feito ÷ total</code>
+<label>Feito<input id="calc-cob-feito" type="number" value="95"></label>
+<label>Total<input id="calc-cob-total" type="number" value="133"></label>
+<output id="calc-cob-out"></output></div>
+<div class="calc"><h3>Difusão da atmosfera</h3><code>força(k)=inicial×decaimento^k</code>
+<label>Força inicial<input id="calc-dif-inicial" type="number" value="100" step="any"></label>
+<label>Decaimento por passo (0–1)<input id="calc-dif-dec" type="number" value="0.65" step="0.01" min="0" max="1"></label>
+<label>Passos<input id="calc-dif-passos" type="number" value="3" min="0"></label>
+<output id="calc-dif-out"></output></div>
+</div>
 </div>
 </section>
 
@@ -216,7 +294,7 @@ function abrir(nome){
 }
 botoes.forEach(function(b){b.addEventListener('click',function(){abrir(b.dataset.aba);});});
 var inicial=(location.hash||'').replace('#','');
-if(['dashboard','paper','patch','lore','wiki','foruns','portal','controle'].indexOf(inicial)>=0)abrir(inicial);
+if(['dashboard','metricas','paper','patch','lore','wiki','foruns','portal','controle'].indexOf(inicial)>=0)abrir(inicial);
 var notas=document.getElementById('notas');
 try{notas.value=localStorage.getItem('aagora-adm-notas')||'';}catch(e){}
 notas.addEventListener('input',function(){try{localStorage.setItem('aagora-adm-notas',notas.value);}catch(e){}});
@@ -278,6 +356,103 @@ document.getElementById('dash-copiar').addEventListener('click',function(){
 });
 carregar();setInterval(carregar,60000);
 })();
+
+// Métricas: aplicações, fórmulas, calculadoras e deliberação
+(function(){
+function esc(t){var d=document.createElement('div');d.textContent=t==null?'':String(t);return d.innerHTML;}
+var dados=null,votos={};
+try{votos=JSON.parse(localStorage.getItem('aagora-adm-metricas-votos')||'{}');}catch(e){}
+function opcoes(id,valores){
+ var sel=document.getElementById(id),atual=sel.value;
+ sel.innerHTML='<option value="">'+(id==='metricas-area'?'Todas':'Todos')+'</option>';
+ valores.forEach(function(v){var o=document.createElement('option');o.value=v;o.textContent=v;sel.appendChild(o);});
+ sel.value=atual;
+}
+function resumoDeliberacao(){
+ if(!dados)return;
+ var linhas=['Deliberação das métricas ADM Àagora:'];
+ dados.aplicacoes.forEach(function(a){if(votos[a.id])linhas.push('- '+a.titulo+': '+votos[a.id]);});
+ if(linhas.length===1)linhas.push('- nenhuma aplicação deliberada ainda');
+ document.getElementById('metricas-deliberacao').value=linhas.join('\n');
+ try{localStorage.setItem('aagora-adm-metricas-votos',JSON.stringify(votos));}catch(e){}
+}
+function render(){
+ if(!dados)return;
+ var busca=document.getElementById('metricas-busca').value.toLowerCase();
+ var area=document.getElementById('metricas-area').value;
+ var estado=document.getElementById('metricas-estado').value;
+ var lista=dados.aplicacoes.filter(function(a){
+  var texto=(a.titulo+' '+a.area+' '+a.estado+' '+a.formula+' '+a.resultado+' '+a.leitura).toLowerCase();
+  return (!busca||texto.indexOf(busca)>=0)&&(!area||a.area===area)&&(!estado||a.estado===estado);
+ });
+ document.getElementById('metricas-contagem').textContent='Mostrando '+lista.length+' de '+dados.aplicacoes.length+' aplicações medidas.';
+ var grade=document.getElementById('metricas-grade');grade.innerHTML='';
+ lista.forEach(function(a){
+  var card=document.createElement('article');card.className='aplicacao';
+  card.innerHTML='<h3>'+esc(a.titulo)+'</h3><span class="selo">'+esc(a.area)+'</span> <span class="selo">'+esc(a.estado)+'</span> <span class="selo">testes '+esc(a.testes)+'</span>'+
+  '<code class="formula">'+esc(a.formula)+'</code>'+
+  '<p><span class="rotulo">Resultado medido:</span> '+esc(a.resultado)+'</p>'+
+  '<p><span class="rotulo">Como ler:</span> '+esc(a.leitura)+'</p>'+
+  '<p><span class="rotulo">Limite honesto:</span> '+esc(a.limite)+'</p>'+
+  '<p class="fonte">Fonte: '+esc(a.fonte)+'</p><p><a href="'+esc(a.link)+'">Abrir aplicação</a></p>';
+  var caixa=document.createElement('div');caixa.className='votos';
+  ['aprovado','barrar','corrigir'].forEach(function(op){
+   var b=document.createElement('button');b.type='button';b.textContent=op;
+   b.setAttribute('aria-pressed',votos[a.id]===op?'true':'false');
+   b.addEventListener('click',function(){votos[a.id]=op;render();});
+   caixa.appendChild(b);
+  });
+  card.appendChild(caixa);grade.appendChild(card);
+ });
+ resumoDeliberacao();
+}
+function numeros(){
+ var apps=dados.aplicacoes;
+ var areas={},estados={};
+ apps.forEach(function(a){areas[a.area]=1;estados[a.estado]=(estados[a.estado]||0)+1;});
+ var itens=[[apps.length,'aplicações medidas'],[Object.keys(areas).length,'áreas'],[estados['publicado']||0,'publicadas'],[(estados['local testado']||0),'locais testadas'],[(estados['proposta testada']||0),'propostas testadas']];
+ document.getElementById('metricas-numeros').innerHTML=itens.map(function(x){return '<div class="metrica-numero"><b>'+x[0]+'</b><span>'+esc(x[1])+'</span></div>';}).join('');
+ opcoes('metricas-area',Object.keys(areas).sort());
+ opcoes('metricas-estado',Object.keys(estados).sort());
+}
+fetch('/adm/metricas.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(d){
+ dados=d;document.getElementById('metricas-resumo-texto').textContent=d.resumo+' Atualizado em '+new Date(d.atualizado_em).toLocaleString('pt-BR')+'.';
+ numeros();render();
+}).catch(function(){document.getElementById('metricas-resumo-texto').textContent='Não consegui carregar metricas.json agora.';});
+['metricas-busca','metricas-area','metricas-estado'].forEach(function(id){document.getElementById(id).addEventListener('input',render);});
+document.getElementById('metricas-copiar').addEventListener('click',function(){
+ var r=document.getElementById('metricas-deliberacao');r.select();
+ if(navigator.clipboard)navigator.clipboard.writeText(r.value);
+ document.getElementById('metricas-copiado').textContent='Copiado. Cola no chat para Muse executar.';
+});
+function num(id){return Number(document.getElementById(id).value);}
+function fmt(n){return Number(n).toLocaleString('pt-BR',{maximumFractionDigits:2});}
+function wilson(v,n){
+ if(!(n>0)||v<0||v>n)return null;
+ var z=1.959963984540054,p=v/n,den=1+z*z/n;
+ var centro=(p+z*z/(2*n))/den;
+ var margem=z*Math.sqrt((p*(1-p)+z*z/(4*n))/n)/den;
+ return [Math.max(0,centro-margem),Math.min(1,centro+margem)];
+}
+function calcular(){
+ var chi=num('calc-euler-v')-num('calc-euler-a')+num('calc-euler-f');
+ document.getElementById('calc-euler-out').textContent='χ = '+fmt(chi)+(chi===2?' — fecha como esfera/mapa plano.':chi===0?' — fecha como toro/anel.':' — conferir buraco, alça ou cruzamento.');
+ var ciclos=num('calc-grafo-a')-num('calc-grafo-v')+num('calc-grafo-c');
+ document.getElementById('calc-grafo-out').textContent=fmt(ciclos)+' ciclos independentes.';
+ var v=num('calc-mc-v'),n=num('calc-mc-n'),justa=num('calc-mc-justa')/100,w=wilson(v,n);
+ document.getElementById('calc-mc-out').textContent=w?fmt(100*v/n)+'% · Wilson 95%: '+fmt(100*w[0])+'%–'+fmt(100*w[1])+'% · '+(justa<w[0]||justa>w[1]?'exclui a taxa justa: viés medido.':'inclui a taxa justa: sem viés provado.'):'Confira vitórias e partidas.';
+ document.getElementById('calc-rei-out').textContent=fmt(Math.max(Math.abs(num('calc-rei-x')),Math.abs(num('calc-rei-y'))))+' casas, sem obstáculo.';
+ var feito=num('calc-cob-feito'),total=num('calc-cob-total');
+ document.getElementById('calc-cob-out').textContent=total>0?fmt(100*feito/total)+'% de cobertura.':'Total precisa ser maior que zero.';
+ var inicial=num('calc-dif-inicial'),dec=num('calc-dif-dec'),passos=Math.max(0,Math.floor(num('calc-dif-passos')));
+ var forca=inicial*Math.pow(dec,passos);
+ var totalDif=dec===1?inicial*(passos+1):inicial*(1-Math.pow(dec,passos+1))/(1-dec);
+ document.getElementById('calc-dif-out').textContent='No passo '+passos+': '+fmt(forca)+' · acumulado: '+fmt(totalDif)+'.';
+}
+document.querySelectorAll('.calc input').forEach(function(i){i.addEventListener('input',calcular);});
+calcular();
+})();
+
 </script>
 </body>
 </html>
