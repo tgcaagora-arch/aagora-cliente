@@ -66,17 +66,47 @@
 
   function esc(s) { return (s || '').toString().replace(/[&<>"']/g, function (c) {
     return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
-  /* Posição estável por carta (hash do id): o pino mora num ponto do mapa e
-     transita devagar ao redor dele — onde o personagem está agora. */
+  /* Felipe (2026-12-23): o pino do personagem se relaciona ao pino da carta
+     daquela região — ele mora junto ao acontecimento dele no mapa 2D aberto
+     e transita devagar ao redor desse ponto. A conta espelha a distribuição
+     dos pinos das cartas no Godot (mesmas zonas, mesma caixa de tela cheia). */
   function semente(id) {
     var h = 0;
     for (var i = 0; i < id.length; i++) h = (h * 31 + id.charCodeAt(i)) >>> 0;
     return h;
   }
+  function centroCarta(p) {
+    var zonasDeck = [
+      { x: 0.02, y: 0.04, w: 0.46, h: 0.90, cols: 3, total: 10 },
+      { x: 0.50, y: 0.04, w: 0.40, h: 0.43, cols: 3, total: 5 },
+      { x: 0.50, y: 0.51, w: 0.40, h: 0.43, cols: 3, total: 5 }];
+    var zonasMestre = {
+      'Evento': { x: 0.02, y: 0.04, w: 0.29, h: 0.44, cols: 3, total: 12 },
+      'Escândalo': { x: 0.325, y: 0.04, w: 0.29, h: 0.44, cols: 3, total: 10 },
+      'Reviravolta': { x: 0.63, y: 0.04, w: 0.27, h: 0.44, cols: 3, total: 12 },
+      'Desenvolvimento': { x: 0.02, y: 0.52, w: 0.44, h: 0.42, cols: 4, total: 10 },
+      'Ação': { x: 0.48, y: 0.52, w: 0.42, h: 0.42, cols: 3, total: 9 } };
+    var n = parseInt(p.numero, 10);
+    if (isNaN(n)) n = parseInt((p.id.match(/(\d+)$/) || [0, 1])[1], 10);
+    var z, k;
+    if (p.origem === 'deck') {
+      z = zonasDeck[n <= 10 ? 0 : (n <= 15 ? 1 : 2)];
+      k = n - (n <= 10 ? 1 : (n <= 15 ? 11 : 16));
+    } else {
+      z = zonasMestre[p.classe] || zonasMestre['Evento'];
+      k = Math.max(0, n - 1);
+    }
+    var linhas = Math.ceil(z.total / z.cols);
+    var cx = z.x + ((k % z.cols) + 0.5) * z.w / z.cols;
+    var cy = z.y + (Math.floor(k / z.cols) + 0.5) * z.h / linhas;
+    /* caixa do mapa aberto: 1,5%..98,5% da largura, 2%..98% da altura */
+    return { x: (0.015 + cx * 0.97) * 100, y: (0.02 + cy * 0.96) * 100 };
+  }
   function base(p) {
-    var h = semente(p.id);
-    return { x: 8 + (h % 840) / 10, y: 16 + ((h >> 8) % 640) / 10,
-             fase: (h % 628) / 100, raio: 1.2 + (h % 20) / 10, vel: 0.12 + (h % 10) / 60 };
+    var h = semente(p.id), c = centroCarta(p);
+    /* junto ao pino da carta, sem cobrir o acontecimento */
+    return { x: Math.min(96, c.x + 2.4), y: Math.min(94, c.y + 3.2),
+             fase: (h % 628) / 100, raio: 0.7 + (h % 10) / 14, vel: 0.12 + (h % 10) / 60 };
   }
   function desenhar() {
     var regiao = selRegiao.value;

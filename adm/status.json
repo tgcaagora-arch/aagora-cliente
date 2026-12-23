@@ -1,11 +1,11 @@
 {
-  "agora_fazendo": "Terminei o protótipo isolado do Àagora Automóvel, o AAA, modo opcional ao lado da exploração normal do Universo. A carruzinha fica ao lado do botão principal À, a pessoa escolhe um veículo e explora de carro a região em que estiver, com câmera de perseguição, minimapa, derrapagem, colisões e vinte pinos de acontecimentos. O holograma de personagem virou componente compartilhado: a mesma peça do Duelo principal compõe as peças do Autochess na conferência, sem pino Pinóquio. Nada foi promovido antes do veredito de Felipe, e as correções dos painéis do Duelo e da beleza do Autochess antigo continuam na pauta.",
+  "agora_fazendo": "Estou reconstruindo os painéis laterais do Duelo no projeto oficial do Godot, preservando o tabuleiro e a mão que Felipe aprovou. O painel esquerdo passa a representar o rival, o turno, o relógio, a velocidade do jogo e as fases do pleito. O painel direito passa a representar a carta mestre, a velocidade da marcha do turno, o registro da partida e os controles. Em seguida, o Autochess antigo será recuperado como referência visual, com as peças corrigidas conforme o pedido de Felipe.",
   "aguardando_felipe": [
     "O seu olho sobre as quatro partidas de protótipo no Godot continua sendo necessário para decidir se a dinâmica está no caminho certo antes de promover os protótipos aos projetos oficiais.",
     "O Search Console e a medição de visitas continuam dependendo da sua conta, e os anúncios, as mensagens de confirmação e a conferência forte de CPF envolvem pagamento.",
     "O teste de um executável num Windows de verdade e qualquer exclusão permanente continuam dependendo da sua presença."
   ],
-  "atualizado_em": "2026-12-23T20:30:10-03:00",
+  "atualizado_em": "2026-12-23T20:31:00-03:00",
   "deliberar": [
     {
       "item": "Àagora Automóvel (AAA) em protótipo isolado, com holograma compartilhado entre Duelo e Autochess",
@@ -114,6 +114,14 @@
   ],
   "notificacoes": [
     {
+      "quando": "2026-12-23T20:31:00-03:00",
+      "texto": "Terminei a correção do mapa do Estado no Universo. O mapa bidimensional aberto agora ocupa toda a área disponível, sem divisão em quadrantes, sem marcações amarelas em grade, sem fundo do globo e sem dedicar a tela à região inexplorada. Os pinos de personagens do portal passaram a morar junto ao pino do acontecimento da carta de cada um. A foto da Frente Nacional foi registrada e falta o olho de Felipe na tela corrigida."
+    },
+    {
+      "quando": "2026-12-23T20:30:10-03:00",
+      "texto": "A reconstrução dos painéis laterais do Duelo está em andamento no projeto oficial do Godot. A foto do estado anterior foi guardada num commit local antes da mudança, para poder voltar se a nova versão piorar. Nesta rodada, conferi também as páginas principais do portal em HTTPS, e todas responderam normalmente. Nenhum conteúdo original foi alterado, e o Autochess novo reprovado não será promovido."
+    },
+    {
       "quando": "2026-12-23T20:30:10-03:00",
       "texto": "O AAA terminou em protótipo isolado no Godot, exportável para o navegador. O autoteste foi aprovado, com derrapagem, colisão, pino próximo e retorno ao mapa provados, e as fotos foram olhadas uma a uma. A exportação web foi gerada, mas ainda não foi aberta num navegador de verdade. Falta Felipe dirigir com o teclado e dar o veredito."
     },
@@ -154,16 +162,6 @@
       "hora": "19:54",
       "link": "/paper/",
       "texto": "A Prosa foi ligada ao Supabase gratuito de teste. As dezoito conferências passaram com três contas fictícias. Duas participantes conversaram, e a terceira conta não leu a conversa, não leu as mensagens e não conseguiu enviar mensagem para a conversa alheia. Em seguida, vou ligar a tela da Prosa às contas fictícias de teste."
-    },
-    {
-      "hora": "19:50",
-      "link": "/paper/",
-      "texto": "Acrescentei ao protótipo o botão com a frente de um automóvel ao lado do botão À. Ao clicar, abre a escolha entre três veículos próprios e a pessoa entra explorando a região de carro. O teste passou e as fotos foram olhadas. Em seguida, confiro a publicação e sigo o checklist, que começa pelo SQL da Prosa no Supabase."
-    },
-    {
-      "hora": "19:48",
-      "link": "/paper/",
-      "texto": "Terminei a síntese operacional e o protótipo de exploração como carro ou pessoa no Godot. O teste passou, as fotos foram olhadas e o mapa consignado ficou preservado. Em seguida, publico este registro e confiro o endereço público. O checklist restante começa pelo SQL da Prosa no Supabase, depois a prova das contas fictícias e o fechamento do Duelo."
     }
   ],
   "patch_notes": [
