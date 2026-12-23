@@ -1,3 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /universo-beta/
+
 Sitemap: https://aagoraplay.com.br/sitemap.xml
