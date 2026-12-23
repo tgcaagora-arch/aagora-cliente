@@ -1,12 +1,12 @@
 {
-  "agora_fazendo": "Conferi os links das páginas principais do portal e o índice do site: nenhum link quebrado. Agora acompanho a publicação deste painel e sigo para a próxima frente de funcionamento.",
+  "agora_fazendo": "Conferi todos os endereços que este painel oferece para você deliberar e todos eles levam a uma página que existe no portal. Também confirmei que as páginas internas continuam fora do índice público de busca, e agora estou publicando esta atualização do painel.",
   "aguardando_felipe": [
-    "Frase para liberar rodar código local parado (variantes, Godot, Prosa) — trazida no chat, sem travar o resto.",
-    "Conta Supabase Free de teste (só URL pública + chave anon) para Prosa de verdade.",
-    "Search Console/GA4 na conta dele; Ads/SMS/SMTP/CPF forte são pagamento.",
-    "Vereditos: jogos um por um (Duelo primeiro), conteúdo original, olho no portal."
+    "A frase exata para liberar a execução local do código já existente continua pendente, e ela foi trazida no chat sem travar o restante do trabalho.",
+    "A conta gratuita de teste do Supabase continua dependendo de você criar o projeto e passar somente o endereço público e a chave pública, para a Prosa funcionar de verdade.",
+    "O Search Console e a medição de visitas continuam dependendo da sua conta, e os anúncios, as mensagens de confirmação e a conferência forte de CPF envolvem pagamento.",
+    "Os vereditos sobre os jogos, um por um e começando pelo Duelo, continuam dependendo do seu olho, assim como qualquer mudança no conteúdo original."
   ],
-  "atualizado_em": "2026-12-23T19:09:00-03:00",
+  "atualizado_em": "2026-12-23T19:18:00-03:00",
   "deliberar": [
     {
       "item": "Pente fino das últimas 2 horas — nota ~72/100 e dívida de deliberação",
@@ -75,6 +75,11 @@
   ],
   "notificacoes": [
     {
+      "hora": "19:18",
+      "link": "/adm/",
+      "texto": "Conferi os endereços de deliberação deste painel um a um e nenhum deles está quebrado. As páginas internas do painel, do Paper, do pitch e do espelho web continuam fora do índice público de busca, como foi combinado."
+    },
+    {
       "hora": "19:09",
       "link": "/adm/",
       "texto": "Links das páginas principais conferidos um a um: nenhum quebrado, e o índice do site continua íntegro."
@@ -128,11 +133,6 @@
       "hora": "18:26",
       "link": "/wiki/#jogos",
       "texto": "Wiki continua no ar e navegável; botão do fórum de cada jogo ficou visível dentro dela."
-    },
-    {
-      "hora": "18:24",
-      "link": "/foruns/",
-      "texto": "Fóruns com entrada pública só pela Wiki de cada jogo e páginas prontas para busca."
     }
   ],
   "patch_notes": [
