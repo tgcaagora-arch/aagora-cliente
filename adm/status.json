@@ -1,12 +1,16 @@
 {
- "agora_fazendo": "Corrigi o painel do ADM para mostrar a hora de cada notificação. As notificações novas guardavam a data completa num campo que a tela não lia, e por isso dez das doze notificações recentes apareciam sem hora. Agora a tela lê os dois formatos e mostra a hora e o minuto de cada rodada.",
+ "agora_fazendo": "Terminei o pente fino dos quatro jogos contra as versões 0.4.0 e a imagem consignada do site. Duelo e Age Agora foram corrigidos e testados, a Virada estava fiel e não foi mexida, e o Autochess aguarda a loja que some e a reserva com hologramas na frente ativa.",
  "aguardando_felipe": [
   "O seu olho sobre as quatro partidas de protótipo no Godot continua sendo necessário para decidir se a dinâmica está no caminho certo antes de promover os protótipos aos projetos oficiais.",
   "O Search Console e a medição de visitas continuam dependendo da sua conta, e os anúncios, as mensagens de confirmação e a conferência forte de CPF envolvem pagamento.",
   "O teste de um executável num Windows de verdade e qualquer exclusão permanente continuam dependendo da sua presença."
  ],
- "atualizado_em": "2026-12-23T20:42:00-03:00",
+ "atualizado_em": "2026-12-23T20:46:00-03:00",
  "deliberar": [
+  {
+   "item": "Pente fino dos quatro jogos: Duelo, Age Agora, Virada e pendência do Autochess",
+   "link": "/paper/#pente-fino-4jogos-2026-12-23"
+  },
   {
    "item": "Painel do ADM mostrando a hora de cada notificação",
    "link": "/adm/"
@@ -126,6 +130,10 @@
  ],
  "notificacoes": [
   {
+   "quando": "2026-12-23T20:46:00-03:00",
+   "texto": "Pente fino dos quatro jogos terminado, com Duelo e Age Agora corrigidos, Virada fiel sem mexer e Autochess pendente da reserva com hologramas."
+  },
+  {
    "quando": "2026-12-23T20:42:00-03:00",
    "texto": "Corrigi a hora das notificações neste painel. As notificações novas guardavam a data completa num campo que a tela não lia, então dez das doze notificações recentes apareciam sem hora. Agora cada notificação mostra a hora e o minuto da rodada, e o formato antigo continua funcionando. Nenhum conteúdo original foi alterado."
   },
@@ -168,10 +176,6 @@
   {
    "quando": "2026-12-23T20:20:00-03:00",
    "texto": "Autochess fechado em conferência isolada no Godot. A arena azul-marinho e dourada tem personagens com corpo e ilustração real, sem pino Pinóquio. A partida do autoteste terminou na rodada treze, e nada foi promovido ao projeto oficial."
-  },
-  {
-   "quando": "2026-12-23T20:20:00-03:00",
-   "texto": "Felipe corrigiu a leitura da comparação do Duelo: o lado amado foi o print rico da mesa consignada. O Duelo oficial no Godot foi corrigido preservando essa referência, com autoteste aprovado e foto lado a lado registrada."
   }
  ],
  "patch_notes": [
