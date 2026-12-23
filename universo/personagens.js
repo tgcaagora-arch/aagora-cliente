@@ -1,141 +1,160 @@
-/* Universo Àagora — encontrar o personagem: holograma do Duelo, família/classe
-   do Autochess, campeão do Age. Dados: personagens.json (decks liberados + mestres). */
+/* Universo Àagora — personagens como pinos transitando no mapa 2D.
+   Felipe (2026-12-23 18:52): explorar informação do Universo é pelo mapa 2D —
+   entrar no pino e ver onde o personagem está agora, transitando. A tela cheia
+   "Encontrar no Universo" (busca/grade/detalhes/itens de cada jogo) mora na
+   Wiki: /wiki/biblioteca/ — nada se perde, o pino liga direto no registro.
+   Barra principal (À ▶ à esquerda, Personagens à direita) fica ACIMA do menu
+   de explorar: z-index 60, acima do canvas/menu da região e do detalhe. */
 (function () {
   'use strict';
   var css = document.createElement('style');
   css.textContent = [
-    '#pers-btn{position:fixed;top:14px;right:14px;z-index:6;height:32px;padding:0 14px;border-radius:999px;border:1px solid #c9a22766;background:rgba(16,30,61,.85);color:#eef1f8;font:600 13px system-ui,sans-serif;cursor:pointer}',
-    '#pers-btn:hover{color:#e8c15a;border-color:#e8c15a}',
-    '#pers{position:fixed;inset:0;z-index:7;display:none;background:rgba(4,10,24,.92);overflow:auto;padding:18px;box-sizing:border-box}',
-    '#pers.aberto{display:block}',
-    '#pers .caixa{max-width:980px;margin:0 auto;background:#0a1428;border:1px solid #c9a22744;border-radius:16px;padding:18px}',
-    '#pers h2{margin:0 40px 4px 0;color:#e8c15a;font-size:22px}',
-    '#pers .sub{color:#dbe2f2;font-size:14px;margin:0 0 14px}',
-    '#pers .fechar{float:right;width:32px;height:32px;border-radius:50%;border:1px solid #c9a22766;background:transparent;color:#eef1f8;cursor:pointer;font-size:16px}',
-    '#pers .filtros{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}',
-    '#pers input,#pers select{background:#101e3d;color:#eef1f8;border:1px solid #c9a22744;border-radius:10px;padding:9px 11px;font-size:14px}',
-    '#pers input{flex:1 1 220px}',
-    '#pers .grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}',
-    '#pers .cartao{background:#101e3d;border:1px solid #ffffff1a;border-radius:12px;padding:8px;cursor:pointer;text-align:left;color:#eef1f8;font:inherit}',
-    '#pers .cartao:hover{border-color:#e8c15a}',
-    '#pers .cartao img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;display:block}',
-    '#pers .cartao b{display:block;margin:7px 0 2px;font-size:13px}',
-    '#pers .cartao span{font-size:11px;color:#aebadd}',
-    '#pers .detalhe img{width:100%;max-height:340px;object-fit:cover;border-radius:12px}',
-    '#pers .detalhe h3{color:#e8c15a;font-size:24px;margin:12px 0 2px}',
-    '#pers .detalhe p{color:#dbe2f2;line-height:1.55;font-size:14px}',
-    '#pers .papeis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:12px 0}',
-    '#pers .papel{background:#101e3d;border:1px solid #ffffff1a;border-radius:12px;padding:11px}',
-    '#pers .papel b{color:#e8c15a;display:block;margin-bottom:5px}',
-    '#pers .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}',
-    '#pers .links a{border:1px solid #c9a22766;border-radius:999px;padding:8px 13px;color:#eef1f8;text-decoration:none;font-size:13px}',
-    '#pers .links a:hover{color:#e8c15a;border-color:#e8c15a}',
-    '#pers .voltar{background:transparent;border:0;color:#e8c15a;cursor:pointer;font-size:14px;padding:0 0 10px}',
-    '#pers .conta{color:#aebadd;font-size:13px;margin:0 0 10px}',
-    '@media(max-width:640px){#pers{padding:8px}#pers .caixa{padding:12px}}'
+    '#pers-btn{position:fixed;top:14px;right:14px;z-index:60;height:32px;padding:0 14px;border-radius:999px;border:1px solid #c9a22766;background:rgba(16,30,61,.85);color:#eef1f8;font:600 13px system-ui,sans-serif;cursor:pointer}',
+    '#pers-btn:hover,#pers-btn[aria-pressed="true"]{color:#e8c15a;border-color:#e8c15a}',
+    '#pers-mapa{position:fixed;inset:0;z-index:30;display:none;pointer-events:none}',
+    '#pers-mapa.aberto{display:block}',
+    '#pers-mapa .pino{position:absolute;width:44px;height:44px;margin:-38px 0 0 -22px;border-radius:50% 50% 50% 4px;transform:rotate(-45deg);border:2px solid #e8c15a;background:#101e3d;padding:0;cursor:pointer;pointer-events:auto;box-shadow:0 4px 14px rgba(0,0,0,.55)}',
+    '#pers-mapa .pino img{width:100%;height:100%;object-fit:cover;border-radius:50%;transform:rotate(45deg);display:block}',
+    '#pers-mapa .pino:hover,#pers-mapa .pino:focus-visible{border-color:#fff;z-index:5}',
+    '#pers-mapa .pino .rot{position:absolute;left:50%;top:112%;transform:translateX(-50%) rotate(45deg);white-space:nowrap;background:rgba(4,10,24,.85);color:#eef1f8;font:600 11px system-ui,sans-serif;padding:2px 8px;border-radius:999px;opacity:0;pointer-events:none}',
+    '#pers-mapa .pino:hover .rot,#pers-mapa .pino:focus-visible .rot{opacity:1}',
+    '#pers-barra{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:55;display:none;gap:8px;align-items:center;background:rgba(10,20,40,.92);border:1px solid #c9a22744;border-radius:999px;padding:7px 10px;max-width:94vw;box-sizing:border-box}',
+    '#pers-barra.aberto{display:flex}',
+    '#pers-barra select{background:#101e3d;color:#eef1f8;border:1px solid #c9a22744;border-radius:999px;padding:7px 10px;font-size:13px}',
+    '#pers-barra a{color:#e8c15a;font:600 13px system-ui,sans-serif;text-decoration:none;white-space:nowrap}',
+    '#pers-barra .conta{color:#aebadd;font-size:12px;white-space:nowrap}',
+    '#pers-det{position:fixed;right:14px;top:58px;z-index:50;width:min(360px,calc(100vw - 28px));max-height:calc(100vh - 140px);overflow:auto;background:rgba(10,20,40,.96);border:1px solid #c9a22766;border-radius:16px;padding:14px;box-sizing:border-box;display:none;color:#eef1f8;font-family:system-ui,sans-serif}',
+    '#pers-det.aberto{display:block}',
+    '#pers-det img{width:100%;max-height:220px;object-fit:cover;border-radius:12px;display:block}',
+    '#pers-det h3{color:#e8c15a;margin:10px 0 2px;font-size:20px}',
+    '#pers-det p{color:#dbe2f2;line-height:1.5;font-size:13px;margin:6px 0}',
+    '#pers-det .fechar{float:right;width:32px;height:32px;border-radius:50%;border:1px solid #c9a22766;background:transparent;color:#eef1f8;cursor:pointer}',
+    '#pers-det .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}',
+    '#pers-det .links a{border:1px solid #c9a22766;border-radius:999px;padding:8px 12px;color:#eef1f8;text-decoration:none;font-size:13px}',
+    '#pers-det .links a:hover{color:#e8c15a;border-color:#e8c15a}',
+    '@media(max-width:640px){#pers-barra{flex-wrap:wrap;justify-content:center;border-radius:18px}}'
   ].join('\n');
   document.head.appendChild(css);
 
   var btn = document.createElement('button');
   btn.id = 'pers-btn'; btn.type = 'button';
-  btn.textContent = 'Personagens';
-  btn.setAttribute('aria-haspopup', 'dialog');
+  btn.textContent = 'Personagens no mapa';
+  btn.setAttribute('aria-pressed', 'false');
   document.body.appendChild(btn);
 
-  var painel = document.createElement('div');
-  painel.id = 'pers'; painel.setAttribute('role', 'dialog');
-  painel.setAttribute('aria-label', 'Encontrar personagem no Universo');
-  painel.innerHTML = '<div class="caixa"><button class="fechar" aria-label="Fechar">×</button>' +
-    '<h2>Encontrar no Universo</h2>' +
-    '<p class="sub">O holograma que você vê no Duelo, a família e a classe do Autochess, o campeão da ilustração do Age — é a mesma carta, morando aqui. Decks liberados e as 53 mestres.</p>' +
-    '<div class="filtros"><input type="search" placeholder="Buscar nome, frase, família, classe…" aria-label="Buscar personagem">' +
-    '<select aria-label="Família ou região"></select>' +
-    '<select aria-label="Classe ou tipo"></select>' +
-    '<select aria-label="Jogo"><option value="">Todos os jogos</option><option value="duelo">Duelo — holograma</option>' +
-    '<option value="autochess">Autochess — família/classe</option><option value="age">Age Agora — campeão</option>' +
-    '<option value="virada">Virada — naipe</option></select></div>' +
-    '<p class="conta" role="status"></p><div class="grade"></div><div class="detalhe" hidden></div></div>';
-  document.body.appendChild(painel);
+  var mapa = document.createElement('div');
+  mapa.id = 'pers-mapa';
+  mapa.setAttribute('aria-label', 'Personagens transitando no mapa do Universo');
+  document.body.appendChild(mapa);
 
-  var busca = painel.querySelector('input'), selFam = painel.querySelectorAll('select')[0],
-      selClasse = painel.querySelectorAll('select')[1], selJogo = painel.querySelectorAll('select')[2],
-      grade = painel.querySelector('.grade'), detalhe = painel.querySelector('.detalhe'),
-      conta = painel.querySelector('.conta'), todos = [];
+  var barra = document.createElement('div');
+  barra.id = 'pers-barra';
+  barra.innerHTML = '<select aria-label="Região dos personagens"></select>' +
+    '<span class="conta" role="status"></span>' +
+    '<a href="/wiki/biblioteca/?jogo=age">Buscar na Wiki do Age →</a>' +
+    '<a href="/wiki/biblioteca/">Biblioteca da Wiki →</a>';
+  document.body.appendChild(barra);
 
-  function norm(s) { return (s || '').toString().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
+  var det = document.createElement('div');
+  det.id = 'pers-det'; det.setAttribute('role', 'dialog');
+  det.setAttribute('aria-label', 'Personagem no mapa');
+  document.body.appendChild(det);
+
+  var selRegiao = barra.querySelector('select'), conta = barra.querySelector('.conta');
+  var todos = [], pinos = [], aberto = false, raf = null;
+  var reduz = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
   function esc(s) { return (s || '').toString().replace(/[&<>"']/g, function (c) {
-    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
-
-  function opcoes(sel, valores, rotulo) {
-    sel.innerHTML = '<option value="">' + rotulo + '</option>' + valores.map(function (v) {
-      return '<option>' + esc(v) + '</option>'; }).join('');
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  /* Posição estável por carta (hash do id): o pino mora num ponto do mapa e
+     transita devagar ao redor dele — onde o personagem está agora. */
+  function semente(id) {
+    var h = 0;
+    for (var i = 0; i < id.length; i++) h = (h * 31 + id.charCodeAt(i)) >>> 0;
+    return h;
   }
-  function filtrar() {
-    var q = norm(busca.value), fam = selFam.value, classe = selClasse.value;
-    var lista = todos.filter(function (p) {
-      if (fam && p.familia !== fam) return false;
-      if (classe && p.classe !== classe) return false;
-      if (!q) return true;
-      return norm([p.nome, p.id, p.frase, p.familia, p.classe, p.regiao, p.tipo].join(' ')).indexOf(q) >= 0;
+  function base(p) {
+    var h = semente(p.id);
+    return { x: 8 + (h % 840) / 10, y: 16 + ((h >> 8) % 640) / 10,
+             fase: (h % 628) / 100, raio: 1.2 + (h % 20) / 10, vel: 0.12 + (h % 10) / 60 };
+  }
+  function desenhar() {
+    var regiao = selRegiao.value;
+    var lista = todos.filter(function (p) { return !regiao || p.regiao === regiao; });
+    /* No mapa, um punhado transitando por vez (legível); o resto está na Wiki. */
+    var visiveis = lista.slice(0, 24);
+    conta.textContent = visiveis.length + ' transitando · ' + lista.length + ' na região';
+    mapa.innerHTML = '';
+    pinos = visiveis.map(function (p) {
+      var el = document.createElement('button');
+      el.type = 'button'; el.className = 'pino';
+      el.setAttribute('aria-label', p.nome + ' — ' + p.familia + ', ' + p.classe + ', em ' + p.regiao);
+      el.innerHTML = '<img loading="lazy" src="' + esc(p.img) + '" alt=""><span class="rot">' +
+        esc(p.nome) + ' · ' + esc(p.regiao) + '</span>';
+      el.addEventListener('click', function () { abrirDetalhe(p); });
+      mapa.appendChild(el);
+      return { el: el, p: p, b: base(p) };
     });
-    conta.textContent = lista.length + ' personagem(ns) no Universo';
-    detalhe.hidden = true; grade.hidden = false;
-    grade.innerHTML = lista.map(function (p) {
-      return '<button class="cartao" data-id="' + esc(p.id) + '"><img loading="lazy" src="' + esc(p.img) +
-        '" alt="Ilustração de ' + esc(p.nome) + '"><b>' + esc(p.nome) + '</b><span>' +
-        esc(p.familia) + ' · ' + esc(p.classe) + '</span></button>';
-    }).join('') || '<p class="sub">Nada com esse nome por aqui. Tenta a família ou a classe.</p>';
-    Array.prototype.forEach.call(grade.querySelectorAll('.cartao'), function (el) {
-      el.addEventListener('click', function () { abrir(el.getAttribute('data-id')); });
+    posicionar(0);
+  }
+  function posicionar(t) {
+    pinos.forEach(function (pin) {
+      var b = pin.b, a = b.fase + (reduz ? 0 : t * 0.001 * b.vel);
+      pin.el.style.left = (b.x + Math.cos(a) * b.raio) + '%';
+      pin.el.style.top = (b.y + Math.sin(a * 1.3) * b.raio * 0.7) + '%';
     });
   }
-  var NOMES = { duelo: 'Duelo — holograma na mesa', autochess: 'Autochess — família e classe',
-                age: 'Age Agora — campeão da carta', virada: 'Virada — naipe' };
-  var LINKS_JOGO = { duelo: '/duelo/', autochess: '/autochess/', age: '/age-agora/', virada: '/virada/' };
-  function abrir(id) {
-    var p = todos.filter(function (x) { return x.id === id; })[0];
-    if (!p) return;
-    var jogo = selJogo.value;
-    var papeis = Object.keys(NOMES).filter(function (j) { return !jogo || j === jogo; }).map(function (j) {
-      return '<div class="papel"><b>' + NOMES[j] + '</b><span>' + esc(p.papeis[j]) + '</span></div>';
-    }).join('');
-    detalhe.innerHTML = '<button class="voltar">← voltar à busca</button>' +
+  function animar(t) {
+    if (!aberto) return;
+    posicionar(t || 0);
+    raf = requestAnimationFrame(animar);
+  }
+  function abrirDetalhe(p) {
+    det.innerHTML = '<button class="fechar" aria-label="Fechar">×</button>' +
       '<img src="' + esc(p.img) + '" alt="Ilustração de ' + esc(p.nome) + '">' +
-      '<h3>' + esc(p.nome) + '</h3><p>' + esc(p.id) + ' · ' + esc(p.familia) + ' · ' + esc(p.classe) +
-      ' · mora em: ' + esc(p.regiao) + (p.frase ? '<br>“' + esc(p.frase) + '”' : '') + '</p>' +
+      '<h3>' + esc(p.nome) + '</h3>' +
+      '<p>' + esc(p.id) + ' · ' + esc(p.familia) + ' · ' + esc(p.classe) +
+      '<br>Está agora em: <b>' + esc(p.regiao) + '</b>' +
+      (p.frase ? '<br>“' + esc(p.frase) + '”' : '') + '</p>' +
       (p.ambiente ? '<p><b>Onde acontece:</b> ' + esc(p.ambiente) + '</p>' : '') +
       (p.lore ? '<p>' + esc(p.lore) + '</p>' : '') +
       (p.efeito ? '<p><b>Efeito registrado:</b> ' + esc(p.efeito) + '</p>' : '') +
-      '<div class="papeis">' + papeis + '</div>' +
-      '<div class="links"><a href="' + esc(p.carta) + '">Ler a carta</a>' +
-      '<a href="/wiki/#cards-por-jogo">Wiki — cards por jogo</a>' +
-      '<a href="/lore/#geracoes">Lore — quatro gerações</a>' +
-      Object.keys(LINKS_JOGO).map(function (j) {
-        return '<a href="' + LINKS_JOGO[j] + '">' + NOMES[j].split(' — ')[0] + '</a>'; }).join('') +
-      '</div>';
-    grade.hidden = true; detalhe.hidden = false;
-    detalhe.querySelector('.voltar').addEventListener('click', filtrar);
-    painel.scrollTop = 0;
+      '<p><b>Duelo:</b> ' + esc(p.papeis.duelo) + '<br><b>Autochess:</b> ' + esc(p.papeis.autochess) +
+      '<br><b>Age Agora:</b> ' + esc(p.papeis.age) + '<br><b>Virada:</b> ' + esc(p.papeis.virada) + '</p>' +
+      '<div class="links">' +
+      '<a href="/wiki/biblioteca/?jogo=age&amp;carta=' + encodeURIComponent(p.id) + '">Detalhes e itens na Wiki do Age</a>' +
+      '<a href="/wiki/biblioteca/?carta=' + encodeURIComponent(p.id) + '">Biblioteca da Wiki</a>' +
+      '<a href="' + esc(p.carta) + '">Ler a carta</a>' +
+      '<a href="/lore/#geracoes">Lore</a></div>';
+    det.classList.add('aberto');
+    det.querySelector('.fechar').addEventListener('click', function () {
+      det.classList.remove('aberto');
+    });
   }
-  function fechar() { painel.classList.remove('aberto'); btn.focus(); }
-  btn.addEventListener('click', function () {
-    painel.classList.add('aberto'); busca.focus();
+  function alternar() {
+    aberto = !aberto;
+    btn.setAttribute('aria-pressed', aberto ? 'true' : 'false');
+    mapa.classList.toggle('aberto', aberto);
+    barra.classList.toggle('aberto', aberto);
+    if (!aberto) {
+      det.classList.remove('aberto');
+      if (raf) cancelAnimationFrame(raf);
+      return;
+    }
     if (!todos.length) {
       conta.textContent = 'Carregando personagens…';
       fetch('personagens.json').then(function (r) { return r.json(); }).then(function (d) {
         todos = d.personagens;
-        opcoes(selFam, Array.from(new Set(todos.map(function (p) { return p.familia; }))), 'Todas as famílias');
-        opcoes(selClasse, Array.from(new Set(todos.map(function (p) { return p.classe; }))), 'Todas as classes');
-        filtrar();
-      }).catch(function () { conta.textContent = 'Não carregou a lista. Recarrega a página (Ctrl+F5).'; });
-    }
-  });
-  painel.querySelector('.fechar').addEventListener('click', fechar);
-  painel.addEventListener('click', function (e) { if (e.target === painel) fechar(); });
+        var regioes = Array.from(new Set(todos.map(function (p) { return p.regiao; })));
+        selRegiao.innerHTML = '<option value="">Todas as regiões</option>' + regioes.map(function (r) {
+          return '<option>' + esc(r) + '</option>'; }).join('');
+        desenhar(); animar(0);
+      }).catch(function () { conta.textContent = 'Não carregou. Recarrega (Ctrl+F5).'; });
+    } else { desenhar(); animar(0); }
+  }
+  btn.addEventListener('click', alternar);
+  selRegiao.addEventListener('change', desenhar);
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && painel.classList.contains('aberto')) fechar();
-  });
-  [busca, selFam, selClasse, selJogo].forEach(function (el) {
-    el.addEventListener('input', filtrar); el.addEventListener('change', filtrar);
+    if (e.key === 'Escape') det.classList.remove('aberto');
   });
 }());
