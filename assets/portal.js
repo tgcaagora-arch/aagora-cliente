@@ -1142,3 +1142,88 @@ try{var salvas=JSON.parse(localStorage.getItem('aagora-premissas')||'null');
    var m=mini.getBoundingClientRect();aplicar(mini,m.left,m.top);}
   ancorarPopup();});
 })();
+
+/* Prosa amigos + expandir (Felipe 2026-12-23): dentro do balaozinho, lateral
+   com os amigos adicionados; clicar troca a conversa. Botao expandir abre a
+   tela da Prosa no portal (/prosa/), tipo Messenger. Funcionamento local da
+   demo (sem servidor ainda): conversa guardada neste navegador por amigo. */
+(function(){
+ var mini=document.getElementById('mini-direct');
+ if(!mini||mini.querySelector('.prosa-amigos'))return;
+ var amigos=[
+  {nome:'Conta 0001',detalhe:'moderadora da praça',status:'Disponível'},
+  {nome:'Marina',detalhe:'Belo Horizonte',status:'Disponível'},
+  {nome:'Rafael',detalhe:'São Paulo',status:'Ocupado'},
+  {nome:'Luiza',detalhe:'Rio de Janeiro',status:'Ausente'}];
+ var atual='Conta 0001';
+ try{var salvo=localStorage.getItem('aagora-prosa-amigo');
+  if(salvo&&amigos.some(function(a){return a.nome===salvo;}))atual=salvo;}catch(_){}
+ var cab=mini.querySelector('header');
+ var expandir=document.createElement('a');
+ expandir.className='prosa-expandir';expandir.title='Expandir — abrir a tela da Prosa';
+ expandir.setAttribute('aria-label','Expandir a Prosa para a tela cheia do portal');
+ expandir.innerHTML=window.AAGORA_ICONE?window.AAGORA_ICONE('<path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/>'):'⤢';
+ function hrefExpandir(){expandir.href='/prosa/?com='+encodeURIComponent(atual);}
+ hrefExpandir();
+ var fechar=document.getElementById('mini-direct-fechar');
+ if(cab&&fechar)cab.insertBefore(expandir,fechar);else if(cab)cab.appendChild(expandir);
+ var corpo=document.createElement('div');corpo.className='prosa-corpo';
+ var lateral=document.createElement('aside');lateral.className='prosa-amigos';
+ lateral.setAttribute('aria-label','Amigos adicionados');
+ lateral.innerHTML='<p class="prosa-amigos-titulo">Amigos</p>';
+ var conversa=document.createElement('div');conversa.className='prosa-conversa';
+ var titulo=document.createElement('p');titulo.className='prosa-conversa-titulo';
+ conversa.appendChild(titulo);
+ // move o que ja existe (frase, mensagens, barra, formulario) p/ a conversa
+ Array.prototype.slice.call(mini.children).forEach(function(el){
+  if(el!==cab)conversa.appendChild(el);});
+ corpo.appendChild(lateral);corpo.appendChild(conversa);mini.appendChild(corpo);
+ function lerMsgs(nome){var l=[];try{l=JSON.parse(localStorage.getItem('aagora-direct-'+nome)||'[]');}catch(_){}
+  if(!l.length&&nome==='Conta 0001')l=[{de:'Conta 0001',texto:'Bem-vindo à praça. Aqui a conversa nasce das pessoas.'}];
+  return l;}
+ function render(){
+  titulo.textContent=atual;
+  lateral.querySelectorAll('.prosa-amigo').forEach(function(b){
+   b.classList.toggle('ativo',b.dataset.amigo===atual);});
+  var box=document.getElementById('mini-direct-msgs');if(!box)return;
+  box.innerHTML='';var lista=lerMsgs(atual);
+  if(!lista.length){var v=document.createElement('div');v.className='msg prosa-vazia';
+   v.textContent='Nenhuma conversa com '+atual+' ainda. Manda a primeira prosa.';box.appendChild(v);}
+  lista.slice(-12).forEach(function(m){var d=document.createElement('div');
+   d.className='msg'+(m.de==='Você'?' minha':'');d.textContent=m.de+': '+m.texto;box.appendChild(d);});
+  box.scrollTop=box.scrollHeight;hrefExpandir();}
+ amigos.forEach(function(a){
+  var b=document.createElement('button');b.type='button';b.className='prosa-amigo';
+  b.dataset.amigo=a.nome;b.title=a.nome+' · '+a.status;
+  b.innerHTML='<span class="avatar small">'+a.nome.charAt(0)+
+   '<i class="prosa-presenca" data-status="'+a.status+'" aria-hidden="true"></i></span>'+
+   '<span class="prosa-amigo-texto"><strong></strong><small></small></span>';
+  b.querySelector('strong').textContent=a.nome;
+  b.querySelector('small').textContent=a.status;
+  b.onclick=function(){atual=a.nome;
+   try{localStorage.setItem('aagora-prosa-amigo',atual);}catch(_){}
+   render();var i=document.getElementById('mini-direct-texto');if(i)i.focus();};
+  lateral.appendChild(b);});
+ var nota=document.createElement('p');nota.className='prosa-amigos-nota';
+ nota.textContent='Amigos da demo neste navegador. Conta real entra com o servidor.';
+ lateral.appendChild(nota);
+ // enviar/nudge valem para o amigo aberto, nao so Conta 0001
+ var form=document.getElementById('mini-direct-form');
+ if(form)form.addEventListener('submit',function(e){
+  e.preventDefault();e.stopImmediatePropagation();
+  var inp=document.getElementById('mini-direct-texto'),v=inp.value.trim();if(!v)return;
+  var lista=lerMsgs(atual);lista.push({de:'Você',texto:v});
+  try{localStorage.setItem('aagora-direct-'+atual,JSON.stringify(lista.slice(-50)));}catch(_){}
+  inp.value='';render();},true);
+ mini.addEventListener('click',function(e){
+  if(!e.target.closest('.prosa-nudge'))return;
+  e.preventDefault();e.stopImmediatePropagation();
+  mini.classList.remove('prosa-treme');void mini.offsetWidth;
+  mini.classList.add('prosa-treme');
+  var lista=lerMsgs(atual);lista.push({de:'Você',texto:'📳 chamou a atenção!'});
+  try{localStorage.setItem('aagora-direct-'+atual,JSON.stringify(lista.slice(-50)));}catch(_){}
+  render();},true);
+ var balao=document.getElementById('balao-mensagem');
+ if(balao)balao.addEventListener('click',function(){setTimeout(render,0);});
+ render();
+})();

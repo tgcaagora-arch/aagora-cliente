@@ -669,3 +669,28 @@ body{padding-top:49px}
 #balao-mensagem.prosa-arrastando,#mini-direct.prosa-arrastando,#mini-direct.prosa-arrastando header{cursor:grabbing!important}
 #balao-mensagem.prosa-arrastando{transform:scale(1.14)}
 #balao-mensagem.prosa-posicionado,#mini-direct.prosa-posicionado{right:auto!important;bottom:auto!important}
+
+/* Prosa amigos + expandir (Felipe 2026-12-23): lateral de amigos dentro do
+   balaozinho e botao expandir p/ a tela da Prosa. Janela mais larga, mas
+   continua popup flutuante arrastavel e cabe em janela diminuida. */
+#mini-direct{width:min(520px,calc(100vw - 24px))}
+.prosa-corpo{display:grid;grid-template-columns:148px 1fr;gap:12px;align-items:start}
+.prosa-amigos{display:grid;gap:4px;border-right:1px solid rgba(201,162,39,.25);padding-right:10px;max-height:420px;overflow:auto}
+.prosa-amigos-titulo{margin:0 0 4px;color:#e8c15a;font:700 12px Georgia,serif;letter-spacing:.08em;text-transform:uppercase}
+.prosa-amigo{display:flex;gap:8px;align-items:center;text-align:left;background:transparent;border:1px solid transparent;border-radius:12px;padding:6px;color:#eef1f8;font:inherit;cursor:pointer;width:100%}
+.prosa-amigo:hover,.prosa-amigo.ativo{background:#16294f;border-color:rgba(201,162,39,.35)}
+.prosa-amigo .avatar{position:relative;flex:none}
+.prosa-amigo .prosa-presenca{position:absolute;right:-2px;bottom:-2px;width:9px;height:9px}
+.prosa-amigo-texto{min-width:0}.prosa-amigo-texto strong{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prosa-amigo-texto small{color:#93a2c4;font-size:11px}
+.prosa-amigos-nota{color:#7d8db3;font-size:10.5px;line-height:1.45;margin:6px 0 0}
+.prosa-conversa{min-width:0}
+.prosa-conversa-titulo{margin:0 0 6px;color:#bfe3ff;font-weight:700;font-size:14px}
+.prosa-vazia{color:#93a2c4;font-style:italic}
+.prosa-expandir{display:grid;place-items:center;width:var(--icone,32px);height:var(--icone,32px);min-width:var(--icone,32px);border-radius:50%;color:#e8c15a;text-decoration:none;flex:none}
+.prosa-expandir:hover,.prosa-expandir:focus-visible{background:rgba(255,255,255,.08)}
+.prosa-expandir svg{width:var(--icone-glifo,16px);height:var(--icone-glifo,16px);fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:560px){.prosa-corpo{grid-template-columns:64px 1fr;gap:8px}
+ .prosa-amigo-texto,.prosa-amigos-nota{display:none}
+ .prosa-amigo{justify-content:center;padding:6px 2px}
+ .prosa-amigos{padding-right:6px}}

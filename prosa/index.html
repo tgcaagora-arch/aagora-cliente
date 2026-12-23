@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prosa — Àagora</title>
+<meta name="description" content="Prosa do Àagora: converse com seus amigos da praça, com presença, status e chamar atenção, integrado à rede social.">
+<link rel="canonical" href="https://aagoraplay.com.br/prosa/">
+<meta name="theme-color" content="#0a1428">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/portal.css?v=20261223-prosa-amigos-v1">
+<style>
+.prosa-pagina{max-width:980px;margin:0 auto;padding:18px 14px 40px}
+.prosa-pagina h1{color:#fff;font-size:28px;margin:8px 0 2px}
+.prosa-pagina .sub{color:#9fb6dd;margin:0 0 16px;font-style:italic}
+.prosa-tela{display:grid;grid-template-columns:240px 1fr;gap:0;background:linear-gradient(180deg,rgba(16,30,61,.98),rgba(10,20,40,.98));border:1px solid rgba(201,162,39,.45);border-radius:22px;overflow:hidden;min-height:560px;box-shadow:0 22px 54px rgba(0,0,0,.5)}
+.prosa-tela .prosa-amigos{border-right:1px solid rgba(201,162,39,.25);padding:16px 12px;max-height:none;align-content:start}
+.prosa-tela .prosa-conversa{padding:16px;display:flex;flex-direction:column}
+.prosa-tela .direct-msgs{flex:1;max-height:none;align-content:start}
+.prosa-voltar{color:#e8c15a;text-decoration:none}
+@media(max-width:640px){.prosa-tela{grid-template-columns:72px 1fr;min-height:480px}
+ .prosa-tela .prosa-amigo-texto,.prosa-tela .prosa-amigos-nota{display:none}
+ .prosa-tela .prosa-amigo{justify-content:center}}
+</style>
+</head>
+<body>
+<header class="menu-icones">
+<a class="logo" href="/" title="Àagora — rede social" aria-label="Àagora, voltar para a rede social">À</a>
+<a class="menu-icone" href="/universo/" title="Universo" aria-label="Universo"><svg class="icone-svg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.7 2.6 4 5.7 4 9s-1.3 6.4-4 9c-2.7-2.6-4-5.7-4-9s1.3-6.4 4-9z"/></svg></a>
+<a class="menu-icone" href="/jogar/" title="Jogar" aria-label="Jogar"><svg class="icone-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></a>
+</header>
+<main class="prosa-pagina">
+<p><a class="prosa-voltar" href="/">← Voltar para a praça</a></p>
+<h1>Prosa</h1>
+<p class="sub">“tudo se decide no àagora” — seus amigos da praça, numa tela só.</p>
+<section class="prosa-tela" aria-label="Tela da Prosa">
+<aside class="prosa-amigos" id="prosa-amigos" aria-label="Amigos adicionados">
+<p class="prosa-amigos-titulo">Amigos</p>
+</aside>
+<div class="prosa-conversa">
+<header style="display:flex;align-items:center;gap:10px;margin-bottom:8px">
+<p class="prosa-conversa-titulo" id="prosa-titulo" style="margin:0"></p>
+<span class="prosa-status" style="margin-left:auto"><i class="prosa-presenca" id="prosa-presenca" aria-hidden="true"></i>
+<select id="prosa-status" aria-label="Seu status na Prosa">
+<option>Disponível</option><option>Ocupado</option><option>Ausente</option><option>Volto já</option>
+</select></span>
+</header>
+<div class="direct-msgs" id="prosa-msgs" aria-live="polite"></div>
+<div class="prosa-barra">
+<button type="button" class="prosa-nudge" id="prosa-nudge" title="Chamar atenção">Chamar atenção</button>
+<span class="prosa-emoticons" id="prosa-emoticons"></span>
+</div>
+<form class="direct-form" id="prosa-form">
+<input id="prosa-texto" placeholder="Prosear…" aria-label="Escreva sua prosa" autocomplete="off">
+<button class="icone-btn destaque" type="submit" title="Enviar" aria-label="Enviar"><svg class="icone-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/></svg></button>
+</form>
+<p class="prosa-amigos-nota">Conversa da demo guardada neste navegador, igual à do balãozinho na praça. Conta real, amigos de verdade e mídia no feed entram com o servidor — nada aqui finge que já é conta real.</p>
+</div>
+</section>
+</main>
+<script>
+(function(){
+var amigos=[
+ {nome:'Conta 0001',detalhe:'moderadora da praça',status:'Disponível'},
+ {nome:'Marina',detalhe:'Belo Horizonte',status:'Disponível'},
+ {nome:'Rafael',detalhe:'São Paulo',status:'Ocupado'},
+ {nome:'Luiza',detalhe:'Rio de Janeiro',status:'Ausente'}];
+var atual='Conta 0001';
+var com=new URLSearchParams(location.search).get('com');
+if(com&&amigos.some(function(a){return a.nome===com;}))atual=com;
+else try{var salvo=localStorage.getItem('aagora-prosa-amigo');
+ if(salvo&&amigos.some(function(a){return a.nome===salvo;}))atual=salvo;}catch(_){}
+var lateral=document.getElementById('prosa-amigos');
+function lerMsgs(nome){var l=[];try{l=JSON.parse(localStorage.getItem('aagora-direct-'+nome)||'[]');}catch(_){}
+ if(!l.length&&nome==='Conta 0001')l=[{de:'Conta 0001',texto:'Bem-vindo à praça. Aqui a conversa nasce das pessoas.'}];
+ return l;}
+function render(){
+ document.getElementById('prosa-titulo').textContent=atual;
+ lateral.querySelectorAll('.prosa-amigo').forEach(function(b){
+  b.classList.toggle('ativo',b.dataset.amigo===atual);});
+ var box=document.getElementById('prosa-msgs');box.innerHTML='';
+ var lista=lerMsgs(atual);
+ if(!lista.length){var v=document.createElement('div');v.className='msg prosa-vazia';
+  v.textContent='Nenhuma conversa com '+atual+' ainda. Manda a primeira prosa.';box.appendChild(v);}
+ lista.forEach(function(m){var d=document.createElement('div');
+  d.className='msg'+(m.de==='Você'?' minha':'');d.textContent=m.de+': '+m.texto;box.appendChild(d);});
+ box.scrollTop=box.scrollHeight;}
+amigos.forEach(function(a){
+ var b=document.createElement('button');b.type='button';b.className='prosa-amigo';
+ b.dataset.amigo=a.nome;b.title=a.nome+' · '+a.status;
+ b.innerHTML='<span class="avatar small">'+a.nome.charAt(0)+
+  '<i class="prosa-presenca" data-status="'+a.status+'" aria-hidden="true"></i></span>'+
+  '<span class="prosa-amigo-texto"><strong></strong><small></small></span>';
+ b.querySelector('strong').textContent=a.nome;
+ b.querySelector('small').textContent=a.detalhe+' · '+a.status;
+ b.onclick=function(){atual=a.nome;
+  try{localStorage.setItem('aagora-prosa-amigo',atual);}catch(_){}
+  history.replaceState(null,'','/prosa/?com='+encodeURIComponent(atual));
+  render();document.getElementById('prosa-texto').focus();};
+ lateral.appendChild(b);});
+var nota=document.createElement('p');nota.className='prosa-amigos-nota';
+nota.textContent='Amigos da demo neste navegador. Conta real entra com o servidor.';
+lateral.appendChild(nota);
+document.getElementById('prosa-form').onsubmit=function(e){e.preventDefault();
+ var inp=document.getElementById('prosa-texto'),v=inp.value.trim();if(!v)return;
+ var lista=lerMsgs(atual);lista.push({de:'Você',texto:v});
+ try{localStorage.setItem('aagora-direct-'+atual,JSON.stringify(lista.slice(-50)));}catch(_){}
+ inp.value='';render();};
+document.getElementById('prosa-nudge').onclick=function(){
+ var tela=document.querySelector('.prosa-tela');
+ tela.classList.remove('prosa-treme');void tela.offsetWidth;tela.classList.add('prosa-treme');
+ var lista=lerMsgs(atual);lista.push({de:'Você',texto:'📳 chamou a atenção!'});
+ try{localStorage.setItem('aagora-direct-'+atual,JSON.stringify(lista.slice(-50)));}catch(_){}
+ render();};
+['😀','😉','😛','😎','❤️','👍','🎲','★'].forEach(function(e){
+ var b=document.createElement('button');b.type='button';b.textContent=e;b.title='Emoticon';
+ b.onclick=function(){var i=document.getElementById('prosa-texto');i.value+=e;i.focus();};
+ document.getElementById('prosa-emoticons').appendChild(b);});
+document.getElementById('prosa-status').onchange=function(){
+ document.getElementById('prosa-presenca').dataset.status=this.value;};
+render();
+})();
+</script>
+</body>
+</html>
