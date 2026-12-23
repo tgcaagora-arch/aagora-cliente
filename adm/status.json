@@ -1,12 +1,16 @@
 {
- "agora_fazendo": "Terminei a auditoria completa da tela oficial do Duelo no Godot, conferindo cada elemento contra o print consignado e a mecânica, sem pedir conferência a Felipe. Corrigi placas cortadas, tabela de movimento na prévia, texto da mão e o Apoio inicial da referência. O autoteste aprovou a partida até o fim.",
+ "agora_fazendo": "Corrigi o painel do ADM para mostrar a hora de cada notificação. As notificações novas guardavam a data completa num campo que a tela não lia, e por isso dez das doze notificações recentes apareciam sem hora. Agora a tela lê os dois formatos e mostra a hora e o minuto de cada rodada.",
  "aguardando_felipe": [
   "O seu olho sobre as quatro partidas de protótipo no Godot continua sendo necessário para decidir se a dinâmica está no caminho certo antes de promover os protótipos aos projetos oficiais.",
   "O Search Console e a medição de visitas continuam dependendo da sua conta, e os anúncios, as mensagens de confirmação e a conferência forte de CPF envolvem pagamento.",
   "O teste de um executável num Windows de verdade e qualquer exclusão permanente continuam dependendo da sua presença."
  ],
- "atualizado_em": "2026-12-23T20:41:00-03:00",
+ "atualizado_em": "2026-12-23T20:42:00-03:00",
  "deliberar": [
+  {
+   "item": "Painel do ADM mostrando a hora de cada notificação",
+   "link": "/adm/"
+  },
   {
    "item": "Age Agora em conferência isolada no Godot, com mesa aprovada e partida até o fim",
    "link": "/paper/#age-virada-conferencia-godot-2026-12-23"
@@ -122,6 +126,10 @@
  ],
  "notificacoes": [
   {
+   "quando": "2026-12-23T20:42:00-03:00",
+   "texto": "Corrigi a hora das notificações neste painel. As notificações novas guardavam a data completa num campo que a tela não lia, então dez das doze notificações recentes apareciam sem hora. Agora cada notificação mostra a hora e o minuto da rodada, e o formato antigo continua funcionando. Nenhum conteúdo original foi alterado."
+  },
+  {
    "quando": "2026-12-23T20:41:00-03:00",
    "texto": "Ajustei o Àagora Automóvel, o AAA, pela correção de Felipe: a inspiração de dirigir dentro do mundo é Top Gear, não Need for Speed. A estrada ganhou bordas claras e placas de curva, doze carros da região andam pelas avenidas para ultrapassar, o nitro enche ultrapassando e o campo de visão abre com a velocidade. Autoteste no Godot aprovado, com ultrapassagem contada e fotos olhadas. Nada foi promovido antes do veredito de Felipe."
   },
@@ -164,13 +172,14 @@
   {
    "quando": "2026-12-23T20:20:00-03:00",
    "texto": "Felipe corrigiu a leitura da comparação do Duelo: o lado amado foi o print rico da mesa consignada. O Duelo oficial no Godot foi corrigido preservando essa referência, com autoteste aprovado e foto lado a lado registrada."
-  },
-  {
-   "quando": "20h12",
-   "texto": "Felipe aprovou a conferência visual do Duelo com entusiasmo e disse que ficou querendo jogar. Promovi o Duelo ao projeto oficial do Godot, preservando a mesa consignada e a dinâmica do analista que joga cartas e vê a prévia antes de confirmar. A partida foi jogada até o fim no autoteste e aprovada. O conteúdo original do Google Drive não foi tocado."
   }
  ],
  "patch_notes": [
+  {
+   "data": "2026-12-23",
+   "link": "/adm/",
+   "titulo": "Painel do ADM mostrando a hora de cada notificação"
+  },
   {
    "data": "2026-12-23",
    "link": "/paper/#aaa-top-gear-2026-12-23",

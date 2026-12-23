@@ -358,6 +358,7 @@ document.getElementById('copiar').addEventListener('click',function(){
 (function(){
 function esc(t){var d=document.createElement('div');d.textContent=t==null?'':String(t);return d.innerHTML;}
 function li(html){var e=document.createElement('li');e.innerHTML=html;return e;}
+function horaNotificacao(x){if(x&&x.hora)return String(x.hora);var q=x&&x.quando?new Date(x.quando):null;if(!q||isNaN(q.getTime()))return '';return q.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit',hour12:false});}
 var votos={};try{votos=JSON.parse(localStorage.getItem('aagora-adm-dashboard-votos')||'{}');}catch(e){}
 function resumo(itens){
   var linhas=['Deliberação do dashboard ADM Àagora:'];
@@ -371,7 +372,7 @@ function render(d){
   document.getElementById('dash-atualizado').textContent='atualizado '+q.toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
   document.getElementById('dash-proxima').textContent='Próxima atualização: '+(d.proxima_atualizacao||'')+' · Próximo fechamento do Paper: '+(d.proximo_fechamento_paper||'');
   var n=document.getElementById('dash-notificacoes');n.innerHTML='';
-  (d.notificacoes||[]).forEach(function(x){n.appendChild(li('<b>'+esc(x.hora)+'</b> — '+esc(x.texto)+(x.link?' <a href="'+esc(x.link)+'">abrir</a>':'')));});
+  (d.notificacoes||[]).forEach(function(x){var h=horaNotificacao(x);n.appendChild(li((h?'<b>'+esc(h)+'</b> — ':'')+esc(x.texto)+(x.link?' <a href="'+esc(x.link)+'">abrir</a>':'')));});
   var pl=document.getElementById('dash-patch');pl.innerHTML='';
   var pl2=document.getElementById('patch-lista');pl2.innerHTML='';
   (d.patch_notes||[]).forEach(function(x){var h='<b>'+esc(x.data)+'</b> — <a href="'+esc(x.link)+'">'+esc(x.titulo)+'</a>';pl.appendChild(li(h));pl2.appendChild(li(h));});
