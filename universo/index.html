@@ -1,12 +1,152 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Universo Àagora — nações e retalhos | Àagora Play</title><meta name="description" content="Explore o planeta do Àagora: continentes, doze nações, retalhos de épocas que coexistem e os acontecimentos das ilustrações marcados no mapa.">
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
+<title>Universo Àagora — nações e retalhos | Àagora Play</title>
+<meta name="description" content="Explore o planeta do Àagora: continentes, nações conhecidas, retalhos de épocas que coexistem e os acontecimentos das ilustrações marcados no mapa.">
 <link rel="canonical" href="https://aagoraplay.com.br/universo/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Àagora Play">
-<meta property="og:title" content="Universo Àagora — nações e retalhos | Àagora Play"><meta property="og:description" content="Explore o planeta do Àagora: continentes, doze nações, retalhos de épocas que coexistem e os acontecimentos das ilustrações marcados no mapa.">
+<meta property="og:title" content="Universo Àagora — nações e retalhos | Àagora Play">
+<meta property="og:description" content="Explore o planeta do Àagora: continentes, nações conhecidas, retalhos de épocas que coexistem e os acontecimentos das ilustrações marcados no mapa.">
 <meta property="og:url" content="https://aagoraplay.com.br/universo/">
-<meta name="twitter:card" content="summary_large_image"><meta property="og:image" content="https://aagoraplay.com.br/assets/og-aagora-play.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Àagora Play: Brasília, o centro do poder, no tapete do jogo"><meta name="twitter:image" content="https://aagoraplay.com.br/assets/og-aagora-play.jpg">
-<!-- Google Search Console: cole aqui a meta google-site-verification quando criar a propriedade.
-     Google Analytics (GA4) e Google Ads: cole aqui as tags com os IDs reais da conta. Sem IDs inventados. -->
-<meta name="theme-color" content="#0a1428"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><meta property="og:locale" content="pt_BR"><link rel="stylesheet" href="/assets/portal.css?v=20261222-pente-fino-visita"></head><body class="universo-solo"><a class="skip" href="#conteudo">Pular para o conteúdo</a><header class="menu-topo"><nav class="menu-icones" aria-label="Principal"><a class="logo menu-a" href="/" title="Comunidade" aria-label="Comunidade"><span class="logo-icone" aria-hidden="true">À</span></a><a class="menu-icone menu-play" href="/jogar/" title="Jogar" aria-label="Jogar">▶</a></nav></header><main id="conteudo" class="universo-main"><h1 class="sr">Universo Àagora</h1><div class="globo-wrap solo"><canvas id="globo" width="900" height="900" aria-label="Globo explorável do planeta Àagora: arraste para girar, roda do mouse sobre o globo para zoom"></canvas><div class="globo-comandos"><button type="button" id="globo-mais" title="Aproximar" aria-label="Aproximar">+</button><button type="button" id="globo-menos" title="Afastar" aria-label="Afastar">−</button><button type="button" id="globo-reset" title="Enquadrar globo" aria-label="Enquadrar globo">⟳</button></div><div class="globo-info" id="globo-info" hidden></div></div></main>
-<script src="/assets/mundo.js"></script><script src="/assets/lore.js?v=20261222-laterais"></script><script src="/assets/mestres-img.js?v=20261222-prosa"></script><script src="/assets/maravilhas-img.js?v=20261222-prosa"></script><script src="/assets/portal.js?v=20261222-pente-fino-visita"></script></body></html>
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://aagoraplay.com.br/assets/og-aagora-play.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Àagora Play: Brasília, o centro do poder, no tapete do jogo">
+<meta name="twitter:image" content="https://aagoraplay.com.br/assets/og-aagora-play.jpg">
+<meta name="theme-color" content="#040a18">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<meta property="og:locale" content="pt_BR">
+<style>
+html,body{margin:0;padding:0;border:0;height:100%;background:#040a18;color:#eef1f8;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden}
+#canvas{display:block;width:100%;height:100%;touch-action:none}
+#canvas:focus{outline:none}
+.menu{position:fixed;top:14px;left:14px;z-index:5;display:flex;gap:8px}
+.menu a{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;border:1px solid #c9a22766;background:rgba(10,20,40,.82);color:#eef1f8;text-decoration:none;font-size:16px;line-height:1}
+.menu a:hover{color:#e8c15a;border-color:#e8c15a}
+#carregando{position:fixed;inset:0;z-index:4;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:14px;background:#040a18;text-align:center;padding:24px;box-sizing:border-box}
+#carregando .marca{font-size:clamp(38px,8vw,72px);font-weight:800;letter-spacing:.04em;color:#e8c15a}
+#carregando .tag{font-size:clamp(15px,2.6vw,20px);color:#dbe2f2}
+#barra{width:min(420px,80vw);height:8px;border-radius:999px;background:#13264d;overflow:hidden}
+#barra i{display:block;height:100%;width:0;background:#e8c15a;border-radius:999px;transition:width .25s}
+#estado{font-size:14px;color:#dbe2f2;min-height:20px}
+#erro{display:none;max-width:520px;background:#5b3943;border:1px solid #9b3943;border-radius:12px;padding:14px 18px;color:#f3d9de;font-size:15px;line-height:1.45}
+</style>
+</head>
+<body>
+<nav class="menu" aria-label="Principal">
+<a href="/" title="Comunidade" aria-label="Comunidade">À</a>
+<a href="/jogar/" title="Jogar" aria-label="Jogar">▶</a>
+</nav>
+<canvas id="canvas">Seu navegador não suporta a tela do jogo.</canvas>
+<noscript><div style="position:fixed;inset:0;display:grid;place-items:center">Ative o JavaScript para abrir o Universo Àagora.</div></noscript>
+<div id="carregando">
+  <div class="marca">ÀAGORA</div>
+  <div class="tag">Tudo se decide no àagora.</div>
+  <div id="barra"><i></i></div>
+  <div id="estado">Carregando o Universo…</div>
+  <div id="erro"></div>
+</div>
+<script>
+(function () {
+  var estado = document.getElementById('estado');
+  var barra = document.querySelector('#barra i');
+  var erro = document.getElementById('erro');
+  var caixa = document.getElementById('carregando');
+  var MOTOR = ['motor-mapa-01.txt','motor-mapa-02.txt','motor-mapa-03.txt','motor-mapa-04.txt','motor-mapa-05.txt','motor-mapa-06.txt','motor-mapa-07.txt','motor-mapa-08.txt'];
+  var PACOTE = ['pacote-mapa-01.txt','pacote-mapa-02.txt'];
+  var TOTAL_TEXTO = 12693152 + 2261068;
+  var baixado = 0;
+
+  function progresso() {
+    var pct = Math.min(92, Math.round(baixado / TOTAL_TEXTO * 92));
+    barra.style.width = pct + '%';
+    estado.textContent = 'Carregando o Universo… ' + pct + '%';
+  }
+  function falhar(msg) {
+    estado.textContent = 'Não abriu desta vez.';
+    erro.style.display = 'block';
+    erro.textContent = msg + ' Recarregue a página (Ctrl+F5).';
+  }
+  function baixarParte(nome) {
+    return fetch(nome, { credentials: 'same-origin' }).then(function (r) {
+      if (!r.ok) throw new Error('parte ' + nome + ' não veio (' + r.status + ').');
+      if (!r.body || !r.body.getReader) {
+        return r.text().then(function (t) { baixado += t.length; progresso(); return t; });
+      }
+      var leitor = r.body.getReader();
+      var dec = new TextDecoder();
+      var texto = '';
+      function passo() {
+        return leitor.read().then(function (res) {
+          if (res.done) { texto += dec.decode(); return texto; }
+          baixado += res.value.length;
+          progresso();
+          texto += dec.decode(res.value, { stream: true });
+          return passo();
+        });
+      }
+      return passo();
+    });
+  }
+  function descompactar(textoB64) {
+    var bin = atob(textoB64.replace(/\s+/g, ''));
+    var bytes = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    if (!window.DecompressionStream) {
+      return Promise.reject(new Error('Este navegador é antigo demais para descompactar o Universo.'));
+    }
+    var fluxo = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+    return new Response(fluxo).arrayBuffer();
+  }
+  function montar(partes) {
+    return Promise.all(partes.map(baixarParte)).then(function (textos) {
+      return descompactar(textos.join(''));
+    });
+  }
+
+  progresso();
+  Promise.all([montar(MOTOR), montar(PACOTE)]).then(function (buffers) {
+    var arquivos = { 'index.wasm': buffers[0], 'index.pck': buffers[1] };
+    var fetchOriginal = window.fetch.bind(window);
+    window.fetch = function (entrada, opcoes) {
+      var url = typeof entrada === 'string' ? entrada : (entrada && entrada.url) || '';
+      var nome = url.split('?')[0].split('/').pop();
+      if (Object.prototype.hasOwnProperty.call(arquivos, nome)) {
+        var tipo = nome.slice(-5) === '.wasm' ? 'application/wasm' : 'application/octet-stream';
+        return Promise.resolve(new Response(arquivos[nome].slice(0), {
+          status: 200,
+          headers: { 'Content-Type': tipo, 'Content-Length': String(arquivos[nome].byteLength) }
+        }));
+      }
+      return fetchOriginal(entrada, opcoes);
+    };
+    barra.style.width = '96%';
+    estado.textContent = 'Abrindo o globo…';
+    var script = document.createElement('script');
+    script.src = 'index.js?v=20261222-mapa';
+    script.onload = function () {
+      var config = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":1771192,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+      var engine = new Engine(config);
+      engine.startGame({
+        onProgress: function (atual, total) {
+          if (atual > 0 && total > 0) {
+            barra.style.width = (96 + Math.round(atual / total * 4)) + '%';
+          }
+        }
+      }).then(function () {
+        caixa.remove();
+      }, function (e) {
+        falhar('O globo não ligou: ' + (e && e.message ? e.message : e) + '.');
+      });
+    };
+    script.onerror = function () { falhar('O motor do Universo não carregou.'); };
+    document.body.appendChild(script);
+  }).catch(function (e) {
+    falhar(e && e.message ? e.message : String(e));
+  });
+}());
+</script>
+</body>
+</html>
