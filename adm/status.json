@@ -1,302 +1,302 @@
 {
-  "agora_fazendo": "Terminei a reconstrução dos painéis laterais do Duelo, extraindo a linguagem visual da mesa consignada da beta.3 e representando turno, relógio e velocidade, e a reconstrução da apresentação do Autochess a partir do print antigo bonito de 22/12. Nada foi promovido antes do veredito de Felipe. Em seguida, ele delibera sobre as duas telas e joga com o mouse.",
-  "aguardando_felipe": [
-    "O seu olho sobre as quatro partidas de protótipo no Godot continua sendo necessário para decidir se a dinâmica está no caminho certo antes de promover os protótipos aos projetos oficiais.",
-    "O Search Console e a medição de visitas continuam dependendo da sua conta, e os anúncios, as mensagens de confirmação e a conferência forte de CPF envolvem pagamento.",
-    "O teste de um executável num Windows de verdade e qualquer exclusão permanente continuam dependendo da sua presença."
-  ],
-  "atualizado_em": "2026-12-23T20:36:00-03:00",
-  "deliberar": [
-    {
-      "item": "Age Agora em conferência isolada no Godot, com mesa aprovada e partida até o fim",
-      "link": "/paper/#age-virada-conferencia-godot-2026-12-23"
-    },
-    {
-      "item": "Virada em conferência isolada no Godot, preservando dinâmica e visual aprovados",
-      "link": "/paper/#age-virada-conferencia-godot-2026-12-23"
-    },
-    {
-      "item": "Àagora Automóvel (AAA) em protótipo isolado, com holograma compartilhado entre Duelo e Autochess",
-      "link": "/paper/#aaa-exploracao-2026-12-23"
-    },
-    {
-      "item": "Autochess reconstruído a partir do print antigo bonito, em conferência isolada",
-      "link": "/paper/#duelo-paineis-autochess-2026-12-23"
-    },
-    {
-      "item": "Duelo com painéis laterais reconstruídos na linguagem da beta.3, incluindo velocidade",
-      "link": "/paper/#duelo-paineis-autochess-2026-12-23"
-    },
-    {
-      "item": "Tela da Prosa ligada às contas fictícias, com entrar, conversar e bloquear provados",
-      "link": "/prosa/"
-    },
-    {
-      "item": "Prosa ligada ao Supabase de teste, com isolamento provado entre contas fictícias",
-      "link": "/paper/"
-    },
-    {
-      "item": "Exploração da região como carro ou pessoa, em protótipo isolado no Godot",
-      "link": "/paper/"
-    },
-    {
-      "item": "Compensações de balanceamento como proposta testada, ainda sem aplicação nos motores",
-      "link": "/adm/"
-    },
-    {
-      "item": "Desempenho do portal publicado sem alterar o conteúdo original",
-      "link": "/"
-    },
-    {
-      "item": "Quatro partidas completas dos protótipos dentro do Godot",
-      "link": "/paper/"
-    },
-    {
-      "item": "Pacote local de executáveis de protótipo, ainda sem teste em Windows real",
-      "link": "/adm/#jogos-godot"
-    },
-    {
-      "item": "Pente fino das últimas 2 horas — nota ~72/100 e dívida de deliberação",
-      "link": "/paper/"
-    },
-    {
-      "item": "Universo — mapa da região com pinos e fronteira",
-      "link": "/universo/"
-    },
-    {
-      "item": "Wiki biblioteca — 293 registros, palco por jogo",
-      "link": "/wiki/biblioteca/"
-    },
-    {
-      "item": "Pitch atualizado (rascunho fora da busca)",
-      "link": "/pitch/"
-    },
-    {
-      "item": "Espelho web dos 4 jogos (protótipo, sem cartas reais)",
-      "link": "/jogos-web/"
-    },
-    {
-      "item": "ADM — aba Jogos Godot (gestão e estado honesto)",
-      "link": "/adm/#jogos-godot"
-    },
-    {
-      "item": "Lore das quatro gerações (proposta)",
-      "link": "/lore/#geracoes"
-    },
-    {
-      "item": "Wiki — cartas de cada jogo",
-      "link": "/wiki/#cards-por-jogo"
-    },
-    {
-      "item": "Wiki com fórum visível de cada jogo",
-      "link": "/wiki/#jogos"
-    },
-    {
-      "item": "Métricas e fórmulas do ADM",
-      "link": "/adm/#metricas"
-    },
-    {
-      "item": "Fóruns dos quatro jogos",
-      "link": "/foruns/"
-    },
-    {
-      "item": "Dashboard do ADM (esta tela)",
-      "link": "/adm/"
-    },
-    {
-      "item": "Paper — primeiro fechamento",
-      "link": "/paper/"
-    },
-    {
-      "item": "Balão da Prosa arrastável",
-      "link": "/"
-    },
-    {
-      "item": "Prosa com amigos e tela própria",
-      "link": "/prosa/"
-    },
-    {
-      "item": "Lote B de imagens (páginas mais leves)",
-      "link": "/cartas/"
-    }
-  ],
-  "notificacoes": [
-    {
-      "quando": "2026-12-23T20:36:00-03:00",
-      "texto": "Refinei o mapa aberto do Universo com leitura estratégica vista de cima, no espírito pedido por Felipe e sem copiar jogo nenhum. Cada região ganhou identidade visual própria, a Liga das Nações ganhou leitura própria de mesa diplomática e a barra de exploração desceu para baixo dos ícones principais, para clicar no globo sem manobra. Clicar num pino entra na cena e voltar retorna ao mapa para clicar em outro pino. Falta o olho de Felipe."
-    },
-    {
-      "hora": "20:34",
-      "texto": "Painéis do Duelo reconstruídos com a linguagem da beta.3, incluindo velocidade, e Autochess reconstruído a partir do print antigo bonito. Partidas até o fim aprovadas nos dois autotestes. Nada promovido antes do veredito de Felipe."
-    },
-    {
-      "quando": "2026-12-23T20:32:00-03:00",
-      "texto": "Terminei as conferências isoladas do Age Agora e da Virada no Godot. As duas extraíram a linguagem visual das versões aprovadas, usaram cartas e ilustrações reais e passaram nos autotestes com partidas até o fim. Nada foi promovido aos projetos oficiais, e o conteúdo original do Google Drive não foi tocado. Falta Felipe olhar as fotos, jogar com o mouse e deliberar."
-    },
-    {
-      "quando": "2026-12-23T20:31:00-03:00",
-      "texto": "Terminei a correção do mapa do Estado no Universo. O mapa bidimensional aberto agora ocupa toda a área disponível, sem divisão em quadrantes, sem marcações amarelas em grade, sem fundo do globo e sem dedicar a tela à região inexplorada. Os pinos de personagens do portal passaram a morar junto ao pino do acontecimento da carta de cada um. A foto da Frente Nacional foi registrada e falta o olho de Felipe na tela corrigida."
-    },
-    {
-      "quando": "2026-12-23T20:30:10-03:00",
-      "texto": "A reconstrução dos painéis laterais do Duelo está em andamento no projeto oficial do Godot. A foto do estado anterior foi guardada num commit local antes da mudança, para poder voltar se a nova versão piorar. Nesta rodada, conferi também as páginas principais do portal em HTTPS, e todas responderam normalmente. Nenhum conteúdo original foi alterado, e o Autochess novo reprovado não será promovido."
-    },
-    {
-      "quando": "2026-12-23T20:30:10-03:00",
-      "texto": "O AAA terminou em protótipo isolado no Godot, exportável para o navegador. O autoteste foi aprovado, com derrapagem, colisão, pino próximo e retorno ao mapa provados, e as fotos foram olhadas uma a uma. A exportação web foi gerada, mas ainda não foi aberta num navegador de verdade. Falta Felipe dirigir com o teclado e dar o veredito."
-    },
-    {
-      "quando": "2026-12-23T20:20:12-03:00",
-      "texto": "Felipe deu o veredito desta noite. O Duelo melhorou bastante e o tabuleiro e a mão estão bons, mas os painéis laterais continuam muito aquém e falta a questão da velocidade. A conferência nova do Autochess foi reprovada, e o Autochess antigo é a referência de beleza a recuperar, corrigindo as peças conforme o pedido dele. Nada do Autochess novo será promovido."
-    },
-    {
-      "quando": "2026-12-23T20:20:00-03:00",
-      "texto": "Autochess fechado em conferência isolada no Godot. A arena azul-marinho e dourada tem personagens com corpo e ilustração real, sem pino Pinóquio. A partida do autoteste terminou na rodada treze, e nada foi promovido ao projeto oficial."
-    },
-    {
-      "quando": "2026-12-23T20:20:00-03:00",
-      "texto": "Felipe corrigiu a leitura da comparação do Duelo: o lado amado foi o print rico da mesa consignada. O Duelo oficial no Godot foi corrigido preservando essa referência, com autoteste aprovado e foto lado a lado registrada."
-    },
-    {
-      "quando": "20h12",
-      "texto": "Felipe aprovou a conferência visual do Duelo com entusiasmo e disse que ficou querendo jogar. Promovi o Duelo ao projeto oficial do Godot, preservando a mesa consignada e a dinâmica do analista que joga cartas e vê a prévia antes de confirmar. A partida foi jogada até o fim no autoteste e aprovada. O conteúdo original do Google Drive não foi tocado."
-    },
-    {
-      "quando": "20h10",
-      "texto": "Felipe aprovou a conferência visual do Duelo, chamou o resultado de excelente e disse que quer jogar. Nesta rodada, conferi os doze destinos de deliberação do painel e todos existem no portal local, sem link quebrado. Nenhum conteúdo original foi alterado."
-    },
-    {
-      "quando": "20h05",
-      "texto": "Felipe estranhou a foto do protótipo de dinâmica do Duelo, que parecia simulação ou infográfico. Preparei uma conferência visual isolada aproximada da mesa consignada da beta.3, com mão ilustrada e hologramas, mantendo a prévia e a confirmação. Nada foi promovido, e o veredito dele decide o próximo passo."
-    }
-  ],
-  "patch_notes": [
-    {
-      "data": "2026-12-23",
-      "link": "/paper/#age-virada-conferencia-godot-2026-12-23",
-      "titulo": "Age Agora e Virada em conferência isolada no Godot"
-    },
-    {
-      "data": "2026-12-23",
-      "link": "/paper/",
-      "titulo": "Autochess em conferência isolada no Godot"
-    },
-    {
-      "data": "2026-12-23",
-      "link": "/paper/",
-      "titulo": "Duelo promovido ao projeto oficial do Godot"
-    },
-    {
-      "data": "2026-12-23",
-      "link": "/prosa/",
-      "titulo": "Tela da Prosa ligada às contas fictícias de teste"
-    },
-    {
-      "data": "2026-12-23",
-      "link": "/paper/",
-      "titulo": "Prosa ligada ao Supabase de teste"
-    },
-    {
-      "data": "2026-12-23",
-      "link": "/paper/",
-      "titulo": "Síntese operacional e exploração como carro ou pessoa"
-    },
-    {
-      "data": "2026-12-23",
-      "link": "/paper/",
-      "titulo": "Prosa no Supabase de teste: SQL único pronto"
-    },
-    {
-      "data": "2026-12-23",
-      "link": "/paper/",
-      "titulo": "Desempenho publicado e partidas completas no Godot"
-    },
-    {
-      "data": "2026-12-23",
-      "link": "/",
-      "titulo": "Páginas principais sem o arquivo pesado de imagens embutidas"
-    },
-    {
-      "data": "2026-12-23",
-      "link": "/paper/",
-      "titulo": "Pente fino das últimas 2 horas + régua de desempenho"
-    },
-    {
-      "data": "2026-12-23",
-      "link": "/universo/",
-      "titulo": "Universo: mapa da região, pinos e personagens no mapa"
-    },
-    {
-      "data": "2026-12-23",
-      "link": "/wiki/biblioteca/",
-      "titulo": "Wiki biblioteca dos 293 registros"
-    },
-    {
-      "data": "2026-12-23",
-      "link": "/jogos-web/",
-      "titulo": "Espelho web dos 4 jogos + aba Jogos Godot no ADM"
-    },
-    {
-      "data": "2026-12-23",
-      "link": "/lore/#geracoes",
-      "titulo": "Lore quatro gerações + Wiki cartas por jogo"
-    },
-    {
-      "data": "2026-12-23",
-      "link": "/wiki/#jogos",
-      "titulo": "Wiki navegável com fórum de cada jogo visível"
-    },
-    {
-      "data": "2026-12-23",
-      "link": "/adm/#metricas",
-      "titulo": "ADM Métricas e fórmulas das aplicações"
-    },
-    {
-      "data": "2026-12-23",
-      "link": "/foruns/",
-      "titulo": "Fóruns dos quatro jogos"
-    },
-    {
-      "data": "2026-12-23",
-      "link": "/paper/",
-      "titulo": "Paper + ADM: fechamentos e dashboard de deliberação"
-    },
-    {
-      "data": "2026-12-23",
-      "link": "/prosa/",
-      "titulo": "Prosa arrastável, amigos e tela própria"
-    },
-    {
-      "data": "2026-12-23",
-      "link": "/atualizacoes/2026-12-23-acontecimentos-guias-e-patch-notes/",
-      "titulo": "Acontecimentos, guias e patch notes"
-    },
-    {
-      "data": "2026-12-23",
-      "link": "/atualizacoes/2026-12-23-cartas-e-nacoes-na-busca/",
-      "titulo": "Cartas e nações na busca"
-    },
-    {
-      "data": "2026-12-23",
-      "link": "/atualizacoes/2026-12-23-https-e-seo-do-portal/",
-      "titulo": "HTTPS e SEO do portal"
-    },
-    {
-      "data": "2026-12-22",
-      "link": "/atualizacoes/2026-12-22-universo-mapa-wiki-e-lore/",
-      "titulo": "Universo, mapa, Wiki e Lore"
-    },
-    {
-      "data": "2026-12-22",
-      "link": "/atualizacoes/2026-12-22-laterais-feed-e-prosa/",
-      "titulo": "Laterais do feed e Prosa"
-    },
-    {
-      "data": "2026-12-21",
-      "link": "/atualizacoes/2026-12-21-portal-e-dominio/",
-      "titulo": "Portal e domínio"
-    }
-  ],
-  "proxima_atualizacao": "a cada 10 minutos (rodada automática do estúdio)",
-  "proximo_fechamento_paper": "2026-12-23 22:15 (fechamento de 4 em 4 horas)"
+ "agora_fazendo": "Terminei a auditoria completa da tela oficial do Duelo no Godot, conferindo cada elemento contra o print consignado e a mecânica, sem pedir conferência a Felipe. Corrigi placas cortadas, tabela de movimento na prévia, texto da mão e o Apoio inicial da referência. O autoteste aprovou a partida até o fim.",
+ "aguardando_felipe": [
+  "O seu olho sobre as quatro partidas de protótipo no Godot continua sendo necessário para decidir se a dinâmica está no caminho certo antes de promover os protótipos aos projetos oficiais.",
+  "O Search Console e a medição de visitas continuam dependendo da sua conta, e os anúncios, as mensagens de confirmação e a conferência forte de CPF envolvem pagamento.",
+  "O teste de um executável num Windows de verdade e qualquer exclusão permanente continuam dependendo da sua presença."
+ ],
+ "atualizado_em": "2026-12-23T20:40:00-03:00",
+ "deliberar": [
+  {
+   "item": "Age Agora em conferência isolada no Godot, com mesa aprovada e partida até o fim",
+   "link": "/paper/#age-virada-conferencia-godot-2026-12-23"
+  },
+  {
+   "item": "Virada em conferência isolada no Godot, preservando dinâmica e visual aprovados",
+   "link": "/paper/#age-virada-conferencia-godot-2026-12-23"
+  },
+  {
+   "item": "Àagora Automóvel (AAA) em protótipo isolado, com holograma compartilhado entre Duelo e Autochess",
+   "link": "/paper/#aaa-exploracao-2026-12-23"
+  },
+  {
+   "item": "Autochess reconstruído a partir do print antigo bonito, em conferência isolada",
+   "link": "/paper/#duelo-paineis-autochess-2026-12-23"
+  },
+  {
+   "item": "Duelo com painéis laterais reconstruídos na linguagem da beta.3, incluindo velocidade",
+   "link": "/paper/#duelo-paineis-autochess-2026-12-23"
+  },
+  {
+   "item": "Tela da Prosa ligada às contas fictícias, com entrar, conversar e bloquear provados",
+   "link": "/prosa/"
+  },
+  {
+   "item": "Prosa ligada ao Supabase de teste, com isolamento provado entre contas fictícias",
+   "link": "/paper/"
+  },
+  {
+   "item": "Exploração da região como carro ou pessoa, em protótipo isolado no Godot",
+   "link": "/paper/"
+  },
+  {
+   "item": "Compensações de balanceamento como proposta testada, ainda sem aplicação nos motores",
+   "link": "/adm/"
+  },
+  {
+   "item": "Desempenho do portal publicado sem alterar o conteúdo original",
+   "link": "/"
+  },
+  {
+   "item": "Quatro partidas completas dos protótipos dentro do Godot",
+   "link": "/paper/"
+  },
+  {
+   "item": "Pacote local de executáveis de protótipo, ainda sem teste em Windows real",
+   "link": "/adm/#jogos-godot"
+  },
+  {
+   "item": "Pente fino das últimas 2 horas — nota ~72/100 e dívida de deliberação",
+   "link": "/paper/"
+  },
+  {
+   "item": "Universo — mapa da região com pinos e fronteira",
+   "link": "/universo/"
+  },
+  {
+   "item": "Wiki biblioteca — 293 registros, palco por jogo",
+   "link": "/wiki/biblioteca/"
+  },
+  {
+   "item": "Pitch atualizado (rascunho fora da busca)",
+   "link": "/pitch/"
+  },
+  {
+   "item": "Espelho web dos 4 jogos (protótipo, sem cartas reais)",
+   "link": "/jogos-web/"
+  },
+  {
+   "item": "ADM — aba Jogos Godot (gestão e estado honesto)",
+   "link": "/adm/#jogos-godot"
+  },
+  {
+   "item": "Lore das quatro gerações (proposta)",
+   "link": "/lore/#geracoes"
+  },
+  {
+   "item": "Wiki — cartas de cada jogo",
+   "link": "/wiki/#cards-por-jogo"
+  },
+  {
+   "item": "Wiki com fórum visível de cada jogo",
+   "link": "/wiki/#jogos"
+  },
+  {
+   "item": "Métricas e fórmulas do ADM",
+   "link": "/adm/#metricas"
+  },
+  {
+   "item": "Fóruns dos quatro jogos",
+   "link": "/foruns/"
+  },
+  {
+   "item": "Dashboard do ADM (esta tela)",
+   "link": "/adm/"
+  },
+  {
+   "item": "Paper — primeiro fechamento",
+   "link": "/paper/"
+  },
+  {
+   "item": "Balão da Prosa arrastável",
+   "link": "/"
+  },
+  {
+   "item": "Prosa com amigos e tela própria",
+   "link": "/prosa/"
+  },
+  {
+   "item": "Lote B de imagens (páginas mais leves)",
+   "link": "/cartas/"
+  }
+ ],
+ "notificacoes": [
+  {
+   "quando": "2026-12-23T20:40:00-03:00",
+   "texto": "Auditoria da tela do Duelo concluída por Muse, como Felipe pediu. Mapa central, mão, painéis, presença, medalhões, pilhas, turno, relógio, velocidade, fases, Apoio, Planalto, carta mestre, tabela de movimento, registro, cartas jogadas, botões, hologramas, placas, prévia e confirmação foram conferidos. Corrigidos placas cortadas no topo da mesa, tabela sumindo na prévia, texto da mão transbordando e Apoio inicial de seis com custo descontado. Autoteste aprovado com partida até o fim."
+  },
+  {
+   "quando": "2026-12-23T20:36:00-03:00",
+   "texto": "Refinei o mapa aberto do Universo com leitura estratégica vista de cima, no espírito pedido por Felipe e sem copiar jogo nenhum. Cada região ganhou identidade visual própria, a Liga das Nações ganhou leitura própria de mesa diplomática e a barra de exploração desceu para baixo dos ícones principais, para clicar no globo sem manobra. Clicar num pino entra na cena e voltar retorna ao mapa para clicar em outro pino. Falta o olho de Felipe."
+  },
+  {
+   "hora": "20:34",
+   "texto": "Painéis do Duelo reconstruídos com a linguagem da beta.3, incluindo velocidade, e Autochess reconstruído a partir do print antigo bonito. Partidas até o fim aprovadas nos dois autotestes. Nada promovido antes do veredito de Felipe."
+  },
+  {
+   "quando": "2026-12-23T20:32:00-03:00",
+   "texto": "Terminei as conferências isoladas do Age Agora e da Virada no Godot. As duas extraíram a linguagem visual das versões aprovadas, usaram cartas e ilustrações reais e passaram nos autotestes com partidas até o fim. Nada foi promovido aos projetos oficiais, e o conteúdo original do Google Drive não foi tocado. Falta Felipe olhar as fotos, jogar com o mouse e deliberar."
+  },
+  {
+   "quando": "2026-12-23T20:31:00-03:00",
+   "texto": "Terminei a correção do mapa do Estado no Universo. O mapa bidimensional aberto agora ocupa toda a área disponível, sem divisão em quadrantes, sem marcações amarelas em grade, sem fundo do globo e sem dedicar a tela à região inexplorada. Os pinos de personagens do portal passaram a morar junto ao pino do acontecimento da carta de cada um. A foto da Frente Nacional foi registrada e falta o olho de Felipe na tela corrigida."
+  },
+  {
+   "quando": "2026-12-23T20:30:10-03:00",
+   "texto": "A reconstrução dos painéis laterais do Duelo está em andamento no projeto oficial do Godot. A foto do estado anterior foi guardada num commit local antes da mudança, para poder voltar se a nova versão piorar. Nesta rodada, conferi também as páginas principais do portal em HTTPS, e todas responderam normalmente. Nenhum conteúdo original foi alterado, e o Autochess novo reprovado não será promovido."
+  },
+  {
+   "quando": "2026-12-23T20:30:10-03:00",
+   "texto": "O AAA terminou em protótipo isolado no Godot, exportável para o navegador. O autoteste foi aprovado, com derrapagem, colisão, pino próximo e retorno ao mapa provados, e as fotos foram olhadas uma a uma. A exportação web foi gerada, mas ainda não foi aberta num navegador de verdade. Falta Felipe dirigir com o teclado e dar o veredito."
+  },
+  {
+   "quando": "2026-12-23T20:20:12-03:00",
+   "texto": "Felipe deu o veredito desta noite. O Duelo melhorou bastante e o tabuleiro e a mão estão bons, mas os painéis laterais continuam muito aquém e falta a questão da velocidade. A conferência nova do Autochess foi reprovada, e o Autochess antigo é a referência de beleza a recuperar, corrigindo as peças conforme o pedido dele. Nada do Autochess novo será promovido."
+  },
+  {
+   "quando": "2026-12-23T20:20:00-03:00",
+   "texto": "Autochess fechado em conferência isolada no Godot. A arena azul-marinho e dourada tem personagens com corpo e ilustração real, sem pino Pinóquio. A partida do autoteste terminou na rodada treze, e nada foi promovido ao projeto oficial."
+  },
+  {
+   "quando": "2026-12-23T20:20:00-03:00",
+   "texto": "Felipe corrigiu a leitura da comparação do Duelo: o lado amado foi o print rico da mesa consignada. O Duelo oficial no Godot foi corrigido preservando essa referência, com autoteste aprovado e foto lado a lado registrada."
+  },
+  {
+   "quando": "20h12",
+   "texto": "Felipe aprovou a conferência visual do Duelo com entusiasmo e disse que ficou querendo jogar. Promovi o Duelo ao projeto oficial do Godot, preservando a mesa consignada e a dinâmica do analista que joga cartas e vê a prévia antes de confirmar. A partida foi jogada até o fim no autoteste e aprovada. O conteúdo original do Google Drive não foi tocado."
+  },
+  {
+   "quando": "20h10",
+   "texto": "Felipe aprovou a conferência visual do Duelo, chamou o resultado de excelente e disse que quer jogar. Nesta rodada, conferi os doze destinos de deliberação do painel e todos existem no portal local, sem link quebrado. Nenhum conteúdo original foi alterado."
+  }
+ ],
+ "patch_notes": [
+  {
+   "data": "2026-12-23",
+   "link": "/paper/#age-virada-conferencia-godot-2026-12-23",
+   "titulo": "Age Agora e Virada em conferência isolada no Godot"
+  },
+  {
+   "data": "2026-12-23",
+   "link": "/paper/",
+   "titulo": "Autochess em conferência isolada no Godot"
+  },
+  {
+   "data": "2026-12-23",
+   "link": "/paper/",
+   "titulo": "Duelo promovido ao projeto oficial do Godot"
+  },
+  {
+   "data": "2026-12-23",
+   "link": "/prosa/",
+   "titulo": "Tela da Prosa ligada às contas fictícias de teste"
+  },
+  {
+   "data": "2026-12-23",
+   "link": "/paper/",
+   "titulo": "Prosa ligada ao Supabase de teste"
+  },
+  {
+   "data": "2026-12-23",
+   "link": "/paper/",
+   "titulo": "Síntese operacional e exploração como carro ou pessoa"
+  },
+  {
+   "data": "2026-12-23",
+   "link": "/paper/",
+   "titulo": "Prosa no Supabase de teste: SQL único pronto"
+  },
+  {
+   "data": "2026-12-23",
+   "link": "/paper/",
+   "titulo": "Desempenho publicado e partidas completas no Godot"
+  },
+  {
+   "data": "2026-12-23",
+   "link": "/",
+   "titulo": "Páginas principais sem o arquivo pesado de imagens embutidas"
+  },
+  {
+   "data": "2026-12-23",
+   "link": "/paper/",
+   "titulo": "Pente fino das últimas 2 horas + régua de desempenho"
+  },
+  {
+   "data": "2026-12-23",
+   "link": "/universo/",
+   "titulo": "Universo: mapa da região, pinos e personagens no mapa"
+  },
+  {
+   "data": "2026-12-23",
+   "link": "/wiki/biblioteca/",
+   "titulo": "Wiki biblioteca dos 293 registros"
+  },
+  {
+   "data": "2026-12-23",
+   "link": "/jogos-web/",
+   "titulo": "Espelho web dos 4 jogos + aba Jogos Godot no ADM"
+  },
+  {
+   "data": "2026-12-23",
+   "link": "/lore/#geracoes",
+   "titulo": "Lore quatro gerações + Wiki cartas por jogo"
+  },
+  {
+   "data": "2026-12-23",
+   "link": "/wiki/#jogos",
+   "titulo": "Wiki navegável com fórum de cada jogo visível"
+  },
+  {
+   "data": "2026-12-23",
+   "link": "/adm/#metricas",
+   "titulo": "ADM Métricas e fórmulas das aplicações"
+  },
+  {
+   "data": "2026-12-23",
+   "link": "/foruns/",
+   "titulo": "Fóruns dos quatro jogos"
+  },
+  {
+   "data": "2026-12-23",
+   "link": "/paper/",
+   "titulo": "Paper + ADM: fechamentos e dashboard de deliberação"
+  },
+  {
+   "data": "2026-12-23",
+   "link": "/prosa/",
+   "titulo": "Prosa arrastável, amigos e tela própria"
+  },
+  {
+   "data": "2026-12-23",
+   "link": "/atualizacoes/2026-12-23-acontecimentos-guias-e-patch-notes/",
+   "titulo": "Acontecimentos, guias e patch notes"
+  },
+  {
+   "data": "2026-12-23",
+   "link": "/atualizacoes/2026-12-23-cartas-e-nacoes-na-busca/",
+   "titulo": "Cartas e nações na busca"
+  },
+  {
+   "data": "2026-12-23",
+   "link": "/atualizacoes/2026-12-23-https-e-seo-do-portal/",
+   "titulo": "HTTPS e SEO do portal"
+  },
+  {
+   "data": "2026-12-22",
+   "link": "/atualizacoes/2026-12-22-universo-mapa-wiki-e-lore/",
+   "titulo": "Universo, mapa, Wiki e Lore"
+  },
+  {
+   "data": "2026-12-22",
+   "link": "/atualizacoes/2026-12-22-laterais-feed-e-prosa/",
+   "titulo": "Laterais do feed e Prosa"
+  },
+  {
+   "data": "2026-12-21",
+   "link": "/atualizacoes/2026-12-21-portal-e-dominio/",
+   "titulo": "Portal e domínio"
+  }
+ ],
+ "proxima_atualizacao": "a cada 10 minutos (rodada automática do estúdio)",
+ "proximo_fechamento_paper": "2026-12-23 22:15 (fechamento de 4 em 4 horas)"
 }
