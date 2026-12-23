@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Àagora — Espelho web dos 4 jogos (protótipo)</title>
+<style>
+:root{--bg:#071224;--panel:#0d1d38;--panel2:#12284c;--gold:#d9a441;--gold2:#f2cf7e;--txt:#eef3ff;--mut:#9db1d4;--ok:#57d38c;--bad:#ff7a7a;--line:#27497c}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(1000px 500px at 50% -10%,#173763,var(--bg));color:var(--txt);font:15px/1.45 system-ui,Segoe UI,Arial}
+header{max-width:1120px;margin:auto;padding:22px 16px 8px}h1{margin:0;font-size:30px}h1 b{color:var(--gold2)}
+.sub{color:var(--mut);max-width:880px}.warn{background:#2a2110;border:1px solid var(--gold);border-radius:12px;padding:10px 14px;margin:12px 0;color:#ffe9b8}
+nav{max-width:1120px;margin:auto;padding:8px 16px;display:flex;gap:8px;flex-wrap:wrap}
+button{background:var(--panel2);color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:9px 14px;cursor:pointer;font:inherit}
+button:hover{border-color:var(--gold)}button:disabled{opacity:.45;cursor:not-allowed}
+button.on{background:var(--gold);color:#1a1200;font-weight:700;border-color:var(--gold)}
+button.primary{background:var(--gold);color:#1a1200;font-weight:700}
+main{max-width:1120px;margin:auto;padding:8px 16px 40px}
+section.game{display:none;background:rgba(13,29,56,.92);border:1px solid var(--line);border-radius:16px;padding:18px}
+section.game.on{display:block}h2{margin:0 0 4px}.how{color:var(--mut);margin:0 0 14px}
+.bar{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin:10px 0}.pill{background:#0a1830;border:1px solid var(--line);border-radius:999px;padding:5px 12px}
+.pill b{color:var(--gold2)}.log{background:#081426;border:1px solid var(--line);border-radius:12px;padding:10px 14px;min-height:64px;max-height:150px;overflow:auto;white-space:pre-line;color:#cfe0ff}
+.end{font-size:20px;font-weight:800;color:var(--gold2);min-height:28px;margin:8px 0}
+.cards{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
+.card{width:128px;min-height:150px;background:linear-gradient(160deg,#1a3560,#0b1b36);border:2px solid var(--line);border-radius:14px;padding:10px;cursor:pointer;position:relative;text-align:left}
+.card:hover{border-color:var(--gold)}.card.sel{border-color:var(--gold);box-shadow:0 0 0 3px rgba(217,164,65,.35)}
+.card .t{font-weight:800;color:var(--gold2)}.card .cost{position:absolute;top:6px;right:8px;background:var(--gold);color:#1a1200;border-radius:50%;width:26px;height:26px;display:grid;place-items:center;font-weight:800}
+.card small{color:var(--mut);display:block;margin-top:6px}.card .stats{margin-top:10px;font-weight:700}
+.card.exhausted{opacity:.5}.card.targetable{border-color:var(--bad)}
+/* Duelo */
+.board{display:grid;grid-template-columns:repeat(13,1fr);gap:4px;margin:12px 0}
+.cell{aspect-ratio:1;background:#0a1a34;border:1px solid #1d3a68;border-radius:8px;display:grid;place-items:center;font-size:20px;position:relative}
+.cell.planalto{background:#3a2c0d;border-color:var(--gold)}
+.cell.hl{outline:3px solid var(--gold);outline-offset:-3px}
+.piece{width:82%;height:82%;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:15px}
+.piece.me{background:radial-gradient(circle at 35% 30%,#ffe6a3,var(--gold));color:#241800}
+.piece.foe{background:radial-gradient(circle at 35% 30%,#5b7db3,#16294d);color:#dbe8ff;border:1px solid #7fa3dd}
+/* Autochess / Age */
+.slots{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0}.slot{width:128px;min-height:96px;border:1px dashed var(--line);border-radius:14px;padding:8px;color:var(--mut)}
+.unit{background:linear-gradient(160deg,#1a3560,#0b1b36);border:2px solid var(--line);border-radius:14px;padding:10px;width:128px;min-height:110px;cursor:pointer;text-align:left;color:var(--txt)}
+.unit b{color:var(--gold2)}.unit small{color:var(--mut);display:block}
+.hero{display:flex;gap:12px;flex-wrap:wrap}.heroBox{flex:1;min-width:220px;background:#0a1830;border:1px solid var(--line);border-radius:14px;padding:12px}
+.heroBox.foe{cursor:pointer}.heroBox.foe.targetable{border-color:var(--bad)}
+.big{font-size:26px;font-weight:800;color:var(--gold2)}
+table{border-collapse:collapse;width:100%;margin:8px 0}td,th{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left}th{color:var(--gold2)}
+footer{max-width:1120px;margin:auto;padding:0 16px 34px;color:var(--mut)}
+@media(max-width:700px){.card,.unit{width:46%}.board{gap:2px}.piece{font-size:11px}}
+</style></head><body>
+<header>
+<h1><b>À</b>agora — os 4 jogos no navegador</h1>
+<p class="sub">Espelho web jogável, do zero, para testar as dinâmicas: Duelo, Autochess, Age Agora e Virada — todos contra bot, até o fim da partida.</p>
+<div class="warn"><b>Ressalva:</b> isto é um <b>protótipo-espelho web</b> das dinâmicas, não é o build do Godot, não usa as cartas/ilustrações reais nem substitui os jogos consignados. Regras resumidas para caber num arquivo só; veredito de Felipe decide o que entra no jogo de verdade. Nada aqui é publicado automaticamente.</div>
+</header>
+<nav id="tabs"></nav>
+<main id="app"></main>
+<footer id="metrics"></footer>
+<script>
+"use strict";
+/*LOGIC_START*/
+// ===== Lógica pura (sem DOM) — extraível para teste =====
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+// Duelo: duelo automático por patente (+bônus); retorna 1, -1 ou 0
+const dueloAutomatico=(a,b,bonusA=0,bonusB=0)=>{const x=a+bonusA,y=b+bonusB;return x>y?1:x<y?-1:0};
+// Autochess: poder de time com sinergia de facção (2+ iguais = +15% cada)
+function poderTime(time){const c={};time.forEach(u=>c[u.fac]=(c[u.fac]||0)+1);
+ return time.reduce((s,u)=>s+(u.atk*2+u.hp)*(c[u.fac]>=2?1.15:1),0)}
+function batalhaAuto(a,b){let A=a.map(u=>({...u})),B=b.map(u=>({...u})),log=[];
+ for(let r=1;r<=30&&A.length&&B.length;r++){const x=A[0],y=B[0];y.hp-=x.atk;x.hp-=y.atk;
+  log.push("Troca: "+x.nome+" × "+y.nome);
+  if(y.hp<=0){log.push(y.nome+" caiu.");B.shift()} if(x.hp<=0){log.push(x.nome+" caiu.");A.shift()}}
+ const vencedor=A.length&&!B.length?1:B.length&&!A.length?-1:(poderTime(A)>=poderTime(B)?1:-1);
+ return{vencedor,sobreviventes:vencedor===1?A.length:B.length,log}}
+// Age: dano de combate simultâneo
+const combateAge=(a,b)=>({aHp:a.hp-b.atk,bHp:b.hp-a.atk});
+// Virada: pode jogar se mesmo naipe, mesmo número ou Pauta
+const podeVirada=(carta,topo,naipeAtual)=>carta.pauta||carta.naipe===naipeAtual||carta.num===topo.num;
+const NAIPES=[{id:"praca",nome:"Praça",cor:"#57d38c",sim:"▲"},{id:"quartel",nome:"Quartel",cor:"#ff7a7a",sim:"■"},
+ {id:"universidade",nome:"Universidade",cor:"#6fb3ff",sim:"●"},{id:"porto",nome:"Porto",cor:"#f2cf7e",sim:"◆"}];
+function baralhoVirada(){let d=[];NAIPES.forEach(n=>{for(let i=0;i<=13;i++)d.push({naipe:n.id,num:i});
+ for(let i=1;i<=9;i++)d.push({naipe:n.id,num:i})});for(let i=0;i<4;i++)d.push({pauta:true,num:-1,naipe:null});return shuffle(d)}
+/*LOGIC_END*/
+const $=s=>document.querySelector(s);
+const metrics={};["Duelo","Autochess","Age Agora","Virada"].forEach(g=>metrics[g]={partidas:0,vitorias:0,derrotas:0,turnos:0});
+function renderMetrics(){$("#metrics").innerHTML="<h3>Métricas desta sessão (protótipo)</h3><table><tr><th>Jogo</th><th>Partidas</th><th>Vitórias</th><th>Derrotas</th><th>Turnos/rodadas</th></tr>"+
+ Object.entries(metrics).map(([g,m])=>`<tr><td>${g}</td><td>${m.partidas}</td><td>${m.vitorias}</td><td>${m.derrotas}</td><td>${m.turnos}</td></tr>`).join("")+"</table>"+
+ "<p>Sem conta, sem servidor, sem save: recarregar zera. Integração futura: página do portal linkando este arquivo / aba no ADM com estas métricas vindas de servidor — só com deliberação.</p>"}
+const GAMES=["Duelo","Autochess","Age Agora","Virada"];
+$("#tabs").innerHTML=GAMES.map((g,i)=>`<button data-tab="${i}" class="${i===0?"on":""}">${g}</button>`).join("");
+$("#app").innerHTML=GAMES.map((g,i)=>`<section class="game ${i===0?"on":""}" id="game${i}"></section>`).join("");
+document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("on",x===b));
+ document.querySelectorAll("section.game").forEach((s,i)=>s.classList.toggle("on",i===+b.dataset.tab))});
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+// ================= DUELO =================
+const D={};
+const DCARDS=[{id:"avanco",t:"Avanço",d:"Suas 3 peças mais perto do centro avançam 1 casa."},
+{id:"pressao",t:"Pressão",d:"As 3 peças rivais mais perto do centro recuam 1 casa."},
+{id:"manobra",t:"Manobra",d:"Todas as suas peças avançam 1 e convergem para a fileira central."},
+{id:"escandalo",t:"Escândalo",d:"Revela as patentes rivais e enfraquece o rival (-1) neste turno."},
+{id:"foco",t:"Foco no Planalto",d:"Sua peça mais forte avança 2 casas."}];
+function dueloNovo(){metrics["Duelo"].partidas++;
+ const ranks=shuffle([1,2,3,4,5,6]),ranks2=shuffle([1,2,3,4,5,6]);
+ D.pieces=[];const pos=[[1,0],[1,1],[1,2],[1,3],[1,4],[2,2]];
+ pos.forEach((p,i)=>D.pieces.push({id:"m"+i,side:"me",x:p[0],y:p[1],rank:ranks[i],revealed:true}));
+ pos.forEach((p,i)=>D.pieces.push({id:"f"+i,side:"foe",x:12-p[0],y:p[1],rank:ranks2[i],revealed:false}));
+ D.hand=Array.from({length:5},()=>DCARDS[R(0,4)]);D.sel=-1;D.turn=1;D.apoio=0;D.holdMe=0;D.holdFoe=0;D.weakFoe=0;D.over="";
+ D.log="Você é o analista: não move peça na mão — joga a carta e a atmosfera move as peças. Peças rivais estão viradas (patente oculta). Ocupe o Planalto (coluna dourada) por 2 turnos seus, ou elimine o rival.";
+ dueloRender();renderMetrics()}
+function dueloAfetadas(side,tipo){const dir=side==="me"?1:-1,own=D.pieces.filter(p=>p.side===side),foe=D.pieces.filter(p=>p.side!==side);
+ const perto=a=>a.slice().sort((a,b)=>Math.abs(a.x-6)-Math.abs(b.x-6));
+ if(tipo==="avanco")return perto(own).slice(0,3);if(tipo==="pressao")return perto(foe).slice(0,3);
+ if(tipo==="manobra")return own;if(tipo==="escandalo")return foe;
+ if(tipo==="foco")return [own.slice().sort((a,b)=>b.rank-a.rank)[0]];return[]}
+function dueloMover(p,dx,dy,side){const nx=clamp(p.x+dx,0,12),ny=clamp(p.y+dy,0,4);
+ const alvo=D.pieces.find(q=>q!==p&&q.x===nx&&q.y===ny);
+ if(!alvo){p.x=nx;p.y=ny;return}
+ if(alvo.side===p.side)return;
+ const bonusAtk=p.side==="me"&&D.apoio>0?1:0;if(bonusAtk)D.apoio--;
+ const fraco=alvo.side==="foe"?D.weakFoe:0;
+ const r=dueloAutomatico(p.rank,alvo.rank,bonusAtk,-fraco);
+ p.revealed=true;alvo.revealed=true;
+ D.log+=`\nDuelo automático: patente ${p.rank}${bonusAtk?"+1 Apoio":""} × ${alvo.rank}${fraco?"-1 Escândalo":""} → `+
+  (r>0?"atacante vence e ocupa a casa.":r<0?"defensor segura a casa.":"empate: os dois caem.");
+ if(r>0){D.pieces=D.pieces.filter(q=>q!==alvo);p.x=nx;p.y=ny}
+ else if(r<0){D.pieces=D.pieces.filter(q=>q!==p)}
+ else D.pieces=D.pieces.filter(q=>q!==p&&q!==alvo)}
+function dueloAplicar(side,tipo){const dir=side==="me"?1:-1,alvos=dueloAfetadas(side,tipo).filter(Boolean);
+ if(tipo==="escandalo"){if(side==="me"){D.weakFoe=1;D.pieces.forEach(p=>{if(p.side==="foe")p.revealed=true})}return}
+ alvos.forEach(p=>{if(!D.pieces.includes(p))return;
+  if(tipo==="avanco")dueloMover(p,dir,0,side);
+  else if(tipo==="pressao")dueloMover(p,dir,0,side); // rival recua para o lado dele
+  else if(tipo==="manobra")dueloMover(p,dir,Math.sign(2-p.y),side);
+  else if(tipo==="foco"){dueloMover(p,dir,0,side);if(D.pieces.includes(p))dueloMover(p,dir,0,side)}})}
+function dueloFim(){const me=D.pieces.filter(p=>p.side==="me"),foe=D.pieces.filter(p=>p.side==="foe");
+ if(D.holdMe>=2)return"Você segurou o Planalto. Vitória!";
+ if(D.holdFoe>=2)return"O rival segurou o Planalto. Derrota.";
+ if(!foe.length)return"Rival eliminado. Vitória!";if(!me.length)return"Suas peças caíram. Derrota.";
+ if(D.turn>30){const s=a=>a.length*10-a.reduce((t,p)=>t+Math.abs(p.x-6),0);
+  return s(me)>=s(foe)?"Fim dos 30 turnos: vantagem sua no Planalto. Vitória!":"Fim dos 30 turnos: vantagem do rival. Derrota."}
+ return""}
+function dueloJogada(descartar){if(D.over||D.sel<0)return;const carta=D.hand[D.sel];
+ if(descartar){D.apoio++;D.log=`Descartou ${carta.t}: +1 Apoio (vale +1 no próximo duelo automático).`}
+ else{D.log=`Você jogou ${carta.t}.`;dueloAplicar("me",carta.id)}
+ D.hand.splice(D.sel,1);D.hand.push(DCARDS[R(0,4)]);D.sel=-1;
+ if(D.pieces.some(p=>p.side==="me"&&p.x===6))D.holdMe++;else D.holdMe=0;
+ D.over=dueloFim();metrics["Duelo"].turnos++;
+ if(!D.over){const bc=DCARDS[R(0,4)];D.log+=`\nRival jogou ${bc.t}.`;dueloAplicar("foe",bc.id);D.weakFoe=0;
+  if(D.pieces.some(p=>p.side==="foe"&&p.x===6))D.holdFoe++;else D.holdFoe=0;D.turn++;D.over=dueloFim()}
+ if(D.over)metrics["Duelo"][D.over.includes("Vitória")?"vitorias":"derrotas"]++;
+ dueloRender();renderMetrics()}
+function dueloRender(){const hl=D.sel>=0?new Set(dueloAfetadas("me",D.hand[D.sel].id).filter(Boolean).map(p=>p.id)):new Set();
+ let cells="";for(let y=0;y<5;y++)for(let x=0;x<13;x++){const p=D.pieces.find(q=>q.x===x&&q.y===y);
+  cells+=`<div class="cell ${x===6?"planalto":""} ${p&&hl.has(p.id)?"hl":""}">${p?`<div class="piece ${p.side}" title="${p.side==="me"?"Sua peça":"Rival virado"}">${p.side==="me"||p.revealed?p.rank:"?"}</div>`:(x===6?"★":"")}</div>`}
+ $("#game0").innerHTML=`<h2>Duelo</h2><p class="how">Cartas movem as peças (você não clica nas peças). Selecione uma carta para ver a prévia (dourado), confirme ou descarte por Apoio. Colisão = duelo automático por patente. Segure o Planalto ★ por 2 turnos.</p>
+ <div class="bar"><span class="pill">Turno <b>${Math.min(D.turn,30)}/30</b></span><span class="pill">Apoio <b>${D.apoio}</b></span>
+ <span class="pill">Planalto: você <b>${D.holdMe}/2</b> · rival <b>${D.holdFoe}/2</b></span>
+ <button class="primary" onclick="dueloNovo()">Nova partida</button></div>
+ <div class="board">${cells}</div><div class="end">${esc(D.over)}</div>
+ <div class="cards">${D.hand.map((c,i)=>`<button class="card ${i===D.sel?"sel":""}" onclick="D.sel=${i};dueloRender()" ${D.over?"disabled":""}><span class="t">${c.t}</span><small>${c.d}</small></button>`).join("")}</div>
+ <div class="bar"><button class="primary" onclick="dueloJogada(false)" ${D.sel<0||D.over?"disabled":""}>Confirmar jogada</button>
+ <button onclick="dueloJogada(true)" ${D.sel<0||D.over?"disabled":""}>Descartar (+1 Apoio)</button></div>
+ <div class="log">${esc(D.log)}</div>`}
+// ================= AUTOCHESS =================
+const A={};const FAC=["Praça","Quartel","Universidade","Porto"],CLASSE=["Orador","Militante","Técnico","Articulador"];
+function unidadeAleatoria(nivel=1){const custo=R(1,Math.min(3,1+Math.floor(nivel/2)));
+ return{nome:CLASSE[R(0,3)]+" "+R(10,99),fac:FAC[R(0,3)],custo,atk:custo+R(0,2),hp:4+custo*3+R(0,3)}}
+function autoNovo(){metrics["Autochess"].partidas++;
+ A.players=[{nome:"Você",hp:20,gold:6,nivel:3,board:[],bench:[]},
+  ...["Bot Alfa","Bot Beta","Bot Gama"].map(nome=>({nome,hp:20,gold:6,nivel:3,board:[unidadeAleatoria(),unidadeAleatoria()],bench:[]}))];
+ A.round=1;A.shop=Array.from({length:5},()=>unidadeAleatoria());A.over="";
+ A.log="Preparação: compre na loja, clique no banco para pôr em campo (2+ da mesma facção = sinergia +15%). Depois Batalha. Último de pé vence; HP zerado = eliminação.";
+ autoRender();renderMetrics()}
+const meA=()=>A.players[0];
+function autoComprar(i){const u=A.shop[i],p=meA();if(!u||A.over)return;
+ if(p.gold<u.custo){A.log="Ouro insuficiente."}else if(p.bench.length>=6){A.log="Banco cheio (6)."}
+ else{p.gold-=u.custo;p.bench.push(u);A.shop[i]=null;A.log=`Comprou ${u.nome} (${u.fac}). Clique nele no banco para entrar em campo.`}
+ autoRender()}
+function autoDeploy(i){const p=meA();if(p.board.length>=p.nivel){A.log=`Campo cheio: nível ${p.nivel} = ${p.nivel} em campo. Compre XP.`;autoRender();return}
+ p.board.push(p.bench.splice(i,1)[0]);autoRender()}
+function autoRecolher(i){const p=meA();if(p.bench.length>=6)return;p.bench.push(p.board.splice(i,1)[0]);autoRender()}
+function autoVender(origem,i){const p=meA(),u=p[origem].splice(i,1)[0];if(u){p.gold+=u.custo;A.log=`Vendeu ${u.nome} por ${u.custo}.`}autoRender()}
+function autoReroll(){const p=meA();if(p.gold<2||A.over)return;p.gold-=2;A.shop=Array.from({length:5},()=>unidadeAleatoria(p.nivel-2));autoRender()}
+function autoXP(){const p=meA();if(p.gold<4||p.nivel>=6||A.over)return;p.gold-=4;p.nivel++;A.log=`Nível ${p.nivel}: agora ${p.nivel} em campo.`;autoRender()}
+function autoBatalha(){if(A.over)return;const p=meA();
+ while(p.board.length<p.nivel&&p.bench.length)p.board.push(p.bench.shift());
+ if(!p.board.length){A.log="Compre alguém antes da batalha.";autoRender();return}
+ const vivos=A.players.filter(x=>x.hp>0),bots=vivos.filter(x=>x!==p);
+ const rival=bots[R(0,bots.length-1)];
+ const res=batalhaAuto(p.board,rival.board);
+ const dano=2+res.sobreviventes;
+ if(res.vencedor===1){rival.hp-=dano;A.log=`Batalha × ${rival.nome}: VITÓRIA. ${rival.nome} -${dano} HP.`}
+ else{p.hp-=dano;A.log=`Batalha × ${rival.nome}: derrota. Você -${dano} HP.`}
+ A.log+="\n"+res.log.slice(-4).join("\n");
+ // bots entre si + crescimento
+ bots.forEach(b=>{if(b!==rival&&b.hp>0)b.hp-=R(0,4);
+  if(b.hp>0){b.gold+=5;while(b.board.length<Math.min(6,2+Math.floor(A.round/2))&&b.gold>=2){b.gold-=2;b.board.push(unidadeAleatoria(A.round/3))}
+   b.board.forEach(u=>{if(Math.random()<.3){u.atk++;u.hp+=2}})}});
+ const juros=Math.min(5,Math.floor(p.gold/10));p.gold+=5+juros+(res.vencedor===1?1:0);
+ A.log+=`\nApuração: +${5+juros} de renda${juros?" (juros "+juros+")":""}.`;
+ A.round++;metrics["Autochess"].turnos++;
+ A.shop=Array.from({length:5},()=>unidadeAleatoria(p.nivel-2));
+ const restantes=A.players.filter(x=>x.hp>0);
+ if(p.hp<=0)A.over="Você foi eliminado. Derrota.";
+ else if(restantes.length===1)A.over="Último de pé na arena. Vitória!";
+ else if(A.round>15)A.over=(p.hp>=Math.max(...restantes.map(x=>x.hp))?"Fim das 15 rodadas com mais HP. Vitória!":"Fim das 15 rodadas. Derrota.");
+ if(A.over)metrics["Autochess"][A.over.includes("Vitória")?"vitorias":"derrotas"]++;
+ autoRender();renderMetrics()}
+function unidadeHTML(u,onclick,extra=""){return`<div class="unit" ${onclick?`onclick="${onclick}" style="cursor:pointer"`:""}><b>${esc(u.nome)}</b>
+ <small>${u.fac} · custo ${u.custo}</small><div class="stats">⚔ ${u.atk} · ♥ ${u.hp}</div>${extra}</div>`}
+function autoRender(){const p=meA();
+ $("#game1").innerHTML=`<h2>Autochess</h2><p class="how">Preparação → Batalha → Apuração, 4 jogadores com eliminação. Loja, banco, campo e sinergia de facção; a batalha é automática.</p>
+ <div class="bar"><span class="pill">Rodada <b>${Math.min(A.round,15)}/15</b></span><span class="pill">HP <b>${Math.max(0,p.hp)}</b></span>
+ <span class="pill">Ouro <b>${p.gold}</b></span><span class="pill">Nível/campo <b>${p.nivel}</b></span>
+ <button onclick="autoReroll()" ${A.over?"disabled":""}>Atualizar loja (2)</button><button onclick="autoXP()" ${A.over?"disabled":""}>Comprar XP (4)</button>
+ <button class="primary" onclick="autoBatalha()" ${A.over?"disabled":""}>▶ Batalha</button>
+ <button onclick="autoNovo()">Nova partida</button></div>
+ <table><tr><th>Jogador</th><th>HP</th><th>Em campo</th><th>Poder</th><th>Estado</th></tr>
+ ${A.players.map(x=>`<tr><td>${x.nome}</td><td>${Math.max(0,x.hp)}</td><td>${x.board.length}</td><td>${Math.round(poderTime(x.board))}</td><td>${x.hp>0?"vivo":"eliminado"}</td></tr>`).join("")}</table>
+ <h3>Loja (clique para comprar)</h3><div class="slots">${A.shop.map((u,i)=>u?unidadeHTML(u,`autoComprar(${i})`):'<div class="slot">vendido</div>').join("")}</div>
+ <h3>Seu campo (${p.board.length}/${p.nivel}) — clique recolhe</h3><div class="slots">${p.board.map((u,i)=>unidadeHTML(u,`autoRecolher(${i})`,`<button onclick="event.stopPropagation();autoVender('board',${i})">Vender</button>`)).join("")||'<div class="slot">vazio</div>'}</div>
+ <h3>Banco (${p.bench.length}/6) — clique põe em campo</h3><div class="slots">${p.bench.map((u,i)=>unidadeHTML(u,`autoDeploy(${i})`,`<button onclick="event.stopPropagation();autoVender('bench',${i})">Vender</button>`)).join("")||'<div class="slot">vazio</div>'}</div>
+ <div class="end">${esc(A.over)}</div><div class="log">${esc(A.log)}</div>`}
+// ================= AGE AGORA =================
+const E={};
+const AGE_POOL=[{t:"Militante de Base",tipo:"aliado",custo:0,atk:1,hp:1,d:"Aliado custo 0."},
+{t:"Oradora da Praça",tipo:"aliado",custo:1,atk:2,hp:2,d:"Aliada custo 1."},
+{t:"Articulador",tipo:"aliado",custo:1,atk:1,hp:3,d:"Aliado custo 1, aguenta pancada."},
+{t:"Liderança Regional",tipo:"aliado",custo:2,atk:3,hp:3,d:"Aliada custo 2."},
+{t:"Quadro Técnico",tipo:"aliado",custo:2,atk:2,hp:4,d:"Aliado custo 2."},
+{t:"Campeão Popular",tipo:"aliado",custo:3,atk:4,hp:5,d:"Aliado custo 3, o teto da curva."},
+{t:"Discurso",tipo:"efeito",custo:1,d:"+1 de ataque para todos os seus aliados."},
+{t:"Escândalo",tipo:"efeito",custo:2,d:"3 de dano no aliado rival mais forte (ou no herói rival)."},
+{t:"Mutirão",tipo:"efeito",custo:1,d:"Seu herói recupera 3 de vida."}];
+function ageDeck(){const d=[];for(let i=0;i<20;i++)d.push({...AGE_POOL[R(0,AGE_POOL.length-1)]});
+ if(!d.slice(0,4).some(c=>c.custo===0))d[0]={...AGE_POOL[0]};return d}
+function ageNovo(){metrics["Age Agora"].partidas++;
+ E.me={nome:"Seu herói",hp:24,deck:ageDeck(),hand:[],board:[],apoio:0,maxApoio:0};
+ E.foe={nome:"Herói rival (bot)",hp:24,deck:ageDeck(),hand:[],board:[],apoio:0,maxApoio:0};
+ E.me.hand=E.me.deck.splice(0,4);E.foe.hand=E.foe.deck.splice(0,4);
+ E.turn=1;E.selCard=-1;E.selAlly=-1;E.over="";
+ E.log="Curva de Apoio 0→3: a cada turno seu Apoio máximo sobe até 3 e recarrega. Jogue aliados, clique num aliado pronto e depois no alvo. Com aliados rivais em campo, ataque-os antes do herói.";
+ ageRender();renderMetrics()}
+function ageComprar(p){if(p.deck.length)p.hand.push(p.deck.shift());else p.hp-=2}
+function ageJogarCarta(i){const p=E.me,c=p.hand[i];if(!c||E.over)return;
+ if(c.custo>p.apoio){E.log="Apoio insuficiente para essa carta.";ageRender();return}
+ if(c.tipo==="aliado"&&p.board.length>=5){E.log="Campo cheio (5 aliados).";ageRender();return}
+ p.apoio-=c.custo;p.hand.splice(i,1);
+ if(c.tipo==="aliado"){p.board.push({...c,ready:false});E.log=`Entrou ${c.t} (${c.atk}/${c.hp}). Ataca a partir do próximo turno.`}
+ else if(c.t==="Discurso"){p.board.forEach(a=>a.atk++);E.log="Discurso: seus aliados +1 de ataque."}
+ else if(c.t==="Mutirão"){p.hp=Math.min(24,p.hp+3);E.log="Mutirão: herói +3 de vida."}
+ else{const alvo=E.foe.board.slice().sort((a,b)=>b.atk-a.atk)[0];
+  if(alvo){alvo.hp-=3;E.log=`Escândalo: 3 de dano em ${alvo.t}.`;E.foe.board=E.foe.board.filter(a=>a.hp>0)}
+  else{E.foe.hp-=3;E.log="Escândalo direto no herói rival: -3."}}
+ ageChecarFim();ageRender();renderMetrics()}
+function ageAtacar(alvoIdx){ // alvoIdx -1 = herói rival
+ const a=E.me.board[E.selAlly];if(!a||!a.ready||E.over)return;
+ if(E.foe.board.length&&alvoIdx<0){E.log="Há aliados rivais em campo: ataque-os antes do herói.";ageRender();return}
+ a.ready=false;
+ if(alvoIdx<0){E.foe.hp-=a.atk;E.log=`${a.t} atacou o herói rival: -${a.atk}.`}
+ else{const b=E.foe.board[alvoIdx],r=combateAge(a,b);a.hp=r.aHp;b.hp=r.bHp;
+  E.log=`${a.t} × ${b.t}: dano simultâneo.`;
+  E.me.board=E.me.board.filter(x=>x.hp>0);E.foe.board=E.foe.board.filter(x=>x.hp>0)}
+ E.selAlly=-1;ageChecarFim();ageRender();renderMetrics()}
+function ageChecarFim(){if(E.over)return;
+ if(E.foe.hp<=0)E.over="Herói rival caiu. Vitória!";
+ else if(E.me.hp<=0)E.over="Seu herói caiu. Derrota.";
+ if(E.over)metrics["Age Agora"][E.over.includes("Vitória")?"vitorias":"derrotas"]++}
+function agePassar(){if(E.over)return;metrics["Age Agora"].turnos++;
+ const b=E.foe;b.maxApoio=Math.min(3,b.maxApoio+1);b.apoio=b.maxApoio;ageComprar(b);
+ b.board.forEach(a=>a.ready=true);
+ let jogou=true;while(jogou){jogou=false;
+  const i=b.hand.findIndex(c=>c.custo<=b.apoio&&(c.tipo!=="aliado"||b.board.length<5));
+  if(i>=0){const c=b.hand.splice(i,1)[0];b.apoio-=c.custo;jogou=true;
+   if(c.tipo==="aliado")b.board.push({...c,ready:false});
+   else if(c.t==="Discurso")b.board.forEach(a=>a.atk++);
+   else if(c.t==="Mutirão")b.hp=Math.min(24,b.hp+3);
+   else{const alvo=E.me.board.slice().sort((x,y)=>y.atk-x.atk)[0];
+    if(alvo){alvo.hp-=3;E.me.board=E.me.board.filter(x=>x.hp>0)}else E.me.hp-=3}}}
+ b.board.filter(a=>a.ready).forEach(a=>{a.ready=false;
+  if(E.me.board.length){const alvo=E.me.board[R(0,E.me.board.length-1)],r=combateAge(a,alvo);
+   a.hp=r.aHp;alvo.hp=r.bHp}else E.me.hp-=a.atk});
+ E.me.board=E.me.board.filter(x=>x.hp>0);b.board=b.board.filter(x=>x.hp>0);
+ E.log="Turno do rival encerrado. Sua vez.";
+ ageChecarFim();
+ if(!E.over){E.turn++;E.me.maxApoio=Math.min(3,E.me.maxApoio+1);E.me.apoio=E.me.maxApoio;
+  E.me.board.forEach(a=>a.ready=true);ageComprar(E.me);ageChecarFim()}
+ E.selAlly=-1;ageRender();renderMetrics()}
+function aliadoHTML(a,onclick,sel){return`<button class="card ${sel?"sel":""} ${a.ready?"":"exhausted"}" onclick="${onclick}">
+ <span class="t">${esc(a.t)}</span><small>${a.ready?"pronto para atacar":"aguardando"}</small>
+ <div class="stats">⚔ ${a.atk} · ♥ ${a.hp}</div></button>`}
+function ageRender(){const p=E.me,b=E.foe;
+ $("#game2").innerHTML=`<h2>Age Agora</h2><p class="how">Herói × herói, Apoio 0–3, aliados em campo. Clique numa carta da mão para jogar; clique num aliado pronto e depois no alvo rival.</p>
+ <div class="hero"><div class="heroBox"><div>${p.nome}</div><div class="big">♥ ${Math.max(0,p.hp)}</div>
+ <span class="pill">Apoio <b>${p.apoio}/${p.maxApoio}</b></span> <span class="pill">Deck ${p.deck.length}</span></div>
+ <div class="heroBox foe ${E.selAlly>=0&&!b.board.length?"targetable":""}" onclick="ageAtacar(-1)"><div>${b.nome} ${E.selAlly>=0?"(clique p/ atacar)":""}</div>
+ <div class="big">♥ ${Math.max(0,b.hp)}</div><span class="pill">Apoio ${b.apoio}/${b.maxApoio}</span> <span class="pill">Mão ${b.hand.length}</span></div></div>
+ <h3>Aliados rivais</h3><div class="cards">${b.board.map((a,i)=>aliadoHTML(a,`ageAtacar(${i})`,false)).join("")||'<div class="slot">nenhum — herói exposto</div>'}</div>
+ <h3>Seus aliados</h3><div class="cards">${p.board.map((a,i)=>aliadoHTML(a,`E.selAlly=${i};ageRender()`,i===E.selAlly)).join("")||'<div class="slot">nenhum ainda</div>'}</div>
+ <h3>Sua mão (clique para jogar)</h3><div class="cards">${p.hand.map((c,i)=>`<button class="card" onclick="ageJogarCarta(${i})" ${E.over||c.custo>p.apoio?"disabled":""}>
+  <span class="cost">${c.custo}</span><span class="t">${esc(c.t)}</span><small>${esc(c.d)}</small>
+  ${c.tipo==="aliado"?`<div class="stats">⚔ ${c.atk} · ♥ ${c.hp}</div>`:""}</button>`).join("")}</div>
+ <div class="bar"><button class="primary" onclick="agePassar()" ${E.over?"disabled":""}>Passar turno</button>
+ <button onclick="ageNovo()">Nova partida</button><span class="pill">Turno <b>${E.turn}</b></span></div>
+ <div class="end">${esc(E.over)}</div><div class="log">${esc(E.log)}</div>`}
+// ================= VIRADA =================
+const V={};
+const naipe=id=>NAIPES.find(n=>n.id===id);
+const nomeCarta=c=>c.pauta?"★ PAUTA":`${naipe(c.naipe).sim} ${c.num===11?"Obstrução":c.num===12?"CPI +2":c.num===13?"Inversão":c.num}`;
+function viradaNovo(){metrics["Virada"].partidas++;
+ V.deck=baralhoVirada();V.me=V.deck.splice(0,7);V.foe=V.deck.splice(0,7);
+ let topo=V.deck.shift();while(topo.pauta){V.deck.push(topo);topo=V.deck.shift()}
+ V.discard=[topo];V.naipe=topo.naipe;V.comprou=false;V.escolhendo=-1;V.over="";
+ V.log="Combine naipe (signo) ou número. Obstrução/CPI/Inversão fazem o rival perder a vez (CPI ainda compra 2). PAUTA entra em qualquer hora e você escolhe o naipe. Esvazie a mão para vencer.";
+ viradaRender();renderMetrics()}
+const topoV=()=>V.discard[V.discard.length-1];
+function viradaComprar(mao,n){for(let i=0;i<n;i++){if(!V.deck.length){const t=V.discard.pop();V.deck=shuffle(V.discard);V.discard=[t]}
+ if(V.deck.length)mao.push(V.deck.shift())}}
+function viradaEfeito(carta,quem){ // retorna true se o outro perde a vez
+ const outro=quem==="me"?V.foe:V.me;
+ if(carta.pauta){if(quem==="me")return false;return false}
+ if(carta.num===11||carta.num===13)return true;
+ if(carta.num===12){viradaComprar(outro,2);return true}
+ return false}
+function viradaJogar(i){const c=V.me[i];if(!c||V.over||V.escolhendo>=0)return;
+ if(!podeVirada(c,topoV(),V.naipe)){V.log="Essa não combina com o naipe/número da mesa.";viradaRender();return}
+ if(c.pauta){V.escolhendo=i;V.log="PAUTA! Escolha o naipe que passa a valer:";viradaRender();return}
+ V.me.splice(i,1);V.discard.push(c);V.naipe=c.naipe;V.comprou=false;metrics["Virada"].turnos++;
+ V.log=`Você jogou ${nomeCarta(c)} (${naipe(c.naipe).nome}).`;
+ if(!V.me.length)return viradaFim(true);
+ if(viradaEfeito(c,"me")){V.log+=" Rival perde a vez — jogue de novo.";viradaRender();renderMetrics();return}
+ viradaBot();viradaRender();renderMetrics()}
+function viradaPauta(naipeId){const c=V.me.splice(V.escolhendo,1)[0];V.escolhendo=-1;
+ V.discard.push(c);V.naipe=naipeId;V.comprou=false;metrics["Virada"].turnos++;
+ V.log=`PAUTA na mesa: agora vale ${naipe(naipeId).nome}.`;
+ if(!V.me.length)return viradaFim(true);
+ viradaBot();viradaRender();renderMetrics()}
+function viradaComprarTurno(){if(V.over||V.comprou||V.escolhendo>=0)return;
+ viradaComprar(V.me,1);V.comprou=true;V.log="Comprou 1. Se der, jogue; senão, passe.";viradaRender()}
+function viradaPassar(){if(V.over||!V.comprou)return;V.comprou=false;metrics["Virada"].turnos++;
+ V.log="Você passou.";viradaBot();viradaRender();renderMetrics()}
+function viradaBot(){let guarda=0;
+ while(guarda++<10){const i=V.foe.findIndex(c=>podeVirada(c,topoV(),V.naipe));
+  if(i<0){viradaComprar(V.foe,1);V.log+="\nRival comprou e passou.";return}
+  const c=V.foe.splice(i,1)[0];V.discard.push(c);
+  if(c.pauta){const conta={};V.foe.forEach(x=>{if(x.naipe)conta[x.naipe]=(conta[x.naipe]||0)+1});
+   V.naipe=Object.entries(conta).sort((a,b)=>b[1]-a[1])[0]?.[0]||NAIPES[R(0,3)].id;
+   V.log+=`\nRival jogou PAUTA: agora vale ${naipe(V.naipe).nome}.`}
+  else{V.naipe=c.naipe;V.log+=`\nRival jogou ${nomeCarta(c)} (${naipe(c.naipe).nome}).`}
+  if(!V.foe.length){viradaFim(false);return}
+  if(viradaEfeito(c,"foe")){V.log+=" Você perde a vez.";continue}
+  return}}
+function viradaFim(venceu){V.over=venceu?"Mão vazia. Vitória!":"O rival esvaziou a mão. Derrota.";
+ metrics["Virada"][venceu?"vitorias":"derrotas"]++;viradaRender();renderMetrics()}
+function cartaViradaHTML(c,onclick,ativa){const cor=c.pauta?"#f2cf7e":naipe(c.naipe).cor;
+ return`<button class="card ${ativa?"sel":""}" style="border-color:${cor}" onclick="${onclick}" ${V.over?"disabled":""}>
+ <span class="t" style="color:${cor};font-size:20px">${nomeCarta(c)}</span>
+ <small>${c.pauta?"Entra sempre; escolha o naipe":naipe(c.naipe).nome}</small></button>`}
+function viradaRender(){const t=topoV();
+ $("#game3").innerHTML=`<h2>Virada</h2><p class="how">Naipes são signos (Praça, Quartel, Universidade, Porto), números combinam, PAUTA vira o jogo. Contra o bot, até alguém esvaziar a mão.</p>
+ <div class="bar"><span class="pill">Rival: <b>${V.foe.length}</b> cartas</span><span class="pill">Monte: <b>${V.deck.length}</b></span>
+ <span class="pill">Naipe valendo: <b style="color:${naipe(V.naipe).cor}">${naipe(V.naipe).sim} ${naipe(V.naipe).nome}</b></span>
+ <button onclick="viradaNovo()">Nova partida</button></div>
+ <h3>Mesa</h3><div class="cards">${cartaViradaHTML(t,"",true)}</div>
+ ${V.escolhendo>=0?`<div class="bar"><b>Escolha o naipe:</b>${NAIPES.map(n=>`<button onclick="viradaPauta('${n.id}')" style="border-color:${n.cor};color:${n.cor}">${n.sim} ${n.nome}</button>`).join("")}</div>`:""}
+ <h3>Sua mão (${V.me.length})</h3><div class="cards">${V.me.map((c,i)=>cartaViradaHTML(c,`viradaJogar(${i})`,podeVirada(c,t,V.naipe))).join("")}</div>
+ <div class="bar"><button class="primary" onclick="viradaComprarTurno()" ${V.over||V.comprou?"disabled":""}>Comprar 1</button>
+ <button onclick="viradaPassar()" ${V.over||!V.comprou?"disabled":""}>Passar</button></div>
+ <div class="end">${esc(V.over)}</div><div class="log">${esc(V.log)}</div>`}
+// início
+dueloNovo();autoNovo();ageNovo();viradaNovo();renderMetrics();
+</script>
+</body></html>

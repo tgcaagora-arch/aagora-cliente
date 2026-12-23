@@ -1,13 +1,21 @@
 {
-  "agora_fazendo": "Atualizei este painel com a Wiki de cartas por jogo e a Lore das quatro gerações que entraram às 18:34 — é só abrir e deliberar.",
+  "agora_fazendo": "Integrei o espelho web dos 4 jogos em /jogos-web/ e a aba Jogos Godot neste ADM, com a gestão da fonte da verdade — é abrir, jogar contra o bot e deliberar.",
   "aguardando_felipe": [
     "Frase para liberar rodar código local parado (variantes, Godot, Prosa) — trazida no chat, sem travar o resto.",
     "Conta Supabase Free de teste (só URL pública + chave anon) para Prosa de verdade.",
     "Search Console/GA4 na conta dele; Ads/SMS/SMTP/CPF forte são pagamento.",
     "Vereditos: jogos um por um (Duelo primeiro), conteúdo original, olho no portal."
   ],
-  "atualizado_em": "2026-12-23T18:39:28-03:00",
+  "atualizado_em": "2026-12-23T18:40:56-03:00",
   "deliberar": [
+    {
+      "item": "Espelho web dos 4 jogos (protótipo, sem cartas reais)",
+      "link": "/jogos-web/"
+    },
+    {
+      "item": "ADM — aba Jogos Godot (gestão e estado honesto)",
+      "link": "/adm/#jogos-godot"
+    },
     {
       "item": "Lore das quatro gerações (proposta)",
       "link": "/lore/#geracoes"
@@ -50,6 +58,11 @@
     }
   ],
   "notificacoes": [
+    {
+      "hora": "18:40",
+      "link": "/jogos-web/",
+      "texto": "Rodada das 18:40: espelho web dos 4 jogos no ar em /jogos-web/ (protótipo fora da busca) e aba Jogos Godot no ADM com fonte da verdade, links e Drive antigo sem apagar."
+    },
     {
       "hora": "18:39",
       "link": "/wiki/#cards-por-jogo",
@@ -107,6 +120,11 @@
     }
   ],
   "patch_notes": [
+    {
+      "data": "2026-12-23",
+      "link": "/jogos-web/",
+      "titulo": "Espelho web dos 4 jogos + aba Jogos Godot no ADM"
+    },
     {
       "data": "2026-12-23",
       "link": "/lore/#geracoes",

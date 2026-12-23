@@ -78,6 +78,7 @@ code{background:rgba(10,20,40,.9);padding:1px 7px;border-radius:6px;color:#e8c15
 <button type="button" data-aba="lore" aria-pressed="false">Lore</button>
 <button type="button" data-aba="wiki" aria-pressed="false">Wiki</button>
 <button type="button" data-aba="foruns" aria-pressed="false">Fóruns</button>
+<button type="button" data-aba="jogos-godot" aria-pressed="false">Jogos Godot</button>
 <button type="button" data-aba="portal" aria-pressed="false">Portal</button>
 <button type="button" data-aba="controle" aria-pressed="false">Deliberar</button>
 </nav>
@@ -270,6 +271,26 @@ code{background:rgba(10,20,40,.9);padding:1px 7px;border-radius:6px;color:#e8c15
 </div>
 </section>
 
+<section class="painel" id="painel-jogos-godot">
+<div class="cartao">
+<h2>Jogos Godot — gestão <span class="selo">fonte da verdade</span></h2>
+<p>Os quatro jogos refeitos em <b>Godot 4.8</b> são a <b>fonte dos jogos</b> daqui para frente: um projeto separado por jogo (Duelo, Autochess, Age Agora, Virada), dados das cartas na fonte única (293 cartas) e regra consignada na memória/roadmap do controle. O antigo (cliente, Space, projetos separados, executáveis) fica como <b>arquivo histórico consultável, sem apagar nada</b> — inclusive o Drive antigo, que continua intacto.</p>
+<div class="grade">
+<a class="atalho" href="/jogos-web/"><b>Espelho web dos 4 jogos</b><span>Jogar os quatro contra bot no navegador. aagoraplay.com.br/jogos-web/ (protótipo, fora da busca)</span></a>
+<a class="atalho" href="/jogar/"><b>Jogar / baixar cliente</b><span>Download atual continua o cliente; troca só quando o Godot estiver jogável e verificado.</span></a>
+<a class="atalho" href="/universo/"><b>Universo Godot</b><span>Globo, 4 regiões e mapa já publicados.</span></a>
+<a class="atalho" href="/wiki/"><b>Wiki (registro)</b><span>Dados brutos de tudo, absorveu o Drive sem apagar.</span></a>
+</div>
+<ul class="lista">
+<li><b>Estado honesto (2026-12-23):</b> projetos Godot novos dos 4 jogos criados do zero e conferidos só na leitura estática — <b>151/151</b> checagens. O motor Godot <b>não foi executado</b> (trava de segurança de rodar código local): nenhuma partida rodada no Godot ainda, nada consignado.</li>
+<li><b>Espelho web</b> (<code>/jogos-web/</code>): protótipo jogável contra bot para validar dinâmica rápido; <b>sem cartas nem ilustrações reais</b>, sem conta/servidor/save, <code>noindex</code> e fora do sitemap. Regra aprovada nele é proposta até Felipe consignar e entrar no projeto Godot.</li>
+<li><b>Links:</b> portal linka só o publicado e verificado; versão anunciada = registro = manifest. Download atual: cliente Àagora Agora 0.1 (interno 1.2.4) via <code>/baixar/</code>.</li>
+<li><b>Drive antigo:</b> nada apagado nem movido nesta integração. Artes-fonte, executáveis antigos e quarentena seguem como arquivo histórico; exclusão permanente só em lote com Felipe presente — e o pedido vigente é não apagar conteúdo.</li>
+<li><b>Próximo passo:</b> liberar rodar o Godot local para jogar uma partida de cada até o fim (Duelo primeiro); só depois export web/Windows e troca de link do download.</li>
+</ul>
+</div>
+</section>
+
 <section class="painel" id="painel-portal">
 <div class="cartao">
 <h2>Gerenciamento do Portal</h2>
@@ -321,7 +342,7 @@ function abrir(nome){
 }
 botoes.forEach(function(b){b.addEventListener('click',function(){abrir(b.dataset.aba);});});
 var inicial=(location.hash||'').replace('#','');
-if(['dashboard','metricas','paper','patch','lore','wiki','foruns','portal','controle'].indexOf(inicial)>=0)abrir(inicial);
+if(['dashboard','metricas','paper','patch','lore','wiki','foruns','jogos-godot','portal','controle'].indexOf(inicial)>=0)abrir(inicial);
 var notas=document.getElementById('notas');
 try{notas.value=localStorage.getItem('aagora-adm-notas')||'';}catch(e){}
 notas.addEventListener('input',function(){try{localStorage.setItem('aagora-adm-notas',notas.value);}catch(e){}});
