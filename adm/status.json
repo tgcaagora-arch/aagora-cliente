@@ -5,7 +5,7 @@
   "O Search Console e a medição de visitas continuam dependendo da sua conta, e os anúncios, as mensagens de confirmação e a conferência forte de CPF envolvem pagamento.",
   "O teste de um executável num Windows de verdade e qualquer exclusão permanente continuam dependendo da sua presença."
  ],
- "atualizado_em": "2026-12-23T20:40:00-03:00",
+ "atualizado_em": "2026-12-23T20:41:00-03:00",
  "deliberar": [
   {
    "item": "Age Agora em conferência isolada no Godot, com mesa aprovada e partida até o fim",
@@ -16,8 +16,8 @@
    "link": "/paper/#age-virada-conferencia-godot-2026-12-23"
   },
   {
-   "item": "Àagora Automóvel (AAA) em protótipo isolado, com holograma compartilhado entre Duelo e Autochess",
-   "link": "/paper/#aaa-exploracao-2026-12-23"
+   "item": "Àagora Automóvel (AAA) ajustado ao espírito de Top Gear, em protótipo isolado",
+   "link": "/paper/#aaa-top-gear-2026-12-23"
   },
   {
    "item": "Autochess reconstruído a partir do print antigo bonito, em conferência isolada",
@@ -122,6 +122,10 @@
  ],
  "notificacoes": [
   {
+   "quando": "2026-12-23T20:41:00-03:00",
+   "texto": "Ajustei o Àagora Automóvel, o AAA, pela correção de Felipe: a inspiração de dirigir dentro do mundo é Top Gear, não Need for Speed. A estrada ganhou bordas claras e placas de curva, doze carros da região andam pelas avenidas para ultrapassar, o nitro enche ultrapassando e o campo de visão abre com a velocidade. Autoteste no Godot aprovado, com ultrapassagem contada e fotos olhadas. Nada foi promovido antes do veredito de Felipe."
+  },
+  {
    "quando": "2026-12-23T20:40:00-03:00",
    "texto": "Auditoria da tela do Duelo concluída por Muse, como Felipe pediu. Mapa central, mão, painéis, presença, medalhões, pilhas, turno, relógio, velocidade, fases, Apoio, Planalto, carta mestre, tabela de movimento, registro, cartas jogadas, botões, hologramas, placas, prévia e confirmação foram conferidos. Corrigidos placas cortadas no topo da mesa, tabela sumindo na prévia, texto da mão transbordando e Apoio inicial de seis com custo descontado. Autoteste aprovado com partida até o fim."
   },
@@ -164,13 +168,14 @@
   {
    "quando": "20h12",
    "texto": "Felipe aprovou a conferência visual do Duelo com entusiasmo e disse que ficou querendo jogar. Promovi o Duelo ao projeto oficial do Godot, preservando a mesa consignada e a dinâmica do analista que joga cartas e vê a prévia antes de confirmar. A partida foi jogada até o fim no autoteste e aprovada. O conteúdo original do Google Drive não foi tocado."
-  },
-  {
-   "quando": "20h10",
-   "texto": "Felipe aprovou a conferência visual do Duelo, chamou o resultado de excelente e disse que quer jogar. Nesta rodada, conferi os doze destinos de deliberação do painel e todos existem no portal local, sem link quebrado. Nenhum conteúdo original foi alterado."
   }
  ],
  "patch_notes": [
+  {
+   "data": "2026-12-23",
+   "link": "/paper/#aaa-top-gear-2026-12-23",
+   "titulo": "Àagora Automóvel (AAA) ajustado ao espírito de Top Gear"
+  },
   {
    "data": "2026-12-23",
    "link": "/paper/#age-virada-conferencia-godot-2026-12-23",
