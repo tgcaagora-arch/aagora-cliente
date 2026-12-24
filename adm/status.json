@@ -1,12 +1,12 @@
 {
- "agora_fazendo": "Publiquei em lote único a complementação do Paper das 06h58, a correção do estado do painel para o teste do cliente interno 1.2.8 e a correção do texto fixo do ADM, que ainda citava o interno 1.2.4. A confirmação no domínio entra na próxima conferência, sem afirmar propagação antes de ler o endereço público.",
+ "agora_fazendo": "Estou conferindo a chegada ao domínio do estado do painel das 08h53, que já está publicado no repositório junto com a complementação do Paper das 06h58. Na leitura pública mais recente o endereço ainda servia a cópia antiga das 01h35, então a propagação segue em conferência, sem ser afirmada antes de aparecer no endereço público.",
  "aguardando_felipe": [
   "A conta de desenvolvedor da Google Play, a taxa única de vinte e cinco dólares americanos, contas em redes sociais para publicar os vídeos e qualquer pagamento de anúncio continuam dependendo de Felipe, um item por vez.",
   "O seu olho sobre as quatro partidas de protótipo no Godot continua sendo necessário para decidir se a dinâmica está no caminho certo antes de promover os protótipos aos projetos oficiais.",
   "O Search Console e a medição de visitas continuam dependendo da sua conta, e os anúncios, as mensagens de confirmação e a conferência forte de CPF envolvem pagamento.",
   "O teste de um executável num Windows de verdade e qualquer exclusão permanente continuam dependendo da sua presença."
  ],
- "atualizado_em": "2026-12-24T08:53:00-03:00",
+ "atualizado_em": "2026-12-24T10:00:00-03:00",
  "deliberar": [
   {
    "item": "Cliente interno 1.2.8 ligado ao servidor de teste, com downloads atualizados",
@@ -62,6 +62,12 @@
   }
  ],
  "notificacoes": [
+  {
+   "hora": "10:00",
+   "link": "/adm/",
+   "quando": "2026-12-24T10:00:00-03:00",
+   "texto": "Conferi o repositório e o estado do painel das 08h53 já está publicado no ramo público, com o item de teste apontando para baixar o cliente interno 1.2.8, que é o número interno da versão atual, instalar e abrir pelo atalho único. Na leitura pública mais recente, feita minutos depois da publicação, o endereço do domínio ainda servia a cópia antiga das 01h35, que é a hora da cópia anterior. Isso significa que a publicação existe, mas a chegada ao domínio ainda não foi confirmada, e ela entra na próxima conferência sem ser afirmada antes da hora. Nenhum conteúdo original foi alterado."
+  },
   {
    "hora": "08:53",
    "link": "/adm/",
@@ -119,11 +125,6 @@
    "link": "/adm/",
    "quando": "2026-12-24T01:06:00-03:00",
    "texto": "Corrigi um defeito de funcionamento da deliberação do painel do ADM. Antes, depois de marcar aprovado, barrar ou corrigir num item, não havia como desmarcar clicando de novo na mesma opção, e uma marcação feita por engano ficava presa no resumo. Agora clicar de novo na opção já marcada desmarca a escolha, e clicar em outra opção continua trocando a marcação. A mesma correção vale para a deliberação das métricas. O teste passou nas oito conferências, incluindo marcar, desmarcar e trocar de opção. Nenhum conteúdo original foi alterado."
-  },
-  {
-   "link": "/adm/",
-   "quando": "2026-12-24T01:01:00-03:00",
-   "texto": "Corrigi um defeito do painel do ADM. Se uma busca do estado falhava uma vez, o aviso de falha ficava preso na tela mesmo depois de a busca seguinte voltar a funcionar, porque a tela não é reconstruída quando nada mudou. Agora cada leitura que volta a funcionar restaura o selo de atualizado, e o aviso de falha só aparece enquanto a busca está falhando de verdade. Também confirmei no domínio que a versão das 00h58 já está sendo servida, igual à local, e que os seis endereços que o painel oferece para clicar respondem normalmente."
   }
  ],
  "patch_notes": [
