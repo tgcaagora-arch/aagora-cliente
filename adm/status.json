@@ -1,13 +1,17 @@
 {
- "agora_fazendo": "Confirmei no domínio a publicação das 01h13 e incluí a página de notas de atualização por versão no mapa do site, porque ela é pública e pode aparecer na busca, mas estava fora da lista que o buscador lê.",
+ "agora_fazendo": "Atualizei os downloads para o cliente interno 1.2.8 ligado ao mesmo servidor de teste do navegador, com a mesma conta fictícia, a mesma Prosa e a mesma presença, e os quatro jogos reexportados do Godot.",
  "aguardando_felipe": [
   "A conta de desenvolvedor da Google Play, a taxa única de vinte e cinco dólares americanos, contas em redes sociais para publicar os vídeos e qualquer pagamento de anúncio continuam dependendo de Felipe, um item por vez.",
   "O seu olho sobre as quatro partidas de protótipo no Godot continua sendo necessário para decidir se a dinâmica está no caminho certo antes de promover os protótipos aos projetos oficiais.",
   "O Search Console e a medição de visitas continuam dependendo da sua conta, e os anúncios, as mensagens de confirmação e a conferência forte de CPF envolvem pagamento.",
   "O teste de um executável num Windows de verdade e qualquer exclusão permanente continuam dependendo da sua presença."
  ],
- "atualizado_em": "2026-12-24T01:16:00-03:00",
+ "atualizado_em": "2026-12-24T01:35:00-03:00",
  "deliberar": [
+  {
+   "item": "Cliente interno 1.2.8 ligado ao servidor de teste, com downloads atualizados",
+   "link": "/baixar/"
+  },
   "Barra completa do ADM, métricas de Muse, Prosa em todos os lugares e Virada atual no pitch",
   {
    "item": "Deliberação do ADM desmarcando ao clicar de novo na opção já marcada",
@@ -58,6 +62,11 @@
   }
  ],
  "notificacoes": [
+  {
+   "quando": "2026-12-24T01:35:00-03:00",
+   "hora": "01:35",
+   "texto": "Cliente interno 1.2.8 ligado ao mesmo servidor de teste do navegador. Downloads do cliente e dos quatro jogos atualizados nas páginas de baixar e de jogar. Limite honesto: contas fictícias de teste, sem dado real e sem produção, e as senhas das contas antigas precisam ser redefinidas para fechar a prova de duas sessões."
+  },
   {
    "quando": "2026-12-24T01:16:00-03:00",
    "texto": "A publicação das 01h13 já chegou ao domínio. O arquivo de estado servido em HTTPS é idêntico ao local e a página do atlas de mapas servida também é idêntica à local, já com o balão da Prosa. Na conferência do mapa do site, todos os endereços listados existem no portal. A página de notas de atualização por versão é pública e pode aparecer na busca, mas estava fora dessa lista, então ela entrou agora no mapa do site. A página antiga de lore continua fora de propósito, porque ela aponta para a lore da Wiki como endereço principal. Nenhum conteúdo original foi alterado.",
@@ -110,14 +119,14 @@
    "link": "/adm/",
    "quando": "2026-12-24T00:52:00-03:00",
    "texto": "Corrigi um defeito da aba de métricas do painel do ADM. Quando um registro de aplicação medida vinha incompleto, a tela podia mostrar opções de filtro sem sentido e campos quebrados, porque os campos eram usados do jeito que chegavam. Agora cada campo só entra quando é texto de verdade, aplicação sem título não aparece, e área ou estado vazio não vira opção de filtro. O teste executou o código real da tela e passou nas dez conferências, incluindo o arquivo de métricas de verdade, que foi preservado inteiro. Nenhum conteúdo original foi alterado. O que continua dependendo de Felipe é o olho dele sobre a Prosa nos jogos e as contas e pagamentos já listados, um item por vez."
-  },
-  {
-   "link": "/adm/",
-   "quando": "2026-12-24T00:47:00-03:00",
-   "texto": "Corrigi um defeito do painel do ADM que escondia o horário de várias notificações e jogava essas notificações para o fim da lista, fora da ordem em que as coisas aconteceram. A causa era o horário completo gravado num campo que o painel só lê quando ele traz apenas hora e minuto. Agora cada notificação e cada nota de atualização guarda o horário completo no campo que o painel lê, e a lista volta a mostrar hora e ordem certas. Nenhum texto de notificação foi alterado, e nenhum conteúdo original foi tocado. O que continua dependendo de Felipe é o olho dele sobre a Prosa nos jogos e as contas e pagamentos já listados, um item por vez."
   }
  ],
  "patch_notes": [
+  {
+   "versao": "1.2.8",
+   "quando": "2026-12-24T01:35:00-03:00",
+   "texto": "Cliente ligado ao mesmo servidor de teste do navegador, com a mesma conta fictícia, mesma Prosa e mesma presença. Quatro jogos reexportados do Godot e downloads atualizados."
+  },
   {
    "quando": "2026-12-24T01:16:00-03:00",
    "texto": "A página de notas de atualização por versão entrou no mapa do site, para o buscador encontrar as notas de cada versão do cliente.",
