@@ -1,12 +1,12 @@
 {
- "agora_fazendo": "São 12h44 e estou registrando a conferência ao vivo feita entre 12h42 e 12h43 no domínio, depois de recarregar as páginas. O arquivo de estado servido no domínio já mostra a atualização das 12h40, e o painel do ADM também já mostra essa atualização, com horário e notificações na tela, sem ficar preso em carregando e sem aviso de erro visível. O Paper público, depois de recarregar, já abre com o fechamento das 12h39 no topo. Isso confirma a chegada do estado das 12h40 e do fechamento das 12h39 do Paper ao domínio e encerra a conferência de propagação das rodadas anteriores. A correção fina de layout continua aguardando o olho de Felipe nas telas corrigidas. O refinamento da jogabilidade do carro e do Mira continua aguardando a mão dele dirigindo e jogando, e o nome do jogo do carro continua brasileiro e a definir. Estou publicando esta atualização em lote único, somente com o arquivo de estado do painel. Nenhum conteúdo original foi alterado.",
+ "agora_fazendo": "São 12h46 e estou registrando a conferência ao vivo feita às 12h45 no domínio, depois de recarregar as páginas. O arquivo de estado servido no domínio já mostra a atualização das 12h44, e o painel do ADM também já mostra essa atualização, com horário e notificações na tela, sem ficar preso em carregando e sem aviso de erro visível. O Paper público, depois de recarregar, já abre com o fechamento das 12h42 no topo. Isso confirma a chegada do estado das 12h44 e do fechamento das 12h42 do Paper ao domínio. A frente de testar e trabalhar jogo a jogo já começou pelo mais difícil, o Duelo, com lupa em todas as telas e cenários, para o cliente funcionar do começo ao fim com respiro entre telas e jogo fluido. No mapa bidimensional do Explorar, no carro e no Mira, o trabalho agora é só verificar código, erro e esforço, otimizar e melhorar sem redesenhar, porque Felipe achou essas partes legais e bem feitas até onde viu. A correção fina de layout continua aguardando o olho de Felipe nas telas corrigidas. O nome do jogo do carro continua brasileiro e a definir. Estou publicando esta atualização em lote único, somente com o arquivo de estado do painel. Nenhum conteúdo original foi alterado.",
  "aguardando_felipe": [
   "A conta de desenvolvedor da Google Play, a taxa única de vinte e cinco dólares americanos, contas em redes sociais para publicar os vídeos e qualquer pagamento de anúncio continuam dependendo de Felipe, um item por vez.",
   "O seu olho sobre as quatro partidas de protótipo no Godot continua sendo necessário para decidir se a dinâmica está no caminho certo antes de promover os protótipos aos projetos oficiais.",
   "O Search Console e a medição de visitas continuam dependendo da sua conta, e os anúncios, as mensagens de confirmação e a conferência forte de CPF envolvem pagamento.",
   "O teste de um executável num Windows de verdade e qualquer exclusão permanente continuam dependendo da sua presença."
  ],
- "atualizado_em": "2026-12-24T12:44:00-03:00",
+ "atualizado_em": "2026-12-24T12:46:00-03:00",
  "deliberar": [
   {
    "item": "Correção fina de layout: carro do lado direito no Explorar, Mira escondida no carregamento e abas do ADM inteiras",
@@ -69,6 +69,12 @@
   }
  ],
  "notificacoes": [
+  {
+   "hora": "12:46",
+   "link": "/adm/",
+   "quando": "2026-12-24T12:46:00-03:00",
+   "texto": "São 12h46 e estou registrando a conferência ao vivo feita às 12h45 no domínio, depois de recarregar as páginas. O arquivo de estado servido no domínio já mostra a atualização das 12h44, e o painel do ADM também já mostra essa atualização, com horário e notificações na tela, sem ficar preso em carregando e sem aviso de erro visível. O Paper público, depois de recarregar, já abre com o fechamento das 12h42 no topo. Isso confirma a chegada do estado das 12h44 e do fechamento das 12h42 do Paper ao domínio. A frente de testar e trabalhar jogo a jogo já começou pelo mais difícil, o Duelo, com lupa em todas as telas e cenários, para o cliente funcionar do começo ao fim com respiro entre telas e jogo fluido. No mapa bidimensional do Explorar, no carro e no Mira, o trabalho agora é só verificar código, erro e esforço, otimizar e melhorar sem redesenhar, porque Felipe achou essas partes legais e bem feitas até onde viu. A correção fina de layout continua aguardando o olho de Felipe nas telas corrigidas. O nome do jogo do carro continua brasileiro e a definir. Estou publicando esta atualização em lote único, somente com o arquivo de estado do painel. Nenhum conteúdo original foi alterado."
+  },
   {
    "hora": "12:44",
    "link": "/adm/",
@@ -134,12 +140,6 @@
    "link": "/adm/",
    "quando": "2026-12-24T12:02:00-03:00",
    "texto": "São 12h02 e estou registrando a conferência ao vivo feita entre 12h01 e 12h02 no domínio, depois de recarregar as páginas. O arquivo de estado servido no domínio já é a cópia das 11h59, o painel do ADM já mostra essa atualização com horário e notificações na tela, sem ficar preso em carregando, e o Paper público já abre com o fechamento das 11h57 no topo. Isso confirma a chegada dessas cópias ao domínio e encerra a conferência de propagação das rodadas anteriores. A correção de layout do ADM, do Paper, do feed e do Explorar continua aguardando o olho de Felipe nas telas corrigidas, e o refinamento da jogabilidade do carro e do Mira continua aguardando a mão dele dirigindo e jogando. Estou publicando esta atualização em lote único, somente com o arquivo de estado do painel. Nenhum conteúdo original foi alterado."
-  },
-  {
-   "hora": "11:59",
-   "link": "/adm/",
-   "quando": "2026-12-24T11:59:00-03:00",
-   "texto": "São 11h59 e estou registrando a conferência ao vivo feita entre 11h54 e 11h57 no domínio, depois de recarregar as páginas. O arquivo de estado lido às 11h54 já era a cópia das 11h52, e o painel do ADM lido às 11h57 já mostrava a atualização das 11h53, com horário e notificações na tela, sem ficar preso em carregando. O Paper público, também lido às 11h57, já abre com o fechamento das 11h56 no topo, que registra a correção de layout do ADM, do Paper, do feed e do Explorar feita a partir dos prints de Felipe, então a chegada desse fechamento ao domínio está confirmada. A correção de layout em si continua aguardando o olho de Felipe nas telas corrigidas, e o refinamento da jogabilidade do carro e do Mira, publicado às 11h43, continua aguardando a mão dele dirigindo e jogando. Estou publicando esta atualização em lote único, somente com o arquivo de estado do painel. Nenhum conteúdo original foi alterado."
   }
  ],
  "patch_notes": [
