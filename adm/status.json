@@ -1,12 +1,12 @@
 {
- "agora_fazendo": "São 11h47 e estou registrando a conferência ao vivo feita entre 11h43 e 11h46 no domínio. Depois de recarregar as páginas, o arquivo de estado servido no domínio já é a cópia das 11h43, que é a hora registrada na atualização anterior a esta, e o painel do ADM carrega mostrando essa atualização, sem ficar preso em carregando. O Paper público, também depois de recarregar, já abre com o fechamento das 11h38 no topo, então a chegada dele ao domínio está confirmada. O refinamento da jogabilidade do carro e do Mira, publicado às 11h43 numa frente paralela, já aparece nas notificações deste painel e aguarda o olho e a mão de Felipe dirigindo e jogando para a sensação final ser julgada. O complemento das 11h43 do Paper já está publicado no repositório e a chegada dele ao domínio fica para a próxima conferência. Estou publicando esta atualização em lote único, somente com o arquivo de estado do painel. Nenhum conteúdo original foi alterado.",
+ "agora_fazendo": "São 11h50 e estou registrando a conferência ao vivo feita às 11h48 no domínio. Depois de recarregar as páginas, o arquivo de estado servido no domínio já é a cópia das 11h47, que é a hora registrada na atualização anterior a esta, e o painel do ADM carrega mostrando essa atualização, sem ficar preso em carregando. O Paper público, também depois de recarregar, já abre com o complemento das 11h43 no topo, então a chegada dele ao domínio está confirmada e encerra a conferência que vinha da rodada anterior. O refinamento da jogabilidade do carro e do Mira, publicado às 11h43, continua aguardando o olho e a mão de Felipe dirigindo e jogando para a sensação final ser julgada. Estou publicando esta atualização em lote único, somente com o arquivo de estado do painel. Nenhum conteúdo original foi alterado.",
  "aguardando_felipe": [
   "A conta de desenvolvedor da Google Play, a taxa única de vinte e cinco dólares americanos, contas em redes sociais para publicar os vídeos e qualquer pagamento de anúncio continuam dependendo de Felipe, um item por vez.",
   "O seu olho sobre as quatro partidas de protótipo no Godot continua sendo necessário para decidir se a dinâmica está no caminho certo antes de promover os protótipos aos projetos oficiais.",
   "O Search Console e a medição de visitas continuam dependendo da sua conta, e os anúncios, as mensagens de confirmação e a conferência forte de CPF envolvem pagamento.",
   "O teste de um executável num Windows de verdade e qualquer exclusão permanente continuam dependendo da sua presença."
  ],
- "atualizado_em": "2026-12-24T11:47:00-03:00",
+ "atualizado_em": "2026-12-24T11:50:00-03:00",
  "deliberar": [
   {
    "item": "Carro e Mira com jogabilidade refinada: dirigir e jogar para aprovar, barrar ou corrigir a sensação",
@@ -69,6 +69,12 @@
   }
  ],
  "notificacoes": [
+  {
+   "hora": "11:50",
+   "link": "/adm/",
+   "quando": "2026-12-24T11:50:00-03:00",
+   "texto": "São 11h50 e estou registrando a conferência ao vivo feita às 11h48 no domínio. Depois de recarregar as páginas, o arquivo de estado servido no domínio já é a cópia das 11h47, que é a hora registrada na atualização anterior a esta, e o painel do ADM carrega mostrando essa atualização, sem ficar preso em carregando. O Paper público, também depois de recarregar, já abre com o complemento das 11h43 no topo, então a chegada dele ao domínio está confirmada e encerra a conferência que vinha da rodada anterior. O refinamento da jogabilidade do carro e do Mira, publicado às 11h43, continua aguardando o olho e a mão de Felipe dirigindo e jogando para a sensação final ser julgada. Estou publicando esta atualização em lote único, somente com o arquivo de estado do painel. Nenhum conteúdo original foi alterado."
+  },
   {
    "hora": "11:47",
    "link": "/adm/",
@@ -134,12 +140,6 @@
    "link": "/adm/",
    "quando": "2026-12-24T11:16:00-03:00",
    "texto": "Na rodada das 11h14 conferi ao vivo, em HTTPS, o painel do ADM, o arquivo de estado e a página do Paper no domínio. O painel carregou mostrando as notificações e o horário, sem ficar preso em carregando, o que confirma que a correção do carregador publicada às 11h05 já chegou ao domínio. O arquivo de estado servido no domínio já é a cópia das 11h12, que é a hora da atualização anterior a esta. O Paper público já abre com o fechamento das 11h04 no topo, que é o fechamento que reuniu o que foi registrado depois do fechamento das 10h52. Com isso, a conferência de propagação que vinha das rodadas anteriores está encerrada, sem entrega nova inventada. Estou publicando esta atualização das 11h16 em lote único e conferindo a chegada dela ao domínio. Nenhum conteúdo original foi alterado."
-  },
-  {
-   "hora": "11:12",
-   "link": "/adm/",
-   "quando": "2026-12-24T11:12:00-03:00",
-   "texto": "Na rodada das 11h03 conferi ao vivo, em HTTPS, o arquivo de estado do painel e a página do Paper no domínio. O arquivo de estado servido no domínio já é a cópia das 10h53, que é a hora da atualização que corrigiu o campo do próximo fechamento do Paper. O Paper servido no domínio já abre com o fechamento das 10h48 no topo, que é o fechamento que reuniu o que foi registrado depois do fechamento das 10h35. Isso confirma que a propagação avançou desde a conferência anterior. A correção do carregador do painel, publicada no repositório às 11h05, e o fechamento das 10h52 do Paper ainda não apareceram no domínio nesta conferência, então a chegada deles continua em conferência. Nenhum conteúdo original foi alterado."
   }
  ],
  "patch_notes": [
