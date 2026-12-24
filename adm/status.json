@@ -1,13 +1,17 @@
 {
-  "agora_fazendo": "Corrigi a aba de métricas do painel do ADM para ela não mostrar opções sem sentido quando um registro vier incompleto, e a Prosa continua em todos os jogos e no cliente.",
+  "agora_fazendo": "Fiz pente fino e gerenciamento sem apagar conteúdo original, reconstruí o cliente interno 1.2.6 com Prosa e recoloquei os downloads dos executáveis.",
   "aguardando_felipe": [
     "A conta de desenvolvedor da Google Play, a taxa única de vinte e cinco dólares americanos, contas em redes sociais para publicar os vídeos e qualquer pagamento de anúncio continuam dependendo de Felipe, um item por vez.",
     "O seu olho sobre as quatro partidas de protótipo no Godot continua sendo necessário para decidir se a dinâmica está no caminho certo antes de promover os protótipos aos projetos oficiais.",
     "O Search Console e a medição de visitas continuam dependendo da sua conta, e os anúncios, as mensagens de confirmação e a conferência forte de CPF envolvem pagamento.",
     "O teste de um executável num Windows de verdade e qualquer exclusão permanente continuam dependendo da sua presença."
   ],
-  "atualizado_em": "2026-12-24T00:52:00-03:00",
+  "atualizado_em": "2026-12-24T00:58:00-03:00",
   "deliberar": [
+    {
+      "item": "Baixar o cliente interno 1.2.6, instalar, abrir pelo atalho único, logar e abrir um jogo",
+      "link": "/baixar/"
+    },
     {
       "item": "Prosa em todos os jogos e no cliente, arrastável nos jogos e fixa na lateral do cliente",
       "link": "/universo/"
@@ -53,6 +57,11 @@
     }
   ],
   "notificacoes": [
+    {
+      "quando": "2026-12-24T00:58:00-03:00",
+      "texto": "Pente fino feito sem apagar o consignado. Downloads recolocados com cliente interno 1.2.6 e quatro jogos com Prosa. Só caches regeneráveis saíram.",
+      "link": "/baixar/"
+    },
     {
       "link": "/adm/",
       "quando": "2026-12-24T00:52:00-03:00",
@@ -104,11 +113,6 @@
       "link": "/adm/",
       "quando": "2026-12-24T00:20:00-03:00",
       "texto": "A linha de tempo do painel do ADM não fica mais congelada. Mesmo quando nada mudou no arquivo de estado, o painel refaz o aviso da próxima atualização a cada leitura, então ele nunca anuncia um horário já vencido como se ainda fosse acontecer."
-    },
-    {
-      "link": "/adm/",
-      "quando": "2026-12-24T00:10:00-03:00",
-      "texto": "O painel do ADM agora calcula a próxima atualização a partir da última atualização registrada. Se a rodada seguinte atrasar, o painel avisa que ela está a caminho e há quantos minutos foi a última atualização, sem anunciar horário vencido."
     }
   ],
   "patch_notes": [
