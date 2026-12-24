@@ -368,8 +368,11 @@ function resumo(itens){
   var r=document.getElementById('dash-resumo');if(r)r.value=linhas.join('\n');
   try{localStorage.setItem('aagora-adm-dashboard-votos',JSON.stringify(votos));}catch(e){}
 }
-var ultimoStatus=null;
-function render(d){
+var ultimoStatus=null;var ultimoStatusTexto='';
+function render(d,forcar){
+  var textoStatus=JSON.stringify(d);
+  if(!forcar&&textoStatus===ultimoStatusTexto)return;
+  ultimoStatusTexto=textoStatus;
   ultimoStatus=d;
   document.getElementById('dash-agora').textContent=d.agora_fazendo||'';
   var q=new Date(d.atualizado_em);
@@ -390,7 +393,7 @@ function render(d){
       var b=document.createElement('button');b.type='button';b.textContent=op;b.className='botao';b.style.margin='2px';
       b.setAttribute('aria-pressed',votos[it.item]===op?'true':'false');
       if(votos[it.item]!==op){b.style.background='rgba(10,20,40,.9)';b.style.color='#dbe7ff';b.style.border='1px solid rgba(201,162,39,.55)';}
-      b.addEventListener('click',function(){votos[it.item]=op;render(d);});
+      b.addEventListener('click',function(){votos[it.item]=op;render(d,true);});
       div.appendChild(b);
     });
     caixa.appendChild(div);

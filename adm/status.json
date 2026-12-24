@@ -1,13 +1,17 @@
 {
-  "agora_fazendo": "Finalização geral: corrigi Paper, fóruns, Prosa, Lore e Wiki, integrei o Àagora Automóvel ao Universo e publiquei esse lote de funcionamento no repositório que alimenta o site. Duelo, Age Agora e Virada foram exportados para Windows e web em arquivo único. O Autochess novo ficou fora do pacote desta rodada por uma trava de segurança de execução e depende de autorização explícita de Felipe para prosseguir mesmo assim. A propagação visual no domínio ainda precisa de conferência no navegador ao vivo.",
+  "agora_fazendo": "Corrigi o comportamento deste painel quando ele busca o estado a cada minuto. Antes, a tela era reconstruída inteira mesmo quando nada tinha mudado, o que podia tirar o foco de um botão de deliberação no meio da leitura. Agora, quando o estado buscado é igual ao que já está na tela, o painel mantém tudo como está. Quando Felipe clica em aprovar, barrar ou corrigir, a tela continua se atualizando na hora para mostrar a escolha. Nenhum conteúdo original foi alterado.",
   "aguardando_felipe": [
     "Autorizar explicitamente prosseguir mesmo assim com a conferência do Autochess que falhou na verificação de risco de execução, para ela entrar no pacote junto dos outros três jogos.",
     "O seu olho sobre as quatro partidas de protótipo no Godot continua sendo necessário para decidir se a dinâmica está no caminho certo antes de promover os protótipos aos projetos oficiais.",
     "O Search Console e a medição de visitas continuam dependendo da sua conta, e os anúncios, as mensagens de confirmação e a conferência forte de CPF envolvem pagamento.",
     "O teste de um executável num Windows de verdade e qualquer exclusão permanente continuam dependendo da sua presença."
   ],
-  "atualizado_em": "2026-12-23T21:20:00-03:00",
+  "atualizado_em": "2026-12-23T21:21:00-03:00",
   "deliberar": [
+    {
+      "item": "Painel do ADM sem reconstruir a tela quando o estado não mudou",
+      "link": "/adm/"
+    },
     {
       "item": "Autochess com lobby de quatro, votação da carta mestre, probabilidades e campos, em conferência isolada",
       "link": "/paper/#autochess-estrutura-2026-12-23"
@@ -155,6 +159,11 @@
   ],
   "notificacoes": [
     {
+      "quando": "2026-12-23T21:21:00-03:00",
+      "texto": "Corrigi o comportamento deste painel quando ele busca o estado a cada minuto. Antes, a tela era reconstruída inteira mesmo quando nada tinha mudado, o que podia tirar o foco de um botão de deliberação no meio da leitura. Agora, quando o estado buscado é igual ao que já está na tela, o painel mantém tudo como está. Quando Felipe clica em aprovar, barrar ou corrigir, a tela continua se atualizando na hora para mostrar a escolha. Nenhum conteúdo original foi alterado.",
+      "link": "/adm/"
+    },
+    {
       "quando": "2026-12-23T21:20:00-03:00",
       "texto": "Finalização geral: corrigi Paper, fóruns, Prosa, Lore e Wiki, integrei o Àagora Automóvel ao Universo e publiquei esse lote de funcionamento no repositório que alimenta o site. Duelo, Age Agora e Virada foram exportados para Windows e web em arquivo único. O Autochess novo ficou fora do pacote desta rodada por uma trava de segurança de execução e depende de autorização explícita de Felipe para prosseguir mesmo assim. A propagação visual no domínio ainda precisa de conferência no navegador ao vivo.",
       "link": "/universo/"
@@ -199,10 +208,6 @@
     {
       "quando": "2026-12-23T20:36:00-03:00",
       "texto": "Refinei o mapa aberto do Universo com leitura estratégica vista de cima, no espírito pedido por Felipe e sem copiar jogo nenhum. Cada região ganhou identidade visual própria, a Liga das Nações ganhou leitura própria de mesa diplomática e a barra de exploração desceu para baixo dos ícones principais, para clicar no globo sem manobra. Clicar num pino entra na cena e voltar retorna ao mapa para clicar em outro pino. Falta o olho de Felipe."
-    },
-    {
-      "hora": "20:34",
-      "texto": "Painéis do Duelo reconstruídos com a linguagem da beta.3, incluindo velocidade, e Autochess reconstruído a partir do print antigo bonito. Partidas até o fim aprovadas nos dois autotestes. Nada promovido antes do veredito de Felipe."
     }
   ],
   "patch_notes": [
