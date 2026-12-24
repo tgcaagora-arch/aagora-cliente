@@ -398,14 +398,14 @@ function render(d,forcar){
   if(!forcar&&textoStatus===ultimoStatusTexto)return;
   ultimoStatusTexto=textoStatus;
   ultimoStatus=d;
-  document.getElementById('dash-agora').textContent=d.agora_fazendo||'';
+  document.getElementById('dash-agora').textContent=textoLimpo(d.agora_fazendo);
   document.getElementById('dash-atualizado').textContent=textoAtualizado(d.atualizado_em);
-  document.getElementById('dash-proxima').textContent='Próxima atualização: '+(d.proxima_atualizacao||'')+' · Próximo fechamento do Paper: '+textoProximoFechamentoPaper()+' (fechamento de quatro em quatro horas)';
+  document.getElementById('dash-proxima').textContent='Próxima atualização: '+textoLimpo(d.proxima_atualizacao)+' · Próximo fechamento do Paper: '+textoProximoFechamentoPaper()+' (fechamento de quatro em quatro horas)';
   var n=document.getElementById('dash-notificacoes');n.innerHTML='';
   ordenarNotificacoes(d.notificacoes,d.atualizado_em).forEach(function(x){x=objeto(x);var texto=textoLimpo(x.texto);if(!texto)return;var h=horaNotificacao(x);n.appendChild(li((h?'<b>'+esc(h)+'</b> — ':'')+esc(texto)+(linkValido(x.link)?' <a href="'+esc(linkValido(x.link))+'">abrir</a>':'')));});
   var pl=document.getElementById('dash-patch');pl.innerHTML='';
   var pl2=document.getElementById('patch-lista');pl2.innerHTML='';
-  lista(d.patch_notes).forEach(function(x){x=objeto(x);var q=x.quando?new Date(x.quando):null;var data=x.data||(q&&!isNaN(q.getTime())?q.toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):'');var titulo=textoLimpo(x.titulo)||textoLimpo(x.texto);if(!titulo)return;var h=(data?'<b>'+esc(data)+'</b> — ':'')+(linkValido(x.link)?'<a href="'+esc(linkValido(x.link))+'">'+esc(titulo)+'</a>':esc(titulo));pl.appendChild(li(h));pl2.appendChild(li(h));});
+  lista(d.patch_notes).forEach(function(x){x=objeto(x);var q=x.quando?new Date(x.quando):null;var data=textoLimpo(x.data)||(q&&!isNaN(q.getTime())?q.toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):'');var titulo=textoLimpo(x.titulo)||textoLimpo(x.texto);if(!titulo)return;var h=(data?'<b>'+esc(data)+'</b> — ':'')+(linkValido(x.link)?'<a href="'+esc(linkValido(x.link))+'">'+esc(titulo)+'</a>':esc(titulo));pl.appendChild(li(h));pl2.appendChild(li(h));});
   var ag=document.getElementById('dash-aguardando');ag.innerHTML='';
   lista(d.aguardando_felipe).forEach(function(x){var texto=textoLimpo(x);if(!texto)return;ag.appendChild(li(esc(texto)));});
   var caixa=document.getElementById('dash-deliberar');caixa.innerHTML='';

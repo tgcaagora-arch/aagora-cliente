@@ -1,12 +1,16 @@
 {
-  "agora_fazendo": "Corrigi o painel do ADM para ele ignorar itens vazios nas listas. Antes, uma notificação sem texto ou um item de deliberação sem nome virava linha em branco e botões sem nome na tela.",
+  "agora_fazendo": "Corrigi o painel do ADM para ele mostrar somente texto de verdade nos campos principais. Antes, se o arquivo de estado trouxesse um campo em formato inesperado, a tela podia mostrar um objeto sem sentido em vez de deixar o campo limpo.",
   "aguardando_felipe": [
     "O seu olho sobre as quatro partidas de protótipo no Godot continua sendo necessário para decidir se a dinâmica está no caminho certo antes de promover os protótipos aos projetos oficiais.",
     "O Search Console e a medição de visitas continuam dependendo da sua conta, e os anúncios, as mensagens de confirmação e a conferência forte de CPF envolvem pagamento.",
     "O teste de um executável num Windows de verdade e qualquer exclusão permanente continuam dependendo da sua presença."
   ],
-  "atualizado_em": "2026-12-23T23:20:00-03:00",
+  "atualizado_em": "2026-12-23T23:29:00-03:00",
   "deliberar": [
+    {
+      "item": "Painel do ADM mostrando somente texto de verdade nos campos principais",
+      "link": "/adm/"
+    },
     {
       "item": "Painel do ADM ignorando itens vazios nas listas, sem linhas em branco nem botões sem nome",
       "link": "/adm/"
@@ -265,6 +269,11 @@
   ],
   "notificacoes": [
     {
+      "quando": "2026-12-23T23:29:00-03:00",
+      "texto": "O painel do ADM agora confere o formato dos campos principais antes de mostrar qualquer coisa na tela. Assim, um campo em formato inesperado não aparece como objeto sem sentido para quem está acompanhando o trabalho.",
+      "link": "/adm/"
+    },
+    {
       "quando": "2026-12-23T23:20:00-03:00",
       "texto": "O painel do ADM agora ignora itens vazios nas notificações, nas notas de atualização, na lista do que aguarda Felipe e nos itens para deliberar. Assim, nenhum registro sem texto vira linha em branco nem botão sem nome na tela.",
       "link": "/adm/"
@@ -318,14 +327,14 @@
       "quando": "2026-12-23T22:45:00-03:00",
       "texto": "Globo redondo na imagem dos quatro jogos, sem Terra oval, com links de download pelo cliente preservados.",
       "link": "/baixar/"
-    },
-    {
-      "quando": "22:40",
-      "texto": "Cliente como programa principal fechado no portal, com teste aprovado e ressalva de Windows real.",
-      "link": "/baixar/cliente/"
     }
   ],
   "patch_notes": [
+    {
+      "quando": "2026-12-23T23:29:00-03:00",
+      "texto": "ADM: campos principais só aparecem quando são texto de verdade, sem objeto sem sentido na tela.",
+      "link": "/adm/"
+    },
     {
       "quando": "2026-12-23T23:20:00-03:00",
       "texto": "ADM: itens vazios das listas deixam de aparecer como linhas em branco e botões sem nome.",
