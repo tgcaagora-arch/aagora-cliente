@@ -1,237 +1,231 @@
 {
-  "agora_fazendo": "Refinei a jogabilidade do carro e do Mira por ordem de Felipe das 11h32 e publiquei em lote único às 11h43. O carro ganhou direção suavizada e sensível à velocidade, freio de verdade com pausa antes da ré, freio de mão para cavalo de pau recuperável, colisão que desliza, câmera suave e painel com quilômetros por hora, marcha, rotação, indicador de freio de mão e mapinha com posição e direção. O Mira ganhou movimento com aceleração e atrito, mouse estável, dispersão e recuo que recuperam, tiro segurando o clique, fôlego com exaustão e botões de correr e mira fina no celular. Testes aprovados: sessenta e seis de sessenta e seis conferências do carro, autoteste completo do Universo e trinta e oito de trinta e oito conferências do Mira. Falta a mão de Felipe dirigindo e jogando para consignar a sensação.",
-  "aguardando_felipe": [
-    "A conta de desenvolvedor da Google Play, a taxa única de vinte e cinco dólares americanos, contas em redes sociais para publicar os vídeos e qualquer pagamento de anúncio continuam dependendo de Felipe, um item por vez.",
-    "O seu olho sobre as quatro partidas de protótipo no Godot continua sendo necessário para decidir se a dinâmica está no caminho certo antes de promover os protótipos aos projetos oficiais.",
-    "O Search Console e a medição de visitas continuam dependendo da sua conta, e os anúncios, as mensagens de confirmação e a conferência forte de CPF envolvem pagamento.",
-    "O teste de um executável num Windows de verdade e qualquer exclusão permanente continuam dependendo da sua presença."
-  ],
-  "atualizado_em": "2026-12-24T11:43:00-03:00",
-  "deliberar": [
-    {
-      "item": "Carro e Mira com jogabilidade refinada: dirigir e jogar para aprovar, barrar ou corrigir a sensação",
-      "link": "/universo/#carro"
-    },
-    {
-      "item": "Cliente interno 1.2.8 ligado ao servidor de teste, com downloads atualizados",
-      "link": "/baixar/"
-    },
-    {
-      "item": "Barra completa do ADM, métricas de Muse, Prosa em todos os lugares e Virada atual no pitch",
-      "link": "/adm/"
-    },
-    {
-      "item": "Deliberação do ADM desmarcando ao clicar de novo na opção já marcada",
-      "link": "/adm/"
-    },
-    {
-      "item": "Painel do ADM sem aviso de falha de busca preso na tela depois que a busca volta",
-      "link": "/adm/"
-    },
-    {
-      "item": "Baixar o cliente interno 1.2.8, instalar, abrir pelo atalho único, entrar com a conta fictícia do servidor de teste e conferir a mesma Prosa do navegador",
-      "link": "/baixar/"
-    },
-    {
-      "item": "Prosa em todos os jogos e no cliente, arrastável nos jogos e fixa na lateral do cliente",
-      "link": "/universo/"
-    },
-    {
-      "item": "Barra e ícones do Universo no estilo aprovado da rede social",
-      "link": "/universo/"
-    },
-    {
-      "item": "Mira na região inteira explorável e barra À, jogar, carro e Mira",
-      "link": "/universo/"
-    },
-    {
-      "item": "Aprovar lote de três vídeos verticais para atrair público e recrutar testadores, antes de gastar com Google Play ou anúncio",
-      "link": "/pitch/"
-    },
-    {
-      "item": "Modo de tiro no celular, com botões de andar, atirar e recarregar",
-      "link": "/universo/"
-    },
-    {
-      "item": "SEO orgânico e caminho do Google Ads: verificar o domínio no Search Console na conta de Felipe",
-      "link": "/wiki/lore/"
-    },
-    {
-      "item": "Modo de tiro em primeira pessoa com salas de X1, separado do modo de carro",
-      "link": "/universo/"
-    }
-  ],
-  "notas": [
-    {
-      "data": "2026-12-23",
-      "link": "/paper/#universo-racha-2026-12-23",
-      "titulo": "Racha no Universo: chegar perto, clicar e o mapa virar circuito"
-    }
-  ],
-  "notificacoes": [
-    {
-      "hora": "11:43",
-      "link": "/universo/#carro",
-      "quando": "2026-12-24T11:43:00-03:00",
-      "texto": "Refinei a jogabilidade do carro e do Mira por ordem de Felipe das 11h32 e publiquei em lote único às 11h43. O carro ganhou direção suavizada e sensível à velocidade, freio de verdade com pausa antes da ré, freio de mão para cavalo de pau recuperável, colisão que desliza, câmera suave e painel com quilômetros por hora, marcha, rotação, indicador de freio de mão e mapinha com posição e direção. O Mira ganhou movimento com aceleração e atrito, mouse estável, dispersão e recuo que recuperam, tiro segurando o clique, fôlego com exaustão e botões de correr e mira fina no celular. Testes aprovados: sessenta e seis de sessenta e seis conferências do carro, autoteste completo do Universo e trinta e oito de trinta e oito conferências do Mira. Falta a mão de Felipe dirigindo e jogando para consignar a sensação."
-    },
-    {
-      "hora": "11:43",
-      "link": "/adm/#metricas",
-      "quando": "2026-12-24T11:43:00-03:00",
-      "texto": "Na rodada das 11h36 conferi a âncora, o leme e o checklist das travas e fiz a conferência do domínio em HTTPS. O arquivo de estado servido no domínio já é a cópia das 11h41, que é a hora registrada na atualização anterior a esta, então a chegada dela ao domínio está confirmada. A cópia das 11h42, que traz a primeira fórmula própria da calculadora do motor nas métricas deste painel, já está publicada no repositório e ainda aguarda a próxima conferência de chegada ao domínio. Rodei de novo os testes dessa fórmula e os onze casos automatizados passaram, incluindo o contraexemplo em que a média esconde o travamento e a ausência de dado aparece como indefinido, nunca como zero. O refinamento da jogabilidade do carro e do Mira continua em frente paralela, sem duplicação nesta rodada. Estou publicando esta atualização em lote único, somente com o arquivo de estado do painel. Nenhum conteúdo original foi alterado."
-    },
-    {
-      "hora": "11:42",
-      "link": "/adm/#metricas",
-      "quando": "2026-12-24T11:42:00-03:00",
-      "texto": "Executei o menor teste seguro da auditoria do OpenUltron e do OpenJarvis, sem instalar, executar ou copiar nada dos dois projetos. Escrevi a primeira fórmula própria da calculadora do motor, o percentil do tempo que o jogador sente, isolada do consignado e com onze de onze testes automatizados aprovados, incluindo o contraexemplo em que a média esconde o travamento e a ausência de dado aparece como indefinido, nunca como zero. A fórmula entrou nas métricas deste painel como proposta testada sob responsabilidade de Muse, sem consignar veredito de Felipe e sem alterar regra de jogo. Nenhum conteúdo original foi alterado."
-    },
-    {
-      "hora": "11:41",
-      "link": "/adm/",
-      "quando": "2026-12-24T11:41:00-03:00",
-      "texto": "Na rodada das 11h34 conferi a âncora, o leme e o checklist das travas e fiz a conferência ao vivo do domínio, em HTTPS. O arquivo de estado servido no domínio já é a cópia das 11h41, que é a hora registrada na atualização da rodada anterior, então a chegada dessa cópia ao domínio está confirmada e nenhuma conferência de propagação fica pendente das rodadas anteriores. Também conferi os endereços clicáveis deste painel e os endereços das métricas do ADM, e todos abrem páginas reais do portal, sem nenhum endereço quebrado encontrado. O refinamento da jogabilidade do carro e do Mira já está em execução numa frente paralela, com a cópia anterior guardada antes de mexer, então esta rodada não duplicou esse trabalho. Estou publicando esta atualização em lote único, somente com o arquivo de estado do painel. Nenhum conteúdo original foi alterado."
-    },
-    {
-      "hora": "11:41",
-      "link": "/adm/",
-      "quando": "2026-12-24T11:41:00-03:00",
-      "texto": "Na rodada das 11h30 conferi a âncora, o leme e o checklist das travas e fiz a conferência ao vivo do domínio, em HTTPS, recarregando cada página antes de ler. O arquivo de estado servido no domínio já é a cópia das 11h33, que é a hora da atualização publicada na rodada anterior. O Paper público já abre com o fechamento das 11h40 no topo, que é o fechamento que reuniu o que foi registrado depois do fechamento das 11h31. A página do pitch servida no domínio já menciona o cliente interno 1.2.8, que é o número interno da versão atual do programa, ligado ao servidor de teste com contas fictícias e sem dado real. Com isso, a chegada dessas cópias ao domínio está confirmada e nenhuma conferência de propagação fica pendente das rodadas anteriores. Estou publicando esta atualização em lote único, somente com o arquivo de estado do painel. Nenhum conteúdo original foi alterado."
-    },
-    {
-      "hora": "11:33",
-      "link": "/adm/",
-      "quando": "2026-12-24T11:33:00-03:00",
-      "texto": "Na rodada das 11h27 conferi a âncora, o leme e o checklist das travas e fiz a conferência ao vivo do domínio, em HTTPS, depois de recarregar as páginas. O arquivo de estado servido no domínio já é a cópia das 11h28, que é a hora da auditoria de integridade do portal registrada na rodada anterior. O Paper público já abre com o fechamento das 11h31 no topo, que é o fechamento que reuniu o que foi registrado depois do fechamento das 11h22. Com isso, a chegada dessas cópias ao domínio está confirmada e a conferência de propagação que vinha das rodadas anteriores está encerrada. A atualização do pitch e o estado das 11h32, publicados no repositório por uma frente paralela, ainda vão passar pela próxima conferência de chegada ao domínio. Estou publicando esta atualização das 11h33 em lote único, somente com o arquivo de estado do painel. Nenhum conteúdo original foi alterado."
-    },
-    {
-      "hora": "11:32",
-      "link": "/pitch/",
-      "quando": "2026-12-24T11:32:00-03:00",
-      "texto": "Na rodada das 11h27 conferi a âncora, o leme, as notas de atualização e o estado publicado. A auditoria de integridade das 11h28 e o fechamento do Paper das 11h31 já estavam executados por frentes paralelas, então não repeti o mesmo trabalho. O que ainda estava desatualizado era o pitch, datado do pente fino de 23 de dezembro e sem registrar o cliente interno 1.2.8, que é o número interno da versão atual, ligado ao servidor de teste com contas fictícias. Atualizei somente esse estado factual no pitch, mantendo o documento fora dos buscadores e sem número de mercado, usuário ou receita. A leitura pública disponível ainda é a cópia guardada recolhida às 11h03, que mostra o estado das 10h53 e o fechamento das 10h48 no topo do Paper, então a chegada das cópias mais recentes ao domínio continua em conferência e não foi afirmada a partir dessa leitura. Nenhum conteúdo original foi alterado."
-    },
-    {
-      "hora": "11:28",
-      "link": "/adm/",
-      "quando": "2026-12-24T11:28:00-03:00",
-      "texto": "Na rodada das 11h23 conferi a âncora, o leme, o checklist das travas e fiz uma auditoria de integridade do portal. Todos os endereços listados no mapa do site correspondem a páginas reais do portal, sem nenhum endereço quebrado encontrado. Todos os endereços clicáveis deste painel também abrem páginas reais, sem item de deliberação sem destino. A única página sem o balão da Prosa é a página de teste do Universo em beta, que está fora do mapa do site e bloqueada para buscadores, como foi consignado para ela. A leitura pública disponível ainda é a cópia guardada recolhida às 11h03, que é a hora da cópia do leitor, e ainda mostra o estado das 10h53, então a chegada das cópias mais recentes ao domínio continua em conferência e não foi afirmada a partir dessa leitura. Estou publicando esta atualização das 11h28 em lote único, somente com o arquivo de estado do painel. Nenhum conteúdo original foi alterado."
-    },
-    {
-      "hora": "11:27",
-      "link": "/adm/",
-      "quando": "2026-12-24T11:27:00-03:00",
-      "texto": "Na rodada das 11h21 conferi a âncora, o leme, o checklist das travas, o repositório e a leitura pública disponível. O fechamento das 11h22 do Paper já está publicado no repositório, reunindo o painel que voltou a carregar no domínio e o fechamento das 11h04 confirmado no Paper público. A leitura pública em cache disponível nesta rodada foi recolhida às 11h03, que é a hora da cópia guardada pelo leitor, e ainda mostra o estado das 10h53 e o Paper com o fechamento das 10h48 no topo. Por isso, a chegada ao domínio do estado das 11h16, do fechamento das 11h13 e do fechamento das 11h22 ainda não foi afirmada a partir dessa leitura e segue para a próxima conferência ao vivo. Estou publicando esta atualização das 11h27 em lote único, somente com o arquivo de estado do painel. Nenhum conteúdo original foi alterado."
-    },
-    {
-      "hora": "11:16",
-      "link": "/adm/",
-      "quando": "2026-12-24T11:16:00-03:00",
-      "texto": "Na rodada das 11h14 conferi ao vivo, em HTTPS, o painel do ADM, o arquivo de estado e a página do Paper no domínio. O painel carregou mostrando as notificações e o horário, sem ficar preso em carregando, o que confirma que a correção do carregador publicada às 11h05 já chegou ao domínio. O arquivo de estado servido no domínio já é a cópia das 11h12, que é a hora da atualização anterior a esta. O Paper público já abre com o fechamento das 11h04 no topo, que é o fechamento que reuniu o que foi registrado depois do fechamento das 10h52. Com isso, a conferência de propagação que vinha das rodadas anteriores está encerrada, sem entrega nova inventada. Estou publicando esta atualização das 11h16 em lote único e conferindo a chegada dela ao domínio. Nenhum conteúdo original foi alterado."
-    },
-    {
-      "hora": "11:12",
-      "link": "/adm/",
-      "quando": "2026-12-24T11:12:00-03:00",
-      "texto": "Na rodada das 11h03 conferi ao vivo, em HTTPS, o arquivo de estado do painel e a página do Paper no domínio. O arquivo de estado servido no domínio já é a cópia das 10h53, que é a hora da atualização que corrigiu o campo do próximo fechamento do Paper. O Paper servido no domínio já abre com o fechamento das 10h48 no topo, que é o fechamento que reuniu o que foi registrado depois do fechamento das 10h35. Isso confirma que a propagação avançou desde a conferência anterior. A correção do carregador do painel, publicada no repositório às 11h05, e o fechamento das 10h52 do Paper ainda não apareceram no domínio nesta conferência, então a chegada deles continua em conferência. Nenhum conteúdo original foi alterado."
-    },
-    {
-      "hora": "11:05",
-      "link": "/adm/",
-      "quando": "2026-12-24T11:05:00-03:00",
-      "texto": "O fechamento das 10h48 do Paper chegou ao domínio, confirmado na conferência ao vivo feita entre 10h57 e 11h01. Na mesma conferência, o painel do ADM ficou preso em carregando, sem mostrar notificações nem horário. A causa era a falta do trecho que busca o arquivo de estado, perdido numa reescrita anterior. O trecho foi restaurado da cópia guardada, preservando a barra completa e o desmarcar a deliberação ao clicar de novo. Nenhum conteúdo original foi alterado."
-    },
-    {
-      "hora": "10:54",
-      "link": "/adm/",
-      "quando": "2026-12-24T10:54:00-03:00",
-      "texto": "Na rodada programada das 10h51 conferi ao vivo, em HTTPS, o arquivo de estado do painel e a página do Paper no domínio. A conferência feita às 10h52 mostrou o domínio já servindo a cópia das 10h52 deste painel, que é a hora registrada na cópia anterior a esta. O Paper servido no domínio ainda abre com o fechamento das 10h35 no topo, que é o fechamento que reuniu o que foi registrado depois do fechamento das 10h09. A cópia das 10h53 deste painel e o fechamento das 10h48 do Paper já estão publicados no repositório, mas ainda não apareceram no domínio nesta conferência, então a chegada deles continua em conferência e não foi afirmada antes da hora. Os testes locais passaram, com o arquivo de estado válido, as doze notificações mantidas no painel em ordem da mais recente para a mais antiga e nenhum endereço clicável quebrado. Nenhum conteúdo original foi alterado."
-    }
-  ],
-  "patch_notes": [
-    {
-      "link": "/atualizacoes/versoes/",
-      "quando": "2026-12-24T11:43:00-03:00",
-      "texto": "Universo com carro e Mira refinados: direção, freio, cavalo de pau, painel com marcha e mapinha no carro; movimento, mouse, dispersão, recuo e fôlego no Mira. Cliente continua interno 1.2.8.",
-      "versao": "Universo"
-    },
-    {
-      "link": "/baixar/",
-      "quando": "2026-12-24T01:35:00-03:00",
-      "texto": "Cliente ligado ao mesmo servidor de teste do navegador, com a mesma conta fictícia, mesma Prosa e mesma presença. Quatro jogos reexportados do Godot e downloads atualizados.",
-      "versao": "1.2.8"
-    },
-    {
-      "link": "/atualizacoes/versoes/",
-      "quando": "2026-12-24T01:16:00-03:00",
-      "texto": "A página de notas de atualização por versão entrou no mapa do site, para o buscador encontrar as notas de cada versão do cliente."
-    },
-    {
-      "link": "/universo/mapas/",
-      "quando": "2026-12-24T01:13:00-03:00",
-      "texto": "O atlas de mapas do Universo ganhou o balão da Prosa no mesmo padrão das outras páginas, completando a presença da Prosa nas páginas públicas do portal."
-    },
-    {
-      "link": "/adm/",
-      "quando": "2026-12-24T01:12:00-03:00",
-      "texto": "ADM com barra completa e métricas sob responsabilidade de Muse; Prosa em todos os lugares principais; pitch com a Virada na mesa verde atual."
-    },
-    {
-      "link": "/baixar/",
-      "quando": "2026-12-24T01:08:00-03:00",
-      "texto": "Cliente interno 1.2.7: selo de versão visível no login, Prosa nos jogos, atalho único e reparo de atalhos; quatro jogos do Godot exportados de novo com Prosa."
-    },
-    {
-      "link": "/adm/",
-      "quando": "2026-12-24T01:06:00-03:00",
-      "texto": "ADM: clicar de novo na opção já marcada da deliberação desmarca a escolha, no painel e nas métricas."
-    },
-    {
-      "link": "/adm/",
-      "quando": "2026-12-24T01:01:00-03:00",
-      "texto": "ADM: aviso de falha de busca some quando a busca volta a funcionar, sem ficar preso na tela."
-    },
-    {
-      "link": "/atualizacoes/versoes/",
-      "quando": "2026-12-24T00:56:00-03:00",
-      "texto": "Versão 1.2.6: Cliente reconstruído com login travado na abertura, atalho único, reparo de atalhos sem reinstalar e balão da Prosa arrastável nos jogos embutidos. Os quatro jogos do Godot foram exportados de novo com a Prosa arrastável e a voz de ensaio. Os downloads foram recolocados nas páginas de baixar e de jogar. Limites honestos: sem teste em Windows real, sem assinatura digital e a Prosa fixa da barra lateral ainda fora do executável. Felipe notou o mesmo tamanho do download anterior e pediu verificação, que está em andamento em outra frente; até ela fechar, a igualdade de tamanho não prova nem desmente a modificação."
-    },
-    {
-      "link": "/atualizacoes/versoes/",
-      "quando": "2026-12-23T23:59:00-03:00",
-      "texto": "Versão 1.2.5: Correções a partir do teste de Felipe. Age Agora ganhou segurar, arrastar e soltar a carta no patamar certo, com o patamar válido acendendo, e clicar sem arrastar amplia a carta. Virada ganhou arrastar a carta para a pilha numa mesa verde grande, sem layout comprimido. A Prosa entrou nos quatro jogos pelo balão. O cliente passou a abrir na tela inicial travada pedindo login. Instalador interno 1.2.5, cerca de 136 megabytes, por usuário sem administrador, atalho único e reparo de atalhos sem reinstalar. Sem teste em Windows real e sem assinatura digital."
-    },
-    {
-      "link": "/atualizacoes/versoes/",
-      "quando": "2026-12-22T02:19:00-03:00",
-      "texto": "Versão 1.2.4: Cliente apontado pelo portal na época do portal rede social, com login travado, comunidade limpa e Jogar levando a baixar o cliente. Não há nota própria desta versão guardada nos arquivos, então este texto é reconstrução a partir do roadmap e da data do instalador em disco. O que mudou por dentro em relação ao 1.2.3 não foi verificado."
-    },
-    {
-      "link": "/atualizacoes/versoes/",
-      "quando": "2026-12-21T22:51:00-03:00",
-      "texto": "Versão 1.2.3: Pacote de atualização gerado na mesma noite do 1.2.2, com manifesto em rascunho guardado em disco. O LEIA-ME desta pasta repete o texto do 1.2.2, inclusive mandando rodar o instalador 1.2.2, então não existe nota própria confiável. Reconstrução honesta: foi uma iteração do pacote de atualização automática, e a diferença exata para o 1.2.2 não foi verificada."
-    },
-    {
-      "link": "/atualizacoes/versoes/",
-      "quando": "2026-12-21T22:07:00-03:00",
-      "texto": "Versão 1.2.2 — Àagora Agora 0.1: Divisor de águas. O cliente virou a porta única do universo: comunidade, Universo e os quatro jogos dentro dele, com um atalho só e nenhum atalho próprio de jogo. Corrigiu o atalho quebrado do 1.2.1, instalando por cima com os dados preservados e apagando os atalhos antigos dos jogos. O nome da fase é Àagora Agora 0.1 e o número interno que o atualizador compara é 1.2.2. Atualização automática por dentro, conta local e dados preservados ao desinstalar."
-    },
-    {
-      "link": "/atualizacoes/versoes/",
-      "quando": "2026-12-21T21:28:00-03:00",
-      "texto": "Versão 1.2.1: Atualização automática embutida: o endereço oficial já vem pré-configurado e o cliente procura versão nova sozinho ao abrir, sem colar link. Comunidade corrigida, com balões redondos, abrir consagrando a mídia, RIP em linha contínua num sentido só, conta master moderadora e feed filtrável. Universo com globo distribuído e retalhos atemporais. Defeito conhecido depois: atalhos que não abriam, corrigido no 1.2.2."
-    },
-    {
-      "link": "/atualizacoes/versoes/",
-      "quando": "2026-12-21T21:21:00-03:00",
-      "texto": "Versão 1.2.0: Versão final offline do cliente completo, sem site e sem domínio. Trouxe a atualização pelo link do Google Drive: colar o link do manifesto, verificar o que há de novo, baixar conferindo tamanho e assinatura de arquivo antes de aplicar, guardar a versão anterior para voltar e voltar sozinho se a nova não abrir. Também importar pacote offline. Conta local, sem login fingido."
-    },
-    {
-      "link": "/atualizacoes/versoes/",
-      "quando": "2026-12-21T19:57:00-03:00",
-      "texto": "Versão 1.1.0: Cliente com o feed primeiro e canal do servidor, aba Universo com globo, mídia ripada com janela de seis horas e loja por destino. Os quatro jogos sincronizados: Duelo na mesa e no layout da beta.3 com hologramas, Autochess sem Pinóquio com fases e forja, Age Agora com mestre como item acoplável e Virada intacta."
-    }
-  ],
-  "proxima_atualizacao": "a cada 10 minutos (rodada automática do estúdio)",
-  "proximo_fechamento_paper": "2026-12-24 14:15 (fechamento de quatro em quatro horas)"
+ "agora_fazendo": "São 11h47 e estou registrando a conferência ao vivo feita entre 11h43 e 11h46 no domínio. Depois de recarregar as páginas, o arquivo de estado servido no domínio já é a cópia das 11h43, que é a hora registrada na atualização anterior a esta, e o painel do ADM carrega mostrando essa atualização, sem ficar preso em carregando. O Paper público, também depois de recarregar, já abre com o fechamento das 11h38 no topo, então a chegada dele ao domínio está confirmada. O refinamento da jogabilidade do carro e do Mira, publicado às 11h43 numa frente paralela, já aparece nas notificações deste painel e aguarda o olho e a mão de Felipe dirigindo e jogando para a sensação final ser julgada. O complemento das 11h43 do Paper já está publicado no repositório e a chegada dele ao domínio fica para a próxima conferência. Estou publicando esta atualização em lote único, somente com o arquivo de estado do painel. Nenhum conteúdo original foi alterado.",
+ "aguardando_felipe": [
+  "A conta de desenvolvedor da Google Play, a taxa única de vinte e cinco dólares americanos, contas em redes sociais para publicar os vídeos e qualquer pagamento de anúncio continuam dependendo de Felipe, um item por vez.",
+  "O seu olho sobre as quatro partidas de protótipo no Godot continua sendo necessário para decidir se a dinâmica está no caminho certo antes de promover os protótipos aos projetos oficiais.",
+  "O Search Console e a medição de visitas continuam dependendo da sua conta, e os anúncios, as mensagens de confirmação e a conferência forte de CPF envolvem pagamento.",
+  "O teste de um executável num Windows de verdade e qualquer exclusão permanente continuam dependendo da sua presença."
+ ],
+ "atualizado_em": "2026-12-24T11:47:00-03:00",
+ "deliberar": [
+  {
+   "item": "Carro e Mira com jogabilidade refinada: dirigir e jogar para aprovar, barrar ou corrigir a sensação",
+   "link": "/universo/#carro"
+  },
+  {
+   "item": "Cliente interno 1.2.8 ligado ao servidor de teste, com downloads atualizados",
+   "link": "/baixar/"
+  },
+  {
+   "item": "Barra completa do ADM, métricas de Muse, Prosa em todos os lugares e Virada atual no pitch",
+   "link": "/adm/"
+  },
+  {
+   "item": "Deliberação do ADM desmarcando ao clicar de novo na opção já marcada",
+   "link": "/adm/"
+  },
+  {
+   "item": "Painel do ADM sem aviso de falha de busca preso na tela depois que a busca volta",
+   "link": "/adm/"
+  },
+  {
+   "item": "Baixar o cliente interno 1.2.8, instalar, abrir pelo atalho único, entrar com a conta fictícia do servidor de teste e conferir a mesma Prosa do navegador",
+   "link": "/baixar/"
+  },
+  {
+   "item": "Prosa em todos os jogos e no cliente, arrastável nos jogos e fixa na lateral do cliente",
+   "link": "/universo/"
+  },
+  {
+   "item": "Barra e ícones do Universo no estilo aprovado da rede social",
+   "link": "/universo/"
+  },
+  {
+   "item": "Mira na região inteira explorável e barra À, jogar, carro e Mira",
+   "link": "/universo/"
+  },
+  {
+   "item": "Aprovar lote de três vídeos verticais para atrair público e recrutar testadores, antes de gastar com Google Play ou anúncio",
+   "link": "/pitch/"
+  },
+  {
+   "item": "Modo de tiro no celular, com botões de andar, atirar e recarregar",
+   "link": "/universo/"
+  },
+  {
+   "item": "SEO orgânico e caminho do Google Ads: verificar o domínio no Search Console na conta de Felipe",
+   "link": "/wiki/lore/"
+  },
+  {
+   "item": "Modo de tiro em primeira pessoa com salas de X1, separado do modo de carro",
+   "link": "/universo/"
+  }
+ ],
+ "notas": [
+  {
+   "data": "2026-12-23",
+   "link": "/paper/#universo-racha-2026-12-23",
+   "titulo": "Racha no Universo: chegar perto, clicar e o mapa virar circuito"
+  }
+ ],
+ "notificacoes": [
+  {
+   "hora": "11:47",
+   "link": "/adm/",
+   "quando": "2026-12-24T11:47:00-03:00",
+   "texto": "São 11h47 e estou registrando a conferência ao vivo feita entre 11h43 e 11h46 no domínio. Depois de recarregar as páginas, o arquivo de estado servido no domínio já é a cópia das 11h43, que é a hora registrada na atualização anterior a esta, e o painel do ADM carrega mostrando essa atualização, sem ficar preso em carregando. O Paper público, também depois de recarregar, já abre com o fechamento das 11h38 no topo, então a chegada dele ao domínio está confirmada. O refinamento da jogabilidade do carro e do Mira, publicado às 11h43 numa frente paralela, já aparece nas notificações deste painel e aguarda o olho e a mão de Felipe dirigindo e jogando para a sensação final ser julgada. O complemento das 11h43 do Paper já está publicado no repositório e a chegada dele ao domínio fica para a próxima conferência. Estou publicando esta atualização em lote único, somente com o arquivo de estado do painel. Nenhum conteúdo original foi alterado."
+  },
+  {
+   "hora": "11:43",
+   "link": "/universo/#carro",
+   "quando": "2026-12-24T11:43:00-03:00",
+   "texto": "Refinei a jogabilidade do carro e do Mira por ordem de Felipe das 11h32 e publiquei em lote único às 11h43. O carro ganhou direção suavizada e sensível à velocidade, freio de verdade com pausa antes da ré, freio de mão para cavalo de pau recuperável, colisão que desliza, câmera suave e painel com quilômetros por hora, marcha, rotação, indicador de freio de mão e mapinha com posição e direção. O Mira ganhou movimento com aceleração e atrito, mouse estável, dispersão e recuo que recuperam, tiro segurando o clique, fôlego com exaustão e botões de correr e mira fina no celular. Testes aprovados: sessenta e seis de sessenta e seis conferências do carro, autoteste completo do Universo e trinta e oito de trinta e oito conferências do Mira. Falta a mão de Felipe dirigindo e jogando para consignar a sensação."
+  },
+  {
+   "hora": "11:43",
+   "link": "/adm/#metricas",
+   "quando": "2026-12-24T11:43:00-03:00",
+   "texto": "Na rodada das 11h36 conferi a âncora, o leme e o checklist das travas e fiz a conferência do domínio em HTTPS. O arquivo de estado servido no domínio já é a cópia das 11h41, que é a hora registrada na atualização anterior a esta, então a chegada dela ao domínio está confirmada. A cópia das 11h42, que traz a primeira fórmula própria da calculadora do motor nas métricas deste painel, já está publicada no repositório e ainda aguarda a próxima conferência de chegada ao domínio. Rodei de novo os testes dessa fórmula e os onze casos automatizados passaram, incluindo o contraexemplo em que a média esconde o travamento e a ausência de dado aparece como indefinido, nunca como zero. O refinamento da jogabilidade do carro e do Mira continua em frente paralela, sem duplicação nesta rodada. Estou publicando esta atualização em lote único, somente com o arquivo de estado do painel. Nenhum conteúdo original foi alterado."
+  },
+  {
+   "hora": "11:42",
+   "link": "/adm/#metricas",
+   "quando": "2026-12-24T11:42:00-03:00",
+   "texto": "Executei o menor teste seguro da auditoria do OpenUltron e do OpenJarvis, sem instalar, executar ou copiar nada dos dois projetos. Escrevi a primeira fórmula própria da calculadora do motor, o percentil do tempo que o jogador sente, isolada do consignado e com onze de onze testes automatizados aprovados, incluindo o contraexemplo em que a média esconde o travamento e a ausência de dado aparece como indefinido, nunca como zero. A fórmula entrou nas métricas deste painel como proposta testada sob responsabilidade de Muse, sem consignar veredito de Felipe e sem alterar regra de jogo. Nenhum conteúdo original foi alterado."
+  },
+  {
+   "hora": "11:41",
+   "link": "/adm/",
+   "quando": "2026-12-24T11:41:00-03:00",
+   "texto": "Na rodada das 11h34 conferi a âncora, o leme e o checklist das travas e fiz a conferência ao vivo do domínio, em HTTPS. O arquivo de estado servido no domínio já é a cópia das 11h41, que é a hora registrada na atualização da rodada anterior, então a chegada dessa cópia ao domínio está confirmada e nenhuma conferência de propagação fica pendente das rodadas anteriores. Também conferi os endereços clicáveis deste painel e os endereços das métricas do ADM, e todos abrem páginas reais do portal, sem nenhum endereço quebrado encontrado. O refinamento da jogabilidade do carro e do Mira já está em execução numa frente paralela, com a cópia anterior guardada antes de mexer, então esta rodada não duplicou esse trabalho. Estou publicando esta atualização em lote único, somente com o arquivo de estado do painel. Nenhum conteúdo original foi alterado."
+  },
+  {
+   "hora": "11:41",
+   "link": "/adm/",
+   "quando": "2026-12-24T11:41:00-03:00",
+   "texto": "Na rodada das 11h30 conferi a âncora, o leme e o checklist das travas e fiz a conferência ao vivo do domínio, em HTTPS, recarregando cada página antes de ler. O arquivo de estado servido no domínio já é a cópia das 11h33, que é a hora da atualização publicada na rodada anterior. O Paper público já abre com o fechamento das 11h40 no topo, que é o fechamento que reuniu o que foi registrado depois do fechamento das 11h31. A página do pitch servida no domínio já menciona o cliente interno 1.2.8, que é o número interno da versão atual do programa, ligado ao servidor de teste com contas fictícias e sem dado real. Com isso, a chegada dessas cópias ao domínio está confirmada e nenhuma conferência de propagação fica pendente das rodadas anteriores. Estou publicando esta atualização em lote único, somente com o arquivo de estado do painel. Nenhum conteúdo original foi alterado."
+  },
+  {
+   "hora": "11:33",
+   "link": "/adm/",
+   "quando": "2026-12-24T11:33:00-03:00",
+   "texto": "Na rodada das 11h27 conferi a âncora, o leme e o checklist das travas e fiz a conferência ao vivo do domínio, em HTTPS, depois de recarregar as páginas. O arquivo de estado servido no domínio já é a cópia das 11h28, que é a hora da auditoria de integridade do portal registrada na rodada anterior. O Paper público já abre com o fechamento das 11h31 no topo, que é o fechamento que reuniu o que foi registrado depois do fechamento das 11h22. Com isso, a chegada dessas cópias ao domínio está confirmada e a conferência de propagação que vinha das rodadas anteriores está encerrada. A atualização do pitch e o estado das 11h32, publicados no repositório por uma frente paralela, ainda vão passar pela próxima conferência de chegada ao domínio. Estou publicando esta atualização das 11h33 em lote único, somente com o arquivo de estado do painel. Nenhum conteúdo original foi alterado."
+  },
+  {
+   "hora": "11:32",
+   "link": "/pitch/",
+   "quando": "2026-12-24T11:32:00-03:00",
+   "texto": "Na rodada das 11h27 conferi a âncora, o leme, as notas de atualização e o estado publicado. A auditoria de integridade das 11h28 e o fechamento do Paper das 11h31 já estavam executados por frentes paralelas, então não repeti o mesmo trabalho. O que ainda estava desatualizado era o pitch, datado do pente fino de 23 de dezembro e sem registrar o cliente interno 1.2.8, que é o número interno da versão atual, ligado ao servidor de teste com contas fictícias. Atualizei somente esse estado factual no pitch, mantendo o documento fora dos buscadores e sem número de mercado, usuário ou receita. A leitura pública disponível ainda é a cópia guardada recolhida às 11h03, que mostra o estado das 10h53 e o fechamento das 10h48 no topo do Paper, então a chegada das cópias mais recentes ao domínio continua em conferência e não foi afirmada a partir dessa leitura. Nenhum conteúdo original foi alterado."
+  },
+  {
+   "hora": "11:28",
+   "link": "/adm/",
+   "quando": "2026-12-24T11:28:00-03:00",
+   "texto": "Na rodada das 11h23 conferi a âncora, o leme, o checklist das travas e fiz uma auditoria de integridade do portal. Todos os endereços listados no mapa do site correspondem a páginas reais do portal, sem nenhum endereço quebrado encontrado. Todos os endereços clicáveis deste painel também abrem páginas reais, sem item de deliberação sem destino. A única página sem o balão da Prosa é a página de teste do Universo em beta, que está fora do mapa do site e bloqueada para buscadores, como foi consignado para ela. A leitura pública disponível ainda é a cópia guardada recolhida às 11h03, que é a hora da cópia do leitor, e ainda mostra o estado das 10h53, então a chegada das cópias mais recentes ao domínio continua em conferência e não foi afirmada a partir dessa leitura. Estou publicando esta atualização das 11h28 em lote único, somente com o arquivo de estado do painel. Nenhum conteúdo original foi alterado."
+  },
+  {
+   "hora": "11:27",
+   "link": "/adm/",
+   "quando": "2026-12-24T11:27:00-03:00",
+   "texto": "Na rodada das 11h21 conferi a âncora, o leme, o checklist das travas, o repositório e a leitura pública disponível. O fechamento das 11h22 do Paper já está publicado no repositório, reunindo o painel que voltou a carregar no domínio e o fechamento das 11h04 confirmado no Paper público. A leitura pública em cache disponível nesta rodada foi recolhida às 11h03, que é a hora da cópia guardada pelo leitor, e ainda mostra o estado das 10h53 e o Paper com o fechamento das 10h48 no topo. Por isso, a chegada ao domínio do estado das 11h16, do fechamento das 11h13 e do fechamento das 11h22 ainda não foi afirmada a partir dessa leitura e segue para a próxima conferência ao vivo. Estou publicando esta atualização das 11h27 em lote único, somente com o arquivo de estado do painel. Nenhum conteúdo original foi alterado."
+  },
+  {
+   "hora": "11:16",
+   "link": "/adm/",
+   "quando": "2026-12-24T11:16:00-03:00",
+   "texto": "Na rodada das 11h14 conferi ao vivo, em HTTPS, o painel do ADM, o arquivo de estado e a página do Paper no domínio. O painel carregou mostrando as notificações e o horário, sem ficar preso em carregando, o que confirma que a correção do carregador publicada às 11h05 já chegou ao domínio. O arquivo de estado servido no domínio já é a cópia das 11h12, que é a hora da atualização anterior a esta. O Paper público já abre com o fechamento das 11h04 no topo, que é o fechamento que reuniu o que foi registrado depois do fechamento das 10h52. Com isso, a conferência de propagação que vinha das rodadas anteriores está encerrada, sem entrega nova inventada. Estou publicando esta atualização das 11h16 em lote único e conferindo a chegada dela ao domínio. Nenhum conteúdo original foi alterado."
+  },
+  {
+   "hora": "11:12",
+   "link": "/adm/",
+   "quando": "2026-12-24T11:12:00-03:00",
+   "texto": "Na rodada das 11h03 conferi ao vivo, em HTTPS, o arquivo de estado do painel e a página do Paper no domínio. O arquivo de estado servido no domínio já é a cópia das 10h53, que é a hora da atualização que corrigiu o campo do próximo fechamento do Paper. O Paper servido no domínio já abre com o fechamento das 10h48 no topo, que é o fechamento que reuniu o que foi registrado depois do fechamento das 10h35. Isso confirma que a propagação avançou desde a conferência anterior. A correção do carregador do painel, publicada no repositório às 11h05, e o fechamento das 10h52 do Paper ainda não apareceram no domínio nesta conferência, então a chegada deles continua em conferência. Nenhum conteúdo original foi alterado."
+  }
+ ],
+ "patch_notes": [
+  {
+   "link": "/atualizacoes/versoes/",
+   "quando": "2026-12-24T11:43:00-03:00",
+   "texto": "Universo com carro e Mira refinados: direção, freio, cavalo de pau, painel com marcha e mapinha no carro; movimento, mouse, dispersão, recuo e fôlego no Mira. Cliente continua interno 1.2.8.",
+   "versao": "Universo"
+  },
+  {
+   "link": "/baixar/",
+   "quando": "2026-12-24T01:35:00-03:00",
+   "texto": "Cliente ligado ao mesmo servidor de teste do navegador, com a mesma conta fictícia, mesma Prosa e mesma presença. Quatro jogos reexportados do Godot e downloads atualizados.",
+   "versao": "1.2.8"
+  },
+  {
+   "link": "/atualizacoes/versoes/",
+   "quando": "2026-12-24T01:16:00-03:00",
+   "texto": "A página de notas de atualização por versão entrou no mapa do site, para o buscador encontrar as notas de cada versão do cliente."
+  },
+  {
+   "link": "/universo/mapas/",
+   "quando": "2026-12-24T01:13:00-03:00",
+   "texto": "O atlas de mapas do Universo ganhou o balão da Prosa no mesmo padrão das outras páginas, completando a presença da Prosa nas páginas públicas do portal."
+  },
+  {
+   "link": "/adm/",
+   "quando": "2026-12-24T01:12:00-03:00",
+   "texto": "ADM com barra completa e métricas sob responsabilidade de Muse; Prosa em todos os lugares principais; pitch com a Virada na mesa verde atual."
+  },
+  {
+   "link": "/baixar/",
+   "quando": "2026-12-24T01:08:00-03:00",
+   "texto": "Cliente interno 1.2.7: selo de versão visível no login, Prosa nos jogos, atalho único e reparo de atalhos; quatro jogos do Godot exportados de novo com Prosa."
+  },
+  {
+   "link": "/adm/",
+   "quando": "2026-12-24T01:06:00-03:00",
+   "texto": "ADM: clicar de novo na opção já marcada da deliberação desmarca a escolha, no painel e nas métricas."
+  },
+  {
+   "link": "/adm/",
+   "quando": "2026-12-24T01:01:00-03:00",
+   "texto": "ADM: aviso de falha de busca some quando a busca volta a funcionar, sem ficar preso na tela."
+  },
+  {
+   "link": "/atualizacoes/versoes/",
+   "quando": "2026-12-24T00:56:00-03:00",
+   "texto": "Versão 1.2.6: Cliente reconstruído com login travado na abertura, atalho único, reparo de atalhos sem reinstalar e balão da Prosa arrastável nos jogos embutidos. Os quatro jogos do Godot foram exportados de novo com a Prosa arrastável e a voz de ensaio. Os downloads foram recolocados nas páginas de baixar e de jogar. Limites honestos: sem teste em Windows real, sem assinatura digital e a Prosa fixa da barra lateral ainda fora do executável. Felipe notou o mesmo tamanho do download anterior e pediu verificação, que está em andamento em outra frente; até ela fechar, a igualdade de tamanho não prova nem desmente a modificação."
+  },
+  {
+   "link": "/atualizacoes/versoes/",
+   "quando": "2026-12-23T23:59:00-03:00",
+   "texto": "Versão 1.2.5: Correções a partir do teste de Felipe. Age Agora ganhou segurar, arrastar e soltar a carta no patamar certo, com o patamar válido acendendo, e clicar sem arrastar amplia a carta. Virada ganhou arrastar a carta para a pilha numa mesa verde grande, sem layout comprimido. A Prosa entrou nos quatro jogos pelo balão. O cliente passou a abrir na tela inicial travada pedindo login. Instalador interno 1.2.5, cerca de 136 megabytes, por usuário sem administrador, atalho único e reparo de atalhos sem reinstalar. Sem teste em Windows real e sem assinatura digital."
+  },
+  {
+   "link": "/atualizacoes/versoes/",
+   "quando": "2026-12-22T02:19:00-03:00",
+   "texto": "Versão 1.2.4: Cliente apontado pelo portal na época do portal rede social, com login travado, comunidade limpa e Jogar levando a baixar o cliente. Não há nota própria desta versão guardada nos arquivos, então este texto é reconstrução a partir do roadmap e da data do instalador em disco. O que mudou por dentro em relação ao 1.2.3 não foi verificado."
+  },
+  {
+   "link": "/atualizacoes/versoes/",
+   "quando": "2026-12-21T22:51:00-03:00",
+   "texto": "Versão 1.2.3: Pacote de atualização gerado na mesma noite do 1.2.2, com manifesto em rascunho guardado em disco. O LEIA-ME desta pasta repete o texto do 1.2.2, inclusive mandando rodar o instalador 1.2.2, então não existe nota própria confiável. Reconstrução honesta: foi uma iteração do pacote de atualização automática, e a diferença exata para o 1.2.2 não foi verificada."
+  },
+  {
+   "link": "/atualizacoes/versoes/",
+   "quando": "2026-12-21T22:07:00-03:00",
+   "texto": "Versão 1.2.2 — Àagora Agora 0.1: Divisor de águas. O cliente virou a porta única do universo: comunidade, Universo e os quatro jogos dentro dele, com um atalho só e nenhum atalho próprio de jogo. Corrigiu o atalho quebrado do 1.2.1, instalando por cima com os dados preservados e apagando os atalhos antigos dos jogos. O nome da fase é Àagora Agora 0.1 e o número interno que o atualizador compara é 1.2.2. Atualização automática por dentro, conta local e dados preservados ao desinstalar."
+  },
+  {
+   "link": "/atualizacoes/versoes/",
+   "quando": "2026-12-21T21:28:00-03:00",
+   "texto": "Versão 1.2.1: Atualização automática embutida: o endereço oficial já vem pré-configurado e o cliente procura versão nova sozinho ao abrir, sem colar link. Comunidade corrigida, com balões redondos, abrir consagrando a mídia, RIP em linha contínua num sentido só, conta master moderadora e feed filtrável. Universo com globo distribuído e retalhos atemporais. Defeito conhecido depois: atalhos que não abriam, corrigido no 1.2.2."
+  },
+  {
+   "link": "/atualizacoes/versoes/",
+   "quando": "2026-12-21T21:21:00-03:00",
+   "texto": "Versão 1.2.0: Versão final offline do cliente completo, sem site e sem domínio. Trouxe a atualização pelo link do Google Drive: colar o link do manifesto, verificar o que há de novo, baixar conferindo tamanho e assinatura de arquivo antes de aplicar, guardar a versão anterior para voltar e voltar sozinho se a nova não abrir. Também importar pacote offline. Conta local, sem login fingido."
+  },
+  {
+   "link": "/atualizacoes/versoes/",
+   "quando": "2026-12-21T19:57:00-03:00",
+   "texto": "Versão 1.1.0: Cliente com o feed primeiro e canal do servidor, aba Universo com globo, mídia ripada com janela de seis horas e loja por destino. Os quatro jogos sincronizados: Duelo na mesa e no layout da beta.3 com hologramas, Autochess sem Pinóquio com fases e forja, Age Agora com mestre como item acoplável e Virada intacta."
+  }
+ ],
+ "proxima_atualizacao": "a cada 10 minutos (rodada automática do estúdio)",
+ "proximo_fechamento_paper": "2026-12-24 14:15 (fechamento de quatro em quatro horas)"
 }
