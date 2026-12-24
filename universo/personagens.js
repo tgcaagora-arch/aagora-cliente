@@ -1,8 +1,15 @@
-/* Universo Àagora — personagens como pinos transitando no mapa 2D.
-   Felipe (2026-12-23 18:52): explorar informação do Universo é pelo mapa 2D —
-   entrar no pino e ver onde o personagem está agora, transitando. A tela cheia
-   "Encontrar no Universo" (busca/grade/detalhes/itens de cada jogo) mora na
-   Wiki: /wiki/biblioteca/ — nada se perde, o pino liga direto no registro.
+/* Universo Àagora — personagens como pinos no contexto que Felipe está vendo.
+   Felipe (2026-12-23 21:46): ele estava adorando explorar o mundo e adorou a
+   Liga das Nações, mas clicar em personagens mostrava os pinos de maneira
+   ruim, flutuando fora do globo e sem respeitar o contexto. A regra agora é
+   uma só: o personagem é ativado no mapa da coisa que a pessoa está vendo.
+   No globo, os pinos moram sobre o planeta, agrupados na região de cada um
+   e presos dentro do disco real do globo. Na Liga, moram sobre o território
+   da região deles na mesa diplomática. Numa região, aparecem só os
+   personagens daquela região, junto ao pino da carta de cada um no mapa
+   aberto, acompanhando zoom e arrasto. Na cena e no modo de direção, nenhum
+   pino flutua por cima da tela. A tela cheia "Encontrar no Universo" mora na
+   Wiki: /wiki/biblioteca/ — o pino liga direto no registro.
    Barra principal (À ▶ à esquerda, Personagens à direita) fica ACIMA do menu
    de explorar: z-index 60, acima do canvas/menu da região e do detalhe. */
 (function () {
@@ -18,7 +25,10 @@
     '#pers-mapa .pino:hover,#pers-mapa .pino:focus-visible{border-color:#fff;z-index:5}',
     '#pers-mapa .pino .rot{position:absolute;left:50%;top:112%;transform:translateX(-50%) rotate(45deg);white-space:nowrap;background:rgba(4,10,24,.85);color:#eef1f8;font:600 11px system-ui,sans-serif;padding:2px 8px;border-radius:999px;opacity:0;pointer-events:none}',
     '#pers-mapa .pino:hover .rot,#pers-mapa .pino:focus-visible .rot{opacity:1}',
-    '#pers-barra{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:55;display:none;gap:8px;align-items:center;background:rgba(10,20,40,.92);border:1px solid #c9a22744;border-radius:999px;padding:7px 10px;max-width:94vw;box-sizing:border-box}',
+    /* Barra inteira, sem corte e sem cobrir a instrução de clique nem os
+       botões de região do Godot, que moram nos últimos ~100px da tela
+       (print de Felipe, 2026-12-23: barra sobreposta e cortada). */
+    '#pers-barra{position:fixed;left:50%;bottom:112px;transform:translateX(-50%);z-index:55;display:none;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;background:rgba(10,20,40,.92);border:1px solid #c9a22744;border-radius:18px;padding:7px 12px;width:max-content;max-width:min(96vw,1040px);box-sizing:border-box}',
     '#pers-barra.aberto{display:flex}',
     '#pers-barra select{background:#101e3d;color:#eef1f8;border:1px solid #c9a22744;border-radius:999px;padding:7px 10px;font-size:13px}',
     '#pers-barra a{color:#e8c15a;font:600 13px system-ui,sans-serif;text-decoration:none;white-space:nowrap}',
@@ -32,7 +42,7 @@
     '#pers-det .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}',
     '#pers-det .links a{border:1px solid #c9a22766;border-radius:999px;padding:8px 12px;color:#eef1f8;text-decoration:none;font-size:13px}',
     '#pers-det .links a:hover{color:#e8c15a;border-color:#e8c15a}',
-    '@media(max-width:640px){#pers-barra{flex-wrap:wrap;justify-content:center;border-radius:18px}}'
+    '@media(max-width:640px){#pers-barra{bottom:150px;max-width:96vw}#pers-barra a{white-space:normal;text-align:center}}'
   ].join('\n');
   document.head.appendChild(css);
 
@@ -62,6 +72,7 @@
 
   var selRegiao = barra.querySelector('select'), conta = barra.querySelector('.conta');
   var todos = [], pinos = [], aberto = false, raf = null;
+  var contextoDesenhado = '', contaMostrada = '';
   var reduz = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function esc(s) { return (s || '').toString().replace(/[&<>"']/g, function (c) {
@@ -108,14 +119,87 @@
     return { x: Math.min(96, c.x + 2.4), y: Math.min(94, c.y + 3.2),
              fase: (h % 628) / 100, raio: 0.7 + (h % 10) / 14, vel: 0.12 + (h % 10) / 60 };
   }
+  /* O Godot publica a tela atual e onde cada coisa está
+     (window.__aagoraUniverso): estado, região aberta, âncoras das regiões
+     no globo, disco real do globo, territórios da Liga e lugares do mapa
+     aberto com a chave da carta. Sem a ponte (pacote antigo em cache),
+     vale o globo com âncoras padrão dentro do disco estimado — nunca a
+     grade de tela cheia do mapa, que foi o erro do print de Felipe. */
+  var ancoraPadrao = {
+    'BR-1964': { x: 0.42, y: 0.40 }, 'Oposição': { x: 0.58, y: 0.42 },
+    'Frente Nacional': { x: 0.44, y: 0.62 }, 'Frente Popular': { x: 0.60, y: 0.60 } };
+  var ligaPadrao = {
+    'BR-1964': { x: 0.10, y: 0.24 }, 'Oposição': { x: 0.90, y: 0.22 },
+    'Frente Nacional': { x: 0.10, y: 0.84 }, 'Frente Popular': { x: 0.90, y: 0.86 } };
+  function estadoUniverso() {
+    var u = window.__aagoraUniverso;
+    return (u && u.estado) ? u : null;
+  }
+  function contexto(u) {
+    if (!u) return 'globo';
+    if (u.estado === 'regiao' || u.estado === 'liga' || u.estado === 'globo') return u.estado;
+    return 'outro'; /* cena, direção, transição: nenhum pino por cima */
+  }
+  var nomesRegioes = ['BR-1964', 'Oposição', 'Frente Nacional', 'Frente Popular'];
+  /* Situação mestre acontece nas quatro regiões: no globo e na Liga, cada
+     uma mora numa região, escolhida de forma estável pelo código. */
+  function regiaoDoPino(p) {
+    if (ancoraPadrao[p.regiao]) return p.regiao;
+    return nomesRegioes[semente(p.id) % nomesRegioes.length];
+  }
+  function ancoraDe(lista, padrao, nome) {
+    if (lista) {
+      for (var i = 0; i < lista.length; i++) {
+        if (lista[i].nome === nome) return lista[i];
+      }
+    }
+    var a = padrao[nome] || { x: 0.5, y: 0.5 };
+    return { nome: nome, x: a.x, y: a.y, frente: true };
+  }
+  function chaveDoPino(p) {
+    return p.origem === 'mestre' ? p.id : p.regiao + ':' + parseInt(p.numero, 10);
+  }
   function desenhar() {
-    var regiao = selRegiao.value;
-    var lista = todos.filter(function (p) { return !regiao || p.regiao === regiao; });
-    /* No mapa, um punhado transitando por vez (legível); o resto está na Wiki. */
-    var visiveis = lista.slice(0, 24);
-    conta.textContent = visiveis.length + ' transitando · ' + lista.length + ' na região';
+    var u = estadoUniverso();
+    var ctx = contexto(u);
+    contextoDesenhado = ctx + '|' + (u && u.regiao ? u.regiao : '') + '|' + selRegiao.value;
+    var visiveis = [];
+    if (ctx === 'regiao' && u.regiao) {
+      /* Na região, só os personagens daquela região: os vinte do deck e as
+         situações mestres, que aparecem conforme o filtro do mapa. O
+         seletor acompanha a região aberta e fica travado nela. */
+      selRegiao.value = u.regiao;
+      selRegiao.disabled = true;
+      visiveis = todos.filter(function (p) {
+        return p.regiao === u.regiao || p.origem === 'mestre';
+      });
+    } else {
+      selRegiao.disabled = false;
+      var regiao = selRegiao.value;
+      var lista = todos.filter(function (p) {
+        return !regiao || regiaoDoPino(p) === regiao;
+      });
+      /* Um punhado legível por vez, intercalando as regiões para cada uma
+         aparecer no seu lugar, em vez de vinte pinos de uma região só. */
+      var filas = {};
+      nomesRegioes.forEach(function (nome) { filas[nome] = []; });
+      lista.forEach(function (p) { filas[regiaoDoPino(p)].push(p); });
+      for (var rodada = 0; visiveis.length < 24; rodada++) {
+        var avancou = false;
+        nomesRegioes.forEach(function (nome) {
+          if (filas[nome][rodada] && visiveis.length < 24) {
+            visiveis.push(filas[nome][rodada]); avancou = true;
+          }
+        });
+        if (!avancou) break;
+      }
+    }
     mapa.innerHTML = '';
+    var porRegiao = {};
     pinos = visiveis.map(function (p) {
+      var onde = regiaoDoPino(p);
+      var indice = porRegiao[onde] || 0;
+      porRegiao[onde] = indice + 1;
       var el = document.createElement('button');
       el.type = 'button'; el.className = 'pino';
       el.setAttribute('aria-label', p.nome + ' — ' + p.familia + ', ' + p.classe + ', em ' + p.regiao);
@@ -123,20 +207,95 @@
         esc(p.nome) + ' · ' + esc(p.regiao) + '</span>';
       el.addEventListener('click', function () { abrirDetalhe(p); });
       mapa.appendChild(el);
-      return { el: el, p: p, b: base(p) };
+      return { el: el, p: p, b: base(p), indice: indice, chave: chaveDoPino(p) };
     });
     posicionar(0);
   }
+  function mostrarConta(texto) {
+    if (texto !== contaMostrada) { contaMostrada = texto; conta.textContent = texto; }
+  }
   function posicionar(t) {
+    var u = estadoUniverso();
+    var ctx = contexto(u);
+    /* Na Liga, a barra sobe para não cobrir o botão de voltar ao globo. */
+    barra.style.bottom = ctx === 'liga' ? '148px' : '';
+    var largura = window.innerWidth, altura = window.innerHeight;
+    var lugares = {};
+    if (ctx === 'regiao' && u.lugares) {
+      u.lugares.forEach(function (l) { lugares[l.chave] = l; });
+    }
+    var naTela = 0;
     pinos.forEach(function (pin) {
       var b = pin.b, a = b.fase + (reduz ? 0 : t * 0.001 * b.vel);
-      pin.el.style.left = (b.x + Math.cos(a) * b.raio) + '%';
-      pin.el.style.top = (b.y + Math.sin(a * 1.3) * b.raio * 0.7) + '%';
+      var transitoX = Math.cos(a) * 6, transitoY = Math.sin(a * 1.3) * 4;
+      var x = null, y = null;
+      if (ctx === 'regiao') {
+        /* Junto ao pino da carta dele no mapa aberto, acompanhando zoom e
+           arrasto. Fora do filtro atual ou fora da vista, não aparece. */
+        var lugar = lugares[pin.chave];
+        if (lugar) {
+          x = lugar.x * largura + 34 + transitoX;
+          y = lugar.y * altura + 30 + transitoY;
+          if (x < 24 || x > largura - 24 || y < 124 || y > altura - 44) x = null;
+        }
+      } else if (ctx === 'liga') {
+        /* Sobre o território da região dele na mesa da Liga. */
+        var territorio = ancoraDe(u && u.liga, ligaPadrao, regiaoDoPino(pin.p));
+        var anguloLiga = pin.indice * 2.39996 + b.fase * 0.15;
+        var raioLiga = 30 + 24 * Math.floor(pin.indice / 6);
+        x = territorio.x * largura + Math.cos(anguloLiga) * raioLiga + transitoX;
+        y = territorio.y * altura + Math.sin(anguloLiga) * raioLiga * 0.72 + transitoY;
+        x = Math.max(28, Math.min(largura - 28, x));
+        y = Math.max(64, Math.min(altura - 120, y));
+      } else if (ctx === 'globo') {
+        /* Agrupado ao redor da âncora da região, sobre o planeta, e some
+           quando a região gira para o lado de trás. */
+        var ancora = ancoraDe(u && u.regioes, ancoraPadrao, regiaoDoPino(pin.p));
+        if (ancora.frente) {
+          var angulo = pin.indice * 2.39996 + b.fase * 0.15;
+          var raio = 42 + 26 * Math.floor(pin.indice / 6);
+          x = ancora.x * largura + Math.cos(angulo) * raio + transitoX;
+          y = ancora.y * altura + Math.sin(angulo) * raio * 0.82 + transitoY;
+          /* Nunca fora do disco do globo: o Godot publica o disco real;
+             sem a ponte, vale a estimativa conservadora do planeta. */
+          var disco = (u && u.disco) ? u.disco : null;
+          var cx = disco ? disco.x * largura : largura / 2;
+          var cy = disco ? disco.y * altura : altura / 2;
+          var raioGlobo = disco
+            ? Math.min(disco.raio_x * largura, disco.raio_y * altura) - 30
+            : Math.min(largura, altura) * 0.30;
+          raioGlobo = Math.max(60, raioGlobo);
+          var dx = x - cx, dy = y - cy, dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist > raioGlobo && dist > 0) {
+            x = cx + dx / dist * raioGlobo;
+            y = cy + dy / dist * raioGlobo;
+          }
+        }
+      }
+      if (x === null) { pin.el.style.display = 'none'; return; }
+      naTela++;
+      pin.el.style.display = '';
+      pin.el.style.left = x + 'px';
+      pin.el.style.top = y + 'px';
     });
+    if (ctx === 'regiao' && u.regiao) {
+      mostrarConta(naTela + ' personagens em ' + u.regiao + ' · junto ao pino da carta');
+    } else if (ctx === 'liga') {
+      mostrarConta(naTela + ' personagens na Liga · cada um no território da sua região');
+    } else if (ctx === 'globo') {
+      mostrarConta(naTela + ' personagens sobre o globo · nas regiões deles');
+    } else {
+      mostrarConta('Personagens aparecem no globo, na Liga e no mapa da região');
+    }
   }
   function animar(t) {
     if (!aberto) return;
-    posicionar(t || 0);
+    /* Mudou de contexto (globo, Liga, região, cena), redesenha a seleção
+       para o mapa que a pessoa está vendo agora. */
+    var u = estadoUniverso();
+    var chave = contexto(u) + '|' + (u && u.regiao ? u.regiao : '') + '|' + selRegiao.value;
+    if (todos.length && chave !== contextoDesenhado) desenhar();
+    else posicionar(t || 0);
     raf = requestAnimationFrame(animar);
   }
   function abrirDetalhe(p) {
