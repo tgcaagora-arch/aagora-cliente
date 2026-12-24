@@ -1,12 +1,12 @@
 {
- "agora_fazendo": "Estou conferindo a chegada ao domínio do estado do painel das 08h53, que já está publicado no repositório junto com a complementação do Paper das 06h58. Na leitura pública mais recente o endereço ainda servia a cópia antiga das 01h35, então a propagação segue em conferência, sem ser afirmada antes de aparecer no endereço público.",
+ "agora_fazendo": "Confirmei ao vivo, às 10h08, que a publicação chegou ao domínio. O arquivo de estado servido em HTTPS já é o das 10h00, com o item de teste apontando para baixar o cliente interno 1.2.8, que é o número interno da versão atual, instalar e abrir pelo atalho único, e o Paper público já abre com o fechamento das 10h00 no topo. Agora estou registrando essa confirmação no painel, sem inventar entrega nova.",
  "aguardando_felipe": [
   "A conta de desenvolvedor da Google Play, a taxa única de vinte e cinco dólares americanos, contas em redes sociais para publicar os vídeos e qualquer pagamento de anúncio continuam dependendo de Felipe, um item por vez.",
   "O seu olho sobre as quatro partidas de protótipo no Godot continua sendo necessário para decidir se a dinâmica está no caminho certo antes de promover os protótipos aos projetos oficiais.",
   "O Search Console e a medição de visitas continuam dependendo da sua conta, e os anúncios, as mensagens de confirmação e a conferência forte de CPF envolvem pagamento.",
   "O teste de um executável num Windows de verdade e qualquer exclusão permanente continuam dependendo da sua presença."
  ],
- "atualizado_em": "2026-12-24T10:00:00-03:00",
+ "atualizado_em": "2026-12-24T10:09:00-03:00",
  "deliberar": [
   {
    "item": "Cliente interno 1.2.8 ligado ao servidor de teste, com downloads atualizados",
@@ -63,6 +63,18 @@
  ],
  "notificacoes": [
   {
+   "hora": "10:09",
+   "link": "/adm/",
+   "quando": "2026-12-24T10:09:00-03:00",
+   "texto": "Confirmei ao vivo, às 10h08, que a publicação chegou ao domínio. O arquivo de estado servido em HTTPS já mostra a atualização das 10h00, que é a hora em que ele foi publicado no repositório, e nenhum item de deliberação manda baixar a versão anterior do cliente. O item de teste aponta para baixar o cliente interno 1.2.8, que é o número interno da versão atual, instalar, abrir pelo atalho único e conferir a mesma Prosa do navegador. O Paper público também já abre com o fechamento das 10h00 no topo, acima do fechamento das 06h58. Isso encerra a conferência de propagação que vinha desde a madrugada, sem entrega nova inventada. Nenhum conteúdo original foi alterado."
+  },
+  {
+   "hora": "10:08",
+   "link": "/adm/",
+   "quando": "2026-12-24T10:08:00-03:00",
+   "texto": "Na rodada das 10h08 conferi a âncora, o leme, as notas de atualização e o estado publicado. O texto fixo do ADM ainda dizia que cada página de jogo linka o próprio fórum, contrariando a regra consignada de que a entrada pública dos fóruns é só pela Wiki de cada jogo. Corrigi esse texto e confirmei no portal que somente a Wiki, este painel interno e os próprios fóruns linkam os fóruns. A leitura pública do Paper disponível nesta rodada ainda mostrava o fechamento das 01h35 no topo, então a propagação do fechamento das 10h00 ao domínio continua sem ser afirmada. Nenhum conteúdo original foi alterado."
+  },
+  {
    "hora": "10:00",
    "link": "/adm/",
    "quando": "2026-12-24T10:00:00-03:00",
@@ -115,16 +127,6 @@
    "link": "/adm/",
    "quando": "2026-12-24T01:09:00-03:00",
    "texto": "Conferi a integridade do painel do ADM nesta rodada. Todos os endereços que o painel oferece para clicar existem no portal, incluindo a âncora do fechamento no Paper, e as notificações e as notas de atualização continuam em ordem, da mais recente para a mais antiga. O arquivo de estado publicado no repositório já é o das 01h08, com o cliente interno 1.2.7. A leitura em cache do endereço público ainda mostrava uma cópia mais antiga, então a propagação para o domínio segue sendo confirmada nas próximas rodadas, sem afirmar que já chegou. Nenhum conteúdo original foi alterado."
-  },
-  {
-   "link": "/baixar/",
-   "quando": "2026-12-24T01:08:00-03:00",
-   "texto": "Cliente verificado e reconstruído como interno 1.2.7: o 1.2.6 estava modificado, mas só 3.473 bytes maior que o 1.2.5, por isso o tamanho arredondado parecia igual. O 1.2.7 tem selo de versão visível no login, Prosa nos jogos, atalho único e reparo de atalhos, e os quatro jogos do Godot foram exportados de novo com autotestes aprovados."
-  },
-  {
-   "link": "/adm/",
-   "quando": "2026-12-24T01:06:00-03:00",
-   "texto": "Corrigi um defeito de funcionamento da deliberação do painel do ADM. Antes, depois de marcar aprovado, barrar ou corrigir num item, não havia como desmarcar clicando de novo na mesma opção, e uma marcação feita por engano ficava presa no resumo. Agora clicar de novo na opção já marcada desmarca a escolha, e clicar em outra opção continua trocando a marcação. A mesma correção vale para a deliberação das métricas. O teste passou nas oito conferências, incluindo marcar, desmarcar e trocar de opção. Nenhum conteúdo original foi alterado."
   }
  ],
  "patch_notes": [
