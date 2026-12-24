@@ -1,0 +1,117 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lore — quatro histórias contadas pelas cartas | Wiki Àagora</title>
+<meta name="description" content="Na Wiki do Àagora, a Lore é formato história: escolha um dos quatro decks liberados e veja a região contada em cenas concatenadas das ilustrações das cartas.">
+<link rel="canonical" href="https://aagoraplay.com.br/wiki/lore/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Àagora Play">
+<meta property="og:title" content="Lore — quatro histórias contadas pelas cartas | Wiki Àagora">
+<meta property="og:description" content="Quatro pontos de vista, quatro histórias. Cada uma é contada pelas ilustrações do seu deck, sem precisar amarrar uma na outra.">
+<meta property="og:url" content="https://aagoraplay.com.br/wiki/lore/">
+<meta property="og:image" content="https://aagoraplay.com.br/assets/og-aagora-play.jpg">
+<meta name="theme-color" content="#0a1428"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/portal.css?v=20261223-prosa-amigos-v1">
+<style>
+.loreh{max-width:1120px;margin:auto;padding:28px 18px 80px;color:#dbe2f2;text-align:left}
+.loreh h1{color:#e8c15a;font-size:clamp(34px,6vw,60px);margin:0 0 6px}
+.loreh h2{color:#e8c15a;margin:0 0 6px}.loreh p{line-height:1.65;font-size:17px}
+.selo{display:inline-block;border:1px solid rgba(201,162,39,.55);border-radius:999px;padding:2px 11px;color:#e8c15a;font-size:12px;margin:0 6px 8px 0}
+.escolhas{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:24px 0}
+.escolha{background:rgba(16,30,61,.8);border:1px solid rgba(201,162,39,.35);border-radius:18px;padding:14px;cursor:pointer;text-align:left;color:inherit;font:inherit}
+.escolha:hover,.escolha.ativa{border-color:#e8c15a}
+.escolha img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;display:block}
+.escolha b{color:#fff;font-size:20px;display:block;margin:10px 0 2px}.escolha span{color:#e8c15a}
+.escolha small{display:block;color:#b9c6e2;line-height:1.5;margin-top:6px}
+.filtros{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:18px 0}
+.filtros label{color:#e8c15a;font-size:14px}
+.filtros select,.filtros input{background:#0d1b38;color:#fff;border:1px solid rgba(201,162,39,.5);border-radius:999px;padding:8px 13px;font:inherit}
+.palco{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:26px;align-items:start;background:rgba(16,30,61,.72);border:1px solid rgba(201,162,39,.35);border-radius:22px;padding:22px}
+.palco img.cena{width:100%;border-radius:16px;border:1px solid rgba(201,162,39,.5);display:block}
+.palco .frase{font-size:22px;color:#fff;font-style:italic}
+.palco .efeito{color:#b9c6e2}.palco a{color:#e8c15a}
+.navcena{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.navcena button{border:1px solid rgba(201,162,39,.6);border-radius:999px;padding:9px 16px;color:#f3e5bb;background:rgba(201,162,39,.14);cursor:pointer;font:inherit}
+.progresso{height:8px;background:#0d1b38;border-radius:99px;overflow:hidden;margin:14px 0}
+.progresso i{display:block;height:100%;background:#e8c15a;transition:width .3s}
+.filme{display:flex;gap:8px;overflow-x:auto;padding:14px 2px}
+.filme button{flex:0 0 84px;padding:0;border:2px solid transparent;border-radius:10px;background:none;cursor:pointer}
+.filme button.ativa{border-color:#e8c15a}.filme img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;display:block}
+.filme small{color:#b9c6e2;display:block;font-size:11px;line-height:1.3;margin-top:3px}
+.oculta{display:none}
+@media(max-width:820px){.palco{grid-template-columns:1fr}}
+</style></head><body>
+<nav class="menu-icones" aria-label="Menu">
+<a href="/" title="Àagora">À</a><a href="/wiki/" title="Wiki">Wiki</a><a href="/wiki/biblioteca/" title="Biblioteca">Biblioteca</a><a href="/universo/" title="Universo">Universo</a><a href="/jogar/" title="Jogar">▶</a>
+</nav>
+<main class="loreh">
+<span class="selo">Wiki · Lore em formato história</span><span class="selo">história nova é proposta para Felipe deliberar</span>
+<h1>Quatro histórias, contadas pelas cartas</h1>
+<p>Escolha um dos quatro decks liberados. Cada deck é um ponto de vista, e a história dele é contada numa apresentação de cenas compostas em concatenação dos cards: um resumo das ilustrações daquele deck, cena depois de cena.</p>
+<p>Cada história é uma história. Nenhuma precisa amarrar na outra, e não há problema se ficarem discrepantes. No caminho, cartas mestres e campeões de outros decks aparecem presentes na demonstração. Lendo, você entende cada região já explorada através da composição das cartas e identifica o que mais gosta, independente do jogo.</p>
+
+<section aria-label="Escolha o ponto de vista"><h2>Escolha o ponto de vista</h2><div class="escolhas" id="escolhas"></div></section>
+
+<section id="historia" aria-label="História contada">
+<h2 id="h-titulo"></h2><p id="h-desc"></p>
+<div class="filtros">
+<label>Personagem <select id="f-personagem"><option value="">todos</option></select></label>
+<label>Elemento <select id="f-elemento"><option value="">todos</option><option>Ação</option><option>Escândalo</option><option>Reviravolta</option><option value="mestre">Carta mestre presente</option><option value="convidado">Campeão convidado</option></select></label>
+<label>Buscar <input id="f-busca" type="search" placeholder="nome ou frase"></label>
+<span id="f-conta" aria-live="polite"></span>
+</div>
+<div class="progresso"><i id="barra"></i></div>
+<article class="palco" id="palco"></article>
+<div class="navcena">
+<button id="anterior">← Cena anterior</button><button id="proxima">Próxima cena →</button>
+<button id="tocar">▶ Apresentar</button>
+</div>
+<div class="filme" id="filme" aria-label="Todas as cenas desta história"></div>
+<p>Quer outro ponto de vista? Volte às quatro escolhas acima e troque de história. O registro bruto de cada carta continua na <a href="/wiki/biblioteca/">biblioteca da Wiki</a>, e a região de cada história pode ser explorada no <a href="/universo/">Universo</a>.</p>
+</section>
+</main>
+<footer>Wiki Àagora · Lore em formato história · cartas, textos e ilustrações originais intocados · história nova é proposta até o veredito de Felipe</footer>
+<script src="/assets/lore-historias.js?v=20261223-historia"></script>
+<script>
+(function(){
+var H=window.LORE_HISTORIAS||[],atual=0,cena=0,timer=null;
+var $=function(id){return document.getElementById(id)};
+function visiveis(){var p=$('f-personagem').value,e=$('f-elemento').value,b=$('f-busca').value.toLowerCase();
+ return H[atual].cenas.map(function(c,i){return [c,i]}).filter(function(x){var c=x[0];
+  return (!p||c.personagem===p)&&(!e||c.secao===e||c.kind===e)&&(!b||(c.nome+' '+c.frase).toLowerCase().indexOf(b)>=0)});}
+function rotulo(c){return c.kind==='mestre'?'Carta mestre presente':c.kind==='convidado'?'Campeão convidado de '+c.deck:c.deck+' · '+c.secao;}
+function mostra(){
+ var lista=visiveis(); if(!lista.length){$('palco').innerHTML='<p>Nenhuma cena com esse filtro nesta história.</p>';$('filme').innerHTML='';$('barra').style.width='0';$('f-conta').textContent='0 cenas';return;}
+ if(cena>=lista.length)cena=lista.length-1; if(cena<0)cena=0;
+ var c=lista[cena][0],total=H[atual].cenas.length;
+ $('f-conta').textContent=lista.length+' de '+total+' cenas nesta história';
+ $('barra').style.width=((cena+1)/lista.length*100)+'%';
+ $('palco').innerHTML='<img class="cena" src="'+c.img+'" alt="Ilustração de '+c.nome+'"><div>'
+  +'<span class="selo">Cena '+(lista[cena][1]+1)+' de '+total+'</span><span class="selo">'+rotulo(c)+'</span>'
+  +'<h2>'+c.nome+'</h2><p class="frase">“'+c.frase+'”</p>'
+  +(c.ambiente?'<p>'+c.ambiente+'.</p>':'')
+  +'<p>Na história de '+H[atual].deck+', esta ilustração entra como '+c.tipo.toLowerCase()+' e empurra a região para a próxima cena. É a composição das cartas que conta o que aconteceu aqui.</p>'
+  +(c.efeito?'<p class="efeito"><b>Registro da carta:</b> '+c.efeito+'</p>':'')
+  +'<p><a href="'+c.link+'">Ver a carta no registro da Wiki →</a></p></div>';
+ $('filme').innerHTML=lista.map(function(x,i){var c=x[0];
+  return '<button data-i="'+i+'" class="'+(i===cena?'ativa':'')+'" title="'+c.nome+'"><img src="'+c.img+'" alt=""><small>'+(x[1]+1)+'. '+c.nome+'</small></button>'}).join('');
+ Array.prototype.forEach.call($('filme').querySelectorAll('button'),function(b){b.onclick=function(){cena=+b.dataset.i;mostra();}});
+}
+function escolhe(i){atual=i;cena=0;var h=H[i];
+ $('h-titulo').textContent=h.deck+' — '+h.titulo;$('h-desc').textContent=h.descricao+' São '+h.cenas.length+' cenas: as vinte cartas do deck em sequência, com cartas mestres e campeões convidados aparecendo no caminho.';
+ var nomes=[];h.cenas.forEach(function(c){if(nomes.indexOf(c.personagem)<0)nomes.push(c.personagem)});
+ $('f-personagem').innerHTML='<option value="">todos</option>'+nomes.map(function(n){return '<option>'+n+'</option>'}).join('');
+ $('f-elemento').value='';$('f-busca').value='';
+ Array.prototype.forEach.call($('escolhas').children,function(el,j){el.classList.toggle('ativa',j===i)});
+ if(location.hash!=='#'+h.slug)history.replaceState(null,'','#'+h.slug);
+ mostra();}
+$('escolhas').innerHTML=H.map(function(h,i){return '<button class="escolha" data-i="'+i+'"><img src="'+h.capa+'" alt=""><span>Ponto de vista '+(i+1)+' de 4</span><b>'+h.deck+'</b><span>'+h.titulo+'</span><small>'+h.descricao+'</small></button>'}).join('');
+Array.prototype.forEach.call($('escolhas').children,function(el){el.onclick=function(){escolhe(+el.dataset.i);$('historia').scrollIntoView({behavior:'smooth'})}});
+$('anterior').onclick=function(){cena--;mostra()};$('proxima').onclick=function(){cena++;mostra()};
+['f-personagem','f-elemento'].forEach(function(id){$(id).onchange=function(){cena=0;mostra()}});
+$('f-busca').oninput=function(){cena=0;mostra()};
+$('tocar').onclick=function(){if(timer){clearInterval(timer);timer=null;this.textContent='▶ Apresentar';return;}
+ this.textContent='⏸ Pausar';timer=setInterval(function(){var n=visiveis().length;if(cena>=n-1){clearInterval(timer);timer=null;$('tocar').textContent='▶ Apresentar';return;}cena++;mostra();},3500);};
+document.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){cena++;mostra()}if(e.key==='ArrowLeft'){cena--;mostra()}});
+var ini=H.findIndex(function(h){return '#'+h.slug===location.hash});escolhe(ini>=0?ini:0);
+})();
+</script></body></html>
