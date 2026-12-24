@@ -1,12 +1,20 @@
 {
-  "agora_fazendo": "Estou corrigindo o painel do ADM para ele não quebrar quando os votos de deliberação guardados no navegador estiverem em formato inesperado. A Lore em formato história dentro da Wiki, registrada na rodada anterior, continua preservada sem regressão.",
+  "agora_fazendo": "Estou corrigindo a aba de métricas do painel do ADM para ela não quebrar quando o arquivo de métricas vier em formato inesperado. A diagramação refeita da Lore dentro da Wiki, registrada às 22h10, continua preservada sem regressão.",
   "aguardando_felipe": [
     "O seu olho sobre as quatro partidas de protótipo no Godot continua sendo necessário para decidir se a dinâmica está no caminho certo antes de promover os protótipos aos projetos oficiais.",
     "O Search Console e a medição de visitas continuam dependendo da sua conta, e os anúncios, as mensagens de confirmação e a conferência forte de CPF envolvem pagamento.",
     "O teste de um executável num Windows de verdade e qualquer exclusão permanente continuam dependendo da sua presença."
   ],
-  "atualizado_em": "2026-12-23T22:00:00-03:00",
+  "atualizado_em": "2026-12-23T22:12:00-03:00",
   "deliberar": [
+    {
+      "item": "Aba de métricas do ADM protegida contra arquivo de métricas em formato inesperado",
+      "link": "/adm/#metricas"
+    },
+    {
+      "item": "Diagramação da Lore dentro da Wiki refeita, limpa e espaçosa",
+      "link": "/wiki/lore/"
+    },
     {
       "item": "Painel do ADM protegido contra votos guardados em formato inesperado",
       "link": "/adm/"
@@ -202,8 +210,8 @@
   "notificacoes": [
     {
       "link": "/adm/",
-      "quando": "2026-12-23T22:00:00-03:00",
-      "texto": "Corrigi o painel do ADM para proteger os votos de deliberação guardados no navegador. Antes, se esses votos estivessem guardados num formato inesperado, a tela podia quebrar inteira ao abrir. Agora só os votos válidos são aproveitados, o restante é descartado com segurança e o painel continua funcionando normalmente. Nenhum conteúdo original foi alterado."
+      "quando": "2026-12-23T22:12:00-03:00",
+      "texto": "Corrigi a aba de métricas do painel do ADM para ela não quebrar quando o arquivo de métricas vier em formato inesperado. Antes, se a lista de aplicações medidas estivesse ausente ou em outro formato, a aba podia quebrar ao abrir, e uma data inválida aparecia como texto quebrado em inglês. Agora somente as aplicações em formato válido são aproveitadas, a data inválida é avisada em português e o restante do painel continua funcionando normalmente. Nenhum conteúdo original foi alterado."
     },
     {
       "link": "/wiki/lore/",
@@ -214,6 +222,11 @@
       "link": "/wiki/lore/",
       "quando": "2026-12-23T22:05:00-03:00",
       "texto": "Refiz a Lore dentro da Wiki como formato história, a partir da síntese de Felipe. Ao entrar em Lore, a pessoa escolhe uma das quatro opções, que são os decks liberados e os quatro pontos de vista. Depois ela vê a história contada numa apresentação de cenas compostas em concatenação dos cards do deck escolhido, como resumo das ilustrações daquele deck. Cada história é uma história, sem precisar amarrar uma na outra. Cartas mestres e campeões de outros decks aparecem presentes em momentos da apresentação. História nova continua marcada como proposta para Felipe deliberar."
+    },
+    {
+      "link": "/adm/",
+      "quando": "2026-12-23T22:00:00-03:00",
+      "texto": "Corrigi o painel do ADM para proteger os votos de deliberação guardados no navegador. Antes, se esses votos estivessem guardados num formato inesperado, a tela podia quebrar inteira ao abrir. Agora só os votos válidos são aproveitados, o restante é descartado com segurança e o painel continua funcionando normalmente. Nenhum conteúdo original foi alterado."
     },
     {
       "link": "/universo/",
@@ -254,14 +267,14 @@
       "link": "/paper/#prosa-presenca-localizada-2026-12-23",
       "quando": "2026-12-23T21:35:00-03:00",
       "texto": "A presença localizada da Prosa foi prototipada com contas fictícias. A localização aparece na Prosa, clicar nela abre o GPS sobre o carro com seta e rumo, e quem explora vê quem está presente no mundo."
-    },
-    {
-      "link": "/baixar/#quatro-jogos-20261223",
-      "quando": "2026-12-23T21:30:00-03:00",
-      "texto": "Os quatro jogos reconstruídos dos prints foram promovidos aos projetos oficiais do Godot e exportados para Windows e web. O autoteste aprovou nos quatro. O pacote para baixar está na página de download, com as ressalvas honestas: sem assinatura digital, ninguém jogou com o mouse ainda e o Autochess ainda está abaixo da referência antiga."
     }
   ],
   "patch_notes": [
+    {
+      "data": "2026-12-23",
+      "link": "/adm/#metricas",
+      "titulo": "Aba de métricas do ADM protegida contra arquivo em formato inesperado"
+    },
     {
       "data": "2026-12-23",
       "link": "/adm/",
@@ -316,11 +329,6 @@
       "data": "2026-12-23",
       "link": "/paper/#age-virada-conferencia-godot-2026-12-23",
       "titulo": "Age Agora e Virada em conferência isolada no Godot"
-    },
-    {
-      "data": "2026-12-23",
-      "link": "/paper/",
-      "titulo": "Autochess em conferência isolada no Godot"
     }
   ],
   "proxima_atualizacao": "a cada 10 minutos (rodada automática do estúdio)",

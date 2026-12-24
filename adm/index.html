@@ -429,6 +429,9 @@ carregar();setInterval(carregar,60000);
 function esc(t){var d=document.createElement('div');d.textContent=t==null?'':String(t);return d.innerHTML;}
 var dados=null,votos={};
 function objeto(v){return v&&typeof v==='object'&&!Array.isArray(v)?v:{};}
+function lista(v){return Array.isArray(v)?v:[];}
+function dadosMetricasValidos(d){var o=objeto(d);o.aplicacoes=lista(o.aplicacoes).map(objeto);return o;}
+function textoAtualizadoMetricas(v){var q=v?new Date(v):null;if(!q||isNaN(q.getTime()))return 'sem data válida';return 'em '+q.toLocaleString('pt-BR');}
 function votosValidos(v){var o=objeto(v),r={};Object.keys(o).forEach(function(k){if(['aprovado','barrar','corrigir'].indexOf(o[k])>=0)r[k]=o[k];});return r;}
 try{votos=votosValidos(JSON.parse(localStorage.getItem('aagora-adm-metricas-votos')||'{}'));}catch(e){}
 function opcoes(id,valores){
@@ -484,8 +487,8 @@ function numeros(){
  opcoes('metricas-area',Object.keys(areas).sort());
  opcoes('metricas-estado',Object.keys(estados).sort());
 }
-fetch('/adm/metricas.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(d){
- dados=d;document.getElementById('metricas-resumo-texto').textContent=d.resumo+' Atualizado em '+new Date(d.atualizado_em).toLocaleString('pt-BR')+'.';
+fetch('/adm/metricas.json?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('metricas '+r.status);return r.json();}).then(function(d){
+ dados=dadosMetricasValidos(d);document.getElementById('metricas-resumo-texto').textContent=(dados.resumo||'Métricas do Àagora.')+' Atualizado '+textoAtualizadoMetricas(dados.atualizado_em)+'.';
  numeros();render();
 }).catch(function(){document.getElementById('metricas-resumo-texto').textContent='Não consegui carregar metricas.json agora.';});
 ['metricas-busca','metricas-area','metricas-estado'].forEach(function(id){document.getElementById(id).addEventListener('input',render);});
