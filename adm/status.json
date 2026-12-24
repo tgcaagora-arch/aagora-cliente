@@ -1,12 +1,16 @@
 {
-  "agora_fazendo": "Estou corrigindo a linha de tempo do painel do ADM. Quando o arquivo de estado não muda entre uma leitura e outra, o painel continua sem reconstruir a tela, mas agora ele refaz a linha que mostra a próxima atualização e o próximo fechamento do Paper. Assim, o aviso não fica congelado anunciando um horário que já passou. O teste passou nas oito conferências.",
+  "agora_fazendo": "O modo de tiro em primeira pessoa entrou no Universo, separado do modo de carro. O ícone de mira, na mesma circunferência dos botões À, jogar e carruzinha, abre as salas de X1. Entrando numa sala, você não vê o bonequinho andando, só a ponta da arma, nos distritos do mapa de carro. Salas e oponentes são fictícios neste protótipo, sem servidor de produção. O teste passou nas doze conferências.",
   "aguardando_felipe": [
     "O seu olho sobre as quatro partidas de protótipo no Godot continua sendo necessário para decidir se a dinâmica está no caminho certo antes de promover os protótipos aos projetos oficiais.",
     "O Search Console e a medição de visitas continuam dependendo da sua conta, e os anúncios, as mensagens de confirmação e a conferência forte de CPF envolvem pagamento.",
     "O teste de um executável num Windows de verdade e qualquer exclusão permanente continuam dependendo da sua presença."
   ],
-  "atualizado_em": "2026-12-24T00:20:00-03:00",
+  "atualizado_em": "2026-12-24T00:27:48-03:00",
   "deliberar": [
+    {
+      "item": "Modo de tiro em primeira pessoa com salas de X1, separado do modo de carro",
+      "link": "/universo/"
+    },
     {
       "item": "Painel do ADM com a linha de tempo sempre viva, sem horário vencido congelado",
       "link": "/adm/"
@@ -293,6 +297,11 @@
   ],
   "notificacoes": [
     {
+      "link": "/universo/",
+      "quando": "2026-12-24T00:27:48-03:00",
+      "texto": "O modo de tiro em primeira pessoa entrou no Universo, separado do modo de carro. O ícone de mira, na mesma circunferência dos botões À, jogar e carruzinha, abre as salas de X1. Entrando numa sala, você não vê o bonequinho andando, só a ponta da arma, nos distritos do mapa de carro. Salas e oponentes são fictícios neste protótipo, sem servidor de produção."
+    },
+    {
       "link": "/adm/",
       "quando": "2026-12-24T00:20:00-03:00",
       "texto": "A linha de tempo do painel do ADM não fica mais congelada. Mesmo quando nada mudou no arquivo de estado, o painel refaz o aviso da próxima atualização a cada leitura, então ele nunca anuncia um horário já vencido como se ainda fosse acontecer."
@@ -345,14 +354,14 @@
       "link": "/wiki/lore/",
       "quando": "2026-12-23T23:05:00-03:00",
       "texto": "Lore abre direto na Frente Popular, com leme flutuante arrastável. Trocar de ponto de vista fica na mesma carta correlacionada pelo número, e voltar para a Wiki ficou claro."
-    },
-    {
-      "link": "/universo/",
-      "quando": "2026-12-23T23:02:00-03:00",
-      "texto": "Direção concatenada ao Universo inteiro: carruzinha no globo, na Liga, na região e na cena, com retorno à origem. Prosa com presença localizada e GPS para o Universo."
     }
   ],
   "patch_notes": [
+    {
+      "link": "/universo/",
+      "quando": "2026-12-24T00:27:48-03:00",
+      "texto": "Universo: modo de tiro em primeira pessoa com salas de X1, separado do modo de carro."
+    },
     {
       "link": "/adm/",
       "quando": "2026-12-24T00:20:00-03:00",
@@ -406,55 +415,6 @@
       "link": "/universo/",
       "quando": "2026-12-23T23:02:00-03:00",
       "texto": "Universo: direção a partir do globo, da Liga, da região e da cena. Prosa: presença localizada com GPS."
-    },
-    {
-      "link": "/adm/",
-      "quando": "2026-12-23T23:00:00-03:00",
-      "texto": "Painel do ADM só mostrando hora de notificação quando ela é uma hora de verdade."
-    },
-    {
-      "link": "/adm/",
-      "quando": "2026-12-23T22:52:00-03:00",
-      "texto": "Painel do ADM só mostrando o botão de abrir quando o endereço é válido."
-    },
-    {
-      "link": "/universo/",
-      "quando": "2026-12-23T22:49:00-03:00",
-      "texto": "Ícone de direção do Universo em traço minimalista, na mesma circunferência dos outros botões."
-    },
-    {
-      "link": "/adm/",
-      "quando": "2026-12-23T22:48:00-03:00",
-      "texto": "Painel do ADM mostrando as notas de atualização nos dois formatos."
-    },
-    {
-      "link": "/jogar/",
-      "quando": "2026-12-23T22:46:00-03:00",
-      "texto": "Jogar limpo e intuitivo, sem repetição dos quatro jogos embaixo."
-    },
-    {
-      "link": "/baixar/",
-      "quando": "2026-12-23T22:45:00-03:00",
-      "texto": "Imagem central dos quatro jogos com globo redondo, sem oval achatado."
-    },
-    {
-      "link": "/baixar/",
-      "quando": "2026-12-23T22:36:00-03:00",
-      "texto": "Clique num jogo da imagem para baixar pelo cliente, ou no Àagora central para baixar o cliente principal."
-    },
-    {
-      "quando": "2026-12-23T22:35:00-03:00",
-      "texto": "Wiki dividida em páginas próprias robustas e barra própria da Lore removida."
-    },
-    {
-      "data": "2026-12-23",
-      "link": "/adm/",
-      "titulo": "Botão de copiar as notas do ADM avisando a verdade sobre a cópia"
-    },
-    {
-      "data": "2026-12-23",
-      "link": "/adm/",
-      "titulo": "Botões de copiar do ADM avisando a verdade sobre a cópia"
     }
   ],
   "proxima_atualizacao": "a cada 10 minutos (rodada automática do estúdio)",
