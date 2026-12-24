@@ -1,12 +1,12 @@
 {
-  "agora_fazendo": "Corrigi os horários do painel do ADM, que apareciam sem hora e fora de ordem, e a Prosa já está em todos os jogos e no cliente.",
+  "agora_fazendo": "Corrigi a aba de métricas do painel do ADM para ela não mostrar opções sem sentido quando um registro vier incompleto, e a Prosa continua em todos os jogos e no cliente.",
   "aguardando_felipe": [
     "A conta de desenvolvedor da Google Play, a taxa única de vinte e cinco dólares americanos, contas em redes sociais para publicar os vídeos e qualquer pagamento de anúncio continuam dependendo de Felipe, um item por vez.",
     "O seu olho sobre as quatro partidas de protótipo no Godot continua sendo necessário para decidir se a dinâmica está no caminho certo antes de promover os protótipos aos projetos oficiais.",
     "O Search Console e a medição de visitas continuam dependendo da sua conta, e os anúncios, as mensagens de confirmação e a conferência forte de CPF envolvem pagamento.",
     "O teste de um executável num Windows de verdade e qualquer exclusão permanente continuam dependendo da sua presença."
   ],
-  "atualizado_em": "2026-12-24T00:47:00-03:00",
+  "atualizado_em": "2026-12-24T00:52:00-03:00",
   "deliberar": [
     {
       "item": "Prosa em todos os jogos e no cliente, arrastável nos jogos e fixa na lateral do cliente",
@@ -53,6 +53,11 @@
     }
   ],
   "notificacoes": [
+    {
+      "link": "/adm/",
+      "quando": "2026-12-24T00:52:00-03:00",
+      "texto": "Corrigi um defeito da aba de métricas do painel do ADM. Quando um registro de aplicação medida vinha incompleto, a tela podia mostrar opções de filtro sem sentido e campos quebrados, porque os campos eram usados do jeito que chegavam. Agora cada campo só entra quando é texto de verdade, aplicação sem título não aparece, e área ou estado vazio não vira opção de filtro. O teste executou o código real da tela e passou nas dez conferências, incluindo o arquivo de métricas de verdade, que foi preservado inteiro. Nenhum conteúdo original foi alterado. O que continua dependendo de Felipe é o olho dele sobre a Prosa nos jogos e as contas e pagamentos já listados, um item por vez."
+    },
     {
       "link": "/adm/",
       "quando": "2026-12-24T00:47:00-03:00",
@@ -104,14 +109,14 @@
       "link": "/adm/",
       "quando": "2026-12-24T00:10:00-03:00",
       "texto": "O painel do ADM agora calcula a próxima atualização a partir da última atualização registrada. Se a rodada seguinte atrasar, o painel avisa que ela está a caminho e há quantos minutos foi a última atualização, sem anunciar horário vencido."
-    },
-    {
-      "link": "/adm/",
-      "quando": "2026-12-24T00:03:00-03:00",
-      "texto": "A ordem das notificações do painel do ADM agora atravessa a meia-noite sem se confundir. Uma notificação gravada só com a hora da noite anterior é reconhecida como sendo de ontem, no horário de São Paulo, e a mais recente continua no topo."
     }
   ],
   "patch_notes": [
+    {
+      "link": "/adm/",
+      "quando": "2026-12-24T00:52:00-03:00",
+      "texto": "ADM: aba de métricas sem opções sem sentido quando um registro vem incompleto."
+    },
     {
       "link": "/universo/",
       "quando": "2026-12-24T00:47:00-03:00",
@@ -164,11 +169,6 @@
       "link": "/adm/",
       "quando": "2026-12-23T23:29:00-03:00",
       "texto": "ADM: campos principais só aparecem quando são texto de verdade, sem objeto sem sentido na tela."
-    },
-    {
-      "link": "/adm/",
-      "quando": "2026-12-23T23:20:00-03:00",
-      "texto": "ADM: itens vazios das listas deixam de aparecer como linhas em branco e botões sem nome."
     }
   ],
   "proxima_atualizacao": "a cada 10 minutos (rodada automática do estúdio)",

@@ -460,7 +460,8 @@ var dados=null,votos={};
 function objeto(v){return v&&typeof v==='object'&&!Array.isArray(v)?v:{};}
 function lista(v){return Array.isArray(v)?v:[];}
 function linkValido(v){if(typeof v!=='string')return '';var t=v.trim();if(!t||/[\s"'<>\\]/.test(t))return '';if(t.charAt(0)==='/'&&t.charAt(1)!=='/')return t;if(t.indexOf('https://')===0)return t;if(/^#[A-Za-z]/.test(t))return t;return '';}
-function dadosMetricasValidos(d){var o=objeto(d);o.aplicacoes=lista(o.aplicacoes).map(objeto);return o;}
+function textoMetrica(v){return typeof v==='string'?v.trim():(typeof v==='number'&&isFinite(v)?String(v):'');}
+function dadosMetricasValidos(d){var o=objeto(d);o.resumo=textoMetrica(o.resumo);o.aplicacoes=lista(o.aplicacoes).map(function(a){a=objeto(a);var r={};['id','area','titulo','estado','formula','resultado','leitura','limite','fonte','link','testes'].forEach(function(k){r[k]=textoMetrica(a[k]);});return r;}).filter(function(a){return a.titulo;});return o;}
 function textoAtualizadoMetricas(v){var q=v?new Date(v):null;if(!q||isNaN(q.getTime()))return 'sem data válida';return 'em '+q.toLocaleString('pt-BR',{timeZone:'America/Sao_Paulo'});}
 function votosValidos(v){var o=objeto(v),r={};Object.keys(o).forEach(function(k){if(['aprovado','barrar','corrigir'].indexOf(o[k])>=0)r[k]=o[k];});return r;}
 try{votos=votosValidos(JSON.parse(localStorage.getItem('aagora-adm-metricas-votos')||'{}'));}catch(e){}
@@ -511,7 +512,7 @@ function render(){
 function numeros(){
  var apps=dados.aplicacoes;
  var areas={},estados={};
- apps.forEach(function(a){areas[a.area]=1;estados[a.estado]=(estados[a.estado]||0)+1;});
+ apps.forEach(function(a){if(a.area)areas[a.area]=1;if(a.estado)estados[a.estado]=(estados[a.estado]||0)+1;});
  var itens=[[apps.length,'aplicações medidas'],[Object.keys(areas).length,'áreas'],[estados['publicado']||0,'publicadas'],[(estados['local testado']||0),'locais testadas'],[(estados['proposta testada']||0),'propostas testadas']];
  document.getElementById('metricas-numeros').innerHTML=itens.map(function(x){return '<div class="metrica-numero"><b>'+x[0]+'</b><span>'+esc(x[1])+'</span></div>';}).join('');
  opcoes('metricas-area',Object.keys(areas).sort());
