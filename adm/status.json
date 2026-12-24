@@ -1,12 +1,16 @@
 {
-  "agora_fazendo": "Corrigi a navegação da Lore dentro da Wiki. Ela abre direto na Frente Popular, o leme flutuante troca o ponto de vista sem rolar a página e a troca permanece na mesma carta correlacionada pelo número.",
+  "agora_fazendo": "Liguei a identidade do automóvel à Prosa. Quem explora é quem está no chat: o carro carrega nome, avatar de primeira letra, status e região, e pessoas do chat dirigem outros carros para perseguir, desafiar e conversar.",
   "aguardando_felipe": [
     "O seu olho sobre as quatro partidas de protótipo no Godot continua sendo necessário para decidir se a dinâmica está no caminho certo antes de promover os protótipos aos projetos oficiais.",
     "O Search Console e a medição de visitas continuam dependendo da sua conta, e os anúncios, as mensagens de confirmação e a conferência forte de CPF envolvem pagamento.",
     "O teste de um executável num Windows de verdade e qualquer exclusão permanente continuam dependendo da sua presença."
   ],
-  "atualizado_em": "2026-12-23T23:05:00-03:00",
+  "atualizado_em": "2026-12-23T23:08:00-03:00",
   "deliberar": [
+    {
+      "item": "Identidade do automóvel ligada à Prosa, com pessoas do chat dirigindo",
+      "link": "/universo/"
+    },
     {
       "item": "Lore com leme flutuante e mesma carta correlacionada ao trocar de ponto de vista",
       "link": "/wiki/lore/"
@@ -253,6 +257,11 @@
   ],
   "notificacoes": [
     {
+      "quando": "2026-12-23T23:08:00-03:00",
+      "texto": "O carro de quem explora agora carrega a identidade da Prosa, com nome, avatar, status e região. Marina, Rafael, Luiza e Tomás dirigem no trânsito: clicar persegue, encostar desafia para o racha e abre a conversa da Prosa.",
+      "link": "/universo/"
+    },
+    {
       "quando": "2026-12-23T23:05:00-03:00",
       "texto": "Lore abre direto na Frente Popular, com leme flutuante arrastável. Trocar de ponto de vista fica na mesma carta correlacionada pelo número, e voltar para a Wiki ficou claro.",
       "link": "/wiki/lore/"
@@ -305,14 +314,14 @@
     {
       "quando": "2026-12-23T22:35:00-03:00",
       "texto": "Wiki em páginas próprias, com regiões, lugares, personagens e ruas propostos, e Lore só com a barra padrão. Universo aprovado não foi tocado."
-    },
-    {
-      "link": "/adm/",
-      "quando": "2026-12-23T22:33:00-03:00",
-      "texto": "Corrigi o terceiro botão de copiar do painel do ADM, o das notas da aba de controle. Ele ainda dizia que tinha copiado sem esperar o navegador confirmar, e uma recusa da cópia podia fazer Felipe colar no chat um texto antigo achando que era a nota nova. Agora ele só avisa que copiou depois da confirmação, tenta o caminho reserva quando a cópia moderna é recusada e, se os dois caminhos falharem, avisa com clareza e orienta copiar com Ctrl+C. O teste do código real da tela passou nas onze conferências. Nenhum conteúdo original foi alterado."
     }
   ],
   "patch_notes": [
+    {
+      "quando": "2026-12-23T23:08:00-03:00",
+      "texto": "Universo: identidade da Prosa no automóvel, pessoas do chat dirigindo no trânsito, perseguição, racha e conversa no encontro.",
+      "link": "/universo/"
+    },
     {
       "quando": "2026-12-23T23:05:00-03:00",
       "texto": "Lore: leme flutuante com as quatro situações, mesma carta ao trocar de deck e navegação clara entre Wiki e Lore.",
@@ -371,11 +380,6 @@
       "data": "2026-12-23",
       "link": "/adm/",
       "titulo": "Botões de copiar do ADM avisando a verdade sobre a cópia"
-    },
-    {
-      "data": "2026-12-23",
-      "link": "/universo/",
-      "titulo": "Universo: pista sem árvore e trânsito desafiável com racha em circuito"
     }
   ],
   "proxima_atualizacao": "a cada 10 minutos (rodada automática do estúdio)",
