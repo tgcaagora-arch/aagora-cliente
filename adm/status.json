@@ -1,12 +1,12 @@
 {
- "agora_fazendo": "Apliquei o parecer de Felipe ao abrir o ADM, o Paper e o pitch: barra completa do ADM, botão de status claro, voltar ao topo, métricas sob responsabilidade de Muse, Prosa em todos os lugares principais e miniatura atual da Virada no pitch.",
+ "agora_fazendo": "Confirmei no domínio que a publicação das 01h12 chegou de verdade e completei a Prosa no atlas de mapas do Universo, que era a única página pública ainda sem ela.",
  "aguardando_felipe": [
   "A conta de desenvolvedor da Google Play, a taxa única de vinte e cinco dólares americanos, contas em redes sociais para publicar os vídeos e qualquer pagamento de anúncio continuam dependendo de Felipe, um item por vez.",
   "O seu olho sobre as quatro partidas de protótipo no Godot continua sendo necessário para decidir se a dinâmica está no caminho certo antes de promover os protótipos aos projetos oficiais.",
   "O Search Console e a medição de visitas continuam dependendo da sua conta, e os anúncios, as mensagens de confirmação e a conferência forte de CPF envolvem pagamento.",
   "O teste de um executável num Windows de verdade e qualquer exclusão permanente continuam dependendo da sua presença."
  ],
- "atualizado_em": "2026-12-24T01:12:00-03:00",
+ "atualizado_em": "2026-12-24T01:13:00-03:00",
  "deliberar": [
   "Barra completa do ADM, métricas de Muse, Prosa em todos os lugares e Virada atual no pitch",
   {
@@ -59,6 +59,11 @@
  ],
  "notificacoes": [
   {
+   "quando": "2026-12-24T01:13:00-03:00",
+   "texto": "Confirmei a propagação da rodada anterior no endereço público. O arquivo de estado servido em HTTPS já é o das 01h12 e a página do ADM servida é idêntica à local, com a barra completa e o botão de buscar o status novo. Na conferência de integridade, os trinta e um endereços internos do ADM existem no portal e as notificações e notas seguem da mais recente para a mais antiga. A única página pública ainda sem a Prosa era o atlas de mapas do Universo, e ela entrou agora no mesmo padrão das outras páginas. A rota local antiga do Universo beta segue fora do portal publicado, como estava. Nenhum conteúdo original foi alterado.",
+   "link": "/universo/mapas/"
+  },
+  {
    "quando": "2026-12-24T01:12:00-03:00",
    "texto": "Barra do ADM refeita com acesso completo no estilo aprovado, botão de status explicado, voltar ao topo acessível, métricas sem deliberação de Felipe, Prosa em quarenta e quatro páginas onde faltava e Virada do pitch na mesa verde atual."
   },
@@ -110,14 +115,14 @@
    "link": "/universo/",
    "quando": "2026-12-24T00:47:00-03:00",
    "texto": "A Prosa agora aparece em todos os jogos e também no cliente. Nos jogos, o balão mora no canto, clique curto abre e fecha, e segurar e arrastar põe a conversa onde você quiser, sem pausar a partida, para continuar jogando vendo o chat. A voz é de ensaio, com contas fictícias, tempo de chamada, silenciar e desligar, sem dado real e sem servidor de produção. No cliente, que é a interface da rede social com acesso a tudo, as barras laterais ficam fixas em tela larga e a Prosa mora fixa na barra da direita, sem balão duplicado. A barra principal completa do cliente comporta Wiki, Lore, Universo, carro, Mira e Jogar. Personagens no mapa não entram no cliente, porque isso é só do acesso ao Universo. O teste executou o código real e passou nas vinte e três conferências, e os autotestes dos quatro jogos foram aprovados no Godot."
-  },
-  {
-   "link": "/wiki/lore/",
-   "quando": "2026-12-24T00:42:00-03:00",
-   "texto": "Confirmei no domínio que o mapa do site publicado já está sendo servido na versão nova. Ele lista quatrocentos e dez endereços públicos, que é o total de páginas que o Google pode descobrir pelo mapa, inclui a Lore no endereço canônico dentro da Wiki e não expõe a página de apresentação nem a área de administração. A conferência local também passou, sem endereço repetido e sem página faltando. O que continua dependendo de Felipe é verificar o domínio no Search Console, na conta dele, para o Google medir a indexação. O cliente é a interface da rede social com acesso a tudo: as barras laterais do cliente são fixas, a Prosa fica fixa numa delas, e a barra principal completa do cliente comporta Wiki, Lore, Universo, carro, Mira e Jogar, todos na mesma circunferência aprovada, com acesso direto que abre a Mira e o carro no Universo. Personagens no mapa não entram no cliente, porque isso é só do acesso ao Universo."
   }
  ],
  "patch_notes": [
+  {
+   "quando": "2026-12-24T01:13:00-03:00",
+   "texto": "O atlas de mapas do Universo ganhou o balão da Prosa no mesmo padrão das outras páginas, completando a presença da Prosa nas páginas públicas do portal.",
+   "link": "/universo/mapas/"
+  },
   {
    "quando": "2026-12-24T01:12:00-03:00",
    "link": "/adm/",
@@ -177,11 +182,6 @@
    "link": "/atualizacoes/versoes/",
    "quando": "2026-12-21T19:57:00-03:00",
    "texto": "Versão 1.1.0: Cliente com o feed primeiro e canal do servidor, aba Universo com globo, mídia ripada com janela de seis horas e loja por destino. Os quatro jogos sincronizados: Duelo na mesa e no layout da beta.3 com hologramas, Autochess sem Pinóquio com fases e forja, Age Agora com mestre como item acoplável e Virada intacta."
-  },
-  {
-   "link": "/atualizacoes/versoes/",
-   "quando": "2026-12-21T19:52:00-03:00",
-   "texto": "Versão 1.0.0: Primeiro cliente único completo para instalar. Dentro dele: feed da praça, Universo e Explorar com globo, Jogar com os quatro jogos, loja do cliente e Coleção, com os arquivos de arte uma vez só. Instalação por usuário, sem administrador e sem assinatura digital."
   }
  ],
  "proxima_atualizacao": "a cada 10 minutos (rodada automática do estúdio)",
