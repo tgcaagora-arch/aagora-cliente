@@ -364,7 +364,8 @@ function horaNotificacao(x){if(x&&x.hora)return String(x.hora);var q=x&&x.quando
 function instanteNotificacao(x,base){var q=x&&x.quando?new Date(x.quando):null;if(q&&!isNaN(q.getTime()))return q.getTime();var m=x&&x.hora?String(x.hora).match(/^(\d{1,2}):(\d{2})$/) :null;if(!m)return -Infinity;var b=base&&!isNaN(base.getTime())?new Date(base):new Date();b.setHours(+m[1],+m[2],0,0);return b.getTime();}
 function ordenarNotificacoes(itens,atualizadoEm){var base=atualizadoEm?new Date(atualizadoEm):null;return lista(itens).map(function(x,i){return{x:x,i:i,t:instanteNotificacao(x,base)};}).sort(function(a,b){return b.t-a.t||a.i-b.i;}).map(function(o){return o.x;});}
 function textoAtualizado(atualizadoEm){var q=atualizadoEm?new Date(atualizadoEm):null;if(!q||isNaN(q.getTime()))return 'atualização sem data válida';return 'atualizado '+q.toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});}
-var votos={};try{votos=JSON.parse(localStorage.getItem('aagora-adm-dashboard-votos')||'{}');}catch(e){}
+function votosValidos(v){var o=objeto(v),r={};Object.keys(o).forEach(function(k){if(['aprovado','barrar','corrigir'].indexOf(o[k])>=0)r[k]=o[k];});return r;}
+var votos={};try{votos=votosValidos(JSON.parse(localStorage.getItem('aagora-adm-dashboard-votos')||'{}'));}catch(e){}
 function resumo(itens){
   var linhas=['Deliberação do dashboard ADM Àagora:'];
   lista(itens).forEach(function(it){it=objeto(it);linhas.push('- '+(it.item||'')+': '+(votos[it.item]||'sem deliberação'));});
@@ -427,7 +428,9 @@ carregar();setInterval(carregar,60000);
 (function(){
 function esc(t){var d=document.createElement('div');d.textContent=t==null?'':String(t);return d.innerHTML;}
 var dados=null,votos={};
-try{votos=JSON.parse(localStorage.getItem('aagora-adm-metricas-votos')||'{}');}catch(e){}
+function objeto(v){return v&&typeof v==='object'&&!Array.isArray(v)?v:{};}
+function votosValidos(v){var o=objeto(v),r={};Object.keys(o).forEach(function(k){if(['aprovado','barrar','corrigir'].indexOf(o[k])>=0)r[k]=o[k];});return r;}
+try{votos=votosValidos(JSON.parse(localStorage.getItem('aagora-adm-metricas-votos')||'{}'));}catch(e){}
 function opcoes(id,valores){
  var sel=document.getElementById(id),atual=sel.value;
  sel.innerHTML='<option value="">'+(id==='metricas-area'?'Todas':'Todos')+'</option>';

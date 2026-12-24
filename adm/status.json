@@ -1,12 +1,16 @@
 {
-  "agora_fazendo": "A diagramação da Lore dentro da Wiki foi refeita limpa, espaçosa e legível, preservando as quatro histórias contadas pelas cartas.",
+  "agora_fazendo": "Estou corrigindo o painel do ADM para ele não quebrar quando os votos de deliberação guardados no navegador estiverem em formato inesperado. A Lore em formato história dentro da Wiki, registrada na rodada anterior, continua preservada sem regressão.",
   "aguardando_felipe": [
     "O seu olho sobre as quatro partidas de protótipo no Godot continua sendo necessário para decidir se a dinâmica está no caminho certo antes de promover os protótipos aos projetos oficiais.",
     "O Search Console e a medição de visitas continuam dependendo da sua conta, e os anúncios, as mensagens de confirmação e a conferência forte de CPF envolvem pagamento.",
     "O teste de um executável num Windows de verdade e qualquer exclusão permanente continuam dependendo da sua presença."
   ],
-  "atualizado_em": "2026-12-23T22:10:00-03:00",
+  "atualizado_em": "2026-12-23T22:00:00-03:00",
   "deliberar": [
+    {
+      "item": "Painel do ADM protegido contra votos guardados em formato inesperado",
+      "link": "/adm/"
+    },
     {
       "item": "Personagens do Universo no globo, na Liga e na região",
       "link": "/paper/#universo-personagens-contexto-2026-12-23"
@@ -188,69 +192,81 @@
       "link": "/cartas/"
     }
   ],
+  "notas": [
+    {
+      "data": "2026-12-23",
+      "link": "/paper/#universo-racha-2026-12-23",
+      "titulo": "Racha no Universo: chegar perto, clicar e o mapa virar circuito"
+    }
+  ],
   "notificacoes": [
     {
+      "link": "/adm/",
+      "quando": "2026-12-23T22:00:00-03:00",
+      "texto": "Corrigi o painel do ADM para proteger os votos de deliberação guardados no navegador. Antes, se esses votos estivessem guardados num formato inesperado, a tela podia quebrar inteira ao abrir. Agora só os votos válidos são aproveitados, o restante é descartado com segurança e o painel continua funcionando normalmente. Nenhum conteúdo original foi alterado."
+    },
+    {
+      "link": "/wiki/lore/",
       "quando": "2026-12-23T22:10:00-03:00",
-      "texto": "Refiz a diagramação visual da Lore dentro da Wiki, porque Felipe disse que o print estava mal diagramado e que ele nem clica. Preservei o conceito aprovado: escolher um dos quatro decks liberados, história contada em cenas concatenadas dos cards, filtros de personagem e de elemento, cartas mestres e campeões convidados e navegação entre histórias. A apresentação ficou limpa e espaçosa, com escolhas grandes, ilustração da cena respirando em largura inteira e texto em coluna confortável. História nova continua marcada como proposta para Felipe deliberar.",
-      "link": "/wiki/lore/"
+      "texto": "Refiz a diagramação visual da Lore dentro da Wiki, porque Felipe disse que o print estava mal diagramado e que ele nem clica. Preservei o conceito aprovado: escolher um dos quatro decks liberados, história contada em cenas concatenadas dos cards, filtros de personagem e de elemento, cartas mestres e campeões convidados e navegação entre histórias. A apresentação ficou limpa e espaçosa, com escolhas grandes, ilustração da cena respirando em largura inteira e texto em coluna confortável. História nova continua marcada como proposta para Felipe deliberar."
     },
     {
+      "link": "/wiki/lore/",
       "quando": "2026-12-23T22:05:00-03:00",
-      "texto": "Refiz a Lore dentro da Wiki como formato história, a partir da síntese de Felipe. Ao entrar em Lore, a pessoa escolhe uma das quatro opções, que são os decks liberados e os quatro pontos de vista. Depois ela vê a história contada numa apresentação de cenas compostas em concatenação dos cards do deck escolhido, como resumo das ilustrações daquele deck. Cada história é uma história, sem precisar amarrar uma na outra. Cartas mestres e campeões de outros decks aparecem presentes em momentos da apresentação. História nova continua marcada como proposta para Felipe deliberar.",
-      "link": "/wiki/lore/"
+      "texto": "Refiz a Lore dentro da Wiki como formato história, a partir da síntese de Felipe. Ao entrar em Lore, a pessoa escolhe uma das quatro opções, que são os decks liberados e os quatro pontos de vista. Depois ela vê a história contada numa apresentação de cenas compostas em concatenação dos cards do deck escolhido, como resumo das ilustrações daquele deck. Cada história é uma história, sem precisar amarrar uma na outra. Cartas mestres e campeões de outros decks aparecem presentes em momentos da apresentação. História nova continua marcada como proposta para Felipe deliberar."
     },
     {
+      "link": "/universo/",
       "quando": "2026-12-23T21:58:00-03:00",
-      "texto": "Corrigi os pinos de personagens do Universo a partir do print de Felipe. A correção anterior tinha ficado local e o site servia o arquivo antigo, com os pinos flutuando fora do globo. Agora, no globo, os personagens moram sobre o planeta e nas regiões deles. Na Liga, moram sobre o território de cada região. Numa região, só aparecem os personagens dela, junto ao pino da carta no mapa aberto. Na cena e na direção, nenhum pino flutua por cima da tela.",
-      "link": "/universo/"
+      "texto": "Corrigi os pinos de personagens do Universo a partir do print de Felipe. A correção anterior tinha ficado local e o site servia o arquivo antigo, com os pinos flutuando fora do globo. Agora, no globo, os personagens moram sobre o planeta e nas regiões deles. Na Liga, moram sobre o território de cada região. Numa região, só aparecem os personagens dela, junto ao pino da carta no mapa aberto. Na cena e na direção, nenhum pino flutua por cima da tela."
     },
     {
+      "link": "/adm/",
       "quando": "2026-12-23T21:52:00-03:00",
-      "texto": "O painel do ADM foi corrigido para não quebrar quando o arquivo de estado vier malformado. Se uma lista vier como texto, como objeto ou com um item vazio, aquela parte aparece vazia e o restante do painel continua funcionando normalmente. A correção passou nas vinte e duas conferências do teste.",
-      "link": "/adm/"
+      "texto": "O painel do ADM foi corrigido para não quebrar quando o arquivo de estado vier malformado. Se uma lista vier como texto, como objeto ou com um item vazio, aquela parte aparece vazia e o restante do painel continua funcionando normalmente. A correção passou nas vinte e duas conferências do teste."
     },
     {
+      "link": "/paper/#wiki-lore-fandom-2026-12-23",
       "quando": "2026-12-23T21:52:00-03:00",
-      "texto": "São 21h52 e terminei a reconstrução da Wiki e da Lore com estrutura de fandom, sem consignar lore nova.",
-      "link": "/paper/#wiki-lore-fandom-2026-12-23"
+      "texto": "São 21h52 e terminei a reconstrução da Wiki e da Lore com estrutura de fandom, sem consignar lore nova."
     },
     {
+      "link": "/paper/#age-traducao-codigo-antigo-2026-12-23",
       "quando": "2026-12-23T21:47:00-03:00",
-      "texto": "O Age Agora foi traduzido do código antigo para o Godot, com mesa aberta, fundo de multidão, heróis à esquerda, aliados na frente e efeito atrás. Duelo, Virada e Autochess não foram tocados. O autoteste foi aprovado e falta o olho de Felipe.",
-      "link": "/paper/#age-traducao-codigo-antigo-2026-12-23"
+      "texto": "O Age Agora foi traduzido do código antigo para o Godot, com mesa aberta, fundo de multidão, heróis à esquerda, aliados na frente e efeito atrás. Duelo, Virada e Autochess não foram tocados. O autoteste foi aprovado e falta o olho de Felipe."
     },
     {
+      "link": "/paper/#autochess-age-veredito-2026-12-23",
       "quando": "2026-12-23T21:42:00-03:00",
-      "texto": "O Autochess preservou o layout e o tabuleiro aprovados por Felipe, com o tabuleiro do inimigo e o meu tabuleiro nomeados e a reserva sem cartas depois da compra. O Age Agora foi refeito pela disposição antiga, com linha de efeito e linha de aliados dos dois lados e mão em leque.",
-      "link": "/paper/#autochess-age-veredito-2026-12-23"
+      "texto": "O Autochess preservou o layout e o tabuleiro aprovados por Felipe, com o tabuleiro do inimigo e o meu tabuleiro nomeados e a reserva sem cartas depois da compra. O Age Agora foi refeito pela disposição antiga, com linha de efeito e linha de aliados dos dois lados e mão em leque."
     },
     {
+      "link": "/adm/",
       "quando": "2026-12-23T21:41:00-03:00",
-      "texto": "O painel do ADM foi corrigido para avisar com clareza quando a data da última atualização estiver inválida ou ausente. Antes, nesse caso, a tela mostrava um texto quebrado em inglês no lugar da data. Agora ela mostra o aviso em português e o restante do painel continua funcionando normalmente.",
-      "link": "/adm/"
+      "texto": "O painel do ADM foi corrigido para avisar com clareza quando a data da última atualização estiver inválida ou ausente. Antes, nesse caso, a tela mostrava um texto quebrado em inglês no lugar da data. Agora ela mostra o aviso em português e o restante do painel continua funcionando normalmente."
     },
     {
+      "link": "/paper/#universo-exploracao-radar-2026-12-23",
       "quando": "2026-12-23T21:36:00-03:00",
-      "texto": "O modo de exploração do Universo ganhou radar maior com rio, avenidas, quadras, Congresso, trânsito e os vinte acontecimentos numerados. A tecla M troca o zoom do radar entre região inteira, bairro e quadras, e a roda do mouse aproxima ou afasta a câmera enquanto a pessoa roda.",
-      "link": "/paper/#universo-exploracao-radar-2026-12-23"
+      "texto": "O modo de exploração do Universo ganhou radar maior com rio, avenidas, quadras, Congresso, trânsito e os vinte acontecimentos numerados. A tecla M troca o zoom do radar entre região inteira, bairro e quadras, e a roda do mouse aproxima ou afasta a câmera enquanto a pessoa roda."
     },
     {
+      "link": "/paper/#prosa-presenca-localizada-2026-12-23",
       "quando": "2026-12-23T21:35:00-03:00",
-      "texto": "A presença localizada da Prosa foi prototipada com contas fictícias. A localização aparece na Prosa, clicar nela abre o GPS sobre o carro com seta e rumo, e quem explora vê quem está presente no mundo.",
-      "link": "/paper/#prosa-presenca-localizada-2026-12-23"
+      "texto": "A presença localizada da Prosa foi prototipada com contas fictícias. A localização aparece na Prosa, clicar nela abre o GPS sobre o carro com seta e rumo, e quem explora vê quem está presente no mundo."
     },
     {
+      "link": "/baixar/#quatro-jogos-20261223",
       "quando": "2026-12-23T21:30:00-03:00",
-      "texto": "Os quatro jogos reconstruídos dos prints foram promovidos aos projetos oficiais do Godot e exportados para Windows e web. O autoteste aprovou nos quatro. O pacote para baixar está na página de download, com as ressalvas honestas: sem assinatura digital, ninguém jogou com o mouse ainda e o Autochess ainda está abaixo da referência antiga.",
-      "link": "/baixar/#quatro-jogos-20261223"
-    },
-    {
-      "quando": "2026-12-23T21:24:00-03:00",
-      "texto": "Corrigi o Universo a partir do print de Felipe. Os pinos de personagens agora moram sobre o globo, agrupados ao redor do pino de cada região e presos dentro do disco do planeta, sem flutuar no espaço. Os nomes das quatro regiões ficaram legíveis e sem sobreposição, sumindo quando a região gira para trás do planeta. A barra inferior ficou inteira, acima da instrução de clique e dos botões de região. O modo de direção passou a ter um modelo só, sem tela de escolha, entrando direto na exploração sobre o mapa, preservando a sensação que Felipe aprovou no celular. O autoteste dentro do Godot foi aprovado e o pacote do portal foi remontado idêntico ao exportado. Falta publicar em lote único e o olho de Felipe no celular de novo.",
-      "link": "/universo/"
+      "texto": "Os quatro jogos reconstruídos dos prints foram promovidos aos projetos oficiais do Godot e exportados para Windows e web. O autoteste aprovou nos quatro. O pacote para baixar está na página de download, com as ressalvas honestas: sem assinatura digital, ninguém jogou com o mouse ainda e o Autochess ainda está abaixo da referência antiga."
     }
   ],
   "patch_notes": [
+    {
+      "data": "2026-12-23",
+      "link": "/adm/",
+      "titulo": "Painel do ADM protegido contra votos guardados em formato inesperado"
+    },
     {
       "data": "2026-12-23",
       "link": "/paper/#lore-historia-wiki-2026-12-23",
@@ -305,20 +321,8 @@
       "data": "2026-12-23",
       "link": "/paper/",
       "titulo": "Autochess em conferência isolada no Godot"
-    },
-    {
-      "data": "2026-12-23",
-      "link": "/paper/",
-      "titulo": "Duelo promovido ao projeto oficial do Godot"
     }
   ],
   "proxima_atualizacao": "a cada 10 minutos (rodada automática do estúdio)",
-  "proximo_fechamento_paper": "2026-12-23 22:15 (fechamento de 4 em 4 horas)",
-  "notas": [
-    {
-      "titulo": "Racha no Universo: chegar perto, clicar e o mapa virar circuito",
-      "data": "2026-12-23",
-      "link": "/paper/#universo-racha-2026-12-23"
-    }
-  ]
+  "proximo_fechamento_paper": "2026-12-23 22:15 (fechamento de 4 em 4 horas)"
 }
