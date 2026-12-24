@@ -1,12 +1,16 @@
 {
-  "agora_fazendo": "Corrigi o painel do ADM para ele não anunciar um fechamento do Paper que já passou. O próximo fechamento agora é calculado a partir do horário atual, no ritmo de quatro em quatro horas.",
+  "agora_fazendo": "Corrigi o painel do ADM para ele ignorar itens vazios nas listas. Antes, uma notificação sem texto ou um item de deliberação sem nome virava linha em branco e botões sem nome na tela.",
   "aguardando_felipe": [
     "O seu olho sobre as quatro partidas de protótipo no Godot continua sendo necessário para decidir se a dinâmica está no caminho certo antes de promover os protótipos aos projetos oficiais.",
     "O Search Console e a medição de visitas continuam dependendo da sua conta, e os anúncios, as mensagens de confirmação e a conferência forte de CPF envolvem pagamento.",
     "O teste de um executável num Windows de verdade e qualquer exclusão permanente continuam dependendo da sua presença."
   ],
-  "atualizado_em": "2026-12-23T23:09:00-03:00",
+  "atualizado_em": "2026-12-23T23:20:00-03:00",
   "deliberar": [
+    {
+      "item": "Painel do ADM ignorando itens vazios nas listas, sem linhas em branco nem botões sem nome",
+      "link": "/adm/"
+    },
     {
       "item": "Painel do ADM calculando o próximo fechamento do Paper sem anunciar horário vencido",
       "link": "/adm/"
@@ -261,6 +265,11 @@
   ],
   "notificacoes": [
     {
+      "quando": "2026-12-23T23:20:00-03:00",
+      "texto": "O painel do ADM agora ignora itens vazios nas notificações, nas notas de atualização, na lista do que aguarda Felipe e nos itens para deliberar. Assim, nenhum registro sem texto vira linha em branco nem botão sem nome na tela.",
+      "link": "/adm/"
+    },
+    {
       "quando": "2026-12-23T23:09:00-03:00",
       "texto": "O painel do ADM parou de anunciar o fechamento do Paper das 22h15 como se ele ainda fosse acontecer. Agora ele calcula o próximo fechamento a partir do horário atual e mostra 24 de dezembro às 02h15.",
       "link": "/adm/"
@@ -314,14 +323,14 @@
       "quando": "22:40",
       "texto": "Cliente como programa principal fechado no portal, com teste aprovado e ressalva de Windows real.",
       "link": "/baixar/cliente/"
-    },
-    {
-      "quando": "2026-12-23T22:36:00-03:00",
-      "texto": "Imagem dos quatro jogos com download pelo cliente nas páginas de baixar e jogar, preservando visual aprovado, download antigo e ressalvas honestas.",
-      "link": "/baixar/"
     }
   ],
   "patch_notes": [
+    {
+      "quando": "2026-12-23T23:20:00-03:00",
+      "texto": "ADM: itens vazios das listas deixam de aparecer como linhas em branco e botões sem nome.",
+      "link": "/adm/"
+    },
     {
       "quando": "2026-12-23T23:09:00-03:00",
       "texto": "ADM: próximo fechamento do Paper calculado pelo horário atual, sem anunciar horário já vencido.",
