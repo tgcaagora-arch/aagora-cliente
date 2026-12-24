@@ -368,7 +368,9 @@ function resumo(itens){
   var r=document.getElementById('dash-resumo');if(r)r.value=linhas.join('\n');
   try{localStorage.setItem('aagora-adm-dashboard-votos',JSON.stringify(votos));}catch(e){}
 }
+var ultimoStatus=null;
 function render(d){
+  ultimoStatus=d;
   document.getElementById('dash-agora').textContent=d.agora_fazendo||'';
   var q=new Date(d.atualizado_em);
   document.getElementById('dash-atualizado').textContent='atualizado '+q.toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
@@ -396,8 +398,15 @@ function render(d){
   resumo(d.deliberar||[]);
 }
 function carregar(){
-  fetch('/adm/status.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(render)
-  .catch(function(){document.getElementById('dash-agora').textContent='Não consegui buscar o status agora — tenta Atualizar.';});
+  fetch('/adm/status.json?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('status '+r.status);return r.json();}).then(render)
+  .catch(function(){
+    if(ultimoStatus){
+      var selo=document.getElementById('dash-atualizado');
+      if(selo.textContent.indexOf('última leitura')<0)selo.textContent+=' — nova busca falhou, mostrando a última leitura';
+    }else{
+      document.getElementById('dash-agora').textContent='Não consegui buscar o status agora. Tente o botão de atualizar da página.';
+    }
+  });
 }
 document.getElementById('dash-recarregar').addEventListener('click',carregar);
 document.getElementById('dash-copiar').addEventListener('click',function(){

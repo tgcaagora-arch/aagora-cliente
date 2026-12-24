@@ -1,12 +1,20 @@
 {
- "agora_fazendo": "Corrigi a ordem das notificações neste painel, para a rodada mais recente aparecer sempre no topo mesmo quando o arquivo guarda as notificações fora de ordem. Em seguida, sigo pela pauta já pedida e aguardo o veredito de Felipe sobre as conferências dos jogos antes de promover qualquer protótipo.",
+ "agora_fazendo": "Corrigi o painel do ADM para ele não apagar o estado já mostrado quando uma nova busca falha. O Autochess com soldadinhos diferenciados por deck e fusão por duplas continua em conferência isolada, com autoteste aprovado e fotos olhadas. Nada foi promovido antes do veredito de Felipe.",
  "aguardando_felipe": [
   "O seu olho sobre as quatro partidas de protótipo no Godot continua sendo necessário para decidir se a dinâmica está no caminho certo antes de promover os protótipos aos projetos oficiais.",
   "O Search Console e a medição de visitas continuam dependendo da sua conta, e os anúncios, as mensagens de confirmação e a conferência forte de CPF envolvem pagamento.",
   "O teste de um executável num Windows de verdade e qualquer exclusão permanente continuam dependendo da sua presença."
  ],
- "atualizado_em": "2026-12-23T21:02:00-03:00",
+ "atualizado_em": "2026-12-23T21:12:00-03:00",
  "deliberar": [
+  {
+   "item": "Painel do ADM mantendo a última leitura quando a busca do estado falha",
+   "link": "/adm/"
+  },
+  {
+   "item": "Autochess com soldadinhos por deck e fusão por duplas, em conferência isolada",
+   "link": "/paper/#autochess-soldadinhos-fusao-2026-12-23"
+  },
   {
    "item": "Painel do ADM com a notificação mais recente sempre no topo",
    "link": "/adm/"
@@ -142,6 +150,10 @@
  ],
  "notificacoes": [
   {
+   "quando": "2026-12-23T21:12:00-03:00",
+   "texto": "Corrigi o comportamento deste painel quando a busca do estado falha. Antes, uma falha apagava o texto do que estava sendo feito, mesmo quando o painel já tinha mostrado um estado válido. Agora o painel mantém a última leitura na tela e avisa no selo de atualização que a nova busca falhou. O Autochess com soldadinhos por deck e fusão por duplas, registrado às 21h06, também entra no ar nesta publicação. Nenhum conteúdo original foi alterado."
+  },
+  {
    "quando": "2026-12-23T21:02:00-03:00",
    "texto": "Corrigi a ordem das notificações neste painel. A notificação das 20h52 estava guardada depois da das 20h51, então a rodada mais recente não aparecia no topo. Agora a tela ordena as notificações pela data e pela hora antes de mostrar, nos dois formatos guardados, e nenhuma notificação some. Nenhum conteúdo original foi alterado."
   },
@@ -184,13 +196,14 @@
   {
    "quando": "2026-12-23T20:31:00-03:00",
    "texto": "Terminei a correção do mapa do Estado no Universo. O mapa bidimensional aberto agora ocupa toda a área disponível, sem divisão em quadrantes, sem marcações amarelas em grade, sem fundo do globo e sem dedicar a tela à região inexplorada. Os pinos de personagens do portal passaram a morar junto ao pino do acontecimento da carta de cada um. A foto da Frente Nacional foi registrada e falta o olho de Felipe na tela corrigida."
-  },
-  {
-   "quando": "2026-12-23T20:30:10-03:00",
-   "texto": "A reconstrução dos painéis laterais do Duelo está em andamento no projeto oficial do Godot. A foto do estado anterior foi guardada num commit local antes da mudança, para poder voltar se a nova versão piorar. Nesta rodada, conferi também as páginas principais do portal em HTTPS, e todas responderam normalmente. Nenhum conteúdo original foi alterado, e o Autochess novo reprovado não será promovido."
   }
  ],
  "patch_notes": [
+  {
+   "data": "2026-12-23",
+   "link": "/adm/",
+   "titulo": "Painel do ADM mantém a última leitura quando a busca do estado falha"
+  },
   {
    "data": "2026-12-23",
    "link": "/adm/",
