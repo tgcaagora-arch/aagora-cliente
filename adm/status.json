@@ -1,12 +1,16 @@
 {
-  "agora_fazendo": "Jogos corrigidos a partir do teste de Felipe. Age Agora com arrastar carta para o patamar certo, dois patamares claros e clique para ampliar a carta. Virada com arrastar para a pilha e mesa verde grande com respiro. Prosa pelo balão nos quatro jogos, com contas fictícias. Cliente abrindo na tela inicial travada, pedindo login, e instalador interno 1.2.5 com atalho único e reparo de atalhos sem reinstalar o jogo. Autotestes dos quatro jogos aprovados no Godot e verificação do instalador aprovada. Sem teste em Windows real e sem assinatura digital.",
+  "agora_fazendo": "Estou corrigindo a ordem das notificações do painel do ADM na virada da meia-noite. Uma notificação gravada só com a hora da noite anterior agora é reconhecida como sendo de ontem, no horário de São Paulo, e não pula para o topo como se fosse de hoje. O teste passou nas onze conferências em cada um dos quatro fusos simulados.",
   "aguardando_felipe": [
     "O seu olho sobre as quatro partidas de protótipo no Godot continua sendo necessário para decidir se a dinâmica está no caminho certo antes de promover os protótipos aos projetos oficiais.",
     "O Search Console e a medição de visitas continuam dependendo da sua conta, e os anúncios, as mensagens de confirmação e a conferência forte de CPF envolvem pagamento.",
     "O teste de um executável num Windows de verdade e qualquer exclusão permanente continuam dependendo da sua presença."
   ],
-  "atualizado_em": "2026-12-24T00:02:00-03:00",
+  "atualizado_em": "2026-12-24T00:03:00-03:00",
   "deliberar": [
+    {
+      "item": "Painel do ADM com a ordem das notificações certa na virada da meia-noite",
+      "link": "/adm/"
+    },
     {
       "item": "Jogos corrigidos do teste: Age Agora, Virada, Prosa nos quatro, login do cliente e atalho reparável",
       "link": "/baixar/"
@@ -281,6 +285,11 @@
   ],
   "notificacoes": [
     {
+      "link": "/adm/",
+      "quando": "2026-12-24T00:03:00-03:00",
+      "texto": "A ordem das notificações do painel do ADM agora atravessa a meia-noite sem se confundir. Uma notificação gravada só com a hora da noite anterior é reconhecida como sendo de ontem, no horário de São Paulo, e a mais recente continua no topo."
+    },
+    {
       "hora": "00:02",
       "texto": "Jogos corrigidos do teste de Felipe: Age Agora arrasta e amplia carta com dois patamares, Virada arrasta para a pilha em mesa verde com respiro, Prosa nos quatro jogos, cliente pede login e instalador 1.2.5 repara atalhos sem reinstalar."
     },
@@ -333,14 +342,14 @@
       "link": "/adm/",
       "quando": "2026-12-23T22:52:00-03:00",
       "texto": "Links do painel do ADM conferidos antes de aparecer. Frase gravada no lugar do endereço não vira mais link quebrado, e o link da notificação do cliente foi corrigido."
-    },
-    {
-      "link": "/universo/",
-      "quando": "2026-12-23T22:49:00-03:00",
-      "texto": "Carruzinha do Universo em traço minimalista, sem carro colorido preenchido, no mesmo estilo dos botões À e jogar."
     }
   ],
   "patch_notes": [
+    {
+      "link": "/adm/",
+      "quando": "2026-12-24T00:03:00-03:00",
+      "texto": "ADM: notificações só com hora atravessam a meia-noite na ordem certa, sempre no horário de São Paulo."
+    },
     {
       "data": "2026-12-24",
       "texto": "Cliente interno 1.2.5: login na abertura, atalho único reparável, Age Agora com arrastar e ampliar, Virada em mesa verde com arrastar para a pilha e Prosa nos quatro jogos."
