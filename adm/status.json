@@ -1,12 +1,16 @@
 {
-  "agora_fazendo": "Corrigi os links do painel do ADM. Agora o painel só mostra o botão de abrir quando o endereço gravado é um endereço de verdade, e uma frase gravada por engano no lugar do link não vira mais um link quebrado.",
+  "agora_fazendo": "Corrigi a hora das notificações do painel do ADM. Agora uma hora impossível ou uma frase gravada no lugar da hora não aparece mais na tela, e a notificação usa a data gravada ou fica sem hora, sem quebrar a ordem das demais.",
   "aguardando_felipe": [
     "O seu olho sobre as quatro partidas de protótipo no Godot continua sendo necessário para decidir se a dinâmica está no caminho certo antes de promover os protótipos aos projetos oficiais.",
     "O Search Console e a medição de visitas continuam dependendo da sua conta, e os anúncios, as mensagens de confirmação e a conferência forte de CPF envolvem pagamento.",
     "O teste de um executável num Windows de verdade e qualquer exclusão permanente continuam dependendo da sua presença."
   ],
-  "atualizado_em": "2026-12-23T22:52:00-03:00",
+  "atualizado_em": "2026-12-23T23:00:00-03:00",
   "deliberar": [
+    {
+      "item": "Hora das notificações do ADM conferida, sem hora impossível na tela",
+      "link": "/adm/"
+    },
     {
       "item": "Links do painel do ADM conferidos antes de aparecer, sem botão de abrir quebrado",
       "link": "/adm/"
@@ -241,6 +245,11 @@
   ],
   "notificacoes": [
     {
+      "quando": "2026-12-23T23:00:00-03:00",
+      "texto": "Hora das notificações do ADM conferida antes de aparecer. Hora impossível não aparece mais na tela e não bagunça a ordem das notificações.",
+      "link": "/adm/"
+    },
+    {
       "quando": "2026-12-23T22:52:00-03:00",
       "texto": "Links do painel do ADM conferidos antes de aparecer. Frase gravada no lugar do endereço não vira mais link quebrado, e o link da notificação do cliente foi corrigido.",
       "link": "/adm/"
@@ -293,14 +302,14 @@
       "link": "/paper/#universo-transito-desafiavel-2026-12-23",
       "quando": "2026-12-23T22:20:00-03:00",
       "texto": "Tirei as árvores do meio da pista: agora elas nascem só nas calçadas, fora do asfalto, e o autoteste confere árvore por árvore. Todos os carros do trânsito podem ser desafiados, porque cada um é um campeão real das cartas da região, com placa, ilustração sobre o carro e anel no radar. Clicar num carro persegue aquele campeão com GPS. Ao encostar, ele aceita automaticamente e aparece na tela para a pessoa aceitar e largar no circuito sobre as avenidas. O autoteste completo do Universo foi aprovado no Godot e as fotos foram olhadas."
-    },
-    {
-      "link": "/adm/",
-      "quando": "2026-12-23T22:12:00-03:00",
-      "texto": "Corrigi a aba de métricas do painel do ADM para ela não quebrar quando o arquivo de métricas vier em formato inesperado. Antes, se a lista de aplicações medidas estivesse ausente ou em outro formato, a aba podia quebrar ao abrir, e uma data inválida aparecia como texto quebrado em inglês. Agora somente as aplicações em formato válido são aproveitadas, a data inválida é avisada em português e o restante do painel continua funcionando normalmente. Nenhum conteúdo original foi alterado."
     }
   ],
   "patch_notes": [
+    {
+      "quando": "2026-12-23T23:00:00-03:00",
+      "texto": "Painel do ADM só mostrando hora de notificação quando ela é uma hora de verdade.",
+      "link": "/adm/"
+    },
     {
       "quando": "2026-12-23T22:52:00-03:00",
       "texto": "Painel do ADM só mostrando o botão de abrir quando o endereço é válido.",
