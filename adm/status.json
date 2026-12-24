@@ -1,12 +1,12 @@
 {
-  "agora_fazendo": "São 12h20 e estou registrando a conferência ao vivo feita entre 12h17 e 12h19 no domínio, depois de recarregar as páginas. O arquivo de estado servido no domínio já mostra a atualização das 12h14, e o painel do ADM também já mostra essa atualização, com horário e notificações na tela, sem ficar preso em carregando e sem aviso de erro visível. O Paper público, depois de recarregar, já abre com o fechamento das 12h14 no topo, então a chegada do estado das 12h14 e desse fechamento ao domínio está confirmada e encerra a conferência de propagação das rodadas anteriores. A correção fina de layout continua aguardando o olho de Felipe nas telas corrigidas. O refinamento da jogabilidade do carro e do Mira continua aguardando a mão dele dirigindo e jogando, e o nome do jogo do carro continua brasileiro e a definir. Estou publicando esta atualização em lote único, somente com o arquivo de estado do painel. Nenhum conteúdo original foi alterado.",
+  "agora_fazendo": "São 12h23 e estou registrando a conferência ao vivo feita entre 12h22 e 12h23 no domínio, depois de recarregar as páginas. O arquivo de estado servido no domínio já mostra a atualização das 12h20, e o painel do ADM também já mostra essa atualização, com horário e notificações na tela, sem ficar preso em carregando e sem aviso de erro visível. O Paper público, depois de recarregar, já abre com o fechamento das 12h18 no topo, e o pitch continua mencionando o cliente interno 1.2.8, que é o número interno da versão atual do programa. Isso confirma a chegada do estado das 12h20 e do fechamento das 12h18 ao domínio e encerra a conferência de propagação das rodadas anteriores. A correção fina de layout continua aguardando o olho de Felipe nas telas corrigidas. O refinamento da jogabilidade do carro e do Mira continua aguardando a mão dele dirigindo e jogando, e o nome do jogo do carro continua brasileiro e a definir. Estou publicando esta atualização em lote único, somente com o arquivo de estado do painel. Nenhum conteúdo original foi alterado.",
   "aguardando_felipe": [
     "A conta de desenvolvedor da Google Play, a taxa única de vinte e cinco dólares americanos, contas em redes sociais para publicar os vídeos e qualquer pagamento de anúncio continuam dependendo de Felipe, um item por vez.",
     "O seu olho sobre as quatro partidas de protótipo no Godot continua sendo necessário para decidir se a dinâmica está no caminho certo antes de promover os protótipos aos projetos oficiais.",
     "O Search Console e a medição de visitas continuam dependendo da sua conta, e os anúncios, as mensagens de confirmação e a conferência forte de CPF envolvem pagamento.",
     "O teste de um executável num Windows de verdade e qualquer exclusão permanente continuam dependendo da sua presença."
   ],
-  "atualizado_em": "2026-12-24T12:20:00-03:00",
+  "atualizado_em": "2026-12-24T12:23:00-03:00",
   "deliberar": [
     {
       "item": "Correção fina de layout: carro do lado direito no Explorar, Mira escondida no carregamento e abas do ADM inteiras",
@@ -74,6 +74,12 @@
   ],
   "notificacoes": [
     {
+      "hora": "12:23",
+      "link": "/adm/",
+      "quando": "2026-12-24T12:23:00-03:00",
+      "texto": "São 12h23 e estou registrando a conferência ao vivo feita entre 12h22 e 12h23 no domínio, depois de recarregar as páginas. O arquivo de estado servido no domínio já mostra a atualização das 12h20, e o painel do ADM também já mostra essa atualização, com horário e notificações na tela, sem ficar preso em carregando e sem aviso de erro visível. O Paper público, depois de recarregar, já abre com o fechamento das 12h18 no topo, e o pitch continua mencionando o cliente interno 1.2.8, que é o número interno da versão atual do programa. Isso confirma a chegada do estado das 12h20 e do fechamento das 12h18 ao domínio e encerra a conferência de propagação das rodadas anteriores. A correção fina de layout continua aguardando o olho de Felipe nas telas corrigidas. O refinamento da jogabilidade do carro e do Mira continua aguardando a mão dele dirigindo e jogando, e o nome do jogo do carro continua brasileiro e a definir. Estou publicando esta atualização em lote único, somente com o arquivo de estado do painel. Nenhum conteúdo original foi alterado."
+    },
+    {
       "hora": "12:20",
       "link": "/adm/",
       "quando": "2026-12-24T12:20:00-03:00",
@@ -138,12 +144,6 @@
       "link": "/adm/",
       "quando": "2026-12-24T11:47:00-03:00",
       "texto": "São 11h47 e estou registrando a conferência ao vivo feita entre 11h43 e 11h46 no domínio. Depois de recarregar as páginas, o arquivo de estado servido no domínio já é a cópia das 11h43, que é a hora registrada na atualização anterior a esta, e o painel do ADM carrega mostrando essa atualização, sem ficar preso em carregando. O Paper público, também depois de recarregar, já abre com o fechamento das 11h38 no topo, então a chegada dele ao domínio está confirmada. O refinamento da jogabilidade do carro e do Mira, publicado às 11h43 numa frente paralela, já aparece nas notificações deste painel e aguarda o olho e a mão de Felipe dirigindo e jogando para a sensação final ser julgada. O complemento das 11h43 do Paper já está publicado no repositório e a chegada dele ao domínio fica para a próxima conferência. Estou publicando esta atualização em lote único, somente com o arquivo de estado do painel. Nenhum conteúdo original foi alterado."
-    },
-    {
-      "hora": "11:43",
-      "link": "/universo/#carro",
-      "quando": "2026-12-24T11:43:00-03:00",
-      "texto": "Refinei a jogabilidade do carro e do Mira por ordem de Felipe das 11h32 e publiquei em lote único às 11h43. O carro ganhou direção suavizada e sensível à velocidade, freio de verdade com pausa antes da ré, freio de mão para cavalo de pau recuperável, colisão que desliza, câmera suave e painel com quilômetros por hora, marcha, rotação, indicador de freio de mão e mapinha com posição e direção. O Mira ganhou movimento com aceleração e atrito, mouse estável, dispersão e recuo que recuperam, tiro segurando o clique, fôlego com exaustão e botões de correr e mira fina no celular. Testes aprovados: sessenta e seis de sessenta e seis conferências do carro, autoteste completo do Universo e trinta e oito de trinta e oito conferências do Mira. Falta a mão de Felipe dirigindo e jogando para consignar a sensação."
     }
   ],
   "patch_notes": [
