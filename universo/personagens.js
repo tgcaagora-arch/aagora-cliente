@@ -346,4 +346,31 @@
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') det.classList.remove('aberto');
   });
+
+  /* GPS da Prosa (Felipe, 2026-12-23): clicar na localização de um amigo
+     na Prosa abre o Universo com a seta de orientação sobre o mapa e o
+     caminho para a carruzinha, que entra na direção naquela região. */
+  (function gpsDaProsa() {
+    var m = /#gps=([a-z0-9-]+)(?:&quem=([^&]+))?/.exec(location.hash || '');
+    if (!m) return;
+    var nomes = { 'br-1964': 'BR-1964', 'oposicao': 'Oposição',
+      'frente-nacional': 'Frente Nacional', 'frente-popular': 'Frente Popular' };
+    var quem = m[2] ? decodeURIComponent(m[2]) : 'Seu amigo';
+    var faixa = document.createElement('div');
+    faixa.setAttribute('role', 'status');
+    faixa.style.cssText = 'position:fixed;left:50%;top:58px;transform:translateX(-50%);z-index:65;' +
+      'background:rgba(10,20,40,.94);border:1px solid #c9a22788;border-radius:999px;' +
+      'padding:9px 16px;color:#eef1f8;font:600 13px system-ui,sans-serif;' +
+      'display:flex;gap:12px;align-items:center;max-width:94vw;box-sizing:border-box';
+    var texto = document.createElement('span');
+    texto.textContent = '➤ GPS: ' + quem + ' está na região ' + (nomes[m[1]] || m[1]) +
+      '. Entre nessa região e clique na carruzinha para ir de carro até lá.';
+    var fechar = document.createElement('button');
+    fechar.type = 'button'; fechar.textContent = '×';
+    fechar.setAttribute('aria-label', 'Fechar o GPS');
+    fechar.style.cssText = 'background:transparent;border:0;color:#e8c15a;font-size:18px;cursor:pointer;padding:0 2px';
+    fechar.onclick = function () { faixa.remove(); };
+    faixa.appendChild(texto); faixa.appendChild(fechar);
+    document.body.appendChild(faixa);
+  })();
 }());

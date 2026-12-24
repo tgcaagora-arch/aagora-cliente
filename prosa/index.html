@@ -81,6 +81,7 @@
 </select></span>
 </header>
 <p class="prosa-amigos-nota" id="prosa-identidade"></p>
+<p class="prosa-amigos-nota" id="prosa-localizacao"></p>
 <div class="prosa-acoes">
 <button type="button" id="prosa-bloquear">Bloquear</button>
 <button type="button" id="prosa-sair">Sair da conta de teste</button>
@@ -144,6 +145,19 @@ function presenca(id){
  var nomes={disponivel:'Disponível',ocupado:'Ocupado',ausente:'Ausente',volto:'Volto já'};
  return item?(nomes[item.status]||item.status):'Disponível';
 }
+/* Presença localizada (Felipe, 2026-12-23): quem conversa está em algum
+   lugar de alguma região do Universo. No teste, o lugar é fictício e
+   derivado da conta fictícia; clicar abre o GPS sobre o Universo. */
+var LUGARES_PROSA=[
+ {regiao:'BR-1964',slug:'br-1964',lugar:'Eixo Vigiado'},
+ {regiao:'Oposição',slug:'oposicao',lugar:'Rua da Marcha'},
+ {regiao:'Frente Nacional',slug:'frente-nacional',lugar:'Eixo Monumental'},
+ {regiao:'Frente Popular',slug:'frente-popular',lugar:'Praça do Mutirão'}];
+function localizacaoDe(perfil){
+ var soma=0; var texto=String(perfil.id||perfil.display_name||'');
+ for(var i=0;i<texto.length;i++)soma+=texto.charCodeAt(i);
+ return LUGARES_PROSA[soma%LUGARES_PROSA.length];
+}
 function conversaCom(outroId){
  if(!estado)return null;
  var minhas=estado.participantes.filter(function(p){return p.user_id===estado.perfil.id;})
@@ -173,7 +187,7 @@ function renderAmigos(){
   botao.querySelector('.prosa-inicial').textContent=perfil.display_name.charAt(0);
   botao.querySelector('.prosa-presenca').dataset.status=presenca(perfil.id);
   botao.querySelector('strong').textContent=perfil.display_name;
-  botao.querySelector('small').textContent=(conversa?'Conversa de teste':'Sem conversa com você')+' · '+presenca(perfil.id);
+  botao.querySelector('small').textContent=(conversa?'Conversa de teste':'Sem conversa com você')+' · '+presenca(perfil.id)+' · '+localizacaoDe(perfil).regiao;
   botao.onclick=function(){selecionarOutro(perfil);};
   lateral.appendChild(botao);
  });
@@ -211,6 +225,18 @@ function renderCabecalho(){
  document.getElementById('prosa-titulo').textContent=outroAtual?outroAtual.display_name:'Prosa de teste';
  document.getElementById('prosa-identidade').textContent=
   'Você entrou como '+estado.perfil.display_name+' (@'+estado.perfil.username+').';
+ var caixaLocal=document.getElementById('prosa-localizacao');
+ caixaLocal.textContent='';
+ if(outroAtual){
+  var local=localizacaoDe(outroAtual);
+  caixaLocal.appendChild(document.createTextNode(
+   outroAtual.display_name+' está em '+local.lugar+', na região '+local.regiao+' do Universo. '));
+  var gps=document.createElement('a');
+  gps.href='/universo/#gps='+local.slug+'&quem='+encodeURIComponent(outroAtual.display_name);
+  gps.textContent='Abrir o GPS e ir de carro até lá →';
+  gps.style.color='#e8c15a';
+  caixaLocal.appendChild(gps);
+ }
  var minhaPresenca=estado.presencas.find(function(p){return p.user_id===estado.perfil.id;});
  if(minhaPresenca)document.getElementById('prosa-status').value=minhaPresenca.status;
  var botaoBloquear=document.getElementById('prosa-bloquear');
