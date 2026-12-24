@@ -1,12 +1,16 @@
 {
-  "agora_fazendo": "Estou corrigindo a aba de métricas do painel do ADM para ela não quebrar quando o arquivo de métricas vier em formato inesperado. A diagramação refeita da Lore dentro da Wiki, registrada às 22h10, continua preservada sem regressão.",
+  "agora_fazendo": "Terminei a exploração sem árvore no meio da pista e com todos os carros do trânsito desafiáveis. Clicar num carro persegue o campeão dele, ele aceita automaticamente ao encostar e o mapa vira circuito. Falta Felipe clicar e dirigir o racha com mouse e teclado.",
   "aguardando_felipe": [
     "O seu olho sobre as quatro partidas de protótipo no Godot continua sendo necessário para decidir se a dinâmica está no caminho certo antes de promover os protótipos aos projetos oficiais.",
     "O Search Console e a medição de visitas continuam dependendo da sua conta, e os anúncios, as mensagens de confirmação e a conferência forte de CPF envolvem pagamento.",
     "O teste de um executável num Windows de verdade e qualquer exclusão permanente continuam dependendo da sua presença."
   ],
-  "atualizado_em": "2026-12-23T22:12:00-03:00",
+  "atualizado_em": "2026-12-23T22:20:00-03:00",
   "deliberar": [
+    {
+      "item": "Exploração sem árvore na pista e trânsito todo desafiável, com perseguição e racha em circuito",
+      "link": "/paper/#universo-transito-desafiavel-2026-12-23"
+    },
     {
       "item": "Aba de métricas do ADM protegida contra arquivo de métricas em formato inesperado",
       "link": "/adm/#metricas"
@@ -209,6 +213,11 @@
   ],
   "notificacoes": [
     {
+      "quando": "2026-12-23T22:20:00-03:00",
+      "texto": "Tirei as árvores do meio da pista: agora elas nascem só nas calçadas, fora do asfalto, e o autoteste confere árvore por árvore. Todos os carros do trânsito podem ser desafiados, porque cada um é um campeão real das cartas da região, com placa, ilustração sobre o carro e anel no radar. Clicar num carro persegue aquele campeão com GPS. Ao encostar, ele aceita automaticamente e aparece na tela para a pessoa aceitar e largar no circuito sobre as avenidas. O autoteste completo do Universo foi aprovado no Godot e as fotos foram olhadas.",
+      "link": "/paper/#universo-transito-desafiavel-2026-12-23"
+    },
+    {
       "link": "/adm/",
       "quando": "2026-12-23T22:12:00-03:00",
       "texto": "Corrigi a aba de métricas do painel do ADM para ela não quebrar quando o arquivo de métricas vier em formato inesperado. Antes, se a lista de aplicações medidas estivesse ausente ou em outro formato, a aba podia quebrar ao abrir, e uma data inválida aparecia como texto quebrado em inglês. Agora somente as aplicações em formato válido são aproveitadas, a data inválida é avisada em português e o restante do painel continua funcionando normalmente. Nenhum conteúdo original foi alterado."
@@ -262,14 +271,14 @@
       "link": "/paper/#universo-exploracao-radar-2026-12-23",
       "quando": "2026-12-23T21:36:00-03:00",
       "texto": "O modo de exploração do Universo ganhou radar maior com rio, avenidas, quadras, Congresso, trânsito e os vinte acontecimentos numerados. A tecla M troca o zoom do radar entre região inteira, bairro e quadras, e a roda do mouse aproxima ou afasta a câmera enquanto a pessoa roda."
-    },
-    {
-      "link": "/paper/#prosa-presenca-localizada-2026-12-23",
-      "quando": "2026-12-23T21:35:00-03:00",
-      "texto": "A presença localizada da Prosa foi prototipada com contas fictícias. A localização aparece na Prosa, clicar nela abre o GPS sobre o carro com seta e rumo, e quem explora vê quem está presente no mundo."
     }
   ],
   "patch_notes": [
+    {
+      "data": "2026-12-23",
+      "titulo": "Universo: pista sem árvore e trânsito desafiável com racha em circuito",
+      "link": "/universo/"
+    },
     {
       "data": "2026-12-23",
       "link": "/adm/#metricas",
