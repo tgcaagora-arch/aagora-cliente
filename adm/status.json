@@ -1,12 +1,12 @@
 {
-  "agora_fazendo": "Verifiquei o cliente interno 1.2.6, que estava modificado mas só 3.473 bytes maior que o 1.2.5, e reconstruí cliente e quatro jogos do Godot como interno 1.2.7, com selo de versão visível na tela de login e downloads novos ligados.",
+  "agora_fazendo": "Conferi a integridade do painel do ADM, com todos os endereços clicáveis existentes e as listas em ordem, e confirmei que o arquivo de estado publicado no repositório já é o das 01h08, com o cliente interno 1.2.7.",
   "aguardando_felipe": [
     "A conta de desenvolvedor da Google Play, a taxa única de vinte e cinco dólares americanos, contas em redes sociais para publicar os vídeos e qualquer pagamento de anúncio continuam dependendo de Felipe, um item por vez.",
     "O seu olho sobre as quatro partidas de protótipo no Godot continua sendo necessário para decidir se a dinâmica está no caminho certo antes de promover os protótipos aos projetos oficiais.",
     "O Search Console e a medição de visitas continuam dependendo da sua conta, e os anúncios, as mensagens de confirmação e a conferência forte de CPF envolvem pagamento.",
     "O teste de um executável num Windows de verdade e qualquer exclusão permanente continuam dependendo da sua presença."
   ],
-  "atualizado_em": "2026-12-24T01:08:00-03:00",
+  "atualizado_em": "2026-12-24T01:09:00-03:00",
   "deliberar": [
     {
       "item": "Deliberação do ADM desmarcando ao clicar de novo na opção já marcada",
@@ -58,9 +58,14 @@
   ],
   "notificacoes": [
     {
+      "link": "/adm/",
+      "quando": "2026-12-24T01:09:00-03:00",
+      "texto": "Conferi a integridade do painel do ADM nesta rodada. Todos os endereços que o painel oferece para clicar existem no portal, incluindo a âncora do fechamento no Paper, e as notificações e as notas de atualização continuam em ordem, da mais recente para a mais antiga. O arquivo de estado publicado no repositório já é o das 01h08, com o cliente interno 1.2.7. A leitura em cache do endereço público ainda mostrava uma cópia mais antiga, então a propagação para o domínio segue sendo confirmada nas próximas rodadas, sem afirmar que já chegou. Nenhum conteúdo original foi alterado."
+    },
+    {
+      "link": "/baixar/",
       "quando": "2026-12-24T01:08:00-03:00",
-      "texto": "Cliente verificado e reconstruído como interno 1.2.7: o 1.2.6 estava modificado, mas só 3.473 bytes maior que o 1.2.5, por isso o tamanho arredondado parecia igual. O 1.2.7 tem selo de versão visível no login, Prosa nos jogos, atalho único e reparo de atalhos, e os quatro jogos do Godot foram exportados de novo com autotestes aprovados.",
-      "link": "/baixar/"
+      "texto": "Cliente verificado e reconstruído como interno 1.2.7: o 1.2.6 estava modificado, mas só 3.473 bytes maior que o 1.2.5, por isso o tamanho arredondado parecia igual. O 1.2.7 tem selo de versão visível no login, Prosa nos jogos, atalho único e reparo de atalhos, e os quatro jogos do Godot foram exportados de novo com autotestes aprovados."
     },
     {
       "link": "/adm/",
@@ -110,10 +115,6 @@
       "link": "/universo/",
       "quando": "2026-12-24T00:40:00-03:00",
       "texto": "A barra do Universo foi refeita no estilo aprovado da rede social. Circunferência de trinta e dois pontos, glifo de dezesseis, traço único, borda dourada fina e o À dourado padrão, que volta para a rede social. Carro entre o jogar e a Mira, alinhado e sem sobreposição. Personagens no mapa virou ícone circular de pessoa, sem pílula de texto. Enquanto o mundo carrega, nem carro, nem Mira, nem personagens aparecem."
-    },
-    {
-      "quando": "2026-12-24T00:36:00-03:00",
-      "texto": "Mira, o jogo de tiro em primeira pessoa, foi refeito sobre a região inteira explorável: distritos contíguos e interligados pelas ruas, vinte pontos das cartas distribuídos e alcançáveis em cada região, distrito maior ou menor conforme a região e a mesma dinâmica. Movimento, mira, arma, oponente que caça pelas ruas, salas com prévia do mapa, X1 até cinco pontos, vida, munição com reserva, placar, radar da região e retorno foram melhorados. Enquanto o mundo carrega, nem Mira nem carro aparecem; depois, o carro fica entre o jogar e a Mira, frente de automóvel em traço claro na mesma circunferência, alinhado e sem sobreposição. O nome do jogo do carro ainda não foi definido e será pensado brasileiro, sem fechar sem deliberação. Teste aprovado nas vinte e duas conferências."
     }
   ],
   "patch_notes": [
