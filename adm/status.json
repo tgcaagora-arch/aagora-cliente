@@ -1,12 +1,12 @@
 {
-  "agora_fazendo": "São 12h14 e estou registrando a conferência ao vivo feita entre 12h12 e 12h13 no domínio, depois de recarregar as páginas. O Paper público já abre com o fechamento das 12h05 no topo, que registra a correção fina de layout com o carro do lado direito do Explorar, a Mira escondida durante o carregamento e as abas do ADM inteiras numa linha só, então a chegada desse fechamento ao domínio está confirmada. O arquivo de estado servido no domínio e o painel do ADM ainda mostram a atualização das 12h02, com horário e notificações na tela e sem ficar preso em carregando, então a cópia das 12h05 do estado ainda não tinha aparecido no domínio nessa conferência e segue em propagação. A correção de layout continua aguardando o olho de Felipe nas telas corrigidas, e o refinamento da jogabilidade do carro e do Mira continua aguardando a mão dele dirigindo e jogando. Estou publicando esta atualização em lote único, somente com o arquivo de estado do painel. Nenhum conteúdo original foi alterado.",
+  "agora_fazendo": "São 12h17 e estou registrando a conferência ao vivo feita entre 12h17 e 12h18 no domínio, depois de recarregar as páginas. O arquivo de estado servido no domínio e o painel do ADM já mostram a atualização das 12h05, com horário e notificações na tela e sem ficar preso em carregando, então a chegada da cópia das 12h05 do estado ao domínio está confirmada. O Paper público continua abrindo com o fechamento das 12h05 no topo, e o pitch continua mencionando o cliente interno 1.2.8, que é o número interno da versão atual do programa. O estado das 12h14 e o fechamento das 12h14 do Paper já estão publicados no repositório e a chegada deles ao domínio segue em propagação, para a próxima conferência. A correção de layout continua aguardando o olho de Felipe nas telas corrigidas, e o refinamento da jogabilidade do carro e do Mira continua aguardando a mão dele dirigindo e jogando. Estou publicando esta atualização em lote único, somente com o arquivo de estado do painel. Nenhum conteúdo original foi alterado.",
   "aguardando_felipe": [
     "A conta de desenvolvedor da Google Play, a taxa única de vinte e cinco dólares americanos, contas em redes sociais para publicar os vídeos e qualquer pagamento de anúncio continuam dependendo de Felipe, um item por vez.",
     "O seu olho sobre as quatro partidas de protótipo no Godot continua sendo necessário para decidir se a dinâmica está no caminho certo antes de promover os protótipos aos projetos oficiais.",
     "O Search Console e a medição de visitas continuam dependendo da sua conta, e os anúncios, as mensagens de confirmação e a conferência forte de CPF envolvem pagamento.",
     "O teste de um executável num Windows de verdade e qualquer exclusão permanente continuam dependendo da sua presença."
   ],
-  "atualizado_em": "2026-12-24T12:14:00-03:00",
+  "atualizado_em": "2026-12-24T12:17:00-03:00",
   "deliberar": [
     {
       "item": "Correção fina de layout: carro do lado direito no Explorar, Mira escondida no carregamento e abas do ADM inteiras",
@@ -74,6 +74,12 @@
   ],
   "notificacoes": [
     {
+      "hora": "12:17",
+      "link": "/adm/",
+      "quando": "2026-12-24T12:17:00-03:00",
+      "texto": "São 12h17 e estou registrando a conferência ao vivo feita entre 12h17 e 12h18 no domínio, depois de recarregar as páginas. O arquivo de estado servido no domínio e o painel do ADM já mostram a atualização das 12h05, com horário e notificações na tela e sem ficar preso em carregando, então a chegada da cópia das 12h05 do estado ao domínio está confirmada. O Paper público continua abrindo com o fechamento das 12h05 no topo, e o pitch continua mencionando o cliente interno 1.2.8, que é o número interno da versão atual do programa. O estado das 12h14 e o fechamento das 12h14 do Paper já estão publicados no repositório e a chegada deles ao domínio segue em propagação, para a próxima conferência. A correção de layout continua aguardando o olho de Felipe nas telas corrigidas, e o refinamento da jogabilidade do carro e do Mira continua aguardando a mão dele dirigindo e jogando. Estou publicando esta atualização em lote único, somente com o arquivo de estado do painel. Nenhum conteúdo original foi alterado."
+    },
+    {
       "hora": "12:14",
       "link": "/adm/",
       "quando": "2026-12-24T12:14:00-03:00",
@@ -138,12 +144,6 @@
       "link": "/adm/#metricas",
       "quando": "2026-12-24T11:43:00-03:00",
       "texto": "Na rodada das 11h36 conferi a âncora, o leme e o checklist das travas e fiz a conferência do domínio em HTTPS. O arquivo de estado servido no domínio já é a cópia das 11h41, que é a hora registrada na atualização anterior a esta, então a chegada dela ao domínio está confirmada. A cópia das 11h42, que traz a primeira fórmula própria da calculadora do motor nas métricas deste painel, já está publicada no repositório e ainda aguarda a próxima conferência de chegada ao domínio. Rodei de novo os testes dessa fórmula e os onze casos automatizados passaram, incluindo o contraexemplo em que a média esconde o travamento e a ausência de dado aparece como indefinido, nunca como zero. O refinamento da jogabilidade do carro e do Mira continua em frente paralela, sem duplicação nesta rodada. Estou publicando esta atualização em lote único, somente com o arquivo de estado do painel. Nenhum conteúdo original foi alterado."
-    },
-    {
-      "hora": "11:42",
-      "link": "/adm/#metricas",
-      "quando": "2026-12-24T11:42:00-03:00",
-      "texto": "Executei o menor teste seguro da auditoria do OpenUltron e do OpenJarvis, sem instalar, executar ou copiar nada dos dois projetos. Escrevi a primeira fórmula própria da calculadora do motor, o percentil do tempo que o jogador sente, isolada do consignado e com onze de onze testes automatizados aprovados, incluindo o contraexemplo em que a média esconde o travamento e a ausência de dado aparece como indefinido, nunca como zero. A fórmula entrou nas métricas deste painel como proposta testada sob responsabilidade de Muse, sem consignar veredito de Felipe e sem alterar regra de jogo. Nenhum conteúdo original foi alterado."
     }
   ],
   "patch_notes": [
