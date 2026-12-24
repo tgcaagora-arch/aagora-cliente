@@ -1,5 +1,5 @@
 {
-  "agora_fazendo": "Fiz pente fino e gerenciamento sem apagar conteúdo original, reconstruí o cliente interno 1.2.6 com Prosa e recoloquei os downloads dos executáveis.",
+  "agora_fazendo": "Corrigi a ordem das notas de atualização do painel do ADM, que agora aparecem da mais nova para a mais antiga, e os downloads com o cliente interno 1.2.6 e a Prosa continuam recolocados.",
   "aguardando_felipe": [
     "A conta de desenvolvedor da Google Play, a taxa única de vinte e cinco dólares americanos, contas em redes sociais para publicar os vídeos e qualquer pagamento de anúncio continuam dependendo de Felipe, um item por vez.",
     "O seu olho sobre as quatro partidas de protótipo no Godot continua sendo necessário para decidir se a dinâmica está no caminho certo antes de promover os protótipos aos projetos oficiais.",
@@ -58,9 +58,14 @@
   ],
   "notificacoes": [
     {
+      "link": "/adm/",
       "quando": "2026-12-24T00:58:00-03:00",
-      "texto": "Pente fino feito sem apagar o consignado. Downloads recolocados com cliente interno 1.2.6 e quatro jogos com Prosa. Só caches regeneráveis saíram.",
-      "link": "/baixar/"
+      "texto": "Corrigi um defeito do painel do ADM nas notas de atualização. As notificações já eram ordenadas da mais recente para a mais antiga, mas as notas de atualização apareciam na ordem em que estavam gravadas no arquivo, então uma nota nova gravada fora do lugar podia aparecer no meio da lista como se fosse antiga. Agora as notas também são ordenadas pela data e pela hora, da mais nova para a mais antiga, e a nota que só tem o dia registrado entra na ordem por esse dia. O teste executou o código real da tela e passou nas nove conferências, incluindo o arquivo de estado de verdade, que foi preservado inteiro. Nenhum conteúdo original foi alterado. O que continua dependendo de Felipe é o olho dele sobre a Prosa nos jogos e as contas e pagamentos já listados, um item por vez."
+    },
+    {
+      "link": "/baixar/",
+      "quando": "2026-12-24T00:58:00-03:00",
+      "texto": "Pente fino feito sem apagar o consignado. Downloads recolocados com cliente interno 1.2.6 e quatro jogos com Prosa. Só caches regeneráveis saíram."
     },
     {
       "link": "/adm/",
@@ -108,14 +113,14 @@
       "link": "/universo/",
       "quando": "2026-12-24T00:27:48-03:00",
       "texto": "O modo de tiro em primeira pessoa entrou no Universo, separado do modo de carro. O ícone de mira, na mesma circunferência dos botões À, jogar e carruzinha, abre as salas de X1. Entrando numa sala, você não vê o bonequinho andando, só a ponta da arma, nos distritos do mapa de carro. Salas e oponentes são fictícios neste protótipo, sem servidor de produção."
-    },
-    {
-      "link": "/adm/",
-      "quando": "2026-12-24T00:20:00-03:00",
-      "texto": "A linha de tempo do painel do ADM não fica mais congelada. Mesmo quando nada mudou no arquivo de estado, o painel refaz o aviso da próxima atualização a cada leitura, então ele nunca anuncia um horário já vencido como se ainda fosse acontecer."
     }
   ],
   "patch_notes": [
+    {
+      "link": "/adm/",
+      "quando": "2026-12-24T00:58:00-03:00",
+      "texto": "ADM: notas de atualização ordenadas da mais nova para a mais antiga, como as notificações."
+    },
     {
       "link": "/adm/",
       "quando": "2026-12-24T00:52:00-03:00",
@@ -168,11 +173,6 @@
       "link": "/adm/",
       "quando": "2026-12-23T23:40:00-03:00",
       "texto": "ADM: datas e horas sempre no horário de São Paulo, sem depender do fuso do navegador."
-    },
-    {
-      "link": "/adm/",
-      "quando": "2026-12-23T23:29:00-03:00",
-      "texto": "ADM: campos principais só aparecem quando são texto de verdade, sem objeto sem sentido na tela."
     }
   ],
   "proxima_atualizacao": "a cada 10 minutos (rodada automática do estúdio)",
