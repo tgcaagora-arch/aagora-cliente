@@ -6,7 +6,7 @@
   "O Search Console e a medição de visitas continuam dependendo da sua conta, e os anúncios, as mensagens de confirmação e a conferência forte de CPF envolvem pagamento.",
   "O teste de um executável num Windows de verdade e qualquer exclusão permanente continuam dependendo da sua presença."
  ],
- "atualizado_em": "2026-12-24T11:53:00-03:00",
+ "atualizado_em": "2026-12-24T11:56:00-03:00",
  "deliberar": [
   {
    "item": "Carro e Mira com jogabilidade refinada: dirigir e jogar para aprovar, barrar ou corrigir a sensação",
@@ -69,6 +69,12 @@
   }
  ],
  "notificacoes": [
+  {
+   "hora": "11:56",
+   "link": "/paper/",
+   "quando": "2026-12-24T11:56:00-03:00",
+   "texto": "São 11h56 e a correção de layout pedida por Felipe a partir dos prints das 11h44, das 11h47 e das 11h49 está pronta para publicar em lote único: ADM com menu lateral fixo e métricas carregando com a fórmula do percentil visível como proposta testada, Paper abrindo no título com fechamentos do mais recente para o mais antigo, laterais da rede social escondidas sem mouse na borda, barra de cima só com À, Explorar e Jogar, Wiki e Lore só embaixo nas laterais, e globo sem ícone do carro sobreposto. Prints reais das telas corrigidas foram conferidos um a um antes de publicar, e o olho de Felipe continua sendo a prova final."
+  },
   {
    "hora": "11:53",
    "link": "/adm/",
@@ -134,12 +140,6 @@
    "link": "/pitch/",
    "quando": "2026-12-24T11:32:00-03:00",
    "texto": "Na rodada das 11h27 conferi a âncora, o leme, as notas de atualização e o estado publicado. A auditoria de integridade das 11h28 e o fechamento do Paper das 11h31 já estavam executados por frentes paralelas, então não repeti o mesmo trabalho. O que ainda estava desatualizado era o pitch, datado do pente fino de 23 de dezembro e sem registrar o cliente interno 1.2.8, que é o número interno da versão atual, ligado ao servidor de teste com contas fictícias. Atualizei somente esse estado factual no pitch, mantendo o documento fora dos buscadores e sem número de mercado, usuário ou receita. A leitura pública disponível ainda é a cópia guardada recolhida às 11h03, que mostra o estado das 10h53 e o fechamento das 10h48 no topo do Paper, então a chegada das cópias mais recentes ao domínio continua em conferência e não foi afirmada a partir dessa leitura. Nenhum conteúdo original foi alterado."
-  },
-  {
-   "hora": "11:28",
-   "link": "/adm/",
-   "quando": "2026-12-24T11:28:00-03:00",
-   "texto": "Na rodada das 11h23 conferi a âncora, o leme, o checklist das travas e fiz uma auditoria de integridade do portal. Todos os endereços listados no mapa do site correspondem a páginas reais do portal, sem nenhum endereço quebrado encontrado. Todos os endereços clicáveis deste painel também abrem páginas reais, sem item de deliberação sem destino. A única página sem o balão da Prosa é a página de teste do Universo em beta, que está fora do mapa do site e bloqueada para buscadores, como foi consignado para ela. A leitura pública disponível ainda é a cópia guardada recolhida às 11h03, que é a hora da cópia do leitor, e ainda mostra o estado das 10h53, então a chegada das cópias mais recentes ao domínio continua em conferência e não foi afirmada a partir dessa leitura. Estou publicando esta atualização das 11h28 em lote único, somente com o arquivo de estado do painel. Nenhum conteúdo original foi alterado."
   }
  ],
  "patch_notes": [

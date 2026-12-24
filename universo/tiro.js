@@ -180,11 +180,9 @@
   /* ---------- Tela das salas ---------- */
   var css = document.createElement('style');
   css.textContent = [
-    '#tiro-btn{position:fixed;top:14px;left:134px;z-index:60;width:32px;height:32px;min-width:32px;min-height:32px;box-sizing:border-box;border-radius:50%;display:none;place-items:center;border:1px solid rgba(201,162,39,.55);background:rgba(16,30,61,.88);color:#eef1f8;cursor:pointer;padding:0}',
+    '#tiro-btn{position:fixed;top:14px;right:54px;z-index:60;width:32px;height:32px;min-width:32px;min-height:32px;box-sizing:border-box;border-radius:50%;display:none;place-items:center;border:1px solid rgba(201,162,39,.55);background:rgba(16,30,61,.88);color:#eef1f8;cursor:pointer;padding:0}',
     '#tiro-btn:hover,#tiro-btn:focus-visible{color:#e8c15a;border-color:#e8c15a;outline:none}',
     '#tiro-btn svg{width:16px;height:16px;display:block}',
-    '#carro-icone{position:fixed;top:14px;left:94px;z-index:61;width:32px;height:32px;min-width:32px;min-height:32px;border-radius:50%;display:none;place-items:center;border:1px solid rgba(201,162,39,.55);background:rgba(16,30,61,.88);color:#eef1f8;pointer-events:none;box-sizing:border-box}',
-    '#carro-icone svg{width:16px;height:16px;display:block}',
     '#tiro{position:fixed;inset:0;z-index:70;display:none;background:#040a18;color:#eef1f8;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}',
     '#tiro.aberto{display:block}',
     '#tiro .salas{height:100%;overflow:auto;padding:28px clamp(16px,5vw,64px);box-sizing:border-box;background:radial-gradient(900px 500px at 50% -10%,#13264d 0,#040a18 60%)}',
@@ -239,43 +237,18 @@
     '<circle cx="12" cy="12" r="5.5"/><path d="M12 3.5v3.5M12 17v3.5M3.5 12H7M17 12h3.5"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/></svg>';
   document.body.appendChild(botao);
 
-  /* Ícone do carro corrigido (Felipe, 2026-12-24): frente do automóvel
-     em traço claro e minimalista, na mesma circunferência de 32 pontos
-     dos botões À, jogar e Mira, sem ícone genérico. Esta camada desenha
-     por cima do botão do pacote, sem interceptar o clique, que continua
-     caindo no botão de verdade do Universo. O nome do jogo do carro
-     ainda não foi definido. */
-  var carroIcone = document.createElement('div');
-  carroIcone.id = 'carro-icone';
-  carroIcone.setAttribute('aria-hidden', 'true');
-  carroIcone.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="translate(2.6 3.1) scale(.78)">' +
-    '<path d="M5.2 11.2 6.8 6.6c.2-.7.8-1.1 1.5-1.1h7.4c.7 0 1.3.4 1.5 1.1l1.6 4.6"/>' +
-    '<path d="M4 11.2h16v5.1c0 .5-.4.9-.9.9H17M4 11.2v5.1c0 .5.4.9.9.9H7"/>' +
-    '<circle cx="7.6" cy="14.2" r="1.15"/><circle cx="16.4" cy="14.2" r="1.15"/>' +
-    '<path d="M10.2 17.2h3.6M6.4 17.2v1.6M17.6 17.2v1.6"/></g></svg>';
-  document.body.appendChild(carroIcone);
-  /* Felipe (2026-12-24): enquanto o mundo está carregando, nem Mira
-     nem carro aparecem. Depois do carregamento, o carro fica entre o
-     jogar e a Mira, na mesma circunferência e alinhado no topo, sem
-     sobreposição e sem sumir. A ordem da barra é À, jogar, carro e
-     Mira, cada um com 32 pontos e 8 de respiro. No mapa bidimensional
-     continua sem atalho do carro, como ele consignou antes. */
+  /* Felipe (2026-12-24): o ícone do carro é só o botão de verdade do
+     Universo, desenhado pelo próprio jogo ao lado do menu. A camada
+     duplicada que desenhava outro carro por cima saiu, porque ela
+     aparecia embaixo e atrás, sobreposta aos ícones do Explorar e do
+     Mira. O Mira fica do lado direito, ao lado do botão de
+     personagens, para nunca cair por cima do carro em tela larga.
+     Enquanto o mundo carrega, nem Mira nem carro aparecem. */
   function mundoCarregou() {
     return !document.getElementById('carregando');
   }
   setInterval(function () {
-    if (!mundoCarregou()) {
-      botao.style.display = 'none';
-      carroIcone.style.display = 'none';
-      return;
-    }
-    botao.style.display = 'grid';
-    var u = window.__aagoraUniverso;
-    var estado = u && u.estado ? u.estado : 'globo';
-    var mostrar = estado === 'globo' || estado === 'liga' || estado === 'cena';
-    carroIcone.style.display = mostrar ? 'grid' : 'none';
-    if (estado === 'cena') { carroIcone.style.left = 'auto'; carroIcone.style.right = '14px'; }
-    else { carroIcone.style.right = 'auto'; carroIcone.style.left = '94px'; }
+    botao.style.display = mundoCarregou() ? 'grid' : 'none';
   }, 250);
 
   var raiz = document.createElement('div');

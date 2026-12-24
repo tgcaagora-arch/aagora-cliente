@@ -707,7 +707,39 @@ body{padding-top:49px}
    na rede social. Nos jogos, o balao continua arrastavel. Em tela
    estreita, as barras voltam a se recolher para nao cobrir o feed. */
 @media(min-width:1280px){
- .feed-shell>.profile-side,.feed-shell>.direita-side{transform:none!important}
- .feed-shell>.feed-side>*{opacity:1!important;pointer-events:auto!important}
  body:has(.feed-shell) #balao-mensagem,body:has(.feed-shell) #mini-direct{display:none!important}
+}
+
+/* Laterais do portal auto-ocultas de verdade (Felipe, 2026-12-24):
+   sem mouse na borda elas não aparecem, sem faixa, linha ou degradê.
+   A zona invisível da borda chama a lateral, que desliza por cima sem
+   empurrar o feed de 760 pixels. Mesmo tamanho e força dos dois lados,
+   também lá embaixo, em janela estreita e em tela dividida. No cliente
+   as laterais continuam fixas com Prosa fixa: cliente é outra interface. */
+.feed-shell>.profile-side,.feed-shell>.direita-side{width:min(300px,88vw);top:49px;bottom:0;
+ background:rgba(7,15,34,.97);border:0;box-shadow:none;
+ transition:transform .38s cubic-bezier(.22,.61,.36,1)}
+.feed-shell>.profile-side{left:0;padding-left:14px;transform:translateX(-100%)}
+.feed-shell>.direita-side{right:0;transform:translateX(100%)}
+.feed-shell>.feed-side>*{opacity:0;pointer-events:none;transition:opacity .18s ease}
+.borda-lateral{position:fixed;top:49px;bottom:0;width:16px;z-index:43;background:transparent}
+.borda-esquerda{left:0}
+.borda-direita{right:0}
+body:has(.borda-esquerda:hover) .feed-shell>.profile-side,
+.feed-shell>.profile-side:hover,.feed-shell>.profile-side:focus-within{
+ transform:translateX(0);box-shadow:24px 0 60px rgba(0,0,0,.45)}
+body:has(.borda-direita:hover) .feed-shell>.direita-side,
+.feed-shell>.direita-side:hover,.feed-shell>.direita-side:focus-within{
+ transform:translateX(0);box-shadow:-24px 0 60px rgba(0,0,0,.45)}
+body:has(.borda-esquerda:hover) .feed-shell>.profile-side>*,
+body:has(.borda-direita:hover) .feed-shell>.direita-side>*,
+.feed-shell>.feed-side:hover>*,.feed-shell>.feed-side:focus-within>*{
+ opacity:1;pointer-events:auto}
+@media(max-width:720px){
+ .feed-shell{padding:10px 10px 40px}
+ .feed-shell>.feed-side{top:49px}
+ .borda-lateral{width:14px}
+}
+@media(prefers-reduced-motion:reduce){
+ .feed-shell>.profile-side,.feed-shell>.direita-side,.feed-shell>.feed-side>*{transition:none}
 }

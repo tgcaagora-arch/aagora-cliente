@@ -56,18 +56,45 @@ code{background:rgba(10,20,40,.9);padding:1px 7px;border-radius:6px;color:#e8c15
 .calc h3{color:#fff;margin-top:0}
 .calc label{display:block;color:#9fb6dd;font-size:14px;margin:8px 0 3px}
 .calc output{display:block;color:#e8c15a;font-size:19px;font-weight:700;line-height:1.45;margin-top:12px}
-.adm-barra{flex-wrap:wrap;row-gap:6px}
-.adm-barra .menu-icone,.adm-barra .logo{flex-direction:column;gap:2px;width:auto;min-width:52px;height:auto;min-height:52px;border-radius:16px;padding:6px 4px}
+/* Layout aprovado por Felipe no print de 24/12: menu lateral fixo com
+   todas as opções e ícones, conteúdo efetivo logo ao lado no topo.
+   Nada de classe de menus gigante empurrando a página para baixo. */
+body{padding-top:0}
+.adm-barra{position:fixed;left:0;top:0;bottom:0;width:96px;max-width:96px;margin:0;
+ display:flex;flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:6px;
+ padding:10px 8px 18px;overflow-y:auto;overflow-x:hidden;z-index:60;
+ background:rgba(8,17,36,.97);border-right:1px solid rgba(201,162,39,.35);
+ scrollbar-width:thin;scrollbar-color:rgba(201,162,39,.55) transparent}
+.adm-barra::-webkit-scrollbar{width:6px}
+.adm-barra::-webkit-scrollbar-thumb{background:rgba(201,162,39,.55);border-radius:999px}
+.adm-barra .menu-icone,.adm-barra .logo{display:flex;flex-direction:column;align-items:center;
+ justify-content:center;gap:3px;flex:none;width:100%;min-width:0;height:auto;min-height:54px;
+ box-sizing:border-box;border-radius:16px;padding:7px 3px;text-align:center}
 .adm-barra .logo{margin-right:0}
-.menu-rotulo{font-size:10px;line-height:1;color:#9fb6dd;letter-spacing:.02em}
-.adm-barra .menu-icone:hover .menu-rotulo{color:#e8c15a}
+.adm-barra .logo-icone{width:34px;height:34px;min-width:34px;min-height:34px;margin:0;font-size:19px}
+.menu-rotulo{display:block;max-width:100%;font-size:10.5px;line-height:1.15;color:#9fb6dd;
+ letter-spacing:.01em;white-space:normal;overflow-wrap:break-word}
+.adm-barra .menu-icone:hover .menu-rotulo,.adm-barra .logo:hover .menu-rotulo{color:#e8c15a}
+main.adm{margin:0 0 0 96px;max-width:1120px;padding:18px 28px 56px}
+nav.abas{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
+nav.abas button{flex:none;white-space:nowrap;padding:7px 12px;font-size:14.5px}
+#prosa-jogo-balao{left:112px!important}
+#prosa-jogo-painel{left:112px!important}
+@media(max-width:720px){
+ .adm-barra{width:76px;max-width:76px;padding:8px 5px 14px}
+ main.adm{margin-left:76px;padding:14px 12px 48px}
+ .menu-rotulo{font-size:9.5px}
+ .adm-barra .menu-icone,.adm-barra .logo{min-height:50px}
+ #prosa-jogo-balao{left:92px!important}
+ #prosa-jogo-painel{left:92px!important}
+}
 #voltar-topo{position:fixed;right:16px;bottom:16px;z-index:82;display:none;align-items:center;gap:6px;background:rgba(16,30,61,.96);color:#e8c15a;border:1px solid #c9a227;border-radius:999px;padding:10px 16px;cursor:pointer;font-weight:700;font-size:14px;box-shadow:0 10px 28px rgba(0,0,0,.5)}
 #voltar-topo.visivel{display:inline-flex}
 @media(max-width:720px){.metricas-controles{grid-template-columns:1fr}.adm h1{font-size:29px}}
 </style>
 </head>
 <body>
-<header class="menu-icones adm-barra" aria-label="Acesso completo do Àagora">
+<nav class="menu-icones adm-barra" aria-label="Acesso completo do Àagora">
 <a class="logo menu-a" href="/" title="Rede social" aria-label="Rede social"><span class="logo-icone" aria-hidden="true">À</span><span class="menu-rotulo">Rede social</span></a>
 <a class="menu-icone" href="/wiki/" title="Wiki" aria-label="Wiki"><svg class="icone-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 4h13a1 1 0 0 1 1 1v14H6a2 2 0 0 1-2-2z"/><path d="M4 17a2 2 0 0 1 2-2h13"/></svg><span class="menu-rotulo">Wiki</span></a>
 <a class="menu-icone" href="/wiki/lore/" title="Lore" aria-label="Lore"><svg class="icone-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 3h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6z"/><path d="M6 3v18M10 8h6M10 12h6"/></svg><span class="menu-rotulo">Lore</span></a>
@@ -85,7 +112,7 @@ code{background:rgba(10,20,40,.9);padding:1px 7px;border-radius:6px;color:#e8c15
 <a class="menu-icone" href="/age-agora/" title="Age Agora" aria-label="Age Agora"><svg class="icone-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 21V9l3 2V7h3v3l2-2 2 2V7h3v4l3-2v12z"/><path d="M10 21v-4a2 2 0 0 1 4 0v4"/></svg><span class="menu-rotulo">Age Agora</span></a>
 <a class="menu-icone" href="/virada/" title="Virada" aria-label="Virada"><svg class="icone-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 3v5h-5"/></svg><span class="menu-rotulo">Virada</span></a>
 <a class="menu-icone" href="/adm/" title="ADM" aria-label="ADM"><svg class="icone-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg><span class="menu-rotulo">ADM</span></a>
-</header>
+</nav>
 <main class="adm">
 <h1>ADM Àagora</h1>
 <p class="sub">Dashboard do estúdio: o que Muse está fazendo agora, métricas e fórmulas das aplicações, notificações de 10 em 10 minutos, patch notes geral, Paper e deliberação — monitorar por aqui, sem depender do chat.</p>
@@ -517,10 +544,32 @@ function numeros(){
  opcoes('metricas-area',Object.keys(areas).sort());
  opcoes('metricas-estado',Object.keys(estados).sort());
 }
-fetch('/adm/metricas.json?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('metricas '+r.status);return r.json();}).then(function(d){
+var dados=null;
+function dadosMetricasValidos(d){
+ d=objeto(d);
+ var apps=lista(d.aplicacoes).map(function(a){
+  a=objeto(a);
+  return {
+   id:textoLimpo(a.id),area:textoLimpo(a.area)||'Sem área',titulo:textoLimpo(a.titulo),
+   estado:textoLimpo(a.estado)||'em avaliação',formula:textoLimpo(a.formula),
+   resultado:textoLimpo(a.resultado),leitura:textoLimpo(a.leitura),
+   limite:textoLimpo(a.limite),fonte:textoLimpo(a.fonte),link:textoLimpo(a.link),
+   testes:textoLimpo(a.testes)||'sem teste registrado',
+   situacao_motor:textoLimpo(a.situacao_motor),
+   veredito_claude:textoLimpo(a.veredito_claude)
+  };
+ }).filter(function(a){return a.titulo;});
+ return {atualizado_em:textoLimpo(d.atualizado_em),resumo:textoLimpo(d.resumo),aplicacoes:apps};
+}
+function textoAtualizadoMetricas(atualizadoEm){
+ var q=atualizadoEm?new Date(atualizadoEm):null;
+ if(!q||isNaN(q.getTime()))return 'sem data válida registrada';
+ return 'em '+q.toLocaleString('pt-BR',{timeZone:'America/Sao_Paulo',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});
+}
+fetch('metricas.json?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('metricas '+r.status);return r.json();}).then(function(d){
  dados=dadosMetricasValidos(d);document.getElementById('metricas-resumo-texto').textContent=(dados.resumo||'Métricas do Àagora.')+' Atualizado '+textoAtualizadoMetricas(dados.atualizado_em)+'.';
  numeros();render();
-}).catch(function(){document.getElementById('metricas-resumo-texto').textContent='Não consegui carregar metricas.json agora.';});
+}).catch(function(){document.getElementById('metricas-resumo-texto').textContent='Não consegui carregar o arquivo de métricas agora. Recarregue a página para tentar de novo.';});
 ['metricas-busca','metricas-area','metricas-estado'].forEach(function(id){document.getElementById(id).addEventListener('input',render);});
 function num(id){return Number(document.getElementById(id).value);}
 function fmt(n){return Number(n).toLocaleString('pt-BR',{maximumFractionDigits:2});}
