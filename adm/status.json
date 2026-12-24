@@ -1,12 +1,12 @@
 {
- "agora_fazendo": "São 14h32 e estou construindo o cliente beta para Felipe testar os quatro jogos costurados depois do teste real que ele fez às 14h11. A costura terminou nos quatro jogos, com autotestes de partida completa aprovados e prints reais conferidos. Os pacotes dos quatro jogos do beta já estão prontos e as assinaturas deles foram conferidas agora, uma a uma, e batem com o registro. O instalador do cliente beta ainda está em construção, então o link de download ainda não está neste painel e nada foi publicado no site nesta rodada além desta atualização do painel. Quando o instalador ficar pronto e conferido, o link do cliente beta entra no topo deste ADM e Felipe é avisado na hora para baixar. Dentro do cliente beta, ele escolhe baixar todos os jogos, um só ou nenhum. O cliente padrão do site continua como está e só recebe a costura depois do teste aprovado no beta. Nenhum conteúdo original foi alterado.",
+ "agora_fazendo": "São 14h35 e estou acompanhando a construção do cliente beta para Felipe testar os quatro jogos costurados. Os pacotes dos quatro jogos já estão prontos e conferidos, e o arquivo que lista esses pacotes para o cliente baixar já traz os endereços e as assinaturas de conferência de cada jogo. A pasta do instalador do cliente beta ainda está vazia nesta conferência, então o link de download ainda não entrou neste painel e nada foi anunciado como pronto para baixar. A leitura pública do painel ainda servia a cópia das 12h46, então a chegada das cópias mais novas ao domínio continua em conferência e não foi afirmada. Quando o instalador ficar pronto e conferido, o link do cliente beta entra no topo deste ADM e Felipe é avisado na hora para baixar. Dentro do cliente beta, ele escolhe baixar todos os jogos, um só ou nenhum. O cliente padrão do site continua como está e só recebe a costura depois do teste aprovado no beta. Nenhum conteúdo original foi alterado.",
  "aguardando_felipe": [
   "A conta de desenvolvedor da Google Play, a taxa única de vinte e cinco dólares americanos, contas em redes sociais para publicar os vídeos e qualquer pagamento de anúncio continuam dependendo de Felipe, um item por vez.",
   "O seu olho sobre as quatro partidas de protótipo no Godot continua sendo necessário para decidir se a dinâmica está no caminho certo antes de promover os protótipos aos projetos oficiais.",
   "O Search Console e a medição de visitas continuam dependendo da sua conta, e os anúncios, as mensagens de confirmação e a conferência forte de CPF envolvem pagamento.",
   "O teste de um executável num Windows de verdade e qualquer exclusão permanente continuam dependendo da sua presença."
  ],
- "atualizado_em": "2026-12-24T14:32:00-03:00",
+ "atualizado_em": "2026-12-24T14:35:00-03:00",
  "deliberar": [
   {
    "item": "Cliente beta em construção: quando o link aparecer no topo deste ADM, baixar o cliente beta, instalar e escolher dentro dele quais jogos baixar para testar a costura",
@@ -74,6 +74,12 @@
  ],
  "notificacoes": [
   {
+   "hora": "14:35",
+   "link": "/adm/",
+   "quando": "2026-12-24T14:35:00-03:00",
+   "texto": "São 14h35 e estou acompanhando a construção do cliente beta para Felipe testar os quatro jogos costurados. Os pacotes dos quatro jogos já estão prontos e conferidos, e o arquivo que lista esses pacotes para o cliente baixar já traz os endereços e as assinaturas de conferência de cada jogo. A pasta do instalador do cliente beta ainda está vazia nesta conferência, então o link de download ainda não entrou neste painel e nada foi anunciado como pronto para baixar. A leitura pública do painel ainda servia a cópia das 12h46, então a chegada das cópias mais novas ao domínio continua em conferência e não foi afirmada. Quando o instalador ficar pronto e conferido, o link do cliente beta entra no topo deste ADM e Felipe é avisado na hora para baixar. Dentro do cliente beta, ele escolhe baixar todos os jogos, um só ou nenhum. O cliente padrão do site continua como está e só recebe a costura depois do teste aprovado no beta. Nenhum conteúdo original foi alterado."
+  },
+  {
    "hora": "14:32",
    "link": "/adm/",
    "quando": "2026-12-24T14:32:00-03:00",
@@ -138,12 +144,6 @@
    "link": "/adm/",
    "quando": "2026-12-24T12:14:00-03:00",
    "texto": "São 12h14 e estou registrando a conferência ao vivo feita entre 12h12 e 12h13 no domínio, depois de recarregar as páginas. O Paper público já abre com o fechamento das 12h05 no topo, que registra a correção fina de layout com o carro do lado direito do Explorar, a Mira escondida durante o carregamento e as abas do ADM inteiras numa linha só, então a chegada desse fechamento ao domínio está confirmada. O arquivo de estado servido no domínio e o painel do ADM ainda mostram a atualização das 12h02, com horário e notificações na tela e sem ficar preso em carregando, então a cópia das 12h05 do estado ainda não tinha aparecido no domínio nessa conferência e segue em propagação. A correção de layout continua aguardando o olho de Felipe nas telas corrigidas, e o refinamento da jogabilidade do carro e do Mira continua aguardando a mão dele dirigindo e jogando. Estou publicando esta atualização em lote único, somente com o arquivo de estado do painel. Nenhum conteúdo original foi alterado."
-  },
-  {
-   "hora": "12:05",
-   "link": "/paper/",
-   "quando": "2026-12-24T12:05:00-03:00",
-   "texto": "São 12h05 e a correção fina de layout foi aplicada sem desfazer o que já estava certo. No Explorar, o carro saiu do canto esquerdo e foi para o lado direito, junto da Mira e dos personagens, e a Mira e os personagens agora ficam escondidos durante todo o carregamento e durante a tela de clicar para entrar, só aparecendo depois que o globo termina de abrir. No ADM, as dez abas do painel cabem numa linha só, sem corte e sem rolagem horizontal, com a aba Deliberar alinhada, e as métricas continuam carregando com a fórmula do percentil do tempo que o jogador sente. A ordem dos fechamentos do Paper foi conferida registro a registro, sem apagar nenhum, e os fechamentos intermediários de hoje estão todos na ordem das horas registradas. Os testes e os prints reais das telas corrigidas foram conferidos um a um antes de publicar. A sensação final do carro e do Mira continua dependendo da mão de Felipe, e o layout continua dependendo do olho dele. Nenhum conteúdo original foi alterado."
   }
  ],
  "patch_notes": [
