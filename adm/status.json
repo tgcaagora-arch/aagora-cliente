@@ -1,12 +1,12 @@
 {
- "agora_fazendo": "Atualizei os downloads para o cliente interno 1.2.8 ligado ao mesmo servidor de teste do navegador, com a mesma conta fictícia, a mesma Prosa e a mesma presença, e os quatro jogos reexportados do Godot.",
+ "agora_fazendo": "Publiquei em lote único a complementação do Paper das 06h58, a correção do estado do painel para o teste do cliente interno 1.2.8 e a correção do texto fixo do ADM, que ainda citava o interno 1.2.4. A confirmação no domínio entra na próxima conferência, sem afirmar propagação antes de ler o endereço público.",
  "aguardando_felipe": [
   "A conta de desenvolvedor da Google Play, a taxa única de vinte e cinco dólares americanos, contas em redes sociais para publicar os vídeos e qualquer pagamento de anúncio continuam dependendo de Felipe, um item por vez.",
   "O seu olho sobre as quatro partidas de protótipo no Godot continua sendo necessário para decidir se a dinâmica está no caminho certo antes de promover os protótipos aos projetos oficiais.",
   "O Search Console e a medição de visitas continuam dependendo da sua conta, e os anúncios, as mensagens de confirmação e a conferência forte de CPF envolvem pagamento.",
   "O teste de um executável num Windows de verdade e qualquer exclusão permanente continuam dependendo da sua presença."
  ],
- "atualizado_em": "2026-12-24T01:35:00-03:00",
+ "atualizado_em": "2026-12-24T08:53:00-03:00",
  "deliberar": [
   {
    "item": "Cliente interno 1.2.8 ligado ao servidor de teste, com downloads atualizados",
@@ -22,7 +22,7 @@
    "link": "/adm/"
   },
   {
-   "item": "Baixar o cliente interno 1.2.7, instalar, abrir pelo atalho único, conferir o selo interno 1.2.7 no login, logar e abrir um jogo",
+   "item": "Baixar o cliente interno 1.2.8, instalar, abrir pelo atalho único, entrar com a conta fictícia do servidor de teste e conferir a mesma Prosa do navegador",
    "link": "/baixar/"
   },
   {
@@ -63,19 +63,43 @@
  ],
  "notificacoes": [
   {
-   "quando": "2026-12-24T01:35:00-03:00",
+   "hora": "08:53",
+   "link": "/adm/",
+   "quando": "2026-12-24T08:53:00-03:00",
+   "texto": "A complementação do Paper das 06h58 e a correção do painel para o cliente interno 1.2.8 entraram em publicação em lote único, junto com a correção do texto fixo do ADM, que ainda citava o interno 1.2.4 como download atual. O item de teste aponta para baixar o interno 1.2.8 pela página de baixar, instalar e abrir pelo atalho único. A propagação no domínio ainda precisa ser confirmada na leitura pública seguinte. Nenhum conteúdo original foi alterado."
+  },
+  {
+   "hora": "08:52",
+   "link": "/paper/",
+   "quando": "2026-12-24T08:52:24-03:00",
+   "texto": "Conferi o endereço público nesta rodada e ele ainda servia o estado das 01h35, com um item de deliberação mandando baixar o cliente interno 1.2.7, que é o número interno da versão anterior. A correção desse item para o teste do cliente interno 1.2.8, que é o número interno da versão atual, já estava pronta no arquivo local desde as 05h04, mas a publicação dela tinha interrompido. O fechamento das 06h58 do Paper também já estava pronto localmente, reunindo a complementação do fechamento das 01h35 sem inventar entrega nova. Nesta rodada os dois arquivos entram juntos em lote único para publicação, e a chegada ao domínio só será afirmada depois da conferência em HTTPS. Nenhum conteúdo original foi alterado."
+  },
+  {
+   "hora": "05:04",
+   "link": "/baixar/",
+   "quando": "2026-12-24T05:04:20-03:00",
+   "texto": "A correção do painel que ficou pronta às 01h36 entrou nesta rodada para publicação. O endereço público ainda servia o estado das 01h35, então o item de deliberação podia mandar Felipe baixar a versão anterior do cliente. Conferi também que todos os endereços do mapa do site existem no portal e que os endereços dos itens de deliberação abrem páginas reais. Nenhum conteúdo original foi alterado."
+  },
+  {
+   "hora": "01:36",
+   "link": "/baixar/",
+   "quando": "2026-12-24T01:36:02-03:00",
+   "texto": "A publicação do cliente interno 1.2.8 já chegou ao domínio. A página de baixar servida em HTTPS é idêntica à local e já aponta para a versão nova, e o arquivo de estado do ADM servido também é idêntico ao local. O item de deliberação que ainda mandava baixar o cliente interno 1.2.7 foi corrigido para o teste do 1.2.8, para Felipe não baixar a versão antiga por engano. Nenhum conteúdo original foi alterado."
+  },
+  {
    "hora": "01:35",
+   "quando": "2026-12-24T01:35:00-03:00",
    "texto": "Cliente interno 1.2.8 ligado ao mesmo servidor de teste do navegador. Downloads do cliente e dos quatro jogos atualizados nas páginas de baixar e de jogar. Limite honesto: contas fictícias de teste, sem dado real e sem produção, e as senhas das contas antigas precisam ser redefinidas para fechar a prova de duas sessões."
   },
   {
+   "link": "/atualizacoes/versoes/",
    "quando": "2026-12-24T01:16:00-03:00",
-   "texto": "A publicação das 01h13 já chegou ao domínio. O arquivo de estado servido em HTTPS é idêntico ao local e a página do atlas de mapas servida também é idêntica à local, já com o balão da Prosa. Na conferência do mapa do site, todos os endereços listados existem no portal. A página de notas de atualização por versão é pública e pode aparecer na busca, mas estava fora dessa lista, então ela entrou agora no mapa do site. A página antiga de lore continua fora de propósito, porque ela aponta para a lore da Wiki como endereço principal. Nenhum conteúdo original foi alterado.",
-   "link": "/atualizacoes/versoes/"
+   "texto": "A publicação das 01h13 já chegou ao domínio. O arquivo de estado servido em HTTPS é idêntico ao local e a página do atlas de mapas servida também é idêntica à local, já com o balão da Prosa. Na conferência do mapa do site, todos os endereços listados existem no portal. A página de notas de atualização por versão é pública e pode aparecer na busca, mas estava fora dessa lista, então ela entrou agora no mapa do site. A página antiga de lore continua fora de propósito, porque ela aponta para a lore da Wiki como endereço principal. Nenhum conteúdo original foi alterado."
   },
   {
+   "link": "/universo/mapas/",
    "quando": "2026-12-24T01:13:00-03:00",
-   "texto": "Confirmei a propagação da rodada anterior no endereço público. O arquivo de estado servido em HTTPS já é o das 01h12 e a página do ADM servida é idêntica à local, com a barra completa e o botão de buscar o status novo. Na conferência de integridade, os trinta e um endereços internos do ADM existem no portal e as notificações e notas seguem da mais recente para a mais antiga. A única página pública ainda sem a Prosa era o atlas de mapas do Universo, e ela entrou agora no mesmo padrão das outras páginas. A rota local antiga do Universo beta segue fora do portal publicado, como estava. Nenhum conteúdo original foi alterado.",
-   "link": "/universo/mapas/"
+   "texto": "Confirmei a propagação da rodada anterior no endereço público. O arquivo de estado servido em HTTPS já é o das 01h12 e a página do ADM servida é idêntica à local, com a barra completa e o botão de buscar o status novo. Na conferência de integridade, os trinta e um endereços internos do ADM existem no portal e as notificações e notas seguem da mais recente para a mais antiga. A única página pública ainda sem a Prosa era o atlas de mapas do Universo, e ela entrou agora no mesmo padrão das outras páginas. A rota local antiga do Universo beta segue fora do portal publicado, como estava. Nenhum conteúdo original foi alterado."
   },
   {
    "quando": "2026-12-24T01:12:00-03:00",
@@ -100,46 +124,27 @@
    "link": "/adm/",
    "quando": "2026-12-24T01:01:00-03:00",
    "texto": "Corrigi um defeito do painel do ADM. Se uma busca do estado falhava uma vez, o aviso de falha ficava preso na tela mesmo depois de a busca seguinte voltar a funcionar, porque a tela não é reconstruída quando nada mudou. Agora cada leitura que volta a funcionar restaura o selo de atualizado, e o aviso de falha só aparece enquanto a busca está falhando de verdade. Também confirmei no domínio que a versão das 00h58 já está sendo servida, igual à local, e que os seis endereços que o painel oferece para clicar respondem normalmente."
-  },
-  {
-   "quando": "2026-12-24T01:00:00-03:00",
-   "texto": "Notas de atualização de todas as versões registradas na página de versões, no ADM e no Paper. A 1.4.6 não foi encontrada nos registros nem nos pacotes."
-  },
-  {
-   "link": "/adm/",
-   "quando": "2026-12-24T00:58:00-03:00",
-   "texto": "Corrigi um defeito do painel do ADM nas notas de atualização. As notificações já eram ordenadas da mais recente para a mais antiga, mas as notas de atualização apareciam na ordem em que estavam gravadas no arquivo, então uma nota nova gravada fora do lugar podia aparecer no meio da lista como se fosse antiga. Agora as notas também são ordenadas pela data e pela hora, da mais nova para a mais antiga, e a nota que só tem o dia registrado entra na ordem por esse dia. O teste executou o código real da tela e passou nas nove conferências, incluindo o arquivo de estado de verdade, que foi preservado inteiro. Nenhum conteúdo original foi alterado. O que continua dependendo de Felipe é o olho dele sobre a Prosa nos jogos e as contas e pagamentos já listados, um item por vez."
-  },
-  {
-   "link": "/baixar/",
-   "quando": "2026-12-24T00:58:00-03:00",
-   "texto": "Pente fino feito sem apagar o consignado. Downloads recolocados com cliente interno 1.2.6 e quatro jogos com Prosa. Só caches regeneráveis saíram."
-  },
-  {
-   "link": "/adm/",
-   "quando": "2026-12-24T00:52:00-03:00",
-   "texto": "Corrigi um defeito da aba de métricas do painel do ADM. Quando um registro de aplicação medida vinha incompleto, a tela podia mostrar opções de filtro sem sentido e campos quebrados, porque os campos eram usados do jeito que chegavam. Agora cada campo só entra quando é texto de verdade, aplicação sem título não aparece, e área ou estado vazio não vira opção de filtro. O teste executou o código real da tela e passou nas dez conferências, incluindo o arquivo de métricas de verdade, que foi preservado inteiro. Nenhum conteúdo original foi alterado. O que continua dependendo de Felipe é o olho dele sobre a Prosa nos jogos e as contas e pagamentos já listados, um item por vez."
   }
  ],
  "patch_notes": [
   {
-   "versao": "1.2.8",
    "quando": "2026-12-24T01:35:00-03:00",
-   "texto": "Cliente ligado ao mesmo servidor de teste do navegador, com a mesma conta fictícia, mesma Prosa e mesma presença. Quatro jogos reexportados do Godot e downloads atualizados."
+   "texto": "Cliente ligado ao mesmo servidor de teste do navegador, com a mesma conta fictícia, mesma Prosa e mesma presença. Quatro jogos reexportados do Godot e downloads atualizados.",
+   "versao": "1.2.8"
   },
   {
+   "link": "/atualizacoes/versoes/",
    "quando": "2026-12-24T01:16:00-03:00",
-   "texto": "A página de notas de atualização por versão entrou no mapa do site, para o buscador encontrar as notas de cada versão do cliente.",
-   "link": "/atualizacoes/versoes/"
+   "texto": "A página de notas de atualização por versão entrou no mapa do site, para o buscador encontrar as notas de cada versão do cliente."
   },
   {
+   "link": "/universo/mapas/",
    "quando": "2026-12-24T01:13:00-03:00",
-   "texto": "O atlas de mapas do Universo ganhou o balão da Prosa no mesmo padrão das outras páginas, completando a presença da Prosa nas páginas públicas do portal.",
-   "link": "/universo/mapas/"
+   "texto": "O atlas de mapas do Universo ganhou o balão da Prosa no mesmo padrão das outras páginas, completando a presença da Prosa nas páginas públicas do portal."
   },
   {
-   "quando": "2026-12-24T01:12:00-03:00",
    "link": "/adm/",
+   "quando": "2026-12-24T01:12:00-03:00",
    "texto": "ADM com barra completa e métricas sob responsabilidade de Muse; Prosa em todos os lugares principais; pitch com a Virada na mesa verde atual."
   },
   {
@@ -199,5 +204,5 @@
   }
  ],
  "proxima_atualizacao": "a cada 10 minutos (rodada automática do estúdio)",
- "proximo_fechamento_paper": "2026-12-24 02:15 (fechamento de quatro em quatro horas)"
+ "proximo_fechamento_paper": "2026-12-24 10:15 (fechamento de quatro em quatro horas)"
 }
