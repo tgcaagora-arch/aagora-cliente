@@ -370,6 +370,17 @@ function horaValida(v){var m=typeof v==='string'?v.trim().match(/^(\d{1,2}):(\d{
 function horaNotificacao(x){var h=x?horaValida(x.hora):'';if(h)return h;var q=x&&x.quando?new Date(x.quando):null;if(!q||isNaN(q.getTime()))return '';return q.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit',hour12:false});}
 function instanteNotificacao(x,base){var q=x&&x.quando?new Date(x.quando):null;if(q&&!isNaN(q.getTime()))return q.getTime();var h=x?horaValida(x.hora):'';if(!h)return -Infinity;var b=base&&!isNaN(base.getTime())?new Date(base):new Date();b.setHours(+h.slice(0,2),+h.slice(3,5),0,0);return b.getTime();}
 function ordenarNotificacoes(itens,atualizadoEm){var base=atualizadoEm?new Date(atualizadoEm):null;return lista(itens).map(function(x,i){return{x:x,i:i,t:instanteNotificacao(x,base)};}).sort(function(a,b){return b.t-a.t||a.i-b.i;}).map(function(o){return o.x;});}
+function textoProximoFechamentoPaper(agora){
+  var partes={};
+  new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(agora||new Date()).forEach(function(x){partes[x.type]=x.value;});
+  var minutos=(+partes.hour)*60+(+partes.minute);
+  var horarios=[2,6,10,14,18,22];
+  for(var i=0;i<horarios.length;i++){
+    if(horarios[i]*60+15>minutos)return partes.day+'/'+partes.month+' às '+('0'+horarios[i]).slice(-2)+'h15';
+  }
+  var amanha=new Date(Date.UTC(+partes.year,+partes.month-1,+partes.day+1));
+  return ('0'+amanha.getUTCDate()).slice(-2)+'/'+('0'+(amanha.getUTCMonth()+1)).slice(-2)+' às 02h15';
+}
 function textoAtualizado(atualizadoEm){var q=atualizadoEm?new Date(atualizadoEm):null;if(!q||isNaN(q.getTime()))return 'atualização sem data válida';return 'atualizado '+q.toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});}
 function votosValidos(v){var o=objeto(v),r={};Object.keys(o).forEach(function(k){if(['aprovado','barrar','corrigir'].indexOf(o[k])>=0)r[k]=o[k];});return r;}
 var votos={};try{votos=votosValidos(JSON.parse(localStorage.getItem('aagora-adm-dashboard-votos')||'{}'));}catch(e){}
@@ -388,7 +399,7 @@ function render(d,forcar){
   ultimoStatus=d;
   document.getElementById('dash-agora').textContent=d.agora_fazendo||'';
   document.getElementById('dash-atualizado').textContent=textoAtualizado(d.atualizado_em);
-  document.getElementById('dash-proxima').textContent='Próxima atualização: '+(d.proxima_atualizacao||'')+' · Próximo fechamento do Paper: '+(d.proximo_fechamento_paper||'');
+  document.getElementById('dash-proxima').textContent='Próxima atualização: '+(d.proxima_atualizacao||'')+' · Próximo fechamento do Paper: '+textoProximoFechamentoPaper()+' (fechamento de quatro em quatro horas)';
   var n=document.getElementById('dash-notificacoes');n.innerHTML='';
   ordenarNotificacoes(d.notificacoes,d.atualizado_em).forEach(function(x){x=objeto(x);var h=horaNotificacao(x);n.appendChild(li((h?'<b>'+esc(h)+'</b> — ':'')+esc(x.texto)+(linkValido(x.link)?' <a href="'+esc(linkValido(x.link))+'">abrir</a>':'')));});
   var pl=document.getElementById('dash-patch');pl.innerHTML='';

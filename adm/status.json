@@ -1,12 +1,16 @@
 {
-  "agora_fazendo": "Liguei a identidade do automóvel à Prosa. Quem explora é quem está no chat: o carro carrega nome, avatar de primeira letra, status e região, e pessoas do chat dirigem outros carros para perseguir, desafiar e conversar.",
+  "agora_fazendo": "Corrigi o painel do ADM para ele não anunciar um fechamento do Paper que já passou. O próximo fechamento agora é calculado a partir do horário atual, no ritmo de quatro em quatro horas.",
   "aguardando_felipe": [
     "O seu olho sobre as quatro partidas de protótipo no Godot continua sendo necessário para decidir se a dinâmica está no caminho certo antes de promover os protótipos aos projetos oficiais.",
     "O Search Console e a medição de visitas continuam dependendo da sua conta, e os anúncios, as mensagens de confirmação e a conferência forte de CPF envolvem pagamento.",
     "O teste de um executável num Windows de verdade e qualquer exclusão permanente continuam dependendo da sua presença."
   ],
-  "atualizado_em": "2026-12-23T23:08:00-03:00",
+  "atualizado_em": "2026-12-23T23:09:00-03:00",
   "deliberar": [
+    {
+      "item": "Painel do ADM calculando o próximo fechamento do Paper sem anunciar horário vencido",
+      "link": "/adm/"
+    },
     {
       "item": "Identidade do automóvel ligada à Prosa, com pessoas do chat dirigindo",
       "link": "/universo/"
@@ -257,6 +261,11 @@
   ],
   "notificacoes": [
     {
+      "quando": "2026-12-23T23:09:00-03:00",
+      "texto": "O painel do ADM parou de anunciar o fechamento do Paper das 22h15 como se ele ainda fosse acontecer. Agora ele calcula o próximo fechamento a partir do horário atual e mostra 24 de dezembro às 02h15.",
+      "link": "/adm/"
+    },
+    {
       "quando": "2026-12-23T23:08:00-03:00",
       "texto": "O carro de quem explora agora carrega a identidade da Prosa, com nome, avatar, status e região. Marina, Rafael, Luiza e Tomás dirigem no trânsito: clicar persegue, encostar desafia para o racha e abre a conversa da Prosa.",
       "link": "/universo/"
@@ -310,13 +319,14 @@
       "quando": "2026-12-23T22:36:00-03:00",
       "texto": "Imagem dos quatro jogos com download pelo cliente nas páginas de baixar e jogar, preservando visual aprovado, download antigo e ressalvas honestas.",
       "link": "/baixar/"
-    },
-    {
-      "quando": "2026-12-23T22:35:00-03:00",
-      "texto": "Wiki em páginas próprias, com regiões, lugares, personagens e ruas propostos, e Lore só com a barra padrão. Universo aprovado não foi tocado."
     }
   ],
   "patch_notes": [
+    {
+      "quando": "2026-12-23T23:09:00-03:00",
+      "texto": "ADM: próximo fechamento do Paper calculado pelo horário atual, sem anunciar horário já vencido.",
+      "link": "/adm/"
+    },
     {
       "quando": "2026-12-23T23:08:00-03:00",
       "texto": "Universo: identidade da Prosa no automóvel, pessoas do chat dirigindo no trânsito, perseguição, racha e conversa no encontro.",
@@ -383,5 +393,5 @@
     }
   ],
   "proxima_atualizacao": "a cada 10 minutos (rodada automática do estúdio)",
-  "proximo_fechamento_paper": "2026-12-23 22:15 (fechamento de 4 em 4 horas)"
+  "proximo_fechamento_paper": "2026-12-24 02:15 (fechamento de quatro em quatro horas)"
 }
