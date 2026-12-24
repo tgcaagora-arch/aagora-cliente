@@ -1,12 +1,20 @@
 {
-  "agora_fazendo": "O modo de exploração do Universo, aprovado por Felipe como carro-chefe, ganhou radar legível com zoom, câmera com zoom pela roda do mouse, nomes de zonas e orientação até o acontecimento mais perto, sem mudar o conceito aprovado.",
+  "agora_fazendo": "Auditoria de fonte e tradução para Godot concluída sem refazer layout. A fonte antiga é o cliente monolítico de onde saíram os executáveis 0.4.0. Duelo e Virada atendem, Autochess e Age Agora só têm aprovada a parte de cima.",
   "aguardando_felipe": [
     "O seu olho sobre as quatro partidas de protótipo no Godot continua sendo necessário para decidir se a dinâmica está no caminho certo antes de promover os protótipos aos projetos oficiais.",
     "O Search Console e a medição de visitas continuam dependendo da sua conta, e os anúncios, as mensagens de confirmação e a conferência forte de CPF envolvem pagamento.",
     "O teste de um executável num Windows de verdade e qualquer exclusão permanente continuam dependendo da sua presença."
   ],
-  "atualizado_em": "2026-12-23T21:36:00-03:00",
+  "atualizado_em": "2026-12-23T21:45:00-03:00",
   "deliberar": [
+    {
+      "item": "Painel do ADM avisando com clareza quando a data da atualização está inválida",
+      "link": "/adm/"
+    },
+    {
+      "item": "Racha no modo de exploração do Universo, em conferência local",
+      "link": "/paper/#universo-racha-2026-12-23"
+    },
     {
       "item": "Prosa com presença localizada em protótipo local",
       "link": "/paper/#prosa-presenca-localizada-2026-12-23"
@@ -170,6 +178,16 @@
   ],
   "notificacoes": [
     {
+      "quando": "2026-12-23T21:42:00-03:00",
+      "texto": "O Autochess preservou o layout e o tabuleiro aprovados por Felipe, com o tabuleiro do inimigo e o meu tabuleiro nomeados e a reserva sem cartas depois da compra. O Age Agora foi refeito pela disposição antiga, com linha de efeito e linha de aliados dos dois lados e mão em leque.",
+      "link": "/paper/#autochess-age-veredito-2026-12-23"
+    },
+    {
+      "quando": "2026-12-23T21:41:00-03:00",
+      "texto": "O painel do ADM foi corrigido para avisar com clareza quando a data da última atualização estiver inválida ou ausente. Antes, nesse caso, a tela mostrava um texto quebrado em inglês no lugar da data. Agora ela mostra o aviso em português e o restante do painel continua funcionando normalmente.",
+      "link": "/adm/"
+    },
+    {
       "quando": "2026-12-23T21:36:00-03:00",
       "texto": "O modo de exploração do Universo ganhou radar maior com rio, avenidas, quadras, Congresso, trânsito e os vinte acontecimentos numerados. A tecla M troca o zoom do radar entre região inteira, bairro e quadras, e a roda do mouse aproxima ou afasta a câmera enquanto a pessoa roda.",
       "link": "/paper/#universo-exploracao-radar-2026-12-23"
@@ -213,16 +231,8 @@
       "texto": "Corrigi a ordem das notificações neste painel. A notificação das 20h52 estava guardada depois da das 20h51, então a rodada mais recente não aparecia no topo. Agora a tela ordena as notificações pela data e pela hora antes de mostrar, nos dois formatos guardados, e nenhuma notificação some. Nenhum conteúdo original foi alterado."
     },
     {
-      "quando": "2026-12-23T20:51:00-03:00",
-      "texto": "Conferi os endereços guardados neste painel para a deliberação e para as notas de atualização. Os cinquenta e oito endereços apontam para páginas existentes no portal, e as âncoras das abas do painel são reconhecidas pela tela. Nenhum conteúdo original foi alterado nesta rodada."
-    },
-    {
       "hora": "20:52",
       "texto": "Refiz o Autochess em conferência isolada a partir dos executáveis da versão 0.4.0. A loja agora aparece, permite escolher e some por inteiro, e os peões comprados ficam na reserva do tabuleiro sem cartas depois da compra."
-    },
-    {
-      "quando": "2026-12-23T20:46:00-03:00",
-      "texto": "Pente fino dos quatro jogos terminado, com Duelo e Age Agora corrigidos, Virada fiel sem mexer e Autochess pendente da reserva com hologramas."
     }
   ],
   "patch_notes": [
@@ -383,5 +393,12 @@
     }
   ],
   "proxima_atualizacao": "a cada 10 minutos (rodada automática do estúdio)",
-  "proximo_fechamento_paper": "2026-12-23 22:15 (fechamento de 4 em 4 horas)"
+  "proximo_fechamento_paper": "2026-12-23 22:15 (fechamento de 4 em 4 horas)",
+  "notas": [
+    {
+      "titulo": "Racha no Universo: chegar perto, clicar e o mapa virar circuito",
+      "data": "2026-12-23",
+      "link": "/paper/#universo-racha-2026-12-23"
+    }
+  ]
 }
