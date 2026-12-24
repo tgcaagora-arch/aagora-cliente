@@ -76,8 +76,16 @@ body{padding-top:0}
  letter-spacing:.01em;white-space:normal;overflow-wrap:break-word}
 .adm-barra .menu-icone:hover .menu-rotulo,.adm-barra .logo:hover .menu-rotulo{color:#e8c15a}
 main.adm{margin:0 0 0 96px;max-width:1120px;padding:18px 28px 56px}
-nav.abas{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
-nav.abas button{flex:none;white-space:nowrap;padding:7px 12px;font-size:14.5px}
+/* Abas numa linha só, sem corte e sem rolagem horizontal: a fileira
+   encolhe fonte, respiro e vão conforme a largura, e Deliberar fica
+   alinhada na mesma linha (correção fina de 24/12/2026). */
+nav.abas{flex-wrap:nowrap;overflow:hidden;gap:clamp(3px,.55vw,8px)}
+nav.abas button{flex:1 1 auto;min-width:0;white-space:nowrap;text-align:center;
+ padding:7px clamp(3px,.65vw,12px);font-size:clamp(10px,1.32vw,14.5px)}
+@media(max-width:640px){
+ nav.abas{flex-wrap:wrap}
+ nav.abas button{flex:1 1 29%;font-size:13px;padding:7px 4px}
+}
 #prosa-jogo-balao{left:112px!important}
 #prosa-jogo-painel{left:112px!important}
 @media(max-width:720px){

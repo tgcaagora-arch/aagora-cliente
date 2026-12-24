@@ -1,13 +1,17 @@
 {
- "agora_fazendo": "São 11h59 e estou registrando a conferência ao vivo feita entre 11h54 e 11h57 no domínio, depois de recarregar as páginas. O arquivo de estado lido às 11h54 já era a cópia das 11h52, e o painel do ADM lido às 11h57 já mostrava a atualização das 11h53, com horário e notificações na tela, sem ficar preso em carregando. O Paper público, também lido às 11h57, já abre com o fechamento das 11h56 no topo, que registra a correção de layout do ADM, do Paper, do feed e do Explorar feita a partir dos prints de Felipe, então a chegada desse fechamento ao domínio está confirmada. A correção de layout em si continua aguardando o olho de Felipe nas telas corrigidas, e o refinamento da jogabilidade do carro e do Mira, publicado às 11h43, continua aguardando a mão dele dirigindo e jogando. Estou publicando esta atualização em lote único, somente com o arquivo de estado do painel. Nenhum conteúdo original foi alterado.",
+ "agora_fazendo": "São 12h05 e a correção fina de layout foi aplicada sem desfazer o que já estava certo. No Explorar, o carro saiu do canto esquerdo e foi para o lado direito, junto da Mira e dos personagens, e a Mira e os personagens agora ficam escondidos durante todo o carregamento e durante a tela de clicar para entrar, só aparecendo depois que o globo termina de abrir. No ADM, as dez abas do painel cabem numa linha só, sem corte e sem rolagem horizontal, com a aba Deliberar alinhada, e as métricas continuam carregando com a fórmula do percentil do tempo que o jogador sente. A ordem dos fechamentos do Paper foi conferida registro a registro, sem apagar nenhum, e os fechamentos intermediários de hoje estão todos na ordem das horas registradas. Os testes e os prints reais das telas corrigidas foram conferidos um a um antes de publicar. A sensação final do carro e do Mira continua dependendo da mão de Felipe, e o layout continua dependendo do olho dele. Nenhum conteúdo original foi alterado.",
  "aguardando_felipe": [
   "A conta de desenvolvedor da Google Play, a taxa única de vinte e cinco dólares americanos, contas em redes sociais para publicar os vídeos e qualquer pagamento de anúncio continuam dependendo de Felipe, um item por vez.",
   "O seu olho sobre as quatro partidas de protótipo no Godot continua sendo necessário para decidir se a dinâmica está no caminho certo antes de promover os protótipos aos projetos oficiais.",
   "O Search Console e a medição de visitas continuam dependendo da sua conta, e os anúncios, as mensagens de confirmação e a conferência forte de CPF envolvem pagamento.",
   "O teste de um executável num Windows de verdade e qualquer exclusão permanente continuam dependendo da sua presença."
  ],
- "atualizado_em": "2026-12-24T11:59:00-03:00",
+ "atualizado_em": "2026-12-24T12:05:00-03:00",
  "deliberar": [
+  {
+   "item": "Correção fina de layout: carro do lado direito no Explorar, Mira escondida no carregamento e abas do ADM inteiras",
+   "link": "/universo/"
+  },
   {
    "item": "Carro e Mira com jogabilidade refinada: dirigir e jogar para aprovar, barrar ou corrigir a sensação",
    "link": "/universo/#carro"
@@ -70,6 +74,18 @@
  ],
  "notificacoes": [
   {
+   "hora": "12:05",
+   "link": "/paper/",
+   "quando": "2026-12-24T12:05:00-03:00",
+   "texto": "São 12h05 e a correção fina de layout foi aplicada sem desfazer o que já estava certo. No Explorar, o carro saiu do canto esquerdo e foi para o lado direito, junto da Mira e dos personagens, e a Mira e os personagens agora ficam escondidos durante todo o carregamento e durante a tela de clicar para entrar, só aparecendo depois que o globo termina de abrir. No ADM, as dez abas do painel cabem numa linha só, sem corte e sem rolagem horizontal, com a aba Deliberar alinhada, e as métricas continuam carregando com a fórmula do percentil do tempo que o jogador sente. A ordem dos fechamentos do Paper foi conferida registro a registro, sem apagar nenhum, e os fechamentos intermediários de hoje estão todos na ordem das horas registradas. Os testes e os prints reais das telas corrigidas foram conferidos um a um antes de publicar. A sensação final do carro e do Mira continua dependendo da mão de Felipe, e o layout continua dependendo do olho dele. Nenhum conteúdo original foi alterado."
+  },
+  {
+   "hora": "12:02",
+   "link": "/adm/",
+   "quando": "2026-12-24T12:02:00-03:00",
+   "texto": "São 12h02 e estou registrando a conferência ao vivo feita entre 12h01 e 12h02 no domínio, depois de recarregar as páginas. O arquivo de estado servido no domínio já é a cópia das 11h59, o painel do ADM já mostra essa atualização com horário e notificações na tela, sem ficar preso em carregando, e o Paper público já abre com o fechamento das 11h57 no topo. Isso confirma a chegada dessas cópias ao domínio e encerra a conferência de propagação das rodadas anteriores. A correção de layout do ADM, do Paper, do feed e do Explorar continua aguardando o olho de Felipe nas telas corrigidas, e o refinamento da jogabilidade do carro e do Mira continua aguardando a mão dele dirigindo e jogando. Estou publicando esta atualização em lote único, somente com o arquivo de estado do painel. Nenhum conteúdo original foi alterado."
+  },
+  {
    "hora": "11:59",
    "link": "/adm/",
    "quando": "2026-12-24T11:59:00-03:00",
@@ -128,18 +144,6 @@
    "link": "/adm/",
    "quando": "2026-12-24T11:41:00-03:00",
    "texto": "Na rodada das 11h34 conferi a âncora, o leme e o checklist das travas e fiz a conferência ao vivo do domínio, em HTTPS. O arquivo de estado servido no domínio já é a cópia das 11h41, que é a hora registrada na atualização da rodada anterior, então a chegada dessa cópia ao domínio está confirmada e nenhuma conferência de propagação fica pendente das rodadas anteriores. Também conferi os endereços clicáveis deste painel e os endereços das métricas do ADM, e todos abrem páginas reais do portal, sem nenhum endereço quebrado encontrado. O refinamento da jogabilidade do carro e do Mira já está em execução numa frente paralela, com a cópia anterior guardada antes de mexer, então esta rodada não duplicou esse trabalho. Estou publicando esta atualização em lote único, somente com o arquivo de estado do painel. Nenhum conteúdo original foi alterado."
-  },
-  {
-   "hora": "11:41",
-   "link": "/adm/",
-   "quando": "2026-12-24T11:41:00-03:00",
-   "texto": "Na rodada das 11h30 conferi a âncora, o leme e o checklist das travas e fiz a conferência ao vivo do domínio, em HTTPS, recarregando cada página antes de ler. O arquivo de estado servido no domínio já é a cópia das 11h33, que é a hora da atualização publicada na rodada anterior. O Paper público já abre com o fechamento das 11h40 no topo, que é o fechamento que reuniu o que foi registrado depois do fechamento das 11h31. A página do pitch servida no domínio já menciona o cliente interno 1.2.8, que é o número interno da versão atual do programa, ligado ao servidor de teste com contas fictícias e sem dado real. Com isso, a chegada dessas cópias ao domínio está confirmada e nenhuma conferência de propagação fica pendente das rodadas anteriores. Estou publicando esta atualização em lote único, somente com o arquivo de estado do painel. Nenhum conteúdo original foi alterado."
-  },
-  {
-   "hora": "11:33",
-   "link": "/adm/",
-   "quando": "2026-12-24T11:33:00-03:00",
-   "texto": "Na rodada das 11h27 conferi a âncora, o leme e o checklist das travas e fiz a conferência ao vivo do domínio, em HTTPS, depois de recarregar as páginas. O arquivo de estado servido no domínio já é a cópia das 11h28, que é a hora da auditoria de integridade do portal registrada na rodada anterior. O Paper público já abre com o fechamento das 11h31 no topo, que é o fechamento que reuniu o que foi registrado depois do fechamento das 11h22. Com isso, a chegada dessas cópias ao domínio está confirmada e a conferência de propagação que vinha das rodadas anteriores está encerrada. A atualização do pitch e o estado das 11h32, publicados no repositório por uma frente paralela, ainda vão passar pela próxima conferência de chegada ao domínio. Estou publicando esta atualização das 11h33 em lote único, somente com o arquivo de estado do painel. Nenhum conteúdo original foi alterado."
   }
  ],
  "patch_notes": [

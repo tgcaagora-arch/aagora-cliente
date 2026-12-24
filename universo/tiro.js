@@ -238,17 +238,21 @@
   document.body.appendChild(botao);
 
   /* Felipe (2026-12-24): o ícone do carro é só o botão de verdade do
-     Universo, desenhado pelo próprio jogo ao lado do menu. A camada
-     duplicada que desenhava outro carro por cima saiu, porque ela
-     aparecia embaixo e atrás, sobreposta aos ícones do Explorar e do
-     Mira. O Mira fica do lado direito, ao lado do botão de
-     personagens, para nunca cair por cima do carro em tela larga.
-     Enquanto o mundo carrega, nem Mira nem carro aparecem. */
+     Universo, desenhado pelo próprio jogo do lado direito, junto da
+     Mira e dos personagens. A camada duplicada que desenhava outro
+     carro por cima saiu, porque ela aparecia embaixo e atrás,
+     sobreposta aos ícones do Explorar e do Mira. Enquanto o mundo
+     carrega e na tela de clicar para entrar, nem Mira nem carro
+     aparecem: o jogo publica "pronto" só depois da abertura. */
   function mundoCarregou() {
     return !document.getElementById('carregando');
   }
+  function globoPronto() {
+    var u = window.__aagoraUniverso;
+    return mundoCarregou() && !!(u && u.pronto);
+  }
   setInterval(function () {
-    botao.style.display = mundoCarregou() ? 'grid' : 'none';
+    botao.style.display = globoPronto() ? 'grid' : 'none';
   }, 250);
 
   var raiz = document.createElement('div');
@@ -489,18 +493,21 @@
      Personagens no mapa não entram no cliente: são só do Universo. */
   if (location.hash === '#mira') {
     var esperaMira = setInterval(function () {
-      if (mundoCarregou()) { clearInterval(esperaMira); abrir(); }
+      if (globoPronto()) { clearInterval(esperaMira); abrir(); }
     }, 300);
   }
   if (location.hash === '#carro') {
     var esperaCarro = setInterval(function () {
-      if (!mundoCarregou()) return;
+      if (!globoPronto()) return;
       clearInterval(esperaCarro);
       var tela = document.getElementById('canvas');
       if (!tela) return;
+      /* A carruzinha mora do lado direito, fechando a fileira com
+         personagens e Mira: o clique cai no centro dela. */
       ['pointerdown', 'pointerup', 'click'].forEach(function (tipo) {
         tela.dispatchEvent(new PointerEvent(tipo, {
-          bubbles: true, clientX: 110, clientY: 30, pointerId: 1, isPrimary: true
+          bubbles: true, clientX: window.innerWidth - 110, clientY: 30,
+          pointerId: 1, isPrimary: true
         }));
       });
     }, 300);

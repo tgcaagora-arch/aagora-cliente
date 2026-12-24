@@ -318,9 +318,12 @@
      (Felipe, 2026-12-23 noite). O vigia acompanha a tela atual mesmo
      com a camada fechada. */
   setInterval(function () {
-    var ctx = contexto(estadoUniverso());
-    /* Enquanto o mundo carrega, nenhum ícone de exploração aparece. */
-    btn.style.display = (document.getElementById('carregando') || ctx === 'regiao') ? 'none' : 'grid';
+    var u = estadoUniverso();
+    var ctx = contexto(u);
+    /* Enquanto o mundo carrega e na tela de clicar para entrar,
+       nenhum ícone de exploração aparece: o jogo publica "pronto"
+       só depois da abertura (Felipe, 2026-12-24). */
+    btn.style.display = (document.getElementById('carregando') || !u || !u.pronto || ctx === 'regiao') ? 'none' : 'grid';
     if (ctx === 'regiao' || ctx === 'outro') {
       mapa.style.display = 'none';
       det.classList.remove('aberto');
