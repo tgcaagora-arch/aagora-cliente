@@ -221,9 +221,10 @@
     '#tiro .hud .barra i{display:block;height:100%;background:#e8c15a;border-radius:999px}',
     '#tiro .hud .barra.folego i{background:#7fc7a5}',
     '#tiro .hud button{pointer-events:auto}',
-    '#tiro .toque{position:absolute;left:50%;bottom:78px;transform:translateX(-50%);display:none;gap:8px;align-items:center;pointer-events:none}',
+    '#tiro .toque{position:absolute;left:50%;bottom:78px;transform:translateX(-50%);display:none;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;width:max-content;max-width:min(580px,96vw);pointer-events:none}',
     '#tiro .toque button{pointer-events:auto;min-width:52px;min-height:52px;border-radius:50%;border:1px solid #c9a22788;background:rgba(16,30,61,.78);color:#eef1f8;font-size:15px;font-weight:700;touch-action:none}',
-    '#tiro .toque button:active{background:#c9a227;color:#101e3d}',
+    '#tiro .toque button:active,#tiro .toque button.ativo{background:#c9a227;color:#101e3d}',
+    '#tiro .toque .rotulo{min-width:58px;padding:0 10px;border-radius:999px;font-size:12px}',
     '#tiro .toque .fogo{min-width:68px;min-height:68px;background:rgba(138,46,60,.85)}',
     '@media (max-width:700px),(pointer:coarse){#tiro .hud .dica{display:none}#tiro .toque{display:flex}}'
   ].join('\n');
@@ -297,12 +298,14 @@
     '<div class="jogo"><canvas></canvas><div class="hud">' +
       '<div class="caixa onde"></div><div class="caixa placar"></div>' +
       '<div class="caixa vida"></div><div class="caixa municao"></div>' +
-      '<div class="caixa dica">W A S D anda · Shift corre · Espaço pula · C agacha · mouse mira · clique atira · botão direito mira fina · R recarrega · Esc sai</div>' +
+      '<div class="caixa dica">W A S D anda · Shift corre · Espaço pula · C agacha · mouse mira · clique atira, segure para sequência · botão direito mira fina · R recarrega · Esc sai</div>' +
       '<div class="toque" aria-label="Controles de toque">' +
       '<button type="button" data-tecla="a" aria-label="Andar para a esquerda">◀</button>' +
       '<button type="button" data-tecla="w" aria-label="Andar para a frente">▲</button>' +
       '<button type="button" data-tecla="s" aria-label="Andar para trás">▼</button>' +
       '<button type="button" data-tecla="d" aria-label="Andar para a direita">▶</button>' +
+      '<button type="button" class="rotulo" data-tecla="shift" aria-label="Segurar para correr">Correr</button>' +
+      '<button type="button" class="rotulo" data-acao-toque="mira-fina" aria-label="Ligar ou desligar a mira fina">Mira</button>' +
       '<button type="button" class="fogo" data-acao-toque="atirar">Atirar</button>' +
       '<button type="button" data-acao-toque="recarregar" aria-label="Recarregar">R</button></div>' +
     '</div></div>';
@@ -389,6 +392,13 @@
         ganho.gain.setValueAtTime(0.08, t);
         ganho.gain.exponentialRampToValueAtTime(0.001, t + 0.09);
         osc.start(t); osc.stop(t + 0.1);
+      } else if (tipo === 'dano') {
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(140, t);
+        osc.frequency.exponentialRampToValueAtTime(70, t + 0.16);
+        ganho.gain.setValueAtTime(0.1, t);
+        ganho.gain.exponentialRampToValueAtTime(0.001, t + 0.18);
+        osc.start(t); osc.stop(t + 0.19);
       } else {
         osc.type = 'triangle'; osc.frequency.value = 320;
         ganho.gain.setValueAtTime(0.06, t);
@@ -409,12 +419,25 @@
     if (cx < 0 || cy < 0 || cx >= TAM || cy >= TAM) return false;
     return mapa.grade[cy][cx] === 0;
   }
+  /* Colisão por eixo com o mesmo raio de corpo nos dois eixos e em
+     subpassos curtos: encostar na parede desliza ao longo dela em vez
+     de prender no canto, e nenhum passo atravessa um quarteirão. */
   function tentarMover(p, dx, dy) {
     var mapa = jogo.mapa, raioCorpo = 0.22;
-    if (livre(mapa, p.x + dx + Math.sign(dx) * raioCorpo, p.y - raioCorpo) &&
-        livre(mapa, p.x + dx + Math.sign(dx) * raioCorpo, p.y + raioCorpo)) p.x += dx;
-    if (livre(mapa, p.x - raioCorpo, p.y + dy + Math.sign(dy) * raioCorpo) &&
-        livre(mapa, p.x + raioCorpo, p.y + dy + Math.sign(dy) * raioCorpo)) p.y += dy;
+    var inicioX = p.x, inicioY = p.y;
+    var passos = Math.max(1, Math.ceil(Math.max(Math.abs(dx), Math.abs(dy)) / 0.06));
+    var passoX = dx / passos, passoY = dy / passos;
+    for (var i = 0; i < passos; i++) {
+      if (passoX !== 0 &&
+          livre(mapa, p.x + passoX + Math.sign(passoX) * raioCorpo, p.y - raioCorpo) &&
+          livre(mapa, p.x + passoX + Math.sign(passoX) * raioCorpo, p.y) &&
+          livre(mapa, p.x + passoX + Math.sign(passoX) * raioCorpo, p.y + raioCorpo)) p.x += passoX;
+      if (passoY !== 0 &&
+          livre(mapa, p.x - raioCorpo, p.y + passoY + Math.sign(passoY) * raioCorpo) &&
+          livre(mapa, p.x, p.y + passoY + Math.sign(passoY) * raioCorpo) &&
+          livre(mapa, p.x + raioCorpo, p.y + passoY + Math.sign(passoY) * raioCorpo)) p.y += passoY;
+    }
+    return { dx: p.x - inicioX, dy: p.y - inicioY };
   }
   function distritoDe(p) {
     var melhor = null, menor = 1e9;
@@ -442,10 +465,16 @@
       sala: sala, regiao: regiao, mapa: mapa,
       eu: { x: eu0.x, y: eu0.y, ang: eu0.ang, inclinacao: 0, altura: 0, velAltura: 0,
             vida: 100, municao: 12, reserva: 48, recarregando: 0, recuo: 0, clarão: 0,
-            pontos: 0, folego: 1, balanco: 0, miraFina: false, danoEm: 0, acertoEm: 0, renasceEm: 0 },
+            pontos: 0, folego: 1, balanco: 0, miraFina: false, danoEm: 0, acertoEm: 0, renasceEm: 0,
+            velX: 0, velY: 0, velocidade: 0, correndo: false, agachado: false, agachadoSuave: 0,
+            dispersao: 0.004, dispersaoTiro: 0, dispersaoEm: 0, cadenciaEm: 0, gatilho: false,
+            recuoMira: 0, mouseRestoAng: 0, mouseRestoIncl: 0,
+            noChao: true, coyoteEm: 0.1, puloBufferEm: 0, pouso: 0,
+            exausto: false, folegoAtraso: 0, danoDirecao: 0, danoDirecaoEm: 0, ultimoDano: 0 },
       rival: { x: rival0.x, y: rival0.y, vida: 100, nome: sala.rival || 'Marina',
                letra: (sala.rival || 'Marina').charAt(0), pontos: 0, tiroEm: 2.2,
-               rota: [], passoRota: 0, repensaEm: 0, renasceEm: 0, clarão: 0 },
+               rota: [], passoRota: 0, repensaEm: 0, renasceEm: 0, clarão: 0,
+               querAndar: false, janelaEm: 0, janelaX: rival0.x, janelaY: rival0.y, destravas: 0 },
       aviso: 'X1 valendo na região inteira. Primeiro a ' + META + ' pontos vence.',
       avisoEm: 3.4, tempo: 0, distritoAtual: '', visitados: 0, fim: false,
       tracadores: [], registro: []
@@ -523,67 +552,155 @@
     if (!raiz.classList.contains('aberto')) return;
     if (e.key === 'Escape') { if (jogo) sairDaSala(); else fechar(); return; }
     teclas[e.key.toLowerCase()] = true;
-    if (jogo && (e.key === 'r' || e.key === 'R')) recarregar();
-    if (jogo && e.key === ' ') { pular(); e.preventDefault(); }
+    if (jogo && (e.key === 'r' || e.key === 'R') && !e.repeat) recarregar();
+    if (jogo && e.key === ' ') { if (!e.repeat) pular(); e.preventDefault(); }
     if (jogo && ['arrowup', 'arrowdown', 'arrowleft', 'arrowright'].indexOf(e.key.toLowerCase()) >= 0) e.preventDefault();
   });
   document.addEventListener('keyup', function (e) { teclas[e.key.toLowerCase()] = false; });
 
-  /* Mouse: clique trava o ponteiro para mirar como nos clássicos;
-     arrastar continua funcionando sem trava, e clique curto atira. */
+  /* Mouse e toque: clique trava o ponteiro para mirar como nos
+     clássicos, sem disparar nesse clique de trava; já travado,
+     apertar atira e segurar atira em sequência na cadência. Arrastar
+     sem trava e arrastar o dedo no celular miram do mesmo jeito,
+     com sensibilidade menor na mira fina, limite por evento para um
+     salto do sensor não girar a câmera de uma vez e uma suavização
+     leve: a maior parte entra na hora e o resto escoa em poucos
+     quadros, sem atraso perceptível. */
   var arrasto = null;
+  var travaIndisponivel = false;
+  var botaoToqueMira = null;
+  var botaoToqueCorrer = null;
+  function limitar(valor, teto) { return Math.max(-teto, Math.min(teto, valor || 0)); }
+  function aplicarMouse(dx, dy, modo) {
+    if (!jogo) return null;
+    var eu = jogo.eu;
+    var sensX = modo === 'travado' ? 0.0024 : (modo === 'toque' ? 0.0042 : 0.005);
+    var sensY = modo === 'travado' ? 0.002 : (modo === 'toque' ? 0.003 : 0.0035);
+    var teto = modo === 'travado' ? 90 : 70;
+    var fator = eu.miraFina ? 0.55 : 1;
+    var deltaAng = limitar(dx, teto) * sensX * fator;
+    var deltaIncl = -limitar(dy, teto) * sensY * fator;
+    eu.ang += deltaAng * 0.65;
+    eu.mouseRestoAng += deltaAng * 0.35;
+    eu.inclinacao = Math.max(-0.42, Math.min(0.42, eu.inclinacao + deltaIncl * 0.65));
+    eu.mouseRestoIncl += deltaIncl * 0.35;
+    return { deltaAng: deltaAng, deltaIncl: deltaIncl };
+  }
   canvas.addEventListener('contextmenu', function (e) { e.preventDefault(); });
   canvas.addEventListener('pointerdown', function (e) {
     if (!jogo) return;
     if (e.button === 2) { jogo.eu.miraFina = true; return; }
+    if (e.button !== 0) return;
     arrasto = { x: e.clientX, y: e.clientY, moveu: 0, travado: document.pointerLockElement === canvas };
     if (canvas.setPointerCapture) { try { canvas.setPointerCapture(e.pointerId); } catch (err) {} }
-    if (!arrasto.travado && canvas.requestPointerLock && e.pointerType === 'mouse') {
+    if (arrasto.travado) {
+      jogo.eu.gatilho = true;
+      atirar();
+    } else if (e.pointerType === 'mouse' && canvas.requestPointerLock && !travaIndisponivel) {
+      /* Este clique só trava o ponteiro: não atira nem segura o gatilho. */
       var pedido = canvas.requestPointerLock();
-      if (pedido && pedido.catch) pedido.catch(function () {});
+      if (pedido && pedido.catch) pedido.catch(function () { travaIndisponivel = true; });
+    } else if (e.pointerType === 'mouse') {
+      /* Sem trava disponível, o clique volta a ser tiro direto. */
+      jogo.eu.gatilho = true;
+      atirar();
     }
+    /* No toque, arrastar no canvas só mira; atirar é o botão Atirar. */
   });
   document.addEventListener('mousemove', function (e) {
     if (!jogo || document.pointerLockElement !== canvas) return;
-    jogo.eu.ang += e.movementX * 0.0024;
-    jogo.eu.inclinacao = Math.max(-0.42, Math.min(0.42, jogo.eu.inclinacao - e.movementY * 0.002));
+    aplicarMouse(e.movementX, e.movementY, 'travado');
   });
   canvas.addEventListener('pointermove', function (e) {
     if (!arrasto || !jogo || document.pointerLockElement === canvas) return;
     var dx = e.clientX - arrasto.x, dy = e.clientY - arrasto.y;
     arrasto.moveu += Math.abs(dx) + Math.abs(dy);
-    jogo.eu.ang += dx * 0.005;
-    jogo.eu.inclinacao = Math.max(-0.42, Math.min(0.42, jogo.eu.inclinacao - dy * 0.0035));
+    aplicarMouse(dx, dy, e.pointerType === 'touch' ? 'toque' : 'arrasto');
     arrasto.x = e.clientX; arrasto.y = e.clientY;
   });
   canvas.addEventListener('pointerup', function (e) {
     if (e.button === 2) { if (jogo) jogo.eu.miraFina = false; return; }
-    if (arrasto && (arrasto.travado || arrasto.moveu < 6)) atirar();
+    if (jogo) jogo.eu.gatilho = false;
     arrasto = null;
   });
-  canvas.addEventListener('pointercancel', function () { arrasto = null; });
-  window.addEventListener('blur', function () { teclas = {}; arrasto = null; });
+  canvas.addEventListener('pointercancel', function () {
+    if (jogo) jogo.eu.gatilho = false;
+    arrasto = null;
+  });
+  document.addEventListener('pointerlockchange', function () {
+    if (document.pointerLockElement !== canvas && jogo) jogo.eu.gatilho = false;
+  });
+  window.addEventListener('blur', function () {
+    teclas = {}; arrasto = null;
+    if (jogo) jogo.eu.gatilho = false;
+  });
   Array.prototype.forEach.call(raiz.querySelectorAll('[data-tecla]'), function (b) {
     var tecla = b.getAttribute('data-tecla');
-    var soltar = function (e) { e.preventDefault(); teclas[tecla] = false; };
-    b.addEventListener('pointerdown', function (e) { e.preventDefault(); teclas[tecla] = true; });
+    if (tecla === 'shift') botaoToqueCorrer = b;
+    var soltar = function (e) {
+      e.preventDefault(); teclas[tecla] = false;
+      if (b.classList) b.classList.remove('ativo');
+    };
+    b.addEventListener('pointerdown', function (e) {
+      e.preventDefault(); teclas[tecla] = true;
+      if (b.classList) b.classList.add('ativo');
+    });
     b.addEventListener('pointerup', soltar);
     b.addEventListener('pointercancel', soltar);
     b.addEventListener('pointerleave', soltar);
   });
   Array.prototype.forEach.call(raiz.querySelectorAll('[data-acao-toque]'), function (b) {
-    b.addEventListener('click', function () {
-      if (b.getAttribute('data-acao-toque') === 'atirar') atirar(); else recarregar();
-    });
+    var acao = b.getAttribute('data-acao-toque');
+    if (acao === 'mira-fina') botaoToqueMira = b;
+    if (acao === 'atirar') {
+      var soltarFogo = function (e) {
+        e.preventDefault();
+        if (jogo) jogo.eu.gatilho = false;
+        if (b.classList) b.classList.remove('ativo');
+      };
+      b.addEventListener('pointerdown', function (e) {
+        e.preventDefault();
+        if (!jogo) return;
+        jogo.eu.gatilho = true;
+        if (b.classList) b.classList.add('ativo');
+        atirar();
+      });
+      b.addEventListener('pointerup', soltarFogo);
+      b.addEventListener('pointercancel', soltarFogo);
+      b.addEventListener('pointerleave', soltarFogo);
+    } else if (acao === 'mira-fina') {
+      b.addEventListener('click', function () {
+        if (!jogo) return;
+        jogo.eu.miraFina = !jogo.eu.miraFina;
+        if (b.classList) b.classList.toggle('ativo', jogo.eu.miraFina);
+      });
+    } else {
+      b.addEventListener('click', function () { recarregar(); });
+    }
   });
 
+  /* Pulo com buffer curto e coyote curto: apertar um instante antes
+     de pousar, ou logo depois de sair do chão, ainda pula. */
+  function tentarPular() {
+    if (!jogo || jogo.fim || jogo.eu.renasceEm > 0) return false;
+    var eu = jogo.eu;
+    if (eu.puloBufferEm <= 0 || (!eu.noChao && eu.coyoteEm <= 0)) return false;
+    eu.velAltura = 2.6;
+    eu.noChao = false;
+    eu.coyoteEm = 0;
+    eu.puloBufferEm = 0;
+    eu.pouso = 0;
+    return true;
+  }
   function pular() {
-    if (!jogo || jogo.eu.altura > 0) return;
-    jogo.eu.velAltura = 2.6;
+    if (!jogo || jogo.fim || jogo.eu.renasceEm > 0) return false;
+    jogo.eu.puloBufferEm = 0.12;
+    return tentarPular();
   }
   function recarregar() {
     if (!jogo || jogo.eu.recarregando > 0 || jogo.eu.municao === 12 || jogo.eu.reserva <= 0) return;
     jogo.eu.recarregando = 1.05;
+    jogo.eu.gatilho = false;
     som('recarregar');
   }
   function visivel(a, b) {
@@ -601,6 +718,7 @@
   }
   function pontoPara(quem) {
     var eu = jogo.eu, rival = jogo.rival;
+    eu.gatilho = false;
     if (quem === 'eu') {
       eu.pontos++;
       registrar('Felipe derrubou ' + rival.nome + ' · ' + eu.pontos + ' × ' + rival.pontos);
@@ -623,31 +741,59 @@
     }
   }
 
+  /* Dispersão em radianos: fecha parado, agachado e na mira fina;
+     abre andando, correndo e pulando, e cada tiro abre um pouco mais
+     até recuperar com o tempo. A mira central mostra essa abertura e
+     o tiro sai de verdade dentro dela. */
+  function dispersaoAtual() {
+    var eu = jogo.eu;
+    var base = eu.miraFina && eu.agachado ? 0.0012
+      : (eu.miraFina ? 0.0015 : (eu.agachado ? 0.002 : 0.004));
+    var movimento = Math.hypot(eu.velX, eu.velY) * 0.0038;
+    if (eu.miraFina) movimento *= 0.55;
+    if (eu.agachado) movimento *= 0.6;
+    var noAr = eu.altura > 0 ? 0.032 : 0;
+    return Math.min(0.09, base + movimento + noAr + eu.dispersaoTiro);
+  }
+  var CADENCIA_TIRO = 0.16;
   function atirar() {
     if (!jogo || jogo.fim || jogo.eu.renasceEm > 0) return false;
     var eu = jogo.eu, rival = jogo.rival;
-    if (eu.recarregando > 0) return false;
+    if (eu.recarregando > 0 || eu.cadenciaEm > 0) return false;
     if (eu.municao <= 0) { recarregar(); return false; }
     eu.municao -= 1;
+    eu.cadenciaEm = CADENCIA_TIRO;
     eu.recuo = 1;
     eu.clarão = 0.07;
     som('tiro');
+    var dispersao = dispersaoAtual();
+    var desvio = (Math.random() + Math.random() - 1) * dispersao;
+    var angTiro = eu.ang + desvio;
+    eu.dispersaoTiro = Math.min(0.055, eu.dispersaoTiro + (eu.miraFina ? 0.006 : 0.011));
+    eu.dispersaoEm = 0.09;
+    eu.dispersao = dispersaoAtual();
+    /* Recuo sobe a mira um pouco e depois recupera de volta, sem
+       roubar o controle: segurar o clique sobe devagar, soltar volta. */
+    var subida = eu.miraFina ? 0.008 : 0.014;
+    var inclAntes = eu.inclinacao;
+    eu.inclinacao = Math.max(-0.42, Math.min(0.42, eu.inclinacao + subida));
+    eu.recuoMira = Math.min(0.05, eu.recuoMira + Math.max(0, eu.inclinacao - inclAntes));
     var dx = rival.x - eu.x, dy = rival.y - eu.y;
     var dist = Math.hypot(dx, dy);
-    var dif = Math.atan2(Math.sin(Math.atan2(dy, dx) - eu.ang), Math.cos(Math.atan2(dy, dx) - eu.ang));
+    var dif = Math.atan2(Math.sin(Math.atan2(dy, dx) - angTiro), Math.cos(Math.atan2(dy, dx) - angTiro));
     var tolerancia = Math.atan2(eu.miraFina ? 0.42 : 0.36, dist);
     var acertou = rival.renasceEm <= 0 && Math.abs(dif) < tolerancia && visivel(eu, rival);
     jogo.tracadores.push({
       deX: eu.x, deY: eu.y,
-      paraX: acertou ? rival.x : eu.x + Math.cos(eu.ang) * Math.min(dist, 14),
-      paraY: acertou ? rival.y : eu.y + Math.sin(eu.ang) * Math.min(dist, 14),
+      paraX: acertou ? rival.x : eu.x + Math.cos(angTiro) * Math.min(dist, 14),
+      paraY: acertou ? rival.y : eu.y + Math.sin(angTiro) * Math.min(dist, 14),
       vida: 0.09, meu: true
     });
     if (acertou) {
       var dano = dist < 4 ? 36 : (dist < 9 ? 26 : 18);
       if (eu.miraFina) dano = Math.round(dano * 1.25);
       rival.vida -= dano;
-      eu.acertoEm = 0.22;
+      eu.acertoEm = rival.vida <= 0 ? 0.45 : 0.22;
       som('acerto');
       jogo.aviso = 'Acertou ' + rival.nome + ' em ' + distritoDe(rival) + '.';
       jogo.avisoEm = 1.4;
@@ -665,9 +811,32 @@
     eu.recuo = Math.max(0, eu.recuo - dt * 7);
     eu.clarão = Math.max(0, eu.clarão - dt);
     eu.danoEm = Math.max(0, eu.danoEm - dt);
+    eu.danoDirecaoEm = Math.max(0, eu.danoDirecaoEm - dt);
     eu.acertoEm = Math.max(0, eu.acertoEm - dt);
+    eu.cadenciaEm = Math.max(0, eu.cadenciaEm - dt);
+    eu.pouso *= Math.exp(-9 * dt);
+    if (eu.pouso < 0.01) eu.pouso = 0;
     rival.clarão = Math.max(0, rival.clarão - dt);
     jogo.tracadores = jogo.tracadores.filter(function (t) { t.vida -= dt; return t.vida > 0; });
+    /* Resto da suavização do mouse escoa rápido, sem atraso. */
+    if (eu.mouseRestoAng !== 0 || eu.mouseRestoIncl !== 0) {
+      var escoa = 1 - Math.exp(-28 * dt);
+      eu.ang += eu.mouseRestoAng * escoa;
+      eu.inclinacao = Math.max(-0.42, Math.min(0.42, eu.inclinacao + eu.mouseRestoIncl * escoa));
+      eu.mouseRestoAng *= 1 - escoa;
+      eu.mouseRestoIncl *= 1 - escoa;
+      if (Math.abs(eu.mouseRestoAng) < 1e-6) eu.mouseRestoAng = 0;
+      if (Math.abs(eu.mouseRestoIncl) < 1e-6) eu.mouseRestoIncl = 0;
+    }
+    /* Recuo da mira recupera de volta para onde a pessoa mirava. */
+    if (eu.recuoMira > 0) {
+      var recupera = Math.min(eu.recuoMira, dt * 0.04);
+      eu.inclinacao = Math.max(-0.42, Math.min(0.42, eu.inclinacao - recupera));
+      eu.recuoMira -= recupera;
+    }
+    /* Dispersão dos tiros recupera depois de um respiro curto. */
+    if (eu.dispersaoEm > 0) eu.dispersaoEm -= dt;
+    else eu.dispersaoTiro = Math.max(0, eu.dispersaoTiro - dt * 0.05);
     if (eu.recarregando > 0) {
       eu.recarregando -= dt;
       if (eu.recarregando <= 0) {
@@ -679,10 +848,16 @@
     }
     /* Renascer do outro lado da região, com vida e munição renovadas. */
     if (eu.renasceEm > 0) {
+      eu.gatilho = false;
       eu.renasceEm -= dt;
       if (eu.renasceEm <= 0 && !jogo.fim) {
         var n0 = nascimento(0);
         eu.x = n0.x; eu.y = n0.y; eu.ang = n0.ang; eu.vida = 100; eu.municao = 12;
+        eu.velX = 0; eu.velY = 0; eu.velocidade = 0; eu.inclinacao = 0;
+        eu.altura = 0; eu.velAltura = 0; eu.noChao = true; eu.coyoteEm = 0.1;
+        eu.folego = 1; eu.exausto = false; eu.folegoAtraso = 0;
+        eu.dispersaoTiro = 0; eu.cadenciaEm = 0; eu.recuoMira = 0;
+        eu.mouseRestoAng = 0; eu.mouseRestoIncl = 0; eu.danoDirecaoEm = 0;
       }
     }
     if (rival.renasceEm > 0) {
@@ -690,34 +865,81 @@
       if (rival.renasceEm <= 0 && !jogo.fim) {
         var n1 = nascimento(1);
         rival.x = n1.x; rival.y = n1.y; rival.vida = 100; rival.rota = [];
+        rival.janelaEm = 0; rival.janelaX = rival.x; rival.janelaY = rival.y;
       }
     }
-    if (jogo.fim) return;
+    if (jogo.fim) { eu.gatilho = false; return; }
+    /* Segurar o clique atira em sequência, sempre na cadência. */
+    if (eu.gatilho && eu.cadenciaEm <= 0) atirar();
 
-    /* Movimento: andar, correr com fôlego, agachar, pular, balanço. */
-    var agachado = teclas['c'] || teclas['control'];
-    var querCorrer = teclas['shift'] && eu.folego > 0.05 && !agachado && !eu.miraFina;
-    eu.folego = Math.max(0, Math.min(1, eu.folego + (querCorrer ? -dt * 0.32 : dt * 0.22)));
-    var velBase = agachado ? 1.7 : (eu.miraFina ? 2.1 : (querCorrer ? 5.4 : 3.5));
+    /* Movimento com aceleração e atrito: arranque e parada suaves,
+       sem patinar, com os mesmos tetos de velocidade de antes.
+       Andar 3,5, correr 5,4, agachado 1,7 e mira fina 2,1. */
+    var agachado = !!(teclas['c'] || teclas['control']);
+    eu.agachado = agachado;
+    eu.agachadoSuave += ((agachado ? 1 : 0) - eu.agachadoSuave) * (1 - Math.exp(-12 * dt));
+    if (Math.abs(eu.agachadoSuave - (agachado ? 1 : 0)) < 0.01) eu.agachadoSuave = agachado ? 1 : 0;
     var frente = (teclas['w'] || teclas['arrowup'] ? 1 : 0) - (teclas['s'] || teclas['arrowdown'] ? 1 : 0);
     var lado = (teclas['d'] ? 1 : 0) - (teclas['a'] ? 1 : 0);
-    if (teclas['arrowleft']) eu.ang -= 2.1 * dt;
-    if (teclas['arrowright']) eu.ang += 2.1 * dt;
+    var querMover = (frente !== 0 || lado !== 0) && eu.renasceEm <= 0;
+    /* Fôlego com exaustão: zerou, só corre de novo depois de
+       recuperar 30 por cento, e a volta espera um respiro curto. */
+    var querCorrer = !!(teclas['shift'] && querMover && !eu.exausto && eu.folego > 0 &&
+      !agachado && !eu.miraFina);
+    if (querCorrer) {
+      eu.folego -= dt * 0.32;
+      eu.folegoAtraso = 0.7;
+      if (eu.folego <= 0) { eu.folego = 0; eu.exausto = true; querCorrer = false; }
+    } else if (eu.folegoAtraso > 0) {
+      eu.folegoAtraso -= dt;
+    } else {
+      eu.folego = Math.min(1, eu.folego + dt * 0.22);
+    }
+    if (eu.exausto && eu.folego >= 0.3) eu.exausto = false;
+    eu.correndo = querCorrer;
+    var velBase = agachado ? 1.7 : (eu.miraFina ? 2.1 : (querCorrer ? 5.4 : 3.5));
+    var giro = eu.miraFina ? 1.2 : 2.1;
+    if (teclas['arrowleft']) eu.ang -= giro * dt;
+    if (teclas['arrowright']) eu.ang += giro * dt;
     var norma = Math.hypot(frente, lado) || 1;
     var cos = Math.cos(eu.ang), sen = Math.sin(eu.ang);
+    var alvoX = querMover ? (cos * frente - sen * lado) / norma * velBase : 0;
+    var alvoY = querMover ? (sen * frente + cos * lado) / norma * velBase : 0;
+    var taxa = eu.noChao ? (querMover ? 14 : 16) : (querMover ? 3.5 : 0.7);
+    var aproxima = 1 - Math.exp(-taxa * dt);
+    eu.velX += (alvoX - eu.velX) * aproxima;
+    eu.velY += (alvoY - eu.velY) * aproxima;
+    if (!querMover && eu.noChao && Math.hypot(eu.velX, eu.velY) < 0.03) { eu.velX = 0; eu.velY = 0; }
     var antesX = eu.x, antesY = eu.y;
     if (eu.renasceEm <= 0) {
-      tentarMover(eu, (cos * frente - sen * lado) / norma * velBase * dt,
-                      (sen * frente + cos * lado) / norma * velBase * dt);
+      var passoX = eu.velX * dt, passoY = eu.velY * dt;
+      var movido = tentarMover(eu, passoX, passoY);
+      /* Parede na frente zera aquela componente e o deslize continua
+         no outro eixo, sem ficar empurrando o canto. */
+      if (Math.abs(passoX) > 1e-9 && Math.abs(movido.dx) < Math.abs(passoX) * 0.35) eu.velX = 0;
+      if (Math.abs(passoY) > 1e-9 && Math.abs(movido.dy) < Math.abs(passoY) * 0.35) eu.velY = 0;
     }
+    eu.velocidade = Math.hypot(eu.velX, eu.velY);
     var andou = Math.hypot(eu.x - antesX, eu.y - antesY);
-    eu.balanco += andou * 2.4;
-    if (eu.altura > 0 || eu.velAltura > 0) {
+    eu.balanco += andou * 2.4 * (1 - eu.pouso * 0.5);
+    /* Pulo: buffer e coyote curtos, pouso com leve amortecimento.
+       Os prazos só vencem depois da física do quadro, para o buffer
+       valer também no quadro exato do pouso. */
+    if (eu.noChao) eu.coyoteEm = 0.1;
+    tentarPular();
+    if (!eu.noChao || eu.altura > 0 || eu.velAltura !== 0) {
       eu.altura += eu.velAltura * dt;
       eu.velAltura -= 7.5 * dt;
-      if (eu.altura <= 0) { eu.altura = 0; eu.velAltura = 0; }
+      if (eu.altura <= 0) {
+        var impacto = Math.max(0, -eu.velAltura);
+        eu.altura = 0; eu.velAltura = 0; eu.noChao = true; eu.coyoteEm = 0.1;
+        eu.pouso = Math.min(1, impacto / 3.4);
+        tentarPular();
+      }
     }
-    eu.agachado = agachado;
+    if (eu.puloBufferEm > 0) eu.puloBufferEm = Math.max(0, eu.puloBufferEm - dt);
+    if (!eu.noChao) eu.coyoteEm = Math.max(0, eu.coyoteEm - dt);
+    eu.dispersao = dispersaoAtual();
 
     /* Distrito atual e pontos das cartas visitados na exploração. */
     var distrito = distritoDe(eu);
@@ -737,25 +959,31 @@
     });
 
     /* Rival fictício: caça pelas ruas interligadas com busca de caminho,
-       desvia de lado no combate e atira em rajada quando vê você. */
+       desvia de lado no combate e atira em rajada quando vê você. Se
+       andar pouco por um tempo querendo andar, repensa a rota e volta
+       para o meio da rua, sem ficar travado em canto. */
     if (rival.renasceEm <= 0) {
       var distEu = Math.hypot(eu.x - rival.x, eu.y - rival.y);
       var ve = distEu < 13 && visivel(rival, eu);
       rival.repensaEm -= dt;
       if (rival.repensaEm <= 0) {
         rival.repensaEm = ve ? 0.9 : 2.2;
-        var alvo = ve || Math.random() < 0.65
+        var cacar = ve || distEu > 10 || Math.random() < 0.65;
+        var alvo = cacar
           ? { x: eu.x, y: eu.y }
           : jogo.mapa.pontos[Math.floor(Math.random() * 20)];
         rival.rota = caminho(jogo.mapa, rival.x, rival.y, alvo.x, alvo.y);
         rival.passoRota = 1;
+        if (!rival.rota.length) rival.repensaEm = Math.min(rival.repensaEm, 0.25);
       }
       var destino = rival.rota[rival.passoRota];
+      rival.querAndar = false;
       if (destino) {
         var rdx = destino.x - rival.x, rdy = destino.y - rival.y;
         var rd = Math.hypot(rdx, rdy);
         if (rd < 0.25) rival.passoRota++;
         else {
+          rival.querAndar = true;
           var velRival = ve && distEu < 5 ? 2.0 : 2.7;
           tentarMover(rival, rdx / rd * velRival * dt, rdy / rd * velRival * dt);
           if (ve && distEu < 6) {
@@ -764,6 +992,22 @@
             tentarMover(rival, Math.cos(perp) * sinal * 1.5 * dt, Math.sin(perp) * sinal * 1.5 * dt);
           }
         }
+      }
+      rival.janelaEm += dt;
+      if (rival.janelaEm >= 0.6) {
+        var deslocou = Math.hypot(rival.x - rival.janelaX, rival.y - rival.janelaY);
+        if (rival.querAndar && deslocou < 0.07 && distEu > 1.2) {
+          rival.destravas++;
+          rival.repensaEm = 0;
+          rival.rota = [];
+          rival.passoRota = 0;
+          tentarMover(rival,
+            Math.max(-0.18, Math.min(0.18, Math.floor(rival.x) + 0.5 - rival.x)),
+            Math.max(-0.18, Math.min(0.18, Math.floor(rival.y) + 0.5 - rival.y)));
+        }
+        rival.janelaEm = 0;
+        rival.janelaX = rival.x;
+        rival.janelaY = rival.y;
       }
       rival.tiroEm -= dt;
       if (rival.tiroEm <= 0 && ve && eu.renasceEm <= 0) {
@@ -779,8 +1023,14 @@
         });
         som('tiro');
         if (acertouRival) {
-          eu.vida -= distEu < 4 ? 16 : 11;
+          var danoRecebido = distEu < 4 ? 16 : 11;
+          eu.vida -= danoRecebido;
+          eu.ultimoDano = danoRecebido;
           eu.danoEm = 0.45;
+          var rumoDano = Math.atan2(rival.y - eu.y, rival.x - eu.x) - eu.ang;
+          eu.danoDirecao = Math.atan2(Math.sin(rumoDano), Math.cos(rumoDano));
+          eu.danoDirecaoEm = 0.9;
+          som('dano');
           jogo.aviso = rival.nome + ' acertou você em ' + distrito + '. Procure cobertura nos quarteirões.';
           jogo.avisoEm = 1.8;
           if (eu.vida <= 0) pontoPara('rival');
@@ -828,7 +1078,8 @@
     var eu = jogo.eu, rival = jogo.rival;
     var W = canvas.width, H = canvas.height;
     var horizonte = H / 2 + eu.inclinacao * H * 0.9 + eu.altura * H * 0.06 +
-      (eu.agachado ? H * 0.045 : 0) + Math.sin(eu.balanco) * H * 0.004;
+      (eu.agachadoSuave || 0) * H * 0.045 + (eu.pouso || 0) * H * 0.014 +
+      Math.sin(eu.balanco) * H * 0.004 * (1 - (eu.pouso || 0) * 0.6);
     var ceu = ctx.createLinearGradient(0, 0, 0, horizonte);
     ceu.addColorStop(0, '#081430'); ceu.addColorStop(1, '#3a5a8c');
     ctx.fillStyle = ceu; ctx.fillRect(0, 0, W, horizonte);
@@ -1002,7 +1253,7 @@
        trazendo a arma para o centro. Sem bonequinho. */
     var recuo = eu.recuo * H * 0.02;
     var balancoX = Math.sin(eu.balanco) * W * 0.006;
-    var balancoY = Math.abs(Math.cos(eu.balanco)) * H * 0.008;
+    var balancoY = Math.abs(Math.cos(eu.balanco)) * H * 0.008 * (1 - (eu.pouso || 0) * 0.5);
     var armaX = eu.miraFina ? W * 0.5 : W * 0.56 + balancoX;
     var armaY = H + recuo + balancoY + (eu.recarregando > 0 ? H * 0.05 : 0);
     ctx.save();
@@ -1044,9 +1295,11 @@
     }
     ctx.restore();
 
-    /* Mira central, que fecha na mira fina e marca o acerto. */
+    /* Mira central, que fecha na mira fina, abre com a dispersão de
+       verdade do tiro e marca o acerto. */
     var cx = W / 2, cy = horizonte;
-    var gap = H * (eu.miraFina ? 0.008 : 0.014) + eu.recuo * H * 0.012;
+    var gap = Math.min(H * 0.085,
+      H * (eu.miraFina ? 0.008 : 0.014) + (eu.dispersao || 0) * H * 1.05 + eu.recuo * H * 0.006);
     var braco = H * 0.026;
     ctx.strokeStyle = eu.acertoEm > 0 ? '#ff5d5d' : 'rgba(238,241,248,.95)';
     ctx.lineWidth = Math.max(1.5, H * 0.0022); ctx.lineCap = 'round';
@@ -1075,6 +1328,17 @@
       grad.addColorStop(1, 'rgba(160,20,30,' + vinheta + ')');
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, W, H);
+    }
+    /* Direção do dano recebido: arco curto ao redor da mira apontando
+       de onde veio o tiro, sem poluir a tela. */
+    if (eu.danoDirecaoEm > 0) {
+      var centroArco = eu.danoDirecao - Math.PI / 2;
+      ctx.strokeStyle = 'rgba(255,70,70,' + Math.min(0.9, eu.danoDirecaoEm) + ')';
+      ctx.lineWidth = Math.max(3, H * 0.012);
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.arc(cx, cy, H * 0.105, centroArco - 0.42, centroArco + 0.42);
+      ctx.stroke();
     }
     if (eu.renasceEm > 0 && !jogo.fim) {
       ctx.fillStyle = 'rgba(4,10,24,.55)';
@@ -1149,7 +1413,11 @@
     hudPlacar.innerHTML = 'X1 · primeiro a ' + META + '<br><b>Felipe ' + eu.pontos + ' × ' + rival.pontos + ' ' + rival.nome + '</b>';
     hudVida.innerHTML = 'Vida <b>' + Math.max(0, Math.round(eu.vida)) + '</b>' +
       '<div class="barra"><i style="width:' + Math.max(0, eu.vida) + '%"></i></div>' +
-      '<div class="barra folego"><i style="width:' + Math.round(eu.folego * 100) + '%"></i></div>';
+      '<div class="barra folego"><i style="width:' + Math.round(eu.folego * 100) + '%' +
+      (eu.exausto ? ';background:#e07a5f' : '') + '"></i></div>' +
+      (eu.exausto ? '<div style="color:#e8a08a;font-size:12px">Fôlego exausto, recupere para correr</div>' : '');
+    if (botaoToqueMira && botaoToqueMira.classList) botaoToqueMira.classList.toggle('ativo', !!eu.miraFina);
+    if (botaoToqueCorrer && botaoToqueCorrer.classList) botaoToqueCorrer.classList.toggle('ativo', !!teclas['shift']);
     hudMunicao.innerHTML = (eu.recarregando > 0 ? 'Recarregando…'
       : 'Munição <b>' + eu.municao + ' / 12</b> · reserva ' + eu.reserva);
   }
@@ -1186,9 +1454,20 @@
       if (!jogo) return { aberto: raiz.classList.contains('aberto'), jogando: false, salas: salas.length };
       return {
         aberto: true, jogando: true, sala: jogo.sala.nome, regiao: jogo.regiao.nome,
-        x: jogo.eu.x, y: jogo.eu.y, ang: jogo.eu.ang, altura: jogo.eu.altura,
+        x: jogo.eu.x, y: jogo.eu.y, ang: jogo.eu.ang, inclinacao: jogo.eu.inclinacao,
+        altura: jogo.eu.altura, velAltura: jogo.eu.velAltura, noChao: jogo.eu.noChao,
+        coyoteEm: jogo.eu.coyoteEm, puloBufferEm: jogo.eu.puloBufferEm, pouso: jogo.eu.pouso,
+        velX: jogo.eu.velX, velY: jogo.eu.velY, velocidade: jogo.eu.velocidade,
+        correndo: jogo.eu.correndo, agachado: jogo.eu.agachado, agachadoSuave: jogo.eu.agachadoSuave,
+        miraFina: jogo.eu.miraFina, folego: jogo.eu.folego, exausto: jogo.eu.exausto,
+        dispersao: jogo.eu.dispersao, dispersaoTiro: jogo.eu.dispersaoTiro,
+        cadenciaEm: jogo.eu.cadenciaEm, gatilho: jogo.eu.gatilho, recuoMira: jogo.eu.recuoMira,
+        mouseRestoAng: jogo.eu.mouseRestoAng, mouseRestoIncl: jogo.eu.mouseRestoIncl,
+        danoDirecao: jogo.eu.danoDirecao, danoDirecaoEm: jogo.eu.danoDirecaoEm,
+        ultimoDano: jogo.eu.ultimoDano, recarregando: jogo.eu.recarregando,
         vida: jogo.eu.vida, municao: jogo.eu.municao, reserva: jogo.eu.reserva,
         rivalVida: jogo.rival.vida, rivalNome: jogo.rival.nome,
+        rivalX: jogo.rival.x, rivalY: jogo.rival.y, rivalDestravas: jogo.rival.destravas,
         pontos: jogo.eu.pontos, rivalPontos: jogo.rival.pontos,
         distrito: distritoDe(jogo.eu), visitados: jogo.visitados, fim: jogo.fim
       };
@@ -1211,6 +1490,17 @@
     atirar: atirar,
     recarregar: recarregar,
     pular: pular,
+    tecla: function (nome, ativo) { teclas[String(nome).toLowerCase()] = !!ativo; },
+    gatilho: function (ativo) { if (jogo) jogo.eu.gatilho = !!ativo; },
+    miraFina: function (ativo) { if (jogo) jogo.eu.miraFina = !!ativo; },
+    teleportar: function (x, y, ang) {
+      if (!jogo) return false;
+      jogo.eu.x = x; jogo.eu.y = y;
+      if (typeof ang === 'number') jogo.eu.ang = ang;
+      jogo.eu.velX = 0; jogo.eu.velY = 0; jogo.eu.velocidade = 0;
+      return true;
+    },
+    simularMouse: function (dx, dy, modo) { return aplicarMouse(dx, dy, modo || 'travado'); },
     andar: function (segundos) {
       teclas['w'] = true;
       var passos = Math.max(1, Math.round((segundos || 0.5) / 0.05));
