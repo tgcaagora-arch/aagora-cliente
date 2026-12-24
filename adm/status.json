@@ -1,12 +1,12 @@
 {
- "agora_fazendo": "Confirmei ao vivo, às 10h08, que a publicação chegou ao domínio. O arquivo de estado servido em HTTPS já é o das 10h00, com o item de teste apontando para baixar o cliente interno 1.2.8, que é o número interno da versão atual, instalar e abrir pelo atalho único, e o Paper público já abre com o fechamento das 10h00 no topo. Agora estou registrando essa confirmação no painel, sem inventar entrega nova.",
+ "agora_fazendo": "Confirmei ao vivo que a correção da entrada dos fóruns, publicada às 10h08, já chegou ao domínio. A página do ADM diz que a entrada pública de cada fórum é só pela Wiki do próprio jogo. O arquivo de estado servido no domínio ainda é a cópia das 10h00, então a propagação do estado segue em conferência, sem entrega nova inventada.",
  "aguardando_felipe": [
   "A conta de desenvolvedor da Google Play, a taxa única de vinte e cinco dólares americanos, contas em redes sociais para publicar os vídeos e qualquer pagamento de anúncio continuam dependendo de Felipe, um item por vez.",
   "O seu olho sobre as quatro partidas de protótipo no Godot continua sendo necessário para decidir se a dinâmica está no caminho certo antes de promover os protótipos aos projetos oficiais.",
   "O Search Console e a medição de visitas continuam dependendo da sua conta, e os anúncios, as mensagens de confirmação e a conferência forte de CPF envolvem pagamento.",
   "O teste de um executável num Windows de verdade e qualquer exclusão permanente continuam dependendo da sua presença."
  ],
- "atualizado_em": "2026-12-24T10:09:00-03:00",
+ "atualizado_em": "2026-12-24T10:32:00-03:00",
  "deliberar": [
   {
    "item": "Cliente interno 1.2.8 ligado ao servidor de teste, com downloads atualizados",
@@ -62,6 +62,12 @@
   }
  ],
  "notificacoes": [
+  {
+   "hora": "10:32",
+   "link": "/adm/",
+   "quando": "2026-12-24T10:32:00-03:00",
+   "texto": "Na rodada das 10h27 conferi ao vivo o domínio em HTTPS. A correção da entrada dos fóruns já chegou ao domínio: a página do ADM afirma que a entrada pública de cada fórum é só pela Wiki do próprio jogo, e que página de jogo, página inicial, Lore e menus não linkam fórum. A página de baixar oferece o cliente interno 1.2.8, que é o número interno da versão atual, e o Paper público abre com o fechamento das 10h00 no topo. O arquivo de estado servido no domínio ainda é a cópia das 10h00, então a chegada da cópia das 10h09 e desta cópia das 10h32 ainda não está afirmada e segue em conferência nas próximas rodadas. Nenhum item de deliberação manda baixar a versão anterior. Nenhum conteúdo original foi alterado."
+  },
   {
    "hora": "10:09",
    "link": "/adm/",
@@ -122,11 +128,6 @@
   {
    "quando": "2026-12-24T01:12:00-03:00",
    "texto": "Barra do ADM refeita com acesso completo no estilo aprovado, botão de status explicado, voltar ao topo acessível, métricas sem deliberação de Felipe, Prosa em quarenta e quatro páginas onde faltava e Virada do pitch na mesa verde atual."
-  },
-  {
-   "link": "/adm/",
-   "quando": "2026-12-24T01:09:00-03:00",
-   "texto": "Conferi a integridade do painel do ADM nesta rodada. Todos os endereços que o painel oferece para clicar existem no portal, incluindo a âncora do fechamento no Paper, e as notificações e as notas de atualização continuam em ordem, da mais recente para a mais antiga. O arquivo de estado publicado no repositório já é o das 01h08, com o cliente interno 1.2.7. A leitura em cache do endereço público ainda mostrava uma cópia mais antiga, então a propagação para o domínio segue sendo confirmada nas próximas rodadas, sem afirmar que já chegou. Nenhum conteúdo original foi alterado."
   }
  ],
  "patch_notes": [
