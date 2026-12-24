@@ -1,11 +1,12 @@
 {
-  "agora_fazendo": "Autochess: estrutura definida por Felipe implementada em conferência isolada, dentro da composição antiga consignada e com foco no tabuleiro hexagonal bonito e pouca informação lateral. A partida aceita no máximo quatro pessoas, com entrada para jogar sozinho contra robôs ou chamar amigo da Prosa. Na primeira rodada, os avatares são as capas dos decks circulando como mesa de pôquer, cada jogador escolhe uma entre três cartas mestres e a mais votada vira a carta mestre do jogo. Depois começa o primeiro turno da primeira fase, com recurso inicial dois e tabuleiro vazio. A loja temporária aparece no começo do turno, dura trinta segundos e some. As probabilidades por custo mudam por turno e nível, com custo baixo recorrente no começo, raro no fim e custo cinco ausente no primeiro turno salvo efeito especial. Contra minions, o campo é o mapa padrão do Congresso. Contra jogador, o tabuleiro muda conforme o campo do oponente. Soldadinhos diferenciados, reserva sem cartas depois da compra, posicionamento e fusão por duplas até o nível quatro foram preservados, com nível cinco tentado por cinco peças de nível quatro e cinquenta por cento de falha. Autoteste no Godot aprovado com partida até o fim na rodada quatro e fotos do lobby, da votação, da loja, do tabuleiro contra minion, do tabuleiro do oponente e da apuração olhadas uma a uma. Nada foi promovido antes do veredito de Felipe.",
+  "agora_fazendo": "Finalização geral: corrigi Paper, fóruns, Prosa, Lore e Wiki, integrei o Àagora Automóvel ao Universo e publiquei esse lote de funcionamento no repositório que alimenta o site. Duelo, Age Agora e Virada foram exportados para Windows e web em arquivo único. O Autochess novo ficou fora do pacote desta rodada por uma trava de segurança de execução e depende de autorização explícita de Felipe para prosseguir mesmo assim. A propagação visual no domínio ainda precisa de conferência no navegador ao vivo.",
   "aguardando_felipe": [
+    "Autorizar explicitamente prosseguir mesmo assim com a conferência do Autochess que falhou na verificação de risco de execução, para ela entrar no pacote junto dos outros três jogos.",
     "O seu olho sobre as quatro partidas de protótipo no Godot continua sendo necessário para decidir se a dinâmica está no caminho certo antes de promover os protótipos aos projetos oficiais.",
     "O Search Console e a medição de visitas continuam dependendo da sua conta, e os anúncios, as mensagens de confirmação e a conferência forte de CPF envolvem pagamento.",
     "O teste de um executável num Windows de verdade e qualquer exclusão permanente continuam dependendo da sua presença."
   ],
-  "atualizado_em": "2026-12-23T21:15:00-03:00",
+  "atualizado_em": "2026-12-23T21:20:00-03:00",
   "deliberar": [
     {
       "item": "Autochess com lobby de quatro, votação da carta mestre, probabilidades e campos, em conferência isolada",
@@ -154,6 +155,11 @@
   ],
   "notificacoes": [
     {
+      "quando": "2026-12-23T21:20:00-03:00",
+      "texto": "Finalização geral: corrigi Paper, fóruns, Prosa, Lore e Wiki, integrei o Àagora Automóvel ao Universo e publiquei esse lote de funcionamento no repositório que alimenta o site. Duelo, Age Agora e Virada foram exportados para Windows e web em arquivo único. O Autochess novo ficou fora do pacote desta rodada por uma trava de segurança de execução e depende de autorização explícita de Felipe para prosseguir mesmo assim. A propagação visual no domínio ainda precisa de conferência no navegador ao vivo.",
+      "link": "/universo/"
+    },
+    {
       "quando": "2026-12-23T21:15:00-03:00",
       "texto": "Autochess: estrutura definida por Felipe implementada em conferência isolada, dentro da composição antiga consignada e com foco no tabuleiro hexagonal bonito e pouca informação lateral. A partida aceita no máximo quatro pessoas, com entrada para jogar sozinho contra robôs ou chamar amigo da Prosa. Na primeira rodada, os avatares são as capas dos decks circulando como mesa de pôquer, cada jogador escolhe uma entre três cartas mestres e a mais votada vira a carta mestre do jogo. Depois começa o primeiro turno da primeira fase, com recurso inicial dois e tabuleiro vazio. A loja temporária aparece no começo do turno, dura trinta segundos e some. As probabilidades por custo mudam por turno e nível, com custo baixo recorrente no começo, raro no fim e custo cinco ausente no primeiro turno salvo efeito especial. Contra minions, o campo é o mapa padrão do Congresso. Contra jogador, o tabuleiro muda conforme o campo do oponente. Soldadinhos diferenciados, reserva sem cartas depois da compra, posicionamento e fusão por duplas até o nível quatro foram preservados, com nível cinco tentado por cinco peças de nível quatro e cinquenta por cento de falha. Autoteste no Godot aprovado com partida até o fim na rodada quatro e fotos do lobby, da votação, da loja, do tabuleiro contra minion, do tabuleiro do oponente e da apuração olhadas uma a uma. Nada foi promovido antes do veredito de Felipe.",
       "link": "/paper/#autochess-estrutura-2026-12-23"
@@ -197,14 +203,6 @@
     {
       "hora": "20:34",
       "texto": "Painéis do Duelo reconstruídos com a linguagem da beta.3, incluindo velocidade, e Autochess reconstruído a partir do print antigo bonito. Partidas até o fim aprovadas nos dois autotestes. Nada promovido antes do veredito de Felipe."
-    },
-    {
-      "quando": "2026-12-23T20:32:00-03:00",
-      "texto": "Terminei as conferências isoladas do Age Agora e da Virada no Godot. As duas extraíram a linguagem visual das versões aprovadas, usaram cartas e ilustrações reais e passaram nos autotestes com partidas até o fim. Nada foi promovido aos projetos oficiais, e o conteúdo original do Google Drive não foi tocado. Falta Felipe olhar as fotos, jogar com o mouse e deliberar."
-    },
-    {
-      "quando": "2026-12-23T20:31:00-03:00",
-      "texto": "Terminei a correção do mapa do Estado no Universo. O mapa bidimensional aberto agora ocupa toda a área disponível, sem divisão em quadrantes, sem marcações amarelas em grade, sem fundo do globo e sem dedicar a tela à região inexplorada. Os pinos de personagens do portal passaram a morar junto ao pino do acontecimento da carta de cada um. A foto da Frente Nacional foi registrada e falta o olho de Felipe na tela corrigida."
     }
   ],
   "patch_notes": [
