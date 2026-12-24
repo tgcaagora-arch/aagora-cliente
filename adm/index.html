@@ -346,12 +346,17 @@ if(['dashboard','metricas','paper','patch','lore','wiki','foruns','jogos-godot',
 var notas=document.getElementById('notas');
 try{notas.value=localStorage.getItem('aagora-adm-notas')||'';}catch(e){}
 notas.addEventListener('input',function(){try{localStorage.setItem('aagora-adm-notas',notas.value);}catch(e){}});
-document.getElementById('copiar').addEventListener('click',function(){
+function copiarNotas(){
   var texto='Deliberação ADM Àagora:\n'+notas.value;
-  function feito(){document.getElementById('copiado').textContent='Copiado. Cola no chat para Muse executar.';}
-  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(texto).then(feito,function(){notas.select();document.execCommand('copy');feito();});}
-  else{notas.select();document.execCommand('copy');feito();}
-});
+  var aviso=document.getElementById('copiado');
+  function feito(){aviso.textContent='Copiado. Cola no chat para Muse executar.';}
+  function falhou(){notas.select();aviso.textContent='Não consegui copiar automaticamente. O texto ficou selecionado para você copiar com Ctrl+C e colar no chat.';}
+  function reserva(){try{if(document.execCommand('copy'))feito();else falhou();}catch(e){falhou();}}
+  notas.select();
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(texto).then(feito,reserva);}
+  else reserva();
+}
+document.getElementById('copiar').addEventListener('click',copiarNotas);
 })();
 
 // Dashboard: status ao vivo de status.json (atualizado a cada rodada de 10 min)

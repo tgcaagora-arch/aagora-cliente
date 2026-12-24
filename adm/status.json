@@ -1,19 +1,19 @@
 {
-  "agora_fazendo": "Corrigi o botão de copiar as notas do painel do ADM, que ainda avisava que tinha copiado sem esperar a confirmação do navegador. Agora os três botões de copiar do painel só avisam que copiaram depois da confirmação, e a falha orienta copiar com Ctrl+C. O próximo item para deliberar, um por vez, continua sendo a Lore dentro da Wiki com a diagramação refeita, ainda como proposta.",
+  "agora_fazendo": "A Wiki ganhou páginas próprias e a Lore ficou só com a barra padrão, sem tocar no Universo aprovado. Também corrigi o botão de copiar as notas do painel do ADM, que ainda avisava que tinha copiado sem esperar a confirmação do navegador. O próximo item para deliberar, um por vez, é a Wiki em páginas próprias, ainda como proposta de apresentação.",
   "aguardando_felipe": [
     "O seu olho sobre as quatro partidas de protótipo no Godot continua sendo necessário para decidir se a dinâmica está no caminho certo antes de promover os protótipos aos projetos oficiais.",
     "O Search Console e a medição de visitas continuam dependendo da sua conta, e os anúncios, as mensagens de confirmação e a conferência forte de CPF envolvem pagamento.",
     "O teste de um executável num Windows de verdade e qualquer exclusão permanente continuam dependendo da sua presença."
   ],
-  "atualizado_em": "2026-12-23T22:33:00-03:00",
+  "atualizado_em": "2026-12-23T22:35:00-03:00",
   "deliberar": [
-    {
-      "item": "Botão de copiar as notas do ADM só avisando copiado depois da confirmação",
-      "link": "/adm/"
-    },
     {
       "item": "Wiki em páginas próprias e Lore só com a barra padrão",
       "link": "/wiki/"
+    },
+    {
+      "item": "Botão de copiar as notas do ADM só avisando copiado depois da confirmação",
+      "link": "/adm/"
     },
     {
       "item": "Diagramação da Lore dentro da Wiki refeita, limpa e espaçosa",
@@ -213,13 +213,13 @@
   ],
   "notificacoes": [
     {
+      "quando": "2026-12-23T22:35:00-03:00",
+      "texto": "Wiki em páginas próprias, com regiões, lugares, personagens e ruas propostos, e Lore só com a barra padrão. Universo aprovado não foi tocado."
+    },
+    {
       "link": "/adm/",
       "quando": "2026-12-23T22:33:00-03:00",
       "texto": "Corrigi o terceiro botão de copiar do painel do ADM, o das notas da aba de controle. Ele ainda dizia que tinha copiado sem esperar o navegador confirmar, e uma recusa da cópia podia fazer Felipe colar no chat um texto antigo achando que era a nota nova. Agora ele só avisa que copiou depois da confirmação, tenta o caminho reserva quando a cópia moderna é recusada e, se os dois caminhos falharem, avisa com clareza e orienta copiar com Ctrl+C. O teste do código real da tela passou nas onze conferências. Nenhum conteúdo original foi alterado."
-    },
-    {
-      "quando": "2026-12-23T22:35:00-03:00",
-      "texto": "Wiki em páginas próprias, com regiões, lugares, personagens e ruas propostos, e Lore só com a barra padrão. Universo aprovado não foi tocado."
     },
     {
       "link": "/adm/",
@@ -274,13 +274,13 @@
   ],
   "patch_notes": [
     {
+      "quando": "2026-12-23T22:35:00-03:00",
+      "texto": "Wiki dividida em páginas próprias robustas e barra própria da Lore removida."
+    },
+    {
       "data": "2026-12-23",
       "link": "/adm/",
       "titulo": "Botão de copiar as notas do ADM avisando a verdade sobre a cópia"
-    },
-    {
-      "quando": "2026-12-23T22:35:00-03:00",
-      "texto": "Wiki dividida em páginas próprias robustas e barra própria da Lore removida."
     },
     {
       "data": "2026-12-23",
