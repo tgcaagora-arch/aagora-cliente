@@ -1,12 +1,16 @@
 {
-  "agora_fazendo": "Universo sem duplicação de personagens. No globo e na Liga, o botão de personagens continua mostrando os pinos de gravura para a pessoa escolher onde ir. No mapa bidimensional da região, os pinos já são os personagens das cartas, presentes sem botão de personagens, sem atalho do carro e sem barra de filtro. Os distritos de cada região entraram como proposta para deliberar, com habitação popular, campus, Ágora em toda região, bairros residencial, comercial e misto, rua de protesto, porto e rio junto ao porto. Autoteste completo do Universo aprovado no Godot e teste da camada da página aprovado. Commit local do Godot 85eaed3, sobre 1b6c55f. Nenhum conteúdo original foi alterado.",
+  "agora_fazendo": "São 23h40 e estou corrigindo o horário mostrado no painel do ADM. As horas das notificações, das notas de atualização e da última atualização agora são sempre mostradas no horário de São Paulo, mesmo quando o navegador de quem abre o painel está em outro fuso. Antes, quem abrisse o painel de outro lugar veria uma hora diferente da hora em que o trabalho foi feito, o que confundia o acompanhamento.",
   "aguardando_felipe": [
     "O seu olho sobre as quatro partidas de protótipo no Godot continua sendo necessário para decidir se a dinâmica está no caminho certo antes de promover os protótipos aos projetos oficiais.",
     "O Search Console e a medição de visitas continuam dependendo da sua conta, e os anúncios, as mensagens de confirmação e a conferência forte de CPF envolvem pagamento.",
     "O teste de um executável num Windows de verdade e qualquer exclusão permanente continuam dependendo da sua presença."
   ],
-  "atualizado_em": "2026-12-23T23:38:00-03:00",
+  "atualizado_em": "2026-12-23T23:40:00-03:00",
   "deliberar": [
+    {
+      "item": "Painel do ADM mostrando datas e horas sempre no horário de São Paulo",
+      "link": "/adm/"
+    },
     {
       "item": "Universo sem duplicação, com distritos como proposta para deliberar",
       "link": "/universo/"
@@ -273,131 +277,136 @@
   ],
   "notificacoes": [
     {
+      "link": "/adm/",
+      "quando": "2026-12-23T23:40:00-03:00",
+      "texto": "O painel do ADM agora mostra todas as datas e horas no horário de São Paulo, mesmo quando o navegador está em outro fuso. Assim, a hora que aparece na tela é sempre a hora em que o trabalho foi feito."
+    },
+    {
+      "link": "/universo/",
+      "quando": "2026-12-23T23:38:00-03:00",
+      "texto": "O Universo parou de duplicar os personagens. No mapa bidimensional da região, os pinos já são os personagens das cartas, presentes sem botão de personagens, sem atalho do carro e sem barra de filtro. Os distritos de cada região entraram como proposta para Felipe deliberar."
+    },
+    {
+      "link": "/adm/",
       "quando": "2026-12-23T23:29:00-03:00",
-      "texto": "O painel do ADM agora confere o formato dos campos principais antes de mostrar qualquer coisa na tela. Assim, um campo em formato inesperado não aparece como objeto sem sentido para quem está acompanhando o trabalho.",
-      "link": "/adm/"
+      "texto": "O painel do ADM agora confere o formato dos campos principais antes de mostrar qualquer coisa na tela. Assim, um campo em formato inesperado não aparece como objeto sem sentido para quem está acompanhando o trabalho."
     },
     {
+      "link": "/adm/",
       "quando": "2026-12-23T23:20:00-03:00",
-      "texto": "O painel do ADM agora ignora itens vazios nas notificações, nas notas de atualização, na lista do que aguarda Felipe e nos itens para deliberar. Assim, nenhum registro sem texto vira linha em branco nem botão sem nome na tela.",
-      "link": "/adm/"
+      "texto": "O painel do ADM agora ignora itens vazios nas notificações, nas notas de atualização, na lista do que aguarda Felipe e nos itens para deliberar. Assim, nenhum registro sem texto vira linha em branco nem botão sem nome na tela."
     },
     {
+      "link": "/adm/",
       "quando": "2026-12-23T23:09:00-03:00",
-      "texto": "O painel do ADM parou de anunciar o fechamento do Paper das 22h15 como se ele ainda fosse acontecer. Agora ele calcula o próximo fechamento a partir do horário atual e mostra 24 de dezembro às 02h15.",
-      "link": "/adm/"
+      "texto": "O painel do ADM parou de anunciar o fechamento do Paper das 22h15 como se ele ainda fosse acontecer. Agora ele calcula o próximo fechamento a partir do horário atual e mostra 24 de dezembro às 02h15."
     },
     {
+      "link": "/universo/",
       "quando": "2026-12-23T23:08:00-03:00",
-      "texto": "O carro de quem explora agora carrega a identidade da Prosa, com nome, avatar, status e região. Marina, Rafael, Luiza e Tomás dirigem no trânsito: clicar persegue, encostar desafia para o racha e abre a conversa da Prosa.",
-      "link": "/universo/"
+      "texto": "O carro de quem explora agora carrega a identidade da Prosa, com nome, avatar, status e região. Marina, Rafael, Luiza e Tomás dirigem no trânsito: clicar persegue, encostar desafia para o racha e abre a conversa da Prosa."
     },
     {
+      "link": "/wiki/lore/",
       "quando": "2026-12-23T23:05:00-03:00",
-      "texto": "Lore abre direto na Frente Popular, com leme flutuante arrastável. Trocar de ponto de vista fica na mesma carta correlacionada pelo número, e voltar para a Wiki ficou claro.",
-      "link": "/wiki/lore/"
+      "texto": "Lore abre direto na Frente Popular, com leme flutuante arrastável. Trocar de ponto de vista fica na mesma carta correlacionada pelo número, e voltar para a Wiki ficou claro."
     },
     {
+      "link": "/universo/",
       "quando": "2026-12-23T23:02:00-03:00",
-      "texto": "Direção concatenada ao Universo inteiro: carruzinha no globo, na Liga, na região e na cena, com retorno à origem. Prosa com presença localizada e GPS para o Universo.",
-      "link": "/universo/"
+      "texto": "Direção concatenada ao Universo inteiro: carruzinha no globo, na Liga, na região e na cena, com retorno à origem. Prosa com presença localizada e GPS para o Universo."
     },
     {
+      "link": "/adm/",
       "quando": "2026-12-23T23:00:00-03:00",
-      "texto": "Hora das notificações do ADM conferida antes de aparecer. Hora impossível não aparece mais na tela e não bagunça a ordem das notificações.",
-      "link": "/adm/"
+      "texto": "Hora das notificações do ADM conferida antes de aparecer. Hora impossível não aparece mais na tela e não bagunça a ordem das notificações."
     },
     {
+      "link": "/adm/",
       "quando": "2026-12-23T22:52:00-03:00",
-      "texto": "Links do painel do ADM conferidos antes de aparecer. Frase gravada no lugar do endereço não vira mais link quebrado, e o link da notificação do cliente foi corrigido.",
-      "link": "/adm/"
+      "texto": "Links do painel do ADM conferidos antes de aparecer. Frase gravada no lugar do endereço não vira mais link quebrado, e o link da notificação do cliente foi corrigido."
     },
     {
+      "link": "/universo/",
       "quando": "2026-12-23T22:49:00-03:00",
-      "texto": "Carruzinha do Universo em traço minimalista, sem carro colorido preenchido, no mesmo estilo dos botões À e jogar.",
-      "link": "/universo/"
+      "texto": "Carruzinha do Universo em traço minimalista, sem carro colorido preenchido, no mesmo estilo dos botões À e jogar."
     },
     {
+      "link": "/adm/",
       "quando": "2026-12-23T22:48:00-03:00",
-      "texto": "Notas de atualização do ADM aparecendo de novo, nos dois formatos, sem item vazio.",
-      "link": "/adm/"
-    },
-    {
-      "quando": "2026-12-23T22:46:00-03:00",
-      "texto": "Página de jogar simplificada: só a primeira parte, com download intuitivo na imagem e no globo. Detalhes do download preservados.",
-      "link": "/jogar/"
-    },
-    {
-      "quando": "2026-12-23T22:45:00-03:00",
-      "texto": "Globo redondo na imagem dos quatro jogos, sem Terra oval, com links de download pelo cliente preservados.",
-      "link": "/baixar/"
+      "texto": "Notas de atualização do ADM aparecendo de novo, nos dois formatos, sem item vazio."
     }
   ],
   "patch_notes": [
     {
+      "link": "/adm/",
+      "quando": "2026-12-23T23:40:00-03:00",
+      "texto": "ADM: datas e horas sempre no horário de São Paulo, sem depender do fuso do navegador."
+    },
+    {
+      "link": "/adm/",
       "quando": "2026-12-23T23:29:00-03:00",
-      "texto": "ADM: campos principais só aparecem quando são texto de verdade, sem objeto sem sentido na tela.",
-      "link": "/adm/"
+      "texto": "ADM: campos principais só aparecem quando são texto de verdade, sem objeto sem sentido na tela."
     },
     {
+      "link": "/adm/",
       "quando": "2026-12-23T23:20:00-03:00",
-      "texto": "ADM: itens vazios das listas deixam de aparecer como linhas em branco e botões sem nome.",
-      "link": "/adm/"
+      "texto": "ADM: itens vazios das listas deixam de aparecer como linhas em branco e botões sem nome."
     },
     {
+      "link": "/adm/",
       "quando": "2026-12-23T23:09:00-03:00",
-      "texto": "ADM: próximo fechamento do Paper calculado pelo horário atual, sem anunciar horário já vencido.",
-      "link": "/adm/"
+      "texto": "ADM: próximo fechamento do Paper calculado pelo horário atual, sem anunciar horário já vencido."
     },
     {
+      "link": "/universo/",
       "quando": "2026-12-23T23:08:00-03:00",
-      "texto": "Universo: identidade da Prosa no automóvel, pessoas do chat dirigindo no trânsito, perseguição, racha e conversa no encontro.",
-      "link": "/universo/"
+      "texto": "Universo: identidade da Prosa no automóvel, pessoas do chat dirigindo no trânsito, perseguição, racha e conversa no encontro."
     },
     {
+      "link": "/wiki/lore/",
       "quando": "2026-12-23T23:05:00-03:00",
-      "texto": "Lore: leme flutuante com as quatro situações, mesma carta ao trocar de deck e navegação clara entre Wiki e Lore.",
-      "link": "/wiki/lore/"
+      "texto": "Lore: leme flutuante com as quatro situações, mesma carta ao trocar de deck e navegação clara entre Wiki e Lore."
     },
     {
+      "link": "/universo/",
       "quando": "2026-12-23T23:02:00-03:00",
-      "texto": "Universo: direção a partir do globo, da Liga, da região e da cena. Prosa: presença localizada com GPS.",
-      "link": "/universo/"
+      "texto": "Universo: direção a partir do globo, da Liga, da região e da cena. Prosa: presença localizada com GPS."
     },
     {
+      "link": "/adm/",
       "quando": "2026-12-23T23:00:00-03:00",
-      "texto": "Painel do ADM só mostrando hora de notificação quando ela é uma hora de verdade.",
-      "link": "/adm/"
+      "texto": "Painel do ADM só mostrando hora de notificação quando ela é uma hora de verdade."
     },
     {
+      "link": "/adm/",
       "quando": "2026-12-23T22:52:00-03:00",
-      "texto": "Painel do ADM só mostrando o botão de abrir quando o endereço é válido.",
-      "link": "/adm/"
+      "texto": "Painel do ADM só mostrando o botão de abrir quando o endereço é válido."
     },
     {
+      "link": "/universo/",
       "quando": "2026-12-23T22:49:00-03:00",
-      "texto": "Ícone de direção do Universo em traço minimalista, na mesma circunferência dos outros botões.",
-      "link": "/universo/"
+      "texto": "Ícone de direção do Universo em traço minimalista, na mesma circunferência dos outros botões."
     },
     {
+      "link": "/adm/",
       "quando": "2026-12-23T22:48:00-03:00",
-      "texto": "Painel do ADM mostrando as notas de atualização nos dois formatos.",
-      "link": "/adm/"
+      "texto": "Painel do ADM mostrando as notas de atualização nos dois formatos."
     },
     {
+      "link": "/jogar/",
       "quando": "2026-12-23T22:46:00-03:00",
-      "texto": "Jogar limpo e intuitivo, sem repetição dos quatro jogos embaixo.",
-      "link": "/jogar/"
+      "texto": "Jogar limpo e intuitivo, sem repetição dos quatro jogos embaixo."
     },
     {
+      "link": "/baixar/",
       "quando": "2026-12-23T22:45:00-03:00",
-      "texto": "Imagem central dos quatro jogos com globo redondo, sem oval achatado.",
-      "link": "/baixar/"
+      "texto": "Imagem central dos quatro jogos com globo redondo, sem oval achatado."
     },
     {
+      "link": "/baixar/",
       "quando": "2026-12-23T22:36:00-03:00",
-      "texto": "Clique num jogo da imagem para baixar pelo cliente, ou no Àagora central para baixar o cliente principal.",
-      "link": "/baixar/"
+      "texto": "Clique num jogo da imagem para baixar pelo cliente, ou no Àagora central para baixar o cliente principal."
     },
     {
       "quando": "2026-12-23T22:35:00-03:00",
