@@ -1,12 +1,16 @@
 {
- "agora_fazendo": "Terminei a conferência dos endereços deste painel e estou publicando esta atualização do estado do ADM. Em seguida, a próxima rodada continua pela pauta já pedida, sem esperar as deliberações que dependem de Felipe.",
+ "agora_fazendo": "Terminei a reconstrução do Autochess a partir do cliente 0.4.0, com loja temporária que some e peões na reserva. Em seguida, aguardo o veredito de Felipe sobre essa conferência e sigo pela pauta já pedida, sem promover nada antes da deliberação dele.",
  "aguardando_felipe": [
   "O seu olho sobre as quatro partidas de protótipo no Godot continua sendo necessário para decidir se a dinâmica está no caminho certo antes de promover os protótipos aos projetos oficiais.",
   "O Search Console e a medição de visitas continuam dependendo da sua conta, e os anúncios, as mensagens de confirmação e a conferência forte de CPF envolvem pagamento.",
   "O teste de um executável num Windows de verdade e qualquer exclusão permanente continuam dependendo da sua presença."
  ],
- "atualizado_em": "2026-12-23T20:51:00-03:00",
+ "atualizado_em": "2026-12-23T20:59:00-03:00",
  "deliberar": [
+  {
+   "item": "Autochess reconstruído do cliente 0.4.0, por telas de estado e sem faixa azul morta",
+   "link": "/paper/#autochess-cliente040-2026-12-23"
+  },
   {
    "item": "Autochess com loja temporária e reserva de peões, em conferência isolada",
    "link": "/paper/#autochess-loja-temporaria-2026-12-23"
