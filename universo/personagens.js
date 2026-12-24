@@ -17,8 +17,9 @@
   'use strict';
   var css = document.createElement('style');
   css.textContent = [
-    '#pers-btn{position:fixed;top:14px;right:14px;z-index:60;height:32px;padding:0 14px;border-radius:999px;border:1px solid #c9a22766;background:rgba(16,30,61,.85);color:#eef1f8;font:600 13px system-ui,sans-serif;cursor:pointer}',
-    '#pers-btn:hover,#pers-btn[aria-pressed="true"]{color:#e8c15a;border-color:#e8c15a}',
+    '#pers-btn{position:fixed;top:14px;right:14px;z-index:60;width:32px;height:32px;min-width:32px;min-height:32px;box-sizing:border-box;padding:0;border-radius:50%;display:none;place-items:center;border:1px solid rgba(201,162,39,.55);background:rgba(16,30,61,.88);color:#eef1f8;cursor:pointer}',
+    '#pers-btn svg{width:16px;height:16px;display:block;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}',
+    '#pers-btn:hover,#pers-btn:focus-visible,#pers-btn[aria-pressed="true"]{color:#e8c15a;border-color:#e8c15a;outline:none}',
     '#pers-mapa{position:fixed;inset:0;z-index:30;display:none;pointer-events:none}',
     '#pers-mapa.aberto{display:block}',
     '#pers-mapa .pino{position:absolute;width:44px;height:44px;margin:-38px 0 0 -22px;border-radius:50% 50% 50% 4px;transform:rotate(-45deg);border:2px solid #e8c15a;background:#101e3d;padding:0;cursor:pointer;pointer-events:auto;box-shadow:0 4px 14px rgba(0,0,0,.55)}',
@@ -40,7 +41,12 @@
 
   var btn = document.createElement('button');
   btn.id = 'pers-btn'; btn.type = 'button';
-  btn.textContent = 'Personagens no mapa';
+  /* Mesmo ícone de pessoa da rede social, na mesma circunferência de
+     32 pontos e glifo de 16 da barra aprovada. O nome fica no título. */
+  btn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
+    '<circle cx="12" cy="8" r="4"/><path d="M4 21c1.6-4 4.6-6 8-6s6.4 2 8 6z"/></svg>';
+  btn.title = 'Personagens no mapa';
+  btn.setAttribute('aria-label', 'Personagens no mapa');
   btn.setAttribute('aria-pressed', 'false');
   document.body.appendChild(btn);
 
@@ -302,7 +308,7 @@
       fetch('personagens.json').then(function (r) { return r.json(); }).then(function (d) {
         todos = d.personagens;
         desenhar(); animar(0);
-      }).catch(function () { btn.textContent = 'Personagens no mapa'; });
+      }).catch(function () { btn.title = 'Personagens no mapa'; });
     } else { desenhar(); animar(0); }
   }
   btn.addEventListener('click', alternar);
@@ -313,7 +319,8 @@
      com a camada fechada. */
   setInterval(function () {
     var ctx = contexto(estadoUniverso());
-    btn.style.display = ctx === 'regiao' ? 'none' : '';
+    /* Enquanto o mundo carrega, nenhum ícone de exploração aparece. */
+    btn.style.display = (document.getElementById('carregando') || ctx === 'regiao') ? 'none' : 'grid';
     if (ctx === 'regiao' || ctx === 'outro') {
       mapa.style.display = 'none';
       det.classList.remove('aberto');

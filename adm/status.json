@@ -1,13 +1,17 @@
 {
-  "agora_fazendo": "Mira refeito sobre a região inteira explorável, com ícones corrigidos na barra do Universo.",
+  "agora_fazendo": "Barra e ícones do Universo refeitos no estilo aprovado da rede social, com o À dourado padrão.",
   "aguardando_felipe": [
     "A conta de desenvolvedor da Google Play, a taxa única de vinte e cinco dólares americanos, contas em redes sociais para publicar os vídeos e qualquer pagamento de anúncio continuam dependendo de Felipe, um item por vez.",
     "O seu olho sobre as quatro partidas de protótipo no Godot continua sendo necessário para decidir se a dinâmica está no caminho certo antes de promover os protótipos aos projetos oficiais.",
     "O Search Console e a medição de visitas continuam dependendo da sua conta, e os anúncios, as mensagens de confirmação e a conferência forte de CPF envolvem pagamento.",
     "O teste de um executável num Windows de verdade e qualquer exclusão permanente continuam dependendo da sua presença."
   ],
-  "atualizado_em": "2026-12-24T00:36:00-03:00",
+  "atualizado_em": "2026-12-24T00:42:00-03:00",
   "deliberar": [
+    {
+      "item": "Barra e ícones do Universo no estilo aprovado da rede social",
+      "link": "/universo/"
+    },
     {
       "item": "Mira na região inteira explorável e barra À, jogar, carro e Mira",
       "link": "/universo/"
@@ -35,10 +39,6 @@
     {
       "item": "Painel do ADM calculando a próxima atualização sem anunciar horário vencido",
       "link": "/adm/"
-    },
-    {
-      "item": "Painel do ADM com a ordem das notificações certa na virada da meia-noite",
-      "link": "/adm/"
     }
   ],
   "notas": [
@@ -49,6 +49,16 @@
     }
   ],
   "notificacoes": [
+    {
+      "quando": "2026-12-24T00:42:00-03:00",
+      "texto": "Confirmei no domínio que o mapa do site publicado já está sendo servido na versão nova. Ele lista quatrocentos e dez endereços públicos, que é o total de páginas que o Google pode descobrir pelo mapa, inclui a Lore no endereço canônico dentro da Wiki e não expõe a página de apresentação nem a área de administração. A conferência local também passou, sem endereço repetido e sem página faltando. O que continua dependendo de Felipe é verificar o domínio no Search Console, na conta dele, para o Google medir a indexação. O cliente é a interface da rede social com acesso a tudo: as barras laterais do cliente são fixas, a Prosa fica fixa numa delas, e a barra principal completa do cliente comporta Wiki, Lore, Universo, carro, Mira e Jogar, todos na mesma circunferência aprovada, com acesso direto que abre a Mira e o carro no Universo. Personagens no mapa não entram no cliente, porque isso é só do acesso ao Universo.",
+      "link": "/wiki/lore/"
+    },
+    {
+      "hora": "2026-12-24T00:40:00-03:00",
+      "texto": "A barra do Universo foi refeita no estilo aprovado da rede social. Circunferência de trinta e dois pontos, glifo de dezesseis, traço único, borda dourada fina e o À dourado padrão, que volta para a rede social. Carro entre o jogar e a Mira, alinhado e sem sobreposição. Personagens no mapa virou ícone circular de pessoa, sem pílula de texto. Enquanto o mundo carrega, nem carro, nem Mira, nem personagens aparecem.",
+      "link": "/universo/"
+    },
     {
       "hora": "2026-12-24T00:36:00-03:00",
       "texto": "Mira, o jogo de tiro em primeira pessoa, foi refeito sobre a região inteira explorável: distritos contíguos e interligados pelas ruas, vinte pontos das cartas distribuídos e alcançáveis em cada região, distrito maior ou menor conforme a região e a mesma dinâmica. Movimento, mira, arma, oponente que caça pelas ruas, salas com prévia do mapa, X1 até cinco pontos, vida, munição com reserva, placar, radar da região e retorno foram melhorados. Enquanto o mundo carrega, nem Mira nem carro aparecem; depois, o carro fica entre o jogar e a Mira, frente de automóvel em traço claro na mesma circunferência, alinhado e sem sobreposição. O nome do jogo do carro ainda não foi definido e será pensado brasileiro, sem fechar sem deliberação. Teste aprovado nas vinte e duas conferências."
@@ -94,19 +104,14 @@
       "link": "/adm/",
       "quando": "2026-12-23T23:40:00-03:00",
       "texto": "O painel do ADM agora mostra todas as datas e horas no horário de São Paulo, mesmo quando o navegador está em outro fuso. Assim, a hora que aparece na tela é sempre a hora em que o trabalho foi feito."
-    },
-    {
-      "link": "/universo/",
-      "quando": "2026-12-23T23:38:00-03:00",
-      "texto": "O Universo parou de duplicar os personagens. No mapa bidimensional da região, os pinos já são os personagens das cartas, presentes sem botão de personagens, sem atalho do carro e sem barra de filtro. Os distritos de cada região entraram como proposta para Felipe deliberar."
-    },
-    {
-      "link": "/adm/",
-      "quando": "2026-12-23T23:29:00-03:00",
-      "texto": "O painel do ADM agora confere o formato dos campos principais antes de mostrar qualquer coisa na tela. Assim, um campo em formato inesperado não aparece como objeto sem sentido para quem está acompanhando o trabalho."
     }
   ],
   "patch_notes": [
+    {
+      "hora": "2026-12-24T00:40:00-03:00",
+      "texto": "A barra do Universo foi refeita no estilo aprovado da rede social. Circunferência de trinta e dois pontos, glifo de dezesseis, traço único, borda dourada fina e o À dourado padrão, que volta para a rede social. Carro entre o jogar e a Mira, alinhado e sem sobreposição. Personagens no mapa virou ícone circular de pessoa, sem pílula de texto. Enquanto o mundo carrega, nem carro, nem Mira, nem personagens aparecem.",
+      "link": "/universo/"
+    },
     {
       "hora": "2026-12-24T00:36:00-03:00",
       "texto": "Mira, o jogo de tiro em primeira pessoa, foi refeito sobre a região inteira explorável: distritos contíguos e interligados pelas ruas, vinte pontos das cartas distribuídos e alcançáveis em cada região, distrito maior ou menor conforme a região e a mesma dinâmica. Movimento, mira, arma, oponente que caça pelas ruas, salas com prévia do mapa, X1 até cinco pontos, vida, munição com reserva, placar, radar da região e retorno foram melhorados. Enquanto o mundo carrega, nem Mira nem carro aparecem; depois, o carro fica entre o jogar e a Mira, frente de automóvel em traço claro na mesma circunferência, alinhado e sem sobreposição. O nome do jogo do carro ainda não foi definido e será pensado brasileiro, sem fechar sem deliberação. Teste aprovado nas vinte e duas conferências."
@@ -159,11 +164,6 @@
       "link": "/adm/",
       "quando": "2026-12-23T23:09:00-03:00",
       "texto": "ADM: próximo fechamento do Paper calculado pelo horário atual, sem anunciar horário já vencido."
-    },
-    {
-      "link": "/universo/",
-      "quando": "2026-12-23T23:08:00-03:00",
-      "texto": "Universo: identidade da Prosa no automóvel, pessoas do chat dirigindo no trânsito, perseguição, racha e conversa no encontro."
     }
   ],
   "proxima_atualizacao": "a cada 10 minutos (rodada automática do estúdio)",

@@ -180,11 +180,11 @@
   /* ---------- Tela das salas ---------- */
   var css = document.createElement('style');
   css.textContent = [
-    '#tiro-btn{position:fixed;top:14px;left:134px;z-index:60;width:32px;height:32px;border-radius:50%;display:none;place-items:center;border:1px solid #c9a22766;background:rgba(16,30,61,.72);color:#eef1f8;cursor:pointer;padding:0}',
+    '#tiro-btn{position:fixed;top:14px;left:134px;z-index:60;width:32px;height:32px;min-width:32px;min-height:32px;box-sizing:border-box;border-radius:50%;display:none;place-items:center;border:1px solid rgba(201,162,39,.55);background:rgba(16,30,61,.88);color:#eef1f8;cursor:pointer;padding:0}',
     '#tiro-btn:hover,#tiro-btn:focus-visible{color:#e8c15a;border-color:#e8c15a;outline:none}',
-    '#tiro-btn svg{width:17px;height:17px;display:block}',
-    '#carro-icone{position:fixed;top:14px;left:94px;z-index:61;width:32px;height:32px;border-radius:50%;display:none;place-items:center;border:1px solid #c9a22766;background:rgba(16,30,61,.94);color:#eef1f8;pointer-events:none;box-sizing:border-box}',
-    '#carro-icone svg{width:19px;height:19px;display:block}',
+    '#tiro-btn svg{width:16px;height:16px;display:block}',
+    '#carro-icone{position:fixed;top:14px;left:94px;z-index:61;width:32px;height:32px;min-width:32px;min-height:32px;border-radius:50%;display:none;place-items:center;border:1px solid rgba(201,162,39,.55);background:rgba(16,30,61,.88);color:#eef1f8;pointer-events:none;box-sizing:border-box}',
+    '#carro-icone svg{width:16px;height:16px;display:block}',
     '#tiro{position:fixed;inset:0;z-index:70;display:none;background:#040a18;color:#eef1f8;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}',
     '#tiro.aberto{display:block}',
     '#tiro .salas{height:100%;overflow:auto;padding:28px clamp(16px,5vw,64px);box-sizing:border-box;background:radial-gradient(900px 500px at 50% -10%,#13264d 0,#040a18 60%)}',
@@ -235,7 +235,7 @@
   botao.title = 'Mira — modo de tiro em primeira pessoa';
   botao.setAttribute('aria-label', 'Mira, modo de tiro em primeira pessoa');
   botao.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">' +
-    '<circle cx="12" cy="12" r="6.5"/><path d="M12 2.5v4M12 17.5v4M2.5 12h4M17.5 12h4"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/></svg>';
+    '<circle cx="12" cy="12" r="5.5"/><path d="M12 3.5v3.5M12 17v3.5M3.5 12H7M17 12h3.5"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/></svg>';
   document.body.appendChild(botao);
 
   /* Ícone do carro corrigido (Felipe, 2026-12-24): frente do automóvel
@@ -247,11 +247,11 @@
   var carroIcone = document.createElement('div');
   carroIcone.id = 'carro-icone';
   carroIcone.setAttribute('aria-hidden', 'true');
-  carroIcone.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">' +
+  carroIcone.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="translate(2.6 3.1) scale(.78)">' +
     '<path d="M5.2 11.2 6.8 6.6c.2-.7.8-1.1 1.5-1.1h7.4c.7 0 1.3.4 1.5 1.1l1.6 4.6"/>' +
     '<path d="M4 11.2h16v5.1c0 .5-.4.9-.9.9H17M4 11.2v5.1c0 .5.4.9.9.9H7"/>' +
     '<circle cx="7.6" cy="14.2" r="1.15"/><circle cx="16.4" cy="14.2" r="1.15"/>' +
-    '<path d="M10.2 17.2h3.6M6.4 17.2v1.6M17.6 17.2v1.6"/></svg>';
+    '<path d="M10.2 17.2h3.6M6.4 17.2v1.6M17.6 17.2v1.6"/></g></svg>';
   document.body.appendChild(carroIcone);
   /* Felipe (2026-12-24): enquanto o mundo está carregando, nem Mira
      nem carro aparecem. Depois do carregamento, o carro fica entre o
@@ -481,6 +481,28 @@
     desenharSalas();
   }
   botao.addEventListener('click', abrir);
+  /* Acesso direto da barra principal do cliente (Felipe, 2026-12-24):
+     o cliente é a interface da rede social com acesso a tudo, então
+     Mira e carro moram na barra dele e chegam aqui pelo endereço.
+     Personagens no mapa não entram no cliente: são só do Universo. */
+  if (location.hash === '#mira') {
+    var esperaMira = setInterval(function () {
+      if (mundoCarregou()) { clearInterval(esperaMira); abrir(); }
+    }, 300);
+  }
+  if (location.hash === '#carro') {
+    var esperaCarro = setInterval(function () {
+      if (!mundoCarregou()) return;
+      clearInterval(esperaCarro);
+      var tela = document.getElementById('canvas');
+      if (!tela) return;
+      ['pointerdown', 'pointerup', 'click'].forEach(function (tipo) {
+        tela.dispatchEvent(new PointerEvent(tipo, {
+          bubbles: true, clientX: 110, clientY: 30, pointerId: 1, isPrimary: true
+        }));
+      });
+    }, 300);
+  }
   raiz.querySelector('[data-acao="fechar"]').addEventListener('click', fechar);
   raiz.querySelector('[data-acao="criar"]').addEventListener('click', function () {
     var nome = raiz.querySelector('.criar input').value.trim() || 'Sala do Felipe';

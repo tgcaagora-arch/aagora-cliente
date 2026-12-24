@@ -22,9 +22,15 @@
 html,body{margin:0;padding:0;border:0;height:100%;background:#040a18;color:#eef1f8;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden}
 #canvas{display:block;width:100%;height:100%;touch-action:none}
 #canvas:focus{outline:none}
+/* Barra do Universo no mesmo estilo aprovado da rede social
+   (assets/portal.css): circunferência de 32 pontos, glifo de 16,
+   traço único de 1,7, borda dourada fina e o À dourado padrão. */
 .menu{position:fixed;top:14px;left:14px;z-index:60;display:flex;gap:8px}
-.menu a{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;border:1px solid #c9a22766;background:rgba(16,30,61,.72);color:#eef1f8;text-decoration:none;font-size:16px;line-height:1}
-.menu a:hover{color:#e8c15a;border-color:#e8c15a}
+.menu a{width:32px;height:32px;min-width:32px;min-height:32px;box-sizing:border-box;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(201,162,39,.55);background:rgba(16,30,61,.88);color:#eef1f8;text-decoration:none;font-size:16px;line-height:1;padding:0}
+.menu a:hover,.menu a:focus-visible{color:#e8c15a;border-color:#e8c15a;outline:none}
+.menu a.logo-a{background:radial-gradient(circle at 35% 30%,#e8c15a,#8a6d2f);color:#0a1428;border-color:rgba(201,162,39,.55);font-weight:600}
+.menu a.logo-a:hover,.menu a.logo-a:focus-visible{color:#0a1428;box-shadow:0 0 0 2px #040a18,0 0 0 4px #e8c15a}
+.menu svg{width:16px;height:16px;display:block;fill:currentColor}
 #carregando{position:fixed;inset:0;z-index:4;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:14px;background:#040a18;text-align:center;padding:24px;box-sizing:border-box}
 #carregando .marca{font-size:clamp(38px,8vw,72px);font-weight:800;letter-spacing:.04em;color:#e8c15a}
 #carregando .tag{font-size:clamp(15px,2.6vw,20px);color:#dbe2f2}
@@ -36,8 +42,8 @@ html,body{margin:0;padding:0;border:0;height:100%;background:#040a18;color:#eef1
 <!-- SEO 2026-12-23: metadados/dados estruturados (sem IDs de conta) --><meta name="robots" content="index,follow,max-image-preview:large"><meta name="twitter:title" content="Universo Àagora — nações e retalhos | Àagora Play"><meta name="twitter:description" content="Explore o planeta do Àagora: continentes, nações conhecidas, retalhos de épocas que coexistem e os acontecimentos das ilustrações marcados no mapa."><meta name="twitter:image:alt" content="Àagora Play: Brasília, o centro do poder, no tapete do jogo"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://aagoraplay.com.br/universo/#webpage","url":"https://aagoraplay.com.br/universo/","name":"Universo Àagora — nações e retalhos | Àagora Play","description":"Explore o planeta do Àagora: continentes, nações conhecidas, retalhos de épocas que coexistem e os acontecimentos das ilustrações marcados no mapa.","inLanguage":"pt-BR","isPartOf":{"@type":"WebSite","name":"Àagora Play","url":"https://aagoraplay.com.br/"},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Àagora Play","item":"https://aagoraplay.com.br/"},{"@type":"ListItem","position":2,"name":"Universo","item":"https://aagoraplay.com.br/universo/"}]}}]}</script></head>
 <body>
 <nav class="menu" aria-label="Principal">
-<a href="/" title="Comunidade" aria-label="Comunidade">À</a>
-<a href="/jogar/" title="Jogar" aria-label="Jogar">▶</a>
+<a class="logo-a" href="/" title="Voltar à rede social" aria-label="Voltar à rede social">À</a>
+<a href="/jogar/" title="Jogar" aria-label="Jogar"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7z"/></svg></a>
 </nav>
 <h1 class="seo-universo-h1" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">Universo Àagora — explore as nações e os retalhos de época</h1>
 <canvas id="canvas" role="img" aria-label="Planeta do Àagora: globo explorável com as regiões conhecidas BR-1964, Oposição, Frente Nacional e Frente Popular">Seu navegador não suporta a tela do jogo.</canvas>
@@ -149,7 +155,8 @@ html,body{margin:0;padding:0;border:0;height:100%;background:#040a18;color:#eef1
   });
 }());
 </script>
-<script src="personagens.js?v=20261223-sem-duplicacao" defer></script>
-<script src="tiro.js?v=20261224-mira-regiao-inteira" defer></script>
+<script src="personagens.js?v=20261224-barra-icones" defer></script>
+<script src="tiro.js?v=20261224-barra-icones" defer></script>
+<script src="/assets/prosa-jogos.js?v=20261224-prosa-jogos" data-prosa-contexto="Universo" defer></script>
 </body>
 </html>
