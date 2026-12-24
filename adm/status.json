@@ -1,180 +1,254 @@
 {
-  "agora_fazendo": "Corrigi a ordem das notas de atualização do painel do ADM, que agora aparecem da mais nova para a mais antiga, e os downloads com o cliente interno 1.2.6 e a Prosa continuam recolocados.",
-  "aguardando_felipe": [
-    "A conta de desenvolvedor da Google Play, a taxa única de vinte e cinco dólares americanos, contas em redes sociais para publicar os vídeos e qualquer pagamento de anúncio continuam dependendo de Felipe, um item por vez.",
-    "O seu olho sobre as quatro partidas de protótipo no Godot continua sendo necessário para decidir se a dinâmica está no caminho certo antes de promover os protótipos aos projetos oficiais.",
-    "O Search Console e a medição de visitas continuam dependendo da sua conta, e os anúncios, as mensagens de confirmação e a conferência forte de CPF envolvem pagamento.",
-    "O teste de um executável num Windows de verdade e qualquer exclusão permanente continuam dependendo da sua presença."
-  ],
-  "atualizado_em": "2026-12-24T00:58:00-03:00",
-  "deliberar": [
-    {
-      "item": "Baixar o cliente interno 1.2.6, instalar, abrir pelo atalho único, logar e abrir um jogo",
-      "link": "/baixar/"
-    },
-    {
-      "item": "Prosa em todos os jogos e no cliente, arrastável nos jogos e fixa na lateral do cliente",
-      "link": "/universo/"
-    },
-    {
-      "item": "Barra e ícones do Universo no estilo aprovado da rede social",
-      "link": "/universo/"
-    },
-    {
-      "item": "Mira na região inteira explorável e barra À, jogar, carro e Mira",
-      "link": "/universo/"
-    },
-    {
-      "item": "Aprovar lote de três vídeos verticais para atrair público e recrutar testadores, antes de gastar com Google Play ou anúncio",
-      "link": "/pitch/"
-    },
-    {
-      "item": "Modo de tiro no celular, com botões de andar, atirar e recarregar",
-      "link": "/universo/"
-    },
-    {
-      "item": "SEO orgânico e caminho do Google Ads: verificar o domínio no Search Console na conta de Felipe",
-      "link": "/wiki/lore/"
-    },
-    {
-      "item": "Modo de tiro em primeira pessoa com salas de X1, separado do modo de carro",
-      "link": "/universo/"
-    },
-    {
-      "item": "Painel do ADM com a linha de tempo sempre viva, sem horário vencido congelado",
-      "link": "/adm/"
-    },
-    {
-      "item": "Painel do ADM calculando a próxima atualização sem anunciar horário vencido",
-      "link": "/adm/"
-    }
-  ],
-  "notas": [
-    {
-      "data": "2026-12-23",
-      "link": "/paper/#universo-racha-2026-12-23",
-      "titulo": "Racha no Universo: chegar perto, clicar e o mapa virar circuito"
-    }
-  ],
-  "notificacoes": [
-    {
-      "link": "/adm/",
-      "quando": "2026-12-24T00:58:00-03:00",
-      "texto": "Corrigi um defeito do painel do ADM nas notas de atualização. As notificações já eram ordenadas da mais recente para a mais antiga, mas as notas de atualização apareciam na ordem em que estavam gravadas no arquivo, então uma nota nova gravada fora do lugar podia aparecer no meio da lista como se fosse antiga. Agora as notas também são ordenadas pela data e pela hora, da mais nova para a mais antiga, e a nota que só tem o dia registrado entra na ordem por esse dia. O teste executou o código real da tela e passou nas nove conferências, incluindo o arquivo de estado de verdade, que foi preservado inteiro. Nenhum conteúdo original foi alterado. O que continua dependendo de Felipe é o olho dele sobre a Prosa nos jogos e as contas e pagamentos já listados, um item por vez."
-    },
-    {
-      "link": "/baixar/",
-      "quando": "2026-12-24T00:58:00-03:00",
-      "texto": "Pente fino feito sem apagar o consignado. Downloads recolocados com cliente interno 1.2.6 e quatro jogos com Prosa. Só caches regeneráveis saíram."
-    },
-    {
-      "link": "/adm/",
-      "quando": "2026-12-24T00:52:00-03:00",
-      "texto": "Corrigi um defeito da aba de métricas do painel do ADM. Quando um registro de aplicação medida vinha incompleto, a tela podia mostrar opções de filtro sem sentido e campos quebrados, porque os campos eram usados do jeito que chegavam. Agora cada campo só entra quando é texto de verdade, aplicação sem título não aparece, e área ou estado vazio não vira opção de filtro. O teste executou o código real da tela e passou nas dez conferências, incluindo o arquivo de métricas de verdade, que foi preservado inteiro. Nenhum conteúdo original foi alterado. O que continua dependendo de Felipe é o olho dele sobre a Prosa nos jogos e as contas e pagamentos já listados, um item por vez."
-    },
-    {
-      "link": "/adm/",
-      "quando": "2026-12-24T00:47:00-03:00",
-      "texto": "Corrigi um defeito do painel do ADM que escondia o horário de várias notificações e jogava essas notificações para o fim da lista, fora da ordem em que as coisas aconteceram. A causa era o horário completo gravado num campo que o painel só lê quando ele traz apenas hora e minuto. Agora cada notificação e cada nota de atualização guarda o horário completo no campo que o painel lê, e a lista volta a mostrar hora e ordem certas. Nenhum texto de notificação foi alterado, e nenhum conteúdo original foi tocado. O que continua dependendo de Felipe é o olho dele sobre a Prosa nos jogos e as contas e pagamentos já listados, um item por vez."
-    },
-    {
-      "link": "/universo/",
-      "quando": "2026-12-24T00:47:00-03:00",
-      "texto": "A Prosa agora aparece em todos os jogos e também no cliente. Nos jogos, o balão mora no canto, clique curto abre e fecha, e segurar e arrastar põe a conversa onde você quiser, sem pausar a partida, para continuar jogando vendo o chat. A voz é de ensaio, com contas fictícias, tempo de chamada, silenciar e desligar, sem dado real e sem servidor de produção. No cliente, que é a interface da rede social com acesso a tudo, as barras laterais ficam fixas em tela larga e a Prosa mora fixa na barra da direita, sem balão duplicado. A barra principal completa do cliente comporta Wiki, Lore, Universo, carro, Mira e Jogar. Personagens no mapa não entram no cliente, porque isso é só do acesso ao Universo. O teste executou o código real e passou nas vinte e três conferências, e os autotestes dos quatro jogos foram aprovados no Godot."
-    },
-    {
-      "link": "/wiki/lore/",
-      "quando": "2026-12-24T00:42:00-03:00",
-      "texto": "Confirmei no domínio que o mapa do site publicado já está sendo servido na versão nova. Ele lista quatrocentos e dez endereços públicos, que é o total de páginas que o Google pode descobrir pelo mapa, inclui a Lore no endereço canônico dentro da Wiki e não expõe a página de apresentação nem a área de administração. A conferência local também passou, sem endereço repetido e sem página faltando. O que continua dependendo de Felipe é verificar o domínio no Search Console, na conta dele, para o Google medir a indexação. O cliente é a interface da rede social com acesso a tudo: as barras laterais do cliente são fixas, a Prosa fica fixa numa delas, e a barra principal completa do cliente comporta Wiki, Lore, Universo, carro, Mira e Jogar, todos na mesma circunferência aprovada, com acesso direto que abre a Mira e o carro no Universo. Personagens no mapa não entram no cliente, porque isso é só do acesso ao Universo."
-    },
-    {
-      "link": "/universo/",
-      "quando": "2026-12-24T00:40:00-03:00",
-      "texto": "A barra do Universo foi refeita no estilo aprovado da rede social. Circunferência de trinta e dois pontos, glifo de dezesseis, traço único, borda dourada fina e o À dourado padrão, que volta para a rede social. Carro entre o jogar e a Mira, alinhado e sem sobreposição. Personagens no mapa virou ícone circular de pessoa, sem pílula de texto. Enquanto o mundo carrega, nem carro, nem Mira, nem personagens aparecem."
-    },
-    {
-      "quando": "2026-12-24T00:36:00-03:00",
-      "texto": "Mira, o jogo de tiro em primeira pessoa, foi refeito sobre a região inteira explorável: distritos contíguos e interligados pelas ruas, vinte pontos das cartas distribuídos e alcançáveis em cada região, distrito maior ou menor conforme a região e a mesma dinâmica. Movimento, mira, arma, oponente que caça pelas ruas, salas com prévia do mapa, X1 até cinco pontos, vida, munição com reserva, placar, radar da região e retorno foram melhorados. Enquanto o mundo carrega, nem Mira nem carro aparecem; depois, o carro fica entre o jogar e a Mira, frente de automóvel em traço claro na mesma circunferência, alinhado e sem sobreposição. O nome do jogo do carro ainda não foi definido e será pensado brasileiro, sem fechar sem deliberação. Teste aprovado nas vinte e duas conferências."
-    },
-    {
-      "quando": "2026-12-24T00:33:02-03:00",
-      "texto": "Frente de público e investidor preparada, com três vídeos verticais prontos para aprovar em lote único e caminho da Google Play conferido sem conta e sem pagamento."
-    },
-    {
-      "link": "/universo/",
-      "quando": "2026-12-24T00:31:48-03:00",
-      "texto": "O modo de tiro em primeira pessoa agora também funciona no celular. Na tela de toque aparecem os botões de andar, o botão de atirar e o botão de recarregar, e soltar o dedo para o movimento na hora. Também corrigi o nome da sala criada para ele aparecer só como texto, sem quebrar a tela, e o rival do X1 agora é a pessoa que estava esperando naquela sala."
-    },
-    {
-      "quando": "2026-12-24T00:31:00-03:00",
-      "texto": "SEO orgânico: busca ainda não mostra o site indexado; corrigidos sitemap da Lore, dados estruturados da Wiki e links internos da página inicial. Google Ads preparado sem conta nem pagamento."
-    },
-    {
-      "link": "/universo/",
-      "quando": "2026-12-24T00:27:48-03:00",
-      "texto": "O modo de tiro em primeira pessoa entrou no Universo, separado do modo de carro. O ícone de mira, na mesma circunferência dos botões À, jogar e carruzinha, abre as salas de X1. Entrando numa sala, você não vê o bonequinho andando, só a ponta da arma, nos distritos do mapa de carro. Salas e oponentes são fictícios neste protótipo, sem servidor de produção."
-    }
-  ],
-  "patch_notes": [
-    {
-      "link": "/adm/",
-      "quando": "2026-12-24T00:58:00-03:00",
-      "texto": "ADM: notas de atualização ordenadas da mais nova para a mais antiga, como as notificações."
-    },
-    {
-      "link": "/adm/",
-      "quando": "2026-12-24T00:52:00-03:00",
-      "texto": "ADM: aba de métricas sem opções sem sentido quando um registro vem incompleto."
-    },
-    {
-      "link": "/universo/",
-      "quando": "2026-12-24T00:47:00-03:00",
-      "texto": "Prosa em todos os jogos e no cliente: balão arrastável nos jogos, fixa na lateral do cliente, voz de ensaio com contas fictícias."
-    },
-    {
-      "link": "/universo/",
-      "quando": "2026-12-24T00:40:00-03:00",
-      "texto": "A barra do Universo foi refeita no estilo aprovado da rede social. Circunferência de trinta e dois pontos, glifo de dezesseis, traço único, borda dourada fina e o À dourado padrão, que volta para a rede social. Carro entre o jogar e a Mira, alinhado e sem sobreposição. Personagens no mapa virou ícone circular de pessoa, sem pílula de texto. Enquanto o mundo carrega, nem carro, nem Mira, nem personagens aparecem."
-    },
-    {
-      "quando": "2026-12-24T00:36:00-03:00",
-      "texto": "Mira, o jogo de tiro em primeira pessoa, foi refeito sobre a região inteira explorável: distritos contíguos e interligados pelas ruas, vinte pontos das cartas distribuídos e alcançáveis em cada região, distrito maior ou menor conforme a região e a mesma dinâmica. Movimento, mira, arma, oponente que caça pelas ruas, salas com prévia do mapa, X1 até cinco pontos, vida, munição com reserva, placar, radar da região e retorno foram melhorados. Enquanto o mundo carrega, nem Mira nem carro aparecem; depois, o carro fica entre o jogar e a Mira, frente de automóvel em traço claro na mesma circunferência, alinhado e sem sobreposição. O nome do jogo do carro ainda não foi definido e será pensado brasileiro, sem fechar sem deliberação. Teste aprovado nas vinte e duas conferências."
-    },
-    {
-      "link": "/universo/",
-      "quando": "2026-12-24T00:31:48-03:00",
-      "texto": "Universo: modo de tiro com controles de toque no celular, nome de sala só como texto e rival conforme a sala."
-    },
-    {
-      "link": "/universo/",
-      "quando": "2026-12-24T00:27:48-03:00",
-      "texto": "Universo: modo de tiro em primeira pessoa com salas de X1, separado do modo de carro."
-    },
-    {
-      "link": "/adm/",
-      "quando": "2026-12-24T00:20:00-03:00",
-      "texto": "ADM: linha de tempo refeita a cada leitura, sem aviso de próxima atualização congelado em horário vencido."
-    },
-    {
-      "link": "/adm/",
-      "quando": "2026-12-24T00:10:00-03:00",
-      "texto": "ADM: próxima atualização calculada da última registrada, com aviso claro quando a rodada seguinte atrasa."
-    },
-    {
-      "link": "/adm/",
-      "quando": "2026-12-24T00:03:00-03:00",
-      "texto": "ADM: notificações só com hora atravessam a meia-noite na ordem certa, sempre no horário de São Paulo."
-    },
-    {
-      "data": "2026-12-24",
-      "texto": "Cliente interno 1.2.5: login na abertura, atalho único reparável, Age Agora com arrastar e ampliar, Virada em mesa verde com arrastar para a pilha e Prosa nos quatro jogos."
-    },
-    {
-      "link": "/adm/",
-      "quando": "2026-12-23T23:40:00-03:00",
-      "texto": "ADM: datas e horas sempre no horário de São Paulo, sem depender do fuso do navegador."
-    }
-  ],
-  "proxima_atualizacao": "a cada 10 minutos (rodada automática do estúdio)",
-  "proximo_fechamento_paper": "2026-12-24 02:15 (fechamento de quatro em quatro horas)"
+ "agora_fazendo": "Registrei as notas de atualização de todas as versões do cliente e dos jogos, com reconstrução marcada onde não havia nota da época, e a regra de que versão nova só publica com nota registrada antes.",
+ "aguardando_felipe": [
+  "A conta de desenvolvedor da Google Play, a taxa única de vinte e cinco dólares americanos, contas em redes sociais para publicar os vídeos e qualquer pagamento de anúncio continuam dependendo de Felipe, um item por vez.",
+  "O seu olho sobre as quatro partidas de protótipo no Godot continua sendo necessário para decidir se a dinâmica está no caminho certo antes de promover os protótipos aos projetos oficiais.",
+  "O Search Console e a medição de visitas continuam dependendo da sua conta, e os anúncios, as mensagens de confirmação e a conferência forte de CPF envolvem pagamento.",
+  "O teste de um executável num Windows de verdade e qualquer exclusão permanente continuam dependendo da sua presença."
+ ],
+ "atualizado_em": "2026-12-24T01:00:00-03:00",
+ "deliberar": [
+  {
+   "item": "Baixar o cliente interno 1.2.6, instalar, abrir pelo atalho único, logar e abrir um jogo",
+   "link": "/baixar/"
+  },
+  {
+   "item": "Prosa em todos os jogos e no cliente, arrastável nos jogos e fixa na lateral do cliente",
+   "link": "/universo/"
+  },
+  {
+   "item": "Barra e ícones do Universo no estilo aprovado da rede social",
+   "link": "/universo/"
+  },
+  {
+   "item": "Mira na região inteira explorável e barra À, jogar, carro e Mira",
+   "link": "/universo/"
+  },
+  {
+   "item": "Aprovar lote de três vídeos verticais para atrair público e recrutar testadores, antes de gastar com Google Play ou anúncio",
+   "link": "/pitch/"
+  },
+  {
+   "item": "Modo de tiro no celular, com botões de andar, atirar e recarregar",
+   "link": "/universo/"
+  },
+  {
+   "item": "SEO orgânico e caminho do Google Ads: verificar o domínio no Search Console na conta de Felipe",
+   "link": "/wiki/lore/"
+  },
+  {
+   "item": "Modo de tiro em primeira pessoa com salas de X1, separado do modo de carro",
+   "link": "/universo/"
+  },
+  {
+   "item": "Painel do ADM com a linha de tempo sempre viva, sem horário vencido congelado",
+   "link": "/adm/"
+  },
+  {
+   "item": "Painel do ADM calculando a próxima atualização sem anunciar horário vencido",
+   "link": "/adm/"
+  }
+ ],
+ "notas": [
+  {
+   "data": "2026-12-23",
+   "link": "/paper/#universo-racha-2026-12-23",
+   "titulo": "Racha no Universo: chegar perto, clicar e o mapa virar circuito"
+  }
+ ],
+ "notificacoes": [
+  {
+   "quando": "2026-12-24T01:00:00-03:00",
+   "texto": "Notas de atualização de todas as versões registradas na página de versões, no ADM e no Paper. A 1.4.6 não foi encontrada nos registros nem nos pacotes."
+  },
+  {
+   "link": "/adm/",
+   "quando": "2026-12-24T00:58:00-03:00",
+   "texto": "Corrigi um defeito do painel do ADM nas notas de atualização. As notificações já eram ordenadas da mais recente para a mais antiga, mas as notas de atualização apareciam na ordem em que estavam gravadas no arquivo, então uma nota nova gravada fora do lugar podia aparecer no meio da lista como se fosse antiga. Agora as notas também são ordenadas pela data e pela hora, da mais nova para a mais antiga, e a nota que só tem o dia registrado entra na ordem por esse dia. O teste executou o código real da tela e passou nas nove conferências, incluindo o arquivo de estado de verdade, que foi preservado inteiro. Nenhum conteúdo original foi alterado. O que continua dependendo de Felipe é o olho dele sobre a Prosa nos jogos e as contas e pagamentos já listados, um item por vez."
+  },
+  {
+   "link": "/baixar/",
+   "quando": "2026-12-24T00:58:00-03:00",
+   "texto": "Pente fino feito sem apagar o consignado. Downloads recolocados com cliente interno 1.2.6 e quatro jogos com Prosa. Só caches regeneráveis saíram."
+  },
+  {
+   "link": "/adm/",
+   "quando": "2026-12-24T00:52:00-03:00",
+   "texto": "Corrigi um defeito da aba de métricas do painel do ADM. Quando um registro de aplicação medida vinha incompleto, a tela podia mostrar opções de filtro sem sentido e campos quebrados, porque os campos eram usados do jeito que chegavam. Agora cada campo só entra quando é texto de verdade, aplicação sem título não aparece, e área ou estado vazio não vira opção de filtro. O teste executou o código real da tela e passou nas dez conferências, incluindo o arquivo de métricas de verdade, que foi preservado inteiro. Nenhum conteúdo original foi alterado. O que continua dependendo de Felipe é o olho dele sobre a Prosa nos jogos e as contas e pagamentos já listados, um item por vez."
+  },
+  {
+   "link": "/adm/",
+   "quando": "2026-12-24T00:47:00-03:00",
+   "texto": "Corrigi um defeito do painel do ADM que escondia o horário de várias notificações e jogava essas notificações para o fim da lista, fora da ordem em que as coisas aconteceram. A causa era o horário completo gravado num campo que o painel só lê quando ele traz apenas hora e minuto. Agora cada notificação e cada nota de atualização guarda o horário completo no campo que o painel lê, e a lista volta a mostrar hora e ordem certas. Nenhum texto de notificação foi alterado, e nenhum conteúdo original foi tocado. O que continua dependendo de Felipe é o olho dele sobre a Prosa nos jogos e as contas e pagamentos já listados, um item por vez."
+  },
+  {
+   "link": "/universo/",
+   "quando": "2026-12-24T00:47:00-03:00",
+   "texto": "A Prosa agora aparece em todos os jogos e também no cliente. Nos jogos, o balão mora no canto, clique curto abre e fecha, e segurar e arrastar põe a conversa onde você quiser, sem pausar a partida, para continuar jogando vendo o chat. A voz é de ensaio, com contas fictícias, tempo de chamada, silenciar e desligar, sem dado real e sem servidor de produção. No cliente, que é a interface da rede social com acesso a tudo, as barras laterais ficam fixas em tela larga e a Prosa mora fixa na barra da direita, sem balão duplicado. A barra principal completa do cliente comporta Wiki, Lore, Universo, carro, Mira e Jogar. Personagens no mapa não entram no cliente, porque isso é só do acesso ao Universo. O teste executou o código real e passou nas vinte e três conferências, e os autotestes dos quatro jogos foram aprovados no Godot."
+  },
+  {
+   "link": "/wiki/lore/",
+   "quando": "2026-12-24T00:42:00-03:00",
+   "texto": "Confirmei no domínio que o mapa do site publicado já está sendo servido na versão nova. Ele lista quatrocentos e dez endereços públicos, que é o total de páginas que o Google pode descobrir pelo mapa, inclui a Lore no endereço canônico dentro da Wiki e não expõe a página de apresentação nem a área de administração. A conferência local também passou, sem endereço repetido e sem página faltando. O que continua dependendo de Felipe é verificar o domínio no Search Console, na conta dele, para o Google medir a indexação. O cliente é a interface da rede social com acesso a tudo: as barras laterais do cliente são fixas, a Prosa fica fixa numa delas, e a barra principal completa do cliente comporta Wiki, Lore, Universo, carro, Mira e Jogar, todos na mesma circunferência aprovada, com acesso direto que abre a Mira e o carro no Universo. Personagens no mapa não entram no cliente, porque isso é só do acesso ao Universo."
+  },
+  {
+   "link": "/universo/",
+   "quando": "2026-12-24T00:40:00-03:00",
+   "texto": "A barra do Universo foi refeita no estilo aprovado da rede social. Circunferência de trinta e dois pontos, glifo de dezesseis, traço único, borda dourada fina e o À dourado padrão, que volta para a rede social. Carro entre o jogar e a Mira, alinhado e sem sobreposição. Personagens no mapa virou ícone circular de pessoa, sem pílula de texto. Enquanto o mundo carrega, nem carro, nem Mira, nem personagens aparecem."
+  },
+  {
+   "quando": "2026-12-24T00:36:00-03:00",
+   "texto": "Mira, o jogo de tiro em primeira pessoa, foi refeito sobre a região inteira explorável: distritos contíguos e interligados pelas ruas, vinte pontos das cartas distribuídos e alcançáveis em cada região, distrito maior ou menor conforme a região e a mesma dinâmica. Movimento, mira, arma, oponente que caça pelas ruas, salas com prévia do mapa, X1 até cinco pontos, vida, munição com reserva, placar, radar da região e retorno foram melhorados. Enquanto o mundo carrega, nem Mira nem carro aparecem; depois, o carro fica entre o jogar e a Mira, frente de automóvel em traço claro na mesma circunferência, alinhado e sem sobreposição. O nome do jogo do carro ainda não foi definido e será pensado brasileiro, sem fechar sem deliberação. Teste aprovado nas vinte e duas conferências."
+  },
+  {
+   "quando": "2026-12-24T00:33:02-03:00",
+   "texto": "Frente de público e investidor preparada, com três vídeos verticais prontos para aprovar em lote único e caminho da Google Play conferido sem conta e sem pagamento."
+  },
+  {
+   "link": "/universo/",
+   "quando": "2026-12-24T00:31:48-03:00",
+   "texto": "O modo de tiro em primeira pessoa agora também funciona no celular. Na tela de toque aparecem os botões de andar, o botão de atirar e o botão de recarregar, e soltar o dedo para o movimento na hora. Também corrigi o nome da sala criada para ele aparecer só como texto, sem quebrar a tela, e o rival do X1 agora é a pessoa que estava esperando naquela sala."
+  },
+  {
+   "quando": "2026-12-24T00:31:00-03:00",
+   "texto": "SEO orgânico: busca ainda não mostra o site indexado; corrigidos sitemap da Lore, dados estruturados da Wiki e links internos da página inicial. Google Ads preparado sem conta nem pagamento."
+  }
+ ],
+ "patch_notes": [
+  {
+   "link": "/atualizacoes/versoes/",
+   "quando": "2026-12-24T00:56:00-03:00",
+   "texto": "Versão 1.2.6: Cliente reconstruído com login travado na abertura, atalho único, reparo de atalhos sem reinstalar e balão da Prosa arrastável nos jogos embutidos. Os quatro jogos do Godot foram exportados de novo com a Prosa arrastável e a voz de ensaio. Os downloads foram recolocados nas páginas de baixar e de jogar. Limites honestos: sem teste em Windows real, sem assinatura digital e a Prosa fixa da barra lateral ainda fora do executável. Felipe notou o mesmo tamanho do download anterior e pediu verificação, que está em andamento em outra frente; até ela fechar, a igualdade de tamanho não prova nem desmente a modificação."
+  },
+  {
+   "link": "/atualizacoes/versoes/",
+   "quando": "2026-12-23T23:59:00-03:00",
+   "texto": "Versão 1.2.5: Correções a partir do teste de Felipe. Age Agora ganhou segurar, arrastar e soltar a carta no patamar certo, com o patamar válido acendendo, e clicar sem arrastar amplia a carta. Virada ganhou arrastar a carta para a pilha numa mesa verde grande, sem layout comprimido. A Prosa entrou nos quatro jogos pelo balão. O cliente passou a abrir na tela inicial travada pedindo login. Instalador interno 1.2.5, cerca de 136 megabytes, por usuário sem administrador, atalho único e reparo de atalhos sem reinstalar. Sem teste em Windows real e sem assinatura digital."
+  },
+  {
+   "link": "/atualizacoes/versoes/",
+   "quando": "2026-12-22T02:19:00-03:00",
+   "texto": "Versão 1.2.4: Cliente apontado pelo portal na época do portal rede social, com login travado, comunidade limpa e Jogar levando a baixar o cliente. Não há nota própria desta versão guardada nos arquivos, então este texto é reconstrução a partir do roadmap e da data do instalador em disco. O que mudou por dentro em relação ao 1.2.3 não foi verificado."
+  },
+  {
+   "link": "/atualizacoes/versoes/",
+   "quando": "2026-12-21T22:51:00-03:00",
+   "texto": "Versão 1.2.3: Pacote de atualização gerado na mesma noite do 1.2.2, com manifesto em rascunho guardado em disco. O LEIA-ME desta pasta repete o texto do 1.2.2, inclusive mandando rodar o instalador 1.2.2, então não existe nota própria confiável. Reconstrução honesta: foi uma iteração do pacote de atualização automática, e a diferença exata para o 1.2.2 não foi verificada."
+  },
+  {
+   "link": "/atualizacoes/versoes/",
+   "quando": "2026-12-21T22:07:00-03:00",
+   "texto": "Versão 1.2.2 — Àagora Agora 0.1: Divisor de águas. O cliente virou a porta única do universo: comunidade, Universo e os quatro jogos dentro dele, com um atalho só e nenhum atalho próprio de jogo. Corrigiu o atalho quebrado do 1.2.1, instalando por cima com os dados preservados e apagando os atalhos antigos dos jogos. O nome da fase é Àagora Agora 0.1 e o número interno que o atualizador compara é 1.2.2. Atualização automática por dentro, conta local e dados preservados ao desinstalar."
+  },
+  {
+   "link": "/atualizacoes/versoes/",
+   "quando": "2026-12-21T21:28:00-03:00",
+   "texto": "Versão 1.2.1: Atualização automática embutida: o endereço oficial já vem pré-configurado e o cliente procura versão nova sozinho ao abrir, sem colar link. Comunidade corrigida, com balões redondos, abrir consagrando a mídia, RIP em linha contínua num sentido só, conta master moderadora e feed filtrável. Universo com globo distribuído e retalhos atemporais. Defeito conhecido depois: atalhos que não abriam, corrigido no 1.2.2."
+  },
+  {
+   "link": "/atualizacoes/versoes/",
+   "quando": "2026-12-21T21:21:00-03:00",
+   "texto": "Versão 1.2.0: Versão final offline do cliente completo, sem site e sem domínio. Trouxe a atualização pelo link do Google Drive: colar o link do manifesto, verificar o que há de novo, baixar conferindo tamanho e assinatura de arquivo antes de aplicar, guardar a versão anterior para voltar e voltar sozinho se a nova não abrir. Também importar pacote offline. Conta local, sem login fingido."
+  },
+  {
+   "link": "/atualizacoes/versoes/",
+   "quando": "2026-12-21T19:57:00-03:00",
+   "texto": "Versão 1.1.0: Cliente com o feed primeiro e canal do servidor, aba Universo com globo, mídia ripada com janela de seis horas e loja por destino. Os quatro jogos sincronizados: Duelo na mesa e no layout da beta.3 com hologramas, Autochess sem Pinóquio com fases e forja, Age Agora com mestre como item acoplável e Virada intacta."
+  },
+  {
+   "link": "/atualizacoes/versoes/",
+   "quando": "2026-12-21T19:52:00-03:00",
+   "texto": "Versão 1.0.0: Primeiro cliente único completo para instalar. Dentro dele: feed da praça, Universo e Explorar com globo, Jogar com os quatro jogos, loja do cliente e Coleção, com os arquivos de arte uma vez só. Instalação por usuário, sem administrador e sem assinatura digital."
+  },
+  {
+   "link": "/atualizacoes/versoes/",
+   "quando": "2026-12-21T15:44:00-03:00",
+   "texto": "Versão 0.5.1 — Virada: Primeiro pacote de atualização do canal de pacotes dos jogos: mesmo jogo, selo de versão e botão de voltar ao cliente. É nota da Virada, não do cliente inteiro."
+  },
+  {
+   "link": "/atualizacoes/versoes/",
+   "quando": "2026-12-21T16:41:00-03:00",
+   "texto": "Versão 0.5.0 — jogos e instalador: Pacotes de atualização de Duelo, Autochess e Age Agora na versão 0.5.0, com as notas vazias no manifesto da época, e instaladores 0.5.0 e 0.5.1 gerados na mesma tarde. Não há nota escrita do que mudou, então este registro é reconstrução a partir dos arquivos e do manifesto. O conteúdo exato de cada pacote não foi verificado."
+  },
+  {
+   "link": "/atualizacoes/versoes/",
+   "quando": "2026-12-22T12:00:00-03:00",
+   "texto": "Versão 0.4.0: Pacote portátil para computador, sem instalar: cliente com os quatro jogos juntos e cada jogo também com executável próprio, mais pacote de correção para extrair ao lado do executável. São as últimas versões portáteis que Felipe viu e aprovou visualmente, e por isso viraram referência do consignado dos quatro jogos. Sem assinatura digital."
+  },
+  {
+   "link": "/atualizacoes/versoes/",
+   "quando": "2026-12-19T18:00:00-03:00",
+   "texto": "Versão beta.4: Build arquivada sem aprovação de Felipe e sem republicação no link público, que seguiu na versão anterior aprovada. Não há nota do que ela mudava, e o conteúdo dela não foi verificado para este registro."
+  },
+  {
+   "link": "/atualizacoes/versoes/",
+   "quando": "2026-12-19T12:00:00-03:00",
+   "texto": "Versão beta.3: Versão de referência da mesa e do layout consignados do Duelo, com tapete de Brasília, painéis laterais, fases do pleito, carta mestre e mão ilustrada. É a imagem-base que as versões seguintes devem traduzir sem regredir. A data exata e a lista de mudanças da época não estão registradas, então este texto é reconstrução a partir do consignado."
+  },
+  {
+   "link": "/atualizacoes/versoes/",
+   "quando": "2026-12-24T01:00:00-03:00",
+   "texto": "Notas de atualização de todas as versões registradas, da beta.3 ao interno 1.2.6, com reconstrução marcada onde não havia nota da época. A versão 1.4.6 não foi encontrada nos registros nem nos pacotes. Regra nova: toda versão nova nasce com nota registrada antes de publicar."
+  },
+  {
+   "link": "/adm/",
+   "quando": "2026-12-24T00:58:00-03:00",
+   "texto": "ADM: notas de atualização ordenadas da mais nova para a mais antiga, como as notificações."
+  },
+  {
+   "link": "/adm/",
+   "quando": "2026-12-24T00:52:00-03:00",
+   "texto": "ADM: aba de métricas sem opções sem sentido quando um registro vem incompleto."
+  },
+  {
+   "link": "/universo/",
+   "quando": "2026-12-24T00:47:00-03:00",
+   "texto": "Prosa em todos os jogos e no cliente: balão arrastável nos jogos, fixa na lateral do cliente, voz de ensaio com contas fictícias."
+  },
+  {
+   "link": "/universo/",
+   "quando": "2026-12-24T00:40:00-03:00",
+   "texto": "A barra do Universo foi refeita no estilo aprovado da rede social. Circunferência de trinta e dois pontos, glifo de dezesseis, traço único, borda dourada fina e o À dourado padrão, que volta para a rede social. Carro entre o jogar e a Mira, alinhado e sem sobreposição. Personagens no mapa virou ícone circular de pessoa, sem pílula de texto. Enquanto o mundo carrega, nem carro, nem Mira, nem personagens aparecem."
+  },
+  {
+   "quando": "2026-12-24T00:36:00-03:00",
+   "texto": "Mira, o jogo de tiro em primeira pessoa, foi refeito sobre a região inteira explorável: distritos contíguos e interligados pelas ruas, vinte pontos das cartas distribuídos e alcançáveis em cada região, distrito maior ou menor conforme a região e a mesma dinâmica. Movimento, mira, arma, oponente que caça pelas ruas, salas com prévia do mapa, X1 até cinco pontos, vida, munição com reserva, placar, radar da região e retorno foram melhorados. Enquanto o mundo carrega, nem Mira nem carro aparecem; depois, o carro fica entre o jogar e a Mira, frente de automóvel em traço claro na mesma circunferência, alinhado e sem sobreposição. O nome do jogo do carro ainda não foi definido e será pensado brasileiro, sem fechar sem deliberação. Teste aprovado nas vinte e duas conferências."
+  },
+  {
+   "link": "/universo/",
+   "quando": "2026-12-24T00:31:48-03:00",
+   "texto": "Universo: modo de tiro com controles de toque no celular, nome de sala só como texto e rival conforme a sala."
+  },
+  {
+   "link": "/universo/",
+   "quando": "2026-12-24T00:27:48-03:00",
+   "texto": "Universo: modo de tiro em primeira pessoa com salas de X1, separado do modo de carro."
+  },
+  {
+   "link": "/adm/",
+   "quando": "2026-12-24T00:20:00-03:00",
+   "texto": "ADM: linha de tempo refeita a cada leitura, sem aviso de próxima atualização congelado em horário vencido."
+  },
+  {
+   "link": "/adm/",
+   "quando": "2026-12-24T00:10:00-03:00",
+   "texto": "ADM: próxima atualização calculada da última registrada, com aviso claro quando a rodada seguinte atrasa."
+  },
+  {
+   "link": "/adm/",
+   "quando": "2026-12-24T00:03:00-03:00",
+   "texto": "ADM: notificações só com hora atravessam a meia-noite na ordem certa, sempre no horário de São Paulo."
+  },
+  {
+   "data": "2026-12-24",
+   "texto": "Cliente interno 1.2.5: login na abertura, atalho único reparável, Age Agora com arrastar e ampliar, Virada em mesa verde com arrastar para a pilha e Prosa nos quatro jogos."
+  },
+  {
+   "link": "/adm/",
+   "quando": "2026-12-23T23:40:00-03:00",
+   "texto": "ADM: datas e horas sempre no horário de São Paulo, sem depender do fuso do navegador."
+  }
+ ],
+ "proxima_atualizacao": "a cada 10 minutos (rodada automática do estúdio)",
+ "proximo_fechamento_paper": "2026-12-24 02:15 (fechamento de quatro em quatro horas)"
 }
