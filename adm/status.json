@@ -1,12 +1,16 @@
 {
-  "agora_fazendo": "O modo de tiro em primeira pessoa entrou no Universo, separado do modo de carro. O ícone de mira, na mesma circunferência dos botões À, jogar e carruzinha, abre as salas de X1. Entrando numa sala, você não vê o bonequinho andando, só a ponta da arma, nos distritos do mapa de carro. Salas e oponentes são fictícios neste protótipo, sem servidor de produção. O teste passou nas doze conferências.",
+  "agora_fazendo": "SEO orgânico conferido e corrigido: Lore canônica no sitemap, dados estruturados na Wiki e links internos na página inicial, para o Google encontrar o Àagora sem depender de convite.",
   "aguardando_felipe": [
     "O seu olho sobre as quatro partidas de protótipo no Godot continua sendo necessário para decidir se a dinâmica está no caminho certo antes de promover os protótipos aos projetos oficiais.",
     "O Search Console e a medição de visitas continuam dependendo da sua conta, e os anúncios, as mensagens de confirmação e a conferência forte de CPF envolvem pagamento.",
     "O teste de um executável num Windows de verdade e qualquer exclusão permanente continuam dependendo da sua presença."
   ],
-  "atualizado_em": "2026-12-24T00:27:48-03:00",
+  "atualizado_em": "2026-12-24T00:31:33-03:00",
   "deliberar": [
+    {
+      "item": "SEO orgânico e caminho do Google Ads: verificar o domínio no Search Console na conta de Felipe",
+      "link": "/wiki/lore/"
+    },
     {
       "item": "Modo de tiro em primeira pessoa com salas de X1, separado do modo de carro",
       "link": "/universo/"
@@ -297,6 +301,10 @@
   ],
   "notificacoes": [
     {
+      "hora": "00:31",
+      "texto": "SEO orgânico: busca ainda não mostra o site indexado; corrigidos sitemap da Lore, dados estruturados da Wiki e links internos da página inicial. Google Ads preparado sem conta nem pagamento."
+    },
+    {
       "link": "/universo/",
       "quando": "2026-12-24T00:27:48-03:00",
       "texto": "O modo de tiro em primeira pessoa entrou no Universo, separado do modo de carro. O ícone de mira, na mesma circunferência dos botões À, jogar e carruzinha, abre as salas de X1. Entrando numa sala, você não vê o bonequinho andando, só a ponta da arma, nos distritos do mapa de carro. Salas e oponentes são fictícios neste protótipo, sem servidor de produção."
@@ -349,11 +357,6 @@
       "link": "/universo/",
       "quando": "2026-12-23T23:08:00-03:00",
       "texto": "O carro de quem explora agora carrega a identidade da Prosa, com nome, avatar, status e região. Marina, Rafael, Luiza e Tomás dirigem no trânsito: clicar persegue, encostar desafia para o racha e abre a conversa da Prosa."
-    },
-    {
-      "link": "/wiki/lore/",
-      "quando": "2026-12-23T23:05:00-03:00",
-      "texto": "Lore abre direto na Frente Popular, com leme flutuante arrastável. Trocar de ponto de vista fica na mesma carta correlacionada pelo número, e voltar para a Wiki ficou claro."
     }
   ],
   "patch_notes": [
