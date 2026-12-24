@@ -1,12 +1,12 @@
 {
- "agora_fazendo": "Conferi a integridade do painel do ADM e o estado publicado no repositório. Todos os endereços clicáveis do painel abrem páginas reais do portal, e as notificações e as notas de atualização seguem em ordem, da mais recente para a mais antiga. Agora estou publicando esta atualização do painel e conferindo a chegada dela ao domínio.",
+ "agora_fazendo": "Conferi ao vivo, em HTTPS, a propagação ao domínio e ela avançou. O domínio já serve a cópia das 10h32 deste painel e o Paper com o fechamento das 10h35 no topo. Agora estou publicando esta atualização das 10h53 e conferindo a chegada dela ao domínio, sem afirmar a chegada da cópia das 10h52 nem a do fechamento das 10h48 antes de elas aparecerem.",
  "aguardando_felipe": [
   "A conta de desenvolvedor da Google Play, a taxa única de vinte e cinco dólares americanos, contas em redes sociais para publicar os vídeos e qualquer pagamento de anúncio continuam dependendo de Felipe, um item por vez.",
   "O seu olho sobre as quatro partidas de protótipo no Godot continua sendo necessário para decidir se a dinâmica está no caminho certo antes de promover os protótipos aos projetos oficiais.",
   "O Search Console e a medição de visitas continuam dependendo da sua conta, e os anúncios, as mensagens de confirmação e a conferência forte de CPF envolvem pagamento.",
   "O teste de um executável num Windows de verdade e qualquer exclusão permanente continuam dependendo da sua presença."
  ],
- "atualizado_em": "2026-12-24T10:52:00-03:00",
+ "atualizado_em": "2026-12-24T10:53:00-03:00",
  "deliberar": [
   {
    "item": "Cliente interno 1.2.8 ligado ao servidor de teste, com downloads atualizados",
@@ -65,6 +65,12 @@
   }
  ],
  "notificacoes": [
+  {
+   "hora": "10:53",
+   "link": "/adm/",
+   "quando": "2026-12-24T10:53:00-03:00",
+   "texto": "Na rodada das 10h53 conferi ao vivo, em HTTPS, o arquivo de estado do painel e a página do Paper no domínio. O arquivo de estado servido no domínio já é a cópia das 10h32, que é a hora da atualização que confirmou a entrada pública de cada fórum somente pela Wiki do próprio jogo. O Paper servido no domínio já abre com o fechamento das 10h35 no topo, que é o fechamento que reuniu o que foi registrado depois do fechamento das 10h09. Isso mostra que a propagação avançou desde a cópia das 10h09 que a leitura em cache ainda servia na rodada anterior. A cópia das 10h52 deste painel e o fechamento das 10h48 do Paper já estão publicados no repositório, mas ainda não apareceram no domínio nesta conferência, então a chegada deles continua em conferência e não foi afirmada antes da hora. Também corrigi o campo do próximo fechamento do Paper, que ainda apontava para as 10h15 de hoje, um horário que já passou, e agora aponta para as 14h15 de hoje, que é o próximo horário do fechamento de quatro em quatro horas. Nenhum conteúdo original foi alterado."
+  },
   {
    "hora": "10:52",
    "link": "/adm/",
@@ -129,11 +135,6 @@
    "hora": "01:35",
    "quando": "2026-12-24T01:35:00-03:00",
    "texto": "Cliente interno 1.2.8 ligado ao mesmo servidor de teste do navegador. Downloads do cliente e dos quatro jogos atualizados nas páginas de baixar e de jogar. Limite honesto: contas fictícias de teste, sem dado real e sem produção, e as senhas das contas antigas precisam ser redefinidas para fechar a prova de duas sessões."
-  },
-  {
-   "link": "/atualizacoes/versoes/",
-   "quando": "2026-12-24T01:16:00-03:00",
-   "texto": "A publicação das 01h13 já chegou ao domínio. O arquivo de estado servido em HTTPS é idêntico ao local e a página do atlas de mapas servida também é idêntica à local, já com o balão da Prosa. Na conferência do mapa do site, todos os endereços listados existem no portal. A página de notas de atualização por versão é pública e pode aparecer na busca, mas estava fora dessa lista, então ela entrou agora no mapa do site. A página antiga de lore continua fora de propósito, porque ela aponta para a lore da Wiki como endereço principal. Nenhum conteúdo original foi alterado."
   }
  ],
  "patch_notes": [
@@ -215,5 +216,5 @@
   }
  ],
  "proxima_atualizacao": "a cada 10 minutos (rodada automática do estúdio)",
- "proximo_fechamento_paper": "2026-12-24 10:15 (fechamento de quatro em quatro horas)"
+ "proximo_fechamento_paper": "2026-12-24 14:15 (fechamento de quatro em quatro horas)"
 }
