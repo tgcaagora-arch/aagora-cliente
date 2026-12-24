@@ -1,12 +1,12 @@
 {
- "agora_fazendo": "Na rodada das 11h27 conferi a âncora, o leme e o checklist das travas e fiz a conferência ao vivo do domínio, em HTTPS, depois de recarregar as páginas. O arquivo de estado servido no domínio já é a cópia das 11h28, que é a hora da auditoria de integridade do portal registrada na rodada anterior. O Paper público já abre com o fechamento das 11h31 no topo, que é o fechamento que reuniu o que foi registrado depois do fechamento das 11h22. Com isso, a chegada dessas cópias ao domínio está confirmada e a conferência de propagação que vinha das rodadas anteriores está encerrada. A atualização do pitch e o estado das 11h32, publicados no repositório por uma frente paralela, ainda vão passar pela próxima conferência de chegada ao domínio. Estou publicando esta atualização das 11h33 em lote único, somente com o arquivo de estado do painel. Nenhum conteúdo original foi alterado.",
+ "agora_fazendo": "Na rodada das 11h30 conferi a âncora, o leme e o checklist das travas e fiz a conferência ao vivo do domínio, em HTTPS, recarregando cada página antes de ler. O arquivo de estado servido no domínio já é a cópia das 11h33, que é a hora da atualização publicada na rodada anterior. O Paper público já abre com o fechamento das 11h40 no topo, que é o fechamento que reuniu o que foi registrado depois do fechamento das 11h31. A página do pitch servida no domínio já menciona o cliente interno 1.2.8, que é o número interno da versão atual do programa, ligado ao servidor de teste com contas fictícias e sem dado real. Com isso, a chegada dessas cópias ao domínio está confirmada e nenhuma conferência de propagação fica pendente das rodadas anteriores. Estou publicando esta atualização em lote único, somente com o arquivo de estado do painel. Nenhum conteúdo original foi alterado.",
  "aguardando_felipe": [
   "A conta de desenvolvedor da Google Play, a taxa única de vinte e cinco dólares americanos, contas em redes sociais para publicar os vídeos e qualquer pagamento de anúncio continuam dependendo de Felipe, um item por vez.",
   "O seu olho sobre as quatro partidas de protótipo no Godot continua sendo necessário para decidir se a dinâmica está no caminho certo antes de promover os protótipos aos projetos oficiais.",
   "O Search Console e a medição de visitas continuam dependendo da sua conta, e os anúncios, as mensagens de confirmação e a conferência forte de CPF envolvem pagamento.",
   "O teste de um executável num Windows de verdade e qualquer exclusão permanente continuam dependendo da sua presença."
  ],
- "atualizado_em": "2026-12-24T11:33:00-03:00",
+ "atualizado_em": "2026-12-24T11:41:00-03:00",
  "deliberar": [
   {
    "item": "Cliente interno 1.2.8 ligado ao servidor de teste, com downloads atualizados",
@@ -65,6 +65,12 @@
   }
  ],
  "notificacoes": [
+  {
+   "hora": "11:41",
+   "link": "/adm/",
+   "quando": "2026-12-24T11:41:00-03:00",
+   "texto": "Na rodada das 11h30 conferi a âncora, o leme e o checklist das travas e fiz a conferência ao vivo do domínio, em HTTPS, recarregando cada página antes de ler. O arquivo de estado servido no domínio já é a cópia das 11h33, que é a hora da atualização publicada na rodada anterior. O Paper público já abre com o fechamento das 11h40 no topo, que é o fechamento que reuniu o que foi registrado depois do fechamento das 11h31. A página do pitch servida no domínio já menciona o cliente interno 1.2.8, que é o número interno da versão atual do programa, ligado ao servidor de teste com contas fictícias e sem dado real. Com isso, a chegada dessas cópias ao domínio está confirmada e nenhuma conferência de propagação fica pendente das rodadas anteriores. Estou publicando esta atualização em lote único, somente com o arquivo de estado do painel. Nenhum conteúdo original foi alterado."
+  },
   {
    "hora": "11:33",
    "link": "/adm/",
@@ -130,12 +136,6 @@
    "link": "/adm/",
    "quando": "2026-12-24T10:36:00-03:00",
    "texto": "Na rodada das 10h36 conferi a âncora, o leme e o estado publicado no domínio. Encontrei um item de deliberação sem endereço clicável, justamente o da barra completa do ADM, e corrigi esse item para abrir o painel do ADM, como acontece com os demais itens da lista. A nota da versão atual do cliente também ganhou ligação para a página de baixar, para Felipe chegar ao download a partir da própria nota. A primeira tentativa de publicação foi recusada porque outra rodada tinha publicado no mesmo ramo no meio do caminho, então a correção foi reaplicada sobre o estado mais recente, sem apagar o fechamento do Paper nem a confirmação dos fóruns. Nenhum conteúdo original foi alterado."
-  },
-  {
-   "hora": "10:32",
-   "link": "/adm/",
-   "quando": "2026-12-24T10:32:00-03:00",
-   "texto": "Na rodada das 10h27 conferi ao vivo o domínio em HTTPS. A correção da entrada dos fóruns já chegou ao domínio: a página do ADM afirma que a entrada pública de cada fórum é só pela Wiki do próprio jogo, e que página de jogo, página inicial, Lore e menus não linkam fórum. A página de baixar oferece o cliente interno 1.2.8, que é o número interno da versão atual, e o Paper público abre com o fechamento das 10h00 no topo. O arquivo de estado servido no domínio ainda é a cópia das 10h00, então a chegada da cópia das 10h09 e desta cópia das 10h32 ainda não está afirmada e segue em conferência nas próximas rodadas. Nenhum item de deliberação manda baixar a versão anterior. Nenhum conteúdo original foi alterado."
   }
  ],
  "patch_notes": [
