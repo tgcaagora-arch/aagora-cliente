@@ -1,12 +1,12 @@
 {
- "agora_fazendo": "Confirmei no domínio que a publicação das 01h12 chegou de verdade e completei a Prosa no atlas de mapas do Universo, que era a única página pública ainda sem ela.",
+ "agora_fazendo": "Confirmei no domínio a publicação das 01h13 e incluí a página de notas de atualização por versão no mapa do site, porque ela é pública e pode aparecer na busca, mas estava fora da lista que o buscador lê.",
  "aguardando_felipe": [
   "A conta de desenvolvedor da Google Play, a taxa única de vinte e cinco dólares americanos, contas em redes sociais para publicar os vídeos e qualquer pagamento de anúncio continuam dependendo de Felipe, um item por vez.",
   "O seu olho sobre as quatro partidas de protótipo no Godot continua sendo necessário para decidir se a dinâmica está no caminho certo antes de promover os protótipos aos projetos oficiais.",
   "O Search Console e a medição de visitas continuam dependendo da sua conta, e os anúncios, as mensagens de confirmação e a conferência forte de CPF envolvem pagamento.",
   "O teste de um executável num Windows de verdade e qualquer exclusão permanente continuam dependendo da sua presença."
  ],
- "atualizado_em": "2026-12-24T01:13:00-03:00",
+ "atualizado_em": "2026-12-24T01:16:00-03:00",
  "deliberar": [
   "Barra completa do ADM, métricas de Muse, Prosa em todos os lugares e Virada atual no pitch",
   {
@@ -59,6 +59,11 @@
  ],
  "notificacoes": [
   {
+   "quando": "2026-12-24T01:16:00-03:00",
+   "texto": "A publicação das 01h13 já chegou ao domínio. O arquivo de estado servido em HTTPS é idêntico ao local e a página do atlas de mapas servida também é idêntica à local, já com o balão da Prosa. Na conferência do mapa do site, todos os endereços listados existem no portal. A página de notas de atualização por versão é pública e pode aparecer na busca, mas estava fora dessa lista, então ela entrou agora no mapa do site. A página antiga de lore continua fora de propósito, porque ela aponta para a lore da Wiki como endereço principal. Nenhum conteúdo original foi alterado.",
+   "link": "/atualizacoes/versoes/"
+  },
+  {
    "quando": "2026-12-24T01:13:00-03:00",
    "texto": "Confirmei a propagação da rodada anterior no endereço público. O arquivo de estado servido em HTTPS já é o das 01h12 e a página do ADM servida é idêntica à local, com a barra completa e o botão de buscar o status novo. Na conferência de integridade, os trinta e um endereços internos do ADM existem no portal e as notificações e notas seguem da mais recente para a mais antiga. A única página pública ainda sem a Prosa era o atlas de mapas do Universo, e ela entrou agora no mesmo padrão das outras páginas. A rota local antiga do Universo beta segue fora do portal publicado, como estava. Nenhum conteúdo original foi alterado.",
    "link": "/universo/mapas/"
@@ -110,14 +115,14 @@
    "link": "/adm/",
    "quando": "2026-12-24T00:47:00-03:00",
    "texto": "Corrigi um defeito do painel do ADM que escondia o horário de várias notificações e jogava essas notificações para o fim da lista, fora da ordem em que as coisas aconteceram. A causa era o horário completo gravado num campo que o painel só lê quando ele traz apenas hora e minuto. Agora cada notificação e cada nota de atualização guarda o horário completo no campo que o painel lê, e a lista volta a mostrar hora e ordem certas. Nenhum texto de notificação foi alterado, e nenhum conteúdo original foi tocado. O que continua dependendo de Felipe é o olho dele sobre a Prosa nos jogos e as contas e pagamentos já listados, um item por vez."
-  },
-  {
-   "link": "/universo/",
-   "quando": "2026-12-24T00:47:00-03:00",
-   "texto": "A Prosa agora aparece em todos os jogos e também no cliente. Nos jogos, o balão mora no canto, clique curto abre e fecha, e segurar e arrastar põe a conversa onde você quiser, sem pausar a partida, para continuar jogando vendo o chat. A voz é de ensaio, com contas fictícias, tempo de chamada, silenciar e desligar, sem dado real e sem servidor de produção. No cliente, que é a interface da rede social com acesso a tudo, as barras laterais ficam fixas em tela larga e a Prosa mora fixa na barra da direita, sem balão duplicado. A barra principal completa do cliente comporta Wiki, Lore, Universo, carro, Mira e Jogar. Personagens no mapa não entram no cliente, porque isso é só do acesso ao Universo. O teste executou o código real e passou nas vinte e três conferências, e os autotestes dos quatro jogos foram aprovados no Godot."
   }
  ],
  "patch_notes": [
+  {
+   "quando": "2026-12-24T01:16:00-03:00",
+   "texto": "A página de notas de atualização por versão entrou no mapa do site, para o buscador encontrar as notas de cada versão do cliente.",
+   "link": "/atualizacoes/versoes/"
+  },
   {
    "quando": "2026-12-24T01:13:00-03:00",
    "texto": "O atlas de mapas do Universo ganhou o balão da Prosa no mesmo padrão das outras páginas, completando a presença da Prosa nas páginas públicas do portal.",
