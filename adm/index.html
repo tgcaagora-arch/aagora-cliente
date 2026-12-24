@@ -391,7 +391,7 @@ function render(d,forcar){
   ordenarNotificacoes(d.notificacoes,d.atualizado_em).forEach(function(x){x=objeto(x);var h=horaNotificacao(x);n.appendChild(li((h?'<b>'+esc(h)+'</b> — ':'')+esc(x.texto)+(x.link?' <a href="'+esc(x.link)+'">abrir</a>':'')));});
   var pl=document.getElementById('dash-patch');pl.innerHTML='';
   var pl2=document.getElementById('patch-lista');pl2.innerHTML='';
-  lista(d.patch_notes).forEach(function(x){x=objeto(x);var h='<b>'+esc(x.data)+'</b> — <a href="'+esc(x.link)+'">'+esc(x.titulo)+'</a>';pl.appendChild(li(h));pl2.appendChild(li(h));});
+  lista(d.patch_notes).forEach(function(x){x=objeto(x);var q=x.quando?new Date(x.quando):null;var data=x.data||(q&&!isNaN(q.getTime())?q.toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):'');var titulo=x.titulo||x.texto||'';if(!titulo)return;var h=(data?'<b>'+esc(data)+'</b> — ':'')+(x.link?'<a href="'+esc(x.link)+'">'+esc(titulo)+'</a>':esc(titulo));pl.appendChild(li(h));pl2.appendChild(li(h));});
   var ag=document.getElementById('dash-aguardando');ag.innerHTML='';
   lista(d.aguardando_felipe).forEach(function(x){ag.appendChild(li(esc(x)));});
   var caixa=document.getElementById('dash-deliberar');caixa.innerHTML='';

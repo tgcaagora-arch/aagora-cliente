@@ -1,12 +1,20 @@
 {
-  "agora_fazendo": "Simplifiquei a página de jogar para ficar só a primeira parte limpa e intuitiva, com links de download na imagem dos quatro jogos e no globo redondo central. A página de detalhes do download ficou como estava, perfeita, com imagem central e detalhes.",
+  "agora_fazendo": "Corrigi o ícone do modo de direção do Universo. A frente do automóvel agora é só traço claro, na mesma circunferência escura e na mesma força dos botões À e jogar.",
   "aguardando_felipe": [
     "O seu olho sobre as quatro partidas de protótipo no Godot continua sendo necessário para decidir se a dinâmica está no caminho certo antes de promover os protótipos aos projetos oficiais.",
     "O Search Console e a medição de visitas continuam dependendo da sua conta, e os anúncios, as mensagens de confirmação e a conferência forte de CPF envolvem pagamento.",
     "O teste de um executável num Windows de verdade e qualquer exclusão permanente continuam dependendo da sua presença."
   ],
-  "atualizado_em": "2026-12-23T22:46:00-03:00",
+  "atualizado_em": "2026-12-23T22:49:00-03:00",
   "deliberar": [
+    {
+      "item": "Ícone de direção do Universo em traço minimalista, ao lado dos botões À e jogar",
+      "link": "/universo/"
+    },
+    {
+      "item": "Notas de atualização do ADM aparecendo nos dois formatos, sem item vazio",
+      "link": "/adm/"
+    },
     {
       "item": "Jogar só com a primeira parte limpa, sem os quatro jogos repetidos embaixo",
       "link": "/jogar/"
@@ -229,6 +237,16 @@
   ],
   "notificacoes": [
     {
+      "quando": "2026-12-23T22:49:00-03:00",
+      "texto": "Carruzinha do Universo em traço minimalista, sem carro colorido preenchido, no mesmo estilo dos botões À e jogar.",
+      "link": "/universo/"
+    },
+    {
+      "quando": "2026-12-23T22:48:00-03:00",
+      "texto": "Notas de atualização do ADM aparecendo de novo, nos dois formatos, sem item vazio.",
+      "link": "/adm/"
+    },
+    {
       "quando": "2026-12-23T22:46:00-03:00",
       "texto": "Página de jogar simplificada: só a primeira parte, com download intuitivo na imagem e no globo. Detalhes do download preservados.",
       "link": "/jogar/"
@@ -276,19 +294,19 @@
       "link": "/wiki/lore/",
       "quando": "2026-12-23T22:10:00-03:00",
       "texto": "Refiz a diagramação visual da Lore dentro da Wiki, porque Felipe disse que o print estava mal diagramado e que ele nem clica. Preservei o conceito aprovado: escolher um dos quatro decks liberados, história contada em cenas concatenadas dos cards, filtros de personagem e de elemento, cartas mestres e campeões convidados e navegação entre histórias. A apresentação ficou limpa e espaçosa, com escolhas grandes, ilustração da cena respirando em largura inteira e texto em coluna confortável. História nova continua marcada como proposta para Felipe deliberar."
-    },
-    {
-      "link": "/wiki/lore/",
-      "quando": "2026-12-23T22:05:00-03:00",
-      "texto": "Refiz a Lore dentro da Wiki como formato história, a partir da síntese de Felipe. Ao entrar em Lore, a pessoa escolhe uma das quatro opções, que são os decks liberados e os quatro pontos de vista. Depois ela vê a história contada numa apresentação de cenas compostas em concatenação dos cards do deck escolhido, como resumo das ilustrações daquele deck. Cada história é uma história, sem precisar amarrar uma na outra. Cartas mestres e campeões de outros decks aparecem presentes em momentos da apresentação. História nova continua marcada como proposta para Felipe deliberar."
-    },
-    {
-      "link": "/adm/",
-      "quando": "2026-12-23T22:00:00-03:00",
-      "texto": "Corrigi o painel do ADM para proteger os votos de deliberação guardados no navegador. Antes, se esses votos estivessem guardados num formato inesperado, a tela podia quebrar inteira ao abrir. Agora só os votos válidos são aproveitados, o restante é descartado com segurança e o painel continua funcionando normalmente. Nenhum conteúdo original foi alterado."
     }
   ],
   "patch_notes": [
+    {
+      "quando": "2026-12-23T22:49:00-03:00",
+      "texto": "Ícone de direção do Universo em traço minimalista, na mesma circunferência dos outros botões.",
+      "link": "/universo/"
+    },
+    {
+      "quando": "2026-12-23T22:48:00-03:00",
+      "texto": "Painel do ADM mostrando as notas de atualização nos dois formatos.",
+      "link": "/adm/"
+    },
     {
       "quando": "2026-12-23T22:46:00-03:00",
       "texto": "Jogar limpo e intuitivo, sem repetição dos quatro jogos embaixo.",
