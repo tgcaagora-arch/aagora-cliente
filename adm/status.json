@@ -1,12 +1,16 @@
 {
-  "agora_fazendo": "São 23h40 e estou corrigindo o horário mostrado no painel do ADM. As horas das notificações, das notas de atualização e da última atualização agora são sempre mostradas no horário de São Paulo, mesmo quando o navegador de quem abre o painel está em outro fuso. Antes, quem abrisse o painel de outro lugar veria uma hora diferente da hora em que o trabalho foi feito, o que confundia o acompanhamento.",
+  "agora_fazendo": "Jogos corrigidos a partir do teste de Felipe. Age Agora com arrastar carta para o patamar certo, dois patamares claros e clique para ampliar a carta. Virada com arrastar para a pilha e mesa verde grande com respiro. Prosa pelo balão nos quatro jogos, com contas fictícias. Cliente abrindo na tela inicial travada, pedindo login, e instalador interno 1.2.5 com atalho único e reparo de atalhos sem reinstalar o jogo. Autotestes dos quatro jogos aprovados no Godot e verificação do instalador aprovada. Sem teste em Windows real e sem assinatura digital.",
   "aguardando_felipe": [
     "O seu olho sobre as quatro partidas de protótipo no Godot continua sendo necessário para decidir se a dinâmica está no caminho certo antes de promover os protótipos aos projetos oficiais.",
     "O Search Console e a medição de visitas continuam dependendo da sua conta, e os anúncios, as mensagens de confirmação e a conferência forte de CPF envolvem pagamento.",
     "O teste de um executável num Windows de verdade e qualquer exclusão permanente continuam dependendo da sua presença."
   ],
-  "atualizado_em": "2026-12-23T23:40:00-03:00",
+  "atualizado_em": "2026-12-24T00:02:00-03:00",
   "deliberar": [
+    {
+      "item": "Jogos corrigidos do teste: Age Agora, Virada, Prosa nos quatro, login do cliente e atalho reparável",
+      "link": "/baixar/"
+    },
     {
       "item": "Painel do ADM mostrando datas e horas sempre no horário de São Paulo",
       "link": "/adm/"
@@ -277,6 +281,10 @@
   ],
   "notificacoes": [
     {
+      "hora": "00:02",
+      "texto": "Jogos corrigidos do teste de Felipe: Age Agora arrasta e amplia carta com dois patamares, Virada arrasta para a pilha em mesa verde com respiro, Prosa nos quatro jogos, cliente pede login e instalador 1.2.5 repara atalhos sem reinstalar."
+    },
+    {
       "link": "/adm/",
       "quando": "2026-12-23T23:40:00-03:00",
       "texto": "O painel do ADM agora mostra todas as datas e horas no horário de São Paulo, mesmo quando o navegador está em outro fuso. Assim, a hora que aparece na tela é sempre a hora em que o trabalho foi feito."
@@ -330,14 +338,13 @@
       "link": "/universo/",
       "quando": "2026-12-23T22:49:00-03:00",
       "texto": "Carruzinha do Universo em traço minimalista, sem carro colorido preenchido, no mesmo estilo dos botões À e jogar."
-    },
-    {
-      "link": "/adm/",
-      "quando": "2026-12-23T22:48:00-03:00",
-      "texto": "Notas de atualização do ADM aparecendo de novo, nos dois formatos, sem item vazio."
     }
   ],
   "patch_notes": [
+    {
+      "data": "2026-12-24",
+      "texto": "Cliente interno 1.2.5: login na abertura, atalho único reparável, Age Agora com arrastar e ampliar, Virada em mesa verde com arrastar para a pilha e Prosa nos quatro jogos."
+    },
     {
       "link": "/adm/",
       "quando": "2026-12-23T23:40:00-03:00",
