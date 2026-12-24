@@ -393,15 +393,18 @@ function resumo(itens){
   try{localStorage.setItem('aagora-adm-dashboard-votos',JSON.stringify(votos));}catch(e){}
 }
 var ultimoStatus=null;var ultimoStatusTexto='';
+function atualizarLinhaTempo(d){
+  document.getElementById('dash-proxima').textContent='Próxima atualização: '+textoProximaAtualizacao(d.atualizado_em)+' · Próximo fechamento do Paper: '+textoProximoFechamentoPaper()+' (fechamento de quatro em quatro horas)';
+}
 function render(d,forcar){
   d=objeto(d);
   var textoStatus=JSON.stringify(d);
-  if(!forcar&&textoStatus===ultimoStatusTexto)return;
+  if(!forcar&&textoStatus===ultimoStatusTexto){atualizarLinhaTempo(d);return;}
   ultimoStatusTexto=textoStatus;
   ultimoStatus=d;
   document.getElementById('dash-agora').textContent=textoLimpo(d.agora_fazendo);
   document.getElementById('dash-atualizado').textContent=textoAtualizado(d.atualizado_em);
-  document.getElementById('dash-proxima').textContent='Próxima atualização: '+textoProximaAtualizacao(d.atualizado_em)+' · Próximo fechamento do Paper: '+textoProximoFechamentoPaper()+' (fechamento de quatro em quatro horas)';
+  atualizarLinhaTempo(d);
   var n=document.getElementById('dash-notificacoes');n.innerHTML='';
   ordenarNotificacoes(d.notificacoes,d.atualizado_em).forEach(function(x){x=objeto(x);var texto=textoLimpo(x.texto);if(!texto)return;var h=horaNotificacao(x);n.appendChild(li((h?'<b>'+esc(h)+'</b> — ':'')+esc(texto)+(linkValido(x.link)?' <a href="'+esc(linkValido(x.link))+'">abrir</a>':'')));});
   var pl=document.getElementById('dash-patch');pl.innerHTML='';
