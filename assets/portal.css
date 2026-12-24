@@ -694,3 +694,8 @@ body{padding-top:49px}
  .prosa-amigo-texto,.prosa-amigos-nota{display:none}
  .prosa-amigo{justify-content:center;padding:6px 2px}
  .prosa-amigos{padding-right:6px}}
+
+/* Download pela imagem dos quatro jogos: clique baixa pelo cliente; botão direito continua abrindo a imagem. */
+.hero2x2 a.quad,.hero2x2 a.hero-centro{color:inherit;text-decoration:none;cursor:pointer}
+.hero2x2 a.quad{display:block}
+.hero2x2 a.quad:focus-visible,.hero2x2 a.hero-centro:focus-visible{outline:3px solid #e8c15a;outline-offset:-3px;z-index:6}

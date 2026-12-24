@@ -1,12 +1,16 @@
 {
-  "agora_fazendo": "A Wiki ganhou páginas próprias e a Lore ficou só com a barra padrão, sem tocar no Universo aprovado. Também corrigi o botão de copiar as notas do painel do ADM, que ainda avisava que tinha copiado sem esperar a confirmação do navegador. O próximo item para deliberar, um por vez, é a Wiki em páginas próprias, ainda como proposta de apresentação.",
+  "agora_fazendo": "Corrigi os links da imagem dos quatro jogos nas páginas de baixar e jogar. Clicar num jogo baixa pelo cliente principal, clicar no Àagora central baixa o cliente principal e abrir a imagem em nova guia continua sendo gesto do botão direito.",
   "aguardando_felipe": [
     "O seu olho sobre as quatro partidas de protótipo no Godot continua sendo necessário para decidir se a dinâmica está no caminho certo antes de promover os protótipos aos projetos oficiais.",
     "O Search Console e a medição de visitas continuam dependendo da sua conta, e os anúncios, as mensagens de confirmação e a conferência forte de CPF envolvem pagamento.",
     "O teste de um executável num Windows de verdade e qualquer exclusão permanente continuam dependendo da sua presença."
   ],
-  "atualizado_em": "2026-12-23T22:35:00-03:00",
+  "atualizado_em": "2026-12-23T22:36:00-03:00",
   "deliberar": [
+    {
+      "item": "Links de download na imagem dos quatro jogos em baixar e jogar",
+      "link": "/baixar/"
+    },
     {
       "item": "Wiki em páginas próprias e Lore só com a barra padrão",
       "link": "/wiki/"
@@ -213,6 +217,11 @@
   ],
   "notificacoes": [
     {
+      "quando": "2026-12-23T22:36:00-03:00",
+      "texto": "Imagem dos quatro jogos com download pelo cliente nas páginas de baixar e jogar, preservando visual aprovado, download antigo e ressalvas honestas.",
+      "link": "/baixar/"
+    },
+    {
       "quando": "2026-12-23T22:35:00-03:00",
       "texto": "Wiki em páginas próprias, com regiões, lugares, personagens e ruas propostos, e Lore só com a barra padrão. Universo aprovado não foi tocado."
     },
@@ -265,14 +274,14 @@
       "link": "/paper/#wiki-lore-fandom-2026-12-23",
       "quando": "2026-12-23T21:52:00-03:00",
       "texto": "São 21h52 e terminei a reconstrução da Wiki e da Lore com estrutura de fandom, sem consignar lore nova."
-    },
-    {
-      "link": "/paper/#age-traducao-codigo-antigo-2026-12-23",
-      "quando": "2026-12-23T21:47:00-03:00",
-      "texto": "O Age Agora foi traduzido do código antigo para o Godot, com mesa aberta, fundo de multidão, heróis à esquerda, aliados na frente e efeito atrás. Duelo, Virada e Autochess não foram tocados. O autoteste foi aprovado e falta o olho de Felipe."
     }
   ],
   "patch_notes": [
+    {
+      "quando": "2026-12-23T22:36:00-03:00",
+      "texto": "Clique num jogo da imagem para baixar pelo cliente, ou no Àagora central para baixar o cliente principal.",
+      "link": "/baixar/"
+    },
     {
       "quando": "2026-12-23T22:35:00-03:00",
       "texto": "Wiki dividida em páginas próprias robustas e barra própria da Lore removida."
