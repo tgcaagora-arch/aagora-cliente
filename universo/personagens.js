@@ -5,10 +5,11 @@
    uma só: o personagem é ativado no mapa da coisa que a pessoa está vendo.
    No globo, os pinos moram sobre o planeta, agrupados na região de cada um
    e presos dentro do disco real do globo. Na Liga, moram sobre o território
-   da região deles na mesa diplomática. Numa região, aparecem só os
-   personagens daquela região, junto ao pino da carta de cada um no mapa
-   aberto, acompanhando zoom e arrasto. Na cena e no modo de direção, nenhum
-   pino flutua por cima da tela. A tela cheia "Encontrar no Universo" mora na
+   da região deles na mesa diplomática. No mapa da região, esta camada não
+   desenha nada: o mapa já vem com os vinte personagens, cada um no pino de
+   ilustração da carta dele, e duplicar pinos por cima só polui e intercepta
+   o clique da carruzinha (Felipe, 2026-12-23 noite). Na cena e no modo de
+   direção, nenhum pino flutua por cima da tela. A tela cheia "Encontrar no Universo" mora na
    Wiki: /wiki/biblioteca/ — o pino liga direto no registro.
    Barra principal (À ▶ à esquerda, Personagens à direita) fica ACIMA do menu
    de explorar: z-index 60, acima do canvas/menu da região e do detalhe. */
@@ -25,14 +26,6 @@
     '#pers-mapa .pino:hover,#pers-mapa .pino:focus-visible{border-color:#fff;z-index:5}',
     '#pers-mapa .pino .rot{position:absolute;left:50%;top:112%;transform:translateX(-50%) rotate(45deg);white-space:nowrap;background:rgba(4,10,24,.85);color:#eef1f8;font:600 11px system-ui,sans-serif;padding:2px 8px;border-radius:999px;opacity:0;pointer-events:none}',
     '#pers-mapa .pino:hover .rot,#pers-mapa .pino:focus-visible .rot{opacity:1}',
-    /* Barra inteira, sem corte e sem cobrir a instrução de clique nem os
-       botões de região do Godot, que moram nos últimos ~100px da tela
-       (print de Felipe, 2026-12-23: barra sobreposta e cortada). */
-    '#pers-barra{position:fixed;left:50%;bottom:112px;transform:translateX(-50%);z-index:55;display:none;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;background:rgba(10,20,40,.92);border:1px solid #c9a22744;border-radius:18px;padding:7px 12px;width:max-content;max-width:min(96vw,1040px);box-sizing:border-box}',
-    '#pers-barra.aberto{display:flex}',
-    '#pers-barra select{background:#101e3d;color:#eef1f8;border:1px solid #c9a22744;border-radius:999px;padding:7px 10px;font-size:13px}',
-    '#pers-barra a{color:#e8c15a;font:600 13px system-ui,sans-serif;text-decoration:none;white-space:nowrap}',
-    '#pers-barra .conta{color:#aebadd;font-size:12px;white-space:nowrap}',
     '#pers-det{position:fixed;right:14px;top:58px;z-index:50;width:min(360px,calc(100vw - 28px));max-height:calc(100vh - 140px);overflow:auto;background:rgba(10,20,40,.96);border:1px solid #c9a22766;border-radius:16px;padding:14px;box-sizing:border-box;display:none;color:#eef1f8;font-family:system-ui,sans-serif}',
     '#pers-det.aberto{display:block}',
     '#pers-det img{width:100%;max-height:220px;object-fit:cover;border-radius:12px;display:block}',
@@ -42,7 +35,6 @@
     '#pers-det .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}',
     '#pers-det .links a{border:1px solid #c9a22766;border-radius:999px;padding:8px 12px;color:#eef1f8;text-decoration:none;font-size:13px}',
     '#pers-det .links a:hover{color:#e8c15a;border-color:#e8c15a}',
-    '@media(max-width:640px){#pers-barra{bottom:150px;max-width:96vw}#pers-barra a{white-space:normal;text-align:center}}'
   ].join('\n');
   document.head.appendChild(css);
 
@@ -57,22 +49,17 @@
   mapa.setAttribute('aria-label', 'Personagens transitando no mapa do Universo');
   document.body.appendChild(mapa);
 
-  var barra = document.createElement('div');
-  barra.id = 'pers-barra';
-  barra.innerHTML = '<select aria-label="Região dos personagens"></select>' +
-    '<span class="conta" role="status"></span>' +
-    '<a href="/wiki/biblioteca/?jogo=age">Buscar na Wiki do Age →</a>' +
-    '<a href="/wiki/biblioteca/">Biblioteca da Wiki →</a>';
-  document.body.appendChild(barra);
+  /* Sem barra de filtro (Felipe, 2026-12-23 noite): ela não mudava a
+     posição de nada. Os atalhos que funcionam moram no detalhe do
+     personagem. No globo e na Liga, o botão só mostra ou esconde. */
 
   var det = document.createElement('div');
   det.id = 'pers-det'; det.setAttribute('role', 'dialog');
   det.setAttribute('aria-label', 'Personagem no mapa');
   document.body.appendChild(det);
 
-  var selRegiao = barra.querySelector('select'), conta = barra.querySelector('.conta');
   var todos = [], pinos = [], aberto = false, raf = null;
-  var contextoDesenhado = '', contaMostrada = '';
+  var contextoDesenhado = '';
   var reduz = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function esc(s) { return (s || '').toString().replace(/[&<>"']/g, function (c) {
@@ -162,23 +149,14 @@
   function desenhar() {
     var u = estadoUniverso();
     var ctx = contexto(u);
-    contextoDesenhado = ctx + '|' + (u && u.regiao ? u.regiao : '') + '|' + selRegiao.value;
+    contextoDesenhado = ctx + '|' + (u && u.regiao ? u.regiao : '');
     var visiveis = [];
-    if (ctx === 'regiao' && u.regiao) {
-      /* Na região, só os personagens daquela região: os vinte do deck e as
-         situações mestres, que aparecem conforme o filtro do mapa. O
-         seletor acompanha a região aberta e fica travado nela. */
-      selRegiao.value = u.regiao;
-      selRegiao.disabled = true;
-      visiveis = todos.filter(function (p) {
-        return p.regiao === u.regiao || p.origem === 'mestre';
-      });
+    if (ctx === 'regiao' || ctx === 'outro') {
+      /* Região, cena e direção: nenhuma camada duplicada por cima. Os
+         vinte personagens já moram nos pinos do mapa da região. */
+      visiveis = [];
     } else {
-      selRegiao.disabled = false;
-      var regiao = selRegiao.value;
-      var lista = todos.filter(function (p) {
-        return !regiao || regiaoDoPino(p) === regiao;
-      });
+      var lista = todos.slice();
       /* Um punhado legível por vez, intercalando as regiões para cada uma
          aparecer no seu lugar, em vez de vinte pinos de uma região só. */
       var filas = {};
@@ -211,14 +189,14 @@
     });
     posicionar(0);
   }
-  function mostrarConta(texto) {
-    if (texto !== contaMostrada) { contaMostrada = texto; conta.textContent = texto; }
-  }
   function posicionar(t) {
     var u = estadoUniverso();
     var ctx = contexto(u);
-    /* Na Liga, a barra sobe para não cobrir o botão de voltar ao globo. */
-    barra.style.bottom = ctx === 'liga' ? '148px' : '';
+    /* A camada só existe sobre o globo e na Liga. Na região, na cena e na
+       direção ela some por inteiro, sem interceptar clique nenhum. */
+    var mostrar = aberto && (ctx === 'globo' || ctx === 'liga');
+    mapa.style.display = mostrar ? 'block' : 'none';
+    if (!mostrar) det.classList.remove('aberto');
     var largura = window.innerWidth, altura = window.innerHeight;
     var lugares = {};
     if (ctx === 'regiao' && u.lugares) {
@@ -278,22 +256,13 @@
       pin.el.style.left = x + 'px';
       pin.el.style.top = y + 'px';
     });
-    if (ctx === 'regiao' && u.regiao) {
-      mostrarConta(naTela + ' personagens em ' + u.regiao + ' · junto ao pino da carta');
-    } else if (ctx === 'liga') {
-      mostrarConta(naTela + ' personagens na Liga · cada um no território da sua região');
-    } else if (ctx === 'globo') {
-      mostrarConta(naTela + ' personagens sobre o globo · nas regiões deles');
-    } else {
-      mostrarConta('Personagens aparecem no globo, na Liga e no mapa da região');
-    }
   }
   function animar(t) {
     if (!aberto) return;
     /* Mudou de contexto (globo, Liga, região, cena), redesenha a seleção
        para o mapa que a pessoa está vendo agora. */
     var u = estadoUniverso();
-    var chave = contexto(u) + '|' + (u && u.regiao ? u.regiao : '') + '|' + selRegiao.value;
+    var chave = contexto(u) + '|' + (u && u.regiao ? u.regiao : '');
     if (todos.length && chave !== contextoDesenhado) desenhar();
     else posicionar(t || 0);
     raf = requestAnimationFrame(animar);
@@ -324,25 +293,32 @@
     aberto = !aberto;
     btn.setAttribute('aria-pressed', aberto ? 'true' : 'false');
     mapa.classList.toggle('aberto', aberto);
-    barra.classList.toggle('aberto', aberto);
     if (!aberto) {
       det.classList.remove('aberto');
       if (raf) cancelAnimationFrame(raf);
       return;
     }
     if (!todos.length) {
-      conta.textContent = 'Carregando personagens…';
       fetch('personagens.json').then(function (r) { return r.json(); }).then(function (d) {
         todos = d.personagens;
-        var regioes = Array.from(new Set(todos.map(function (p) { return p.regiao; })));
-        selRegiao.innerHTML = '<option value="">Todas as regiões</option>' + regioes.map(function (r) {
-          return '<option>' + esc(r) + '</option>'; }).join('');
         desenhar(); animar(0);
-      }).catch(function () { conta.textContent = 'Não carregou. Recarrega (Ctrl+F5).'; });
+      }).catch(function () { btn.textContent = 'Personagens no mapa'; });
     } else { desenhar(); animar(0); }
   }
   btn.addEventListener('click', alternar);
-  selRegiao.addEventListener('change', desenhar);
+  /* No globo e na Liga, o botão de personagens fica, para a pessoa
+     escolher onde ir. No mapa bidimensional ele some: os pinos do mapa
+     já são os personagens, presentes sem precisar mandar exibir
+     (Felipe, 2026-12-23 noite). O vigia acompanha a tela atual mesmo
+     com a camada fechada. */
+  setInterval(function () {
+    var ctx = contexto(estadoUniverso());
+    btn.style.display = ctx === 'regiao' ? 'none' : '';
+    if (ctx === 'regiao' || ctx === 'outro') {
+      mapa.style.display = 'none';
+      det.classList.remove('aberto');
+    }
+  }, 400);
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') det.classList.remove('aberto');
   });

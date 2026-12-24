@@ -1,12 +1,16 @@
 {
-  "agora_fazendo": "Corrigi o painel do ADM para ele mostrar somente texto de verdade nos campos principais. Antes, se o arquivo de estado trouxesse um campo em formato inesperado, a tela podia mostrar um objeto sem sentido em vez de deixar o campo limpo.",
+  "agora_fazendo": "Universo sem duplicação de personagens. No globo e na Liga, o botão de personagens continua mostrando os pinos de gravura para a pessoa escolher onde ir. No mapa bidimensional da região, os pinos já são os personagens das cartas, presentes sem botão de personagens, sem atalho do carro e sem barra de filtro. Os distritos de cada região entraram como proposta para deliberar, com habitação popular, campus, Ágora em toda região, bairros residencial, comercial e misto, rua de protesto, porto e rio junto ao porto. Autoteste completo do Universo aprovado no Godot e teste da camada da página aprovado. Commit local do Godot 85eaed3, sobre 1b6c55f. Nenhum conteúdo original foi alterado.",
   "aguardando_felipe": [
     "O seu olho sobre as quatro partidas de protótipo no Godot continua sendo necessário para decidir se a dinâmica está no caminho certo antes de promover os protótipos aos projetos oficiais.",
     "O Search Console e a medição de visitas continuam dependendo da sua conta, e os anúncios, as mensagens de confirmação e a conferência forte de CPF envolvem pagamento.",
     "O teste de um executável num Windows de verdade e qualquer exclusão permanente continuam dependendo da sua presença."
   ],
-  "atualizado_em": "2026-12-23T23:29:00-03:00",
+  "atualizado_em": "2026-12-23T23:38:00-03:00",
   "deliberar": [
+    {
+      "item": "Universo sem duplicação, com distritos como proposta para deliberar",
+      "link": "/universo/"
+    },
     {
       "item": "Painel do ADM mostrando somente texto de verdade nos campos principais",
       "link": "/adm/"
