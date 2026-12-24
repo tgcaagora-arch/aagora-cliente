@@ -26,7 +26,16 @@
       respostas: [] }
   ];
   function ler() {
-    try { return JSON.parse(localStorage.getItem(CHAVE) || '[]'); } catch (e) { return []; }
+    try {
+      var lista = JSON.parse(localStorage.getItem(CHAVE) || '[]');
+      if (!Array.isArray(lista)) return [];
+      return lista.filter(function (t) {
+        return t && typeof t === 'object' && t.id && t.titulo;
+      }).map(function (t) {
+        if (!Array.isArray(t.respostas)) t.respostas = [];
+        return t;
+      });
+    } catch (e) { return []; }
   }
   function salvar(lista) {
     try { localStorage.setItem(CHAVE, JSON.stringify(lista)); } catch (e) {}
@@ -34,7 +43,12 @@
   function esc(t) { var d = document.createElement('div'); d.textContent = t == null ? '' : String(t); return d.innerHTML; }
   var filtro = 'todos';
   function render() {
-    var todos = oficiais.concat(ler());
+    var locais = ler();
+    var idsLocais = {};
+    locais.forEach(function (t) { idsLocais[t.id] = true; });
+    // Copia local de topico oficial (com respostas) substitui o oficial,
+    // sem duplicar o topico quando a pagina recarrega.
+    var todos = locais.concat(oficiais.filter(function (t) { return !idsLocais[t.id]; }));
     caixa.innerHTML = '';
     var visiveis = todos.filter(function (t) { return filtro === 'todos' || t.tipo === filtro; });
     if (!visiveis.length) {

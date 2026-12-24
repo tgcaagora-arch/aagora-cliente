@@ -177,7 +177,7 @@ function trocarJogo(jogo) {
   renderIndice();
   if (estado.atual) selecionar(estado.atual, true); else renderLista();
 }
-fetch('/wiki/biblioteca/dados.json').then(function (resp) { return resp.json(); }).then(function (dados) {
+fetch('/wiki/biblioteca/dados.json').then(function (resp) { if (!resp.ok) throw new Error('dados ' + resp.status); return resp.json(); }).then(function (dados) {
   estado.dados = dados;
   ['busca', 'ordem', 'incluir-fora'].forEach(function (id) {
     $(id).addEventListener('input', renderLista);
@@ -191,7 +191,7 @@ fetch('/wiki/biblioteca/dados.json').then(function (resp) { return resp.json(); 
   var carta = params.get('carta');
   var inicial = dados.registros.filter(function (r) { return r.id === carta; })[0] ||
     dados.registros.filter(function (r) { return r.estado === 'liberado'; })[0];
-  selecionar(inicial.id, false);
+  if (inicial) selecionar(inicial.id, false);
 }).catch(function () {
   $('ficha').innerHTML = '<div class="detalhe"><p>Não consegui carregar os dados do catálogo. ' +
     'Recarregue a página; o registro completo segue em <a href="/wiki/">/wiki/</a>.</p></div>';
