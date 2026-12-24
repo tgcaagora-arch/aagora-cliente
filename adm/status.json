@@ -1,18 +1,21 @@
 {
- "agora_fazendo": "Confirmei ao vivo que a correção da entrada dos fóruns, publicada às 10h08, já chegou ao domínio. A página do ADM diz que a entrada pública de cada fórum é só pela Wiki do próprio jogo. O arquivo de estado servido no domínio ainda é a cópia das 10h00, então a propagação do estado segue em conferência, sem entrega nova inventada.",
+ "agora_fazendo": "Corrigi o item de deliberação da barra completa do ADM, que estava sem endereço clicável, e ele agora abre o painel do ADM como os outros itens. Também liguei a nota da versão atual do cliente à página de baixar. Agora estou publicando essa correção do painel e conferindo a chegada dela ao domínio.",
  "aguardando_felipe": [
   "A conta de desenvolvedor da Google Play, a taxa única de vinte e cinco dólares americanos, contas em redes sociais para publicar os vídeos e qualquer pagamento de anúncio continuam dependendo de Felipe, um item por vez.",
   "O seu olho sobre as quatro partidas de protótipo no Godot continua sendo necessário para decidir se a dinâmica está no caminho certo antes de promover os protótipos aos projetos oficiais.",
   "O Search Console e a medição de visitas continuam dependendo da sua conta, e os anúncios, as mensagens de confirmação e a conferência forte de CPF envolvem pagamento.",
   "O teste de um executável num Windows de verdade e qualquer exclusão permanente continuam dependendo da sua presença."
  ],
- "atualizado_em": "2026-12-24T10:32:00-03:00",
+ "atualizado_em": "2026-12-24T10:36:00-03:00",
  "deliberar": [
   {
    "item": "Cliente interno 1.2.8 ligado ao servidor de teste, com downloads atualizados",
    "link": "/baixar/"
   },
-  "Barra completa do ADM, métricas de Muse, Prosa em todos os lugares e Virada atual no pitch",
+  {
+   "item": "Barra completa do ADM, métricas de Muse, Prosa em todos os lugares e Virada atual no pitch",
+   "link": "/adm/"
+  },
   {
    "item": "Deliberação do ADM desmarcando ao clicar de novo na opção já marcada",
    "link": "/adm/"
@@ -62,6 +65,12 @@
   }
  ],
  "notificacoes": [
+  {
+   "hora": "10:36",
+   "link": "/adm/",
+   "quando": "2026-12-24T10:36:00-03:00",
+   "texto": "Na rodada das 10h36 conferi a âncora, o leme e o estado publicado no domínio. Encontrei um item de deliberação sem endereço clicável, justamente o da barra completa do ADM, e corrigi esse item para abrir o painel do ADM, como acontece com os demais itens da lista. A nota da versão atual do cliente também ganhou ligação para a página de baixar, para Felipe chegar ao download a partir da própria nota. A primeira tentativa de publicação foi recusada porque outra rodada tinha publicado no mesmo ramo no meio do caminho, então a correção foi reaplicada sobre o estado mais recente, sem apagar o fechamento do Paper nem a confirmação dos fóruns. Nenhum conteúdo original foi alterado."
+  },
   {
    "hora": "10:32",
    "link": "/adm/",
@@ -124,14 +133,11 @@
    "link": "/universo/mapas/",
    "quando": "2026-12-24T01:13:00-03:00",
    "texto": "Confirmei a propagação da rodada anterior no endereço público. O arquivo de estado servido em HTTPS já é o das 01h12 e a página do ADM servida é idêntica à local, com a barra completa e o botão de buscar o status novo. Na conferência de integridade, os trinta e um endereços internos do ADM existem no portal e as notificações e notas seguem da mais recente para a mais antiga. A única página pública ainda sem a Prosa era o atlas de mapas do Universo, e ela entrou agora no mesmo padrão das outras páginas. A rota local antiga do Universo beta segue fora do portal publicado, como estava. Nenhum conteúdo original foi alterado."
-  },
-  {
-   "quando": "2026-12-24T01:12:00-03:00",
-   "texto": "Barra do ADM refeita com acesso completo no estilo aprovado, botão de status explicado, voltar ao topo acessível, métricas sem deliberação de Felipe, Prosa em quarenta e quatro páginas onde faltava e Virada do pitch na mesa verde atual."
   }
  ],
  "patch_notes": [
   {
+   "link": "/baixar/",
    "quando": "2026-12-24T01:35:00-03:00",
    "texto": "Cliente ligado ao mesmo servidor de teste do navegador, com a mesma conta fictícia, mesma Prosa e mesma presença. Quatro jogos reexportados do Godot e downloads atualizados.",
    "versao": "1.2.8"
