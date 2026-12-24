@@ -1,12 +1,12 @@
 {
- "agora_fazendo": "Na rodada das 11h14 conferi ao vivo, em HTTPS, o painel do ADM, o arquivo de estado e a página do Paper no domínio. O painel carregou mostrando as notificações e o horário, sem ficar preso em carregando, o que confirma que a correção do carregador publicada às 11h05 já chegou ao domínio. O arquivo de estado servido no domínio já é a cópia das 11h12, que é a hora da atualização anterior a esta. O Paper público já abre com o fechamento das 11h04 no topo, que é o fechamento que reuniu o que foi registrado depois do fechamento das 10h52. Com isso, a conferência de propagação que vinha das rodadas anteriores está encerrada, sem entrega nova inventada. Estou publicando esta atualização das 11h16 em lote único e conferindo a chegada dela ao domínio. Nenhum conteúdo original foi alterado.",
+ "agora_fazendo": "Na rodada das 11h21 conferi a âncora, o leme, o checklist das travas, o repositório e a leitura pública disponível. O fechamento das 11h22 do Paper já está publicado no repositório, reunindo o painel que voltou a carregar no domínio e o fechamento das 11h04 confirmado no Paper público. A leitura pública em cache disponível nesta rodada foi recolhida às 11h03, que é a hora da cópia guardada pelo leitor, e ainda mostra o estado das 10h53 e o Paper com o fechamento das 10h48 no topo. Por isso, a chegada ao domínio do estado das 11h16, do fechamento das 11h13 e do fechamento das 11h22 ainda não foi afirmada a partir dessa leitura e segue para a próxima conferência ao vivo. Estou publicando esta atualização das 11h27 em lote único, somente com o arquivo de estado do painel. Nenhum conteúdo original foi alterado.",
  "aguardando_felipe": [
   "A conta de desenvolvedor da Google Play, a taxa única de vinte e cinco dólares americanos, contas em redes sociais para publicar os vídeos e qualquer pagamento de anúncio continuam dependendo de Felipe, um item por vez.",
   "O seu olho sobre as quatro partidas de protótipo no Godot continua sendo necessário para decidir se a dinâmica está no caminho certo antes de promover os protótipos aos projetos oficiais.",
   "O Search Console e a medição de visitas continuam dependendo da sua conta, e os anúncios, as mensagens de confirmação e a conferência forte de CPF envolvem pagamento.",
   "O teste de um executável num Windows de verdade e qualquer exclusão permanente continuam dependendo da sua presença."
  ],
- "atualizado_em": "2026-12-24T11:16:00-03:00",
+ "atualizado_em": "2026-12-24T11:27:00-03:00",
  "deliberar": [
   {
    "item": "Cliente interno 1.2.8 ligado ao servidor de teste, com downloads atualizados",
@@ -65,6 +65,12 @@
   }
  ],
  "notificacoes": [
+  {
+   "hora": "11:27",
+   "link": "/adm/",
+   "quando": "2026-12-24T11:27:00-03:00",
+   "texto": "Na rodada das 11h21 conferi a âncora, o leme, o checklist das travas, o repositório e a leitura pública disponível. O fechamento das 11h22 do Paper já está publicado no repositório, reunindo o painel que voltou a carregar no domínio e o fechamento das 11h04 confirmado no Paper público. A leitura pública em cache disponível nesta rodada foi recolhida às 11h03, que é a hora da cópia guardada pelo leitor, e ainda mostra o estado das 10h53 e o Paper com o fechamento das 10h48 no topo. Por isso, a chegada ao domínio do estado das 11h16, do fechamento das 11h13 e do fechamento das 11h22 ainda não foi afirmada a partir dessa leitura e segue para a próxima conferência ao vivo. Estou publicando esta atualização das 11h27 em lote único, somente com o arquivo de estado do painel. Nenhum conteúdo original foi alterado."
+  },
   {
    "hora": "11:16",
    "link": "/adm/",
@@ -130,12 +136,6 @@
    "link": "/adm/",
    "quando": "2026-12-24T10:00:00-03:00",
    "texto": "Conferi o repositório e o estado do painel das 08h53 já está publicado no ramo público, com o item de teste apontando para baixar o cliente interno 1.2.8, que é o número interno da versão atual, instalar e abrir pelo atalho único. Na leitura pública mais recente, feita minutos depois da publicação, o endereço do domínio ainda servia a cópia antiga das 01h35, que é a hora da cópia anterior. Isso significa que a publicação existe, mas a chegada ao domínio ainda não foi confirmada, e ela entra na próxima conferência sem ser afirmada antes da hora. Nenhum conteúdo original foi alterado."
-  },
-  {
-   "hora": "08:53",
-   "link": "/adm/",
-   "quando": "2026-12-24T08:53:00-03:00",
-   "texto": "A complementação do Paper das 06h58 e a correção do painel para o cliente interno 1.2.8 entraram em publicação em lote único, junto com a correção do texto fixo do ADM, que ainda citava o interno 1.2.4 como download atual. O item de teste aponta para baixar o interno 1.2.8 pela página de baixar, instalar e abrir pelo atalho único. A propagação no domínio ainda precisa ser confirmada na leitura pública seguinte. Nenhum conteúdo original foi alterado."
   }
  ],
  "patch_notes": [
