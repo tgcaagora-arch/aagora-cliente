@@ -49,6 +49,20 @@
 </div>
 
 <!-- FECHAMENTOS: o mais novo entra logo abaixo desta linha -->
+<section class="fechamento" id="autochess-estrutura-2026-12-23">
+<h2>Autochess com a estrutura definida por Felipe — 23 de dezembro de 2026, noite</h2>
+<article class="item" data-item="Autochess com lobby, votação da carta mestre, probabilidades e campos">
+<p>Autochess: estrutura definida por Felipe implementada em conferência isolada, dentro da composição antiga consignada e com foco no tabuleiro hexagonal bonito e pouca informação lateral. A partida aceita no máximo quatro pessoas, com entrada para jogar sozinho contra robôs ou chamar amigo da Prosa. Na primeira rodada, os avatares são as capas dos decks circulando como mesa de pôquer, cada jogador escolhe uma entre três cartas mestres e a mais votada vira a carta mestre do jogo. Depois começa o primeiro turno da primeira fase, com recurso inicial dois e tabuleiro vazio. A loja temporária aparece no começo do turno, dura trinta segundos e some. As probabilidades por custo mudam por turno e nível, com custo baixo recorrente no começo, raro no fim e custo cinco ausente no primeiro turno salvo efeito especial. Contra minions, o campo é o mapa padrão do Congresso. Contra jogador, o tabuleiro muda conforme o campo do oponente. Soldadinhos diferenciados, reserva sem cartas depois da compra, posicionamento e fusão por duplas até o nível quatro foram preservados, com nível cinco tentado por cinco peças de nível quatro e cinquenta por cento de falha. Autoteste no Godot aprovado com partida até o fim na rodada quatro e fotos do lobby, da votação, da loja, do tabuleiro contra minion, do tabuleiro do oponente e da apuração olhadas uma a uma. Nada foi promovido antes do veredito de Felipe.</p>
+<div class="deliberar" role="group" aria-label="Deliberar: Autochess com a estrutura definida por Felipe"></div>
+</article>
+</section>
+<section class="fechamento" id="autochess-soldadinhos-fusao-2026-12-23">
+<h2>Autochess com soldadinhos por deck e fusão por duplas — 23 de dezembro de 2026, noite</h2>
+<article class="item" data-item="Autochess com soldadinhos por deck e fusão por duplas">
+<p>Autochess: soldadinhos diferenciados por deck dentro da composição antiga consignada e fusão por duplas implementada em conferência isolada. Duas peças iguais sobem de nível até o quatro. Cinco peças de nível quatro tentam o nível cinco com cinquenta por cento de falha. Loja temporária aparece no começo do turno, dura trinta segundos e some, depois vem o posicionamento dos bonecos comprados. Autoteste no Godot aprovado com partida até o fim e fotos olhadas. Nada promovido antes do veredito de Felipe.</p>
+<div class="deliberar" role="group" aria-label="Deliberar: Autochess com soldadinhos por deck e fusão por duplas"></div>
+</article>
+</section>
 <section class="fechamento" id="autochess-cliente040-2026-12-23">
 <h2>Autochess reconstruído do cliente 0.4.0 — 23 de dezembro de 2026, noite</h2>
 <article class="item" data-item="Autochess reconstruído do cliente 0.4.0">
@@ -457,28 +471,68 @@
 <script>
 (function(){
   var opcoes=["aprovado","barrar","corrigir"];
+  function nomeDoItem(item){
+    if(item.dataset.item)return item.dataset.item;
+    var titulo=item.querySelector("h3,h2");
+    if(titulo&&titulo.textContent.trim())return titulo.textContent.trim();
+    var caixa=item.querySelector(".deliberar");
+    var rotulo=caixa&&caixa.getAttribute("aria-label");
+    return rotulo?rotulo.replace(/^Deliberar:\s*/,""):"Item do fechamento";
+  }
   document.querySelectorAll(".fechamento").forEach(function(f){
     var chave="paper-"+f.id;
     var salvo={};
     try{salvo=JSON.parse(localStorage.getItem(chave)||"{}");}catch(e){}
+    if(!salvo||typeof salvo!=="object"||Array.isArray(salvo))salvo={};
+    var itens=Array.prototype.slice.call(f.querySelectorAll(".item"));
+    if(!itens.length)return;
+    // Fechamento sem resumo/copiar ganha os dois aqui, para a deliberação
+    // poder ser copiada para o chat em qualquer fechamento.
     var resumo=f.querySelector(".resumo");
+    if(!resumo){
+      var tituloResumo=document.createElement("h3");
+      tituloResumo.textContent="Sua deliberação deste fechamento";
+      f.appendChild(tituloResumo);
+      resumo=document.createElement("textarea");
+      resumo.className="resumo";
+      resumo.readOnly=true;
+      resumo.setAttribute("aria-label","Resumo da deliberação");
+      f.appendChild(resumo);
+      var paragrafo=document.createElement("p");
+      var botaoCopiar=document.createElement("button");
+      botaoCopiar.type="button";
+      botaoCopiar.id="copiar-"+f.id;
+      botaoCopiar.textContent="Copiar deliberação";
+      paragrafo.appendChild(botaoCopiar);
+      f.appendChild(paragrafo);
+    }
     function atualizar(){
-      var linhas=["Deliberação do Paper — "+f.querySelector("h2").textContent];
-      f.querySelectorAll(".item").forEach(function(item){
-        var v=salvo[item.dataset.item]||"sem deliberação";
-        linhas.push("- "+item.dataset.item+": "+v);
+      var cabecalho=f.querySelector("h2");
+      var linhas=["Deliberação do Paper — "+(cabecalho?cabecalho.textContent.trim():f.id)];
+      itens.forEach(function(item){
+        linhas.push("- "+nomeDoItem(item)+": "+(salvo[nomeDoItem(item)]||"sem deliberação"));
       });
-      if(resumo)resumo.value=linhas.join("\n");
+      resumo.value=linhas.join("\n");
       try{localStorage.setItem(chave,JSON.stringify(salvo));}catch(e){}
     }
-    f.querySelectorAll(".item").forEach(function(item){
+    itens.forEach(function(item){
+      var nome=nomeDoItem(item);
       var caixa=item.querySelector(".deliberar");
+      if(!caixa){
+        caixa=document.createElement("div");
+        caixa.className="deliberar";
+        caixa.setAttribute("role","group");
+        caixa.setAttribute("aria-label","Deliberar: "+nome);
+        item.appendChild(caixa);
+      }
+      // Botões estáticos antigos saem: quem manda é este roteiro, uma vez só.
+      caixa.innerHTML="";
       opcoes.forEach(function(op){
         var b=document.createElement("button");
         b.type="button";b.textContent=op;
-        b.setAttribute("aria-pressed",salvo[item.dataset.item]===op?"true":"false");
+        b.setAttribute("aria-pressed",salvo[nome]===op?"true":"false");
         b.addEventListener("click",function(){
-          salvo[item.dataset.item]=op;
+          salvo[nome]=op;
           caixa.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false");});
           atualizar();
         });
@@ -486,10 +540,16 @@
       });
     });
     var copiar=f.querySelector("[id^='copiar-']");
-    if(copiar&&resumo)copiar.addEventListener("click",function(){
-      resumo.select();
-      if(navigator.clipboard)navigator.clipboard.writeText(resumo.value);
-      copiar.textContent="Copiado — cole no chat";
+    if(copiar)copiar.addEventListener("click",function(){
+      function feito(){copiar.textContent="Copiado — cole no chat";}
+      function manual(){
+        resumo.select();
+        try{document.execCommand("copy");feito();}
+        catch(e){copiar.textContent="Selecione o resumo e copie para o chat";}
+      }
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(resumo.value).then(feito,manual);
+      }else manual();
     });
     atualizar();
   });
