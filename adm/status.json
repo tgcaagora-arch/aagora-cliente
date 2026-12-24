@@ -1,12 +1,16 @@
 {
-  "agora_fazendo": "Corrigi os links da imagem dos quatro jogos nas páginas de baixar e jogar. Clicar num jogo baixa pelo cliente principal, clicar no Àagora central baixa o cliente principal e abrir a imagem em nova guia continua sendo gesto do botão direito.",
+  "agora_fazendo": "Fechei a lógica do cliente como programa principal. O jogo escolhido leva a baixar e instalar o cliente e, dentro dele, instalar o jogo. O globo central baixa o cliente principal, com acesso à rede social, ao Universo e à direção com racha.",
   "aguardando_felipe": [
     "O seu olho sobre as quatro partidas de protótipo no Godot continua sendo necessário para decidir se a dinâmica está no caminho certo antes de promover os protótipos aos projetos oficiais.",
     "O Search Console e a medição de visitas continuam dependendo da sua conta, e os anúncios, as mensagens de confirmação e a conferência forte de CPF envolvem pagamento.",
     "O teste de um executável num Windows de verdade e qualquer exclusão permanente continuam dependendo da sua presença."
   ],
-  "atualizado_em": "2026-12-23T22:36:00-03:00",
+  "atualizado_em": "2026-12-23T22:40:00-03:00",
   "deliberar": [
+    {
+      "item": "Cliente como programa principal, com jogo instalado dentro dele",
+      "link": "/baixar/cliente/"
+    },
     {
       "item": "Links de download na imagem dos quatro jogos em baixar e jogar",
       "link": "/baixar/"
@@ -217,6 +221,11 @@
   ],
   "notificacoes": [
     {
+      "quando": "22:40",
+      "texto": "Cliente como programa principal fechado no portal, com teste aprovado e ressalva de Windows real.",
+      "link": "Cliente como programa principal fechado no portal, com teste aprovado e ressalva de Windows real."
+    },
+    {
       "quando": "2026-12-23T22:36:00-03:00",
       "texto": "Imagem dos quatro jogos com download pelo cliente nas páginas de baixar e jogar, preservando visual aprovado, download antigo e ressalvas honestas.",
       "link": "/baixar/"
@@ -269,11 +278,6 @@
       "link": "/adm/",
       "quando": "2026-12-23T21:52:00-03:00",
       "texto": "O painel do ADM foi corrigido para não quebrar quando o arquivo de estado vier malformado. Se uma lista vier como texto, como objeto ou com um item vazio, aquela parte aparece vazia e o restante do painel continua funcionando normalmente. A correção passou nas vinte e duas conferências do teste."
-    },
-    {
-      "link": "/paper/#wiki-lore-fandom-2026-12-23",
-      "quando": "2026-12-23T21:52:00-03:00",
-      "texto": "São 21h52 e terminei a reconstrução da Wiki e da Lore com estrutura de fandom, sem consignar lore nova."
     }
   ],
   "patch_notes": [

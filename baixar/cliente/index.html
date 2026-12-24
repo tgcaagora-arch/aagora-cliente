@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Instalar pelo cliente Àagora</title>
+<meta name="description" content="Baixe e instale o cliente Àagora e, dentro dele, instale o jogo escolhido.">
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="https://aagoraplay.com.br/baixar/cliente/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/portal.css?v=20261223-baixar-jogos-v1">
+<style>
+.cliente-fluxo{max-width:860px;margin:0 auto;padding:28px 18px 56px}
+.cliente-fluxo h1{font-size:clamp(2rem,6vw,4rem);line-height:1.05}
+.passos{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:24px 0}
+.passo{border:1px solid rgba(201,162,39,.55);border-radius:18px;padding:18px;background:rgba(10,20,40,.72)}
+.passo b{color:#ffd968}
+.acessos{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+</style>
+</head>
+<body>
+<header class="menu-topo"><nav class="menu-icones" aria-label="Principal">
+<a class="logo menu-a" href="/" title="Comunidade" aria-label="Comunidade"><span class="logo-icone" aria-hidden="true">À</span></a>
+<a class="menu-icone" href="/universo/" title="Universo" aria-label="Universo"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.7 2.6 4 5.7 4 9s-1.3 6.4-4 9c-2.7-2.6-4-5.7-4-9s1.3-6.4 4-9Z"/></svg></a>
+<a class="menu-icone menu-play ativo" href="/jogar/" title="Jogar" aria-label="Jogar"><svg class="icone-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></a>
+</nav></header>
+<main class="cliente-fluxo">
+<p class="lead">Cliente principal do Àagora</p>
+<h1 id="titulo">Baixe o cliente e instale o jogo dentro dele</h1>
+<p class="lead" id="resumo">O jogo não baixa solto. Primeiro você baixa e instala o cliente. Depois, dentro do cliente, instala o jogo escolhido.</p>
+<div class="passos">
+<section class="passo"><b>1. Baixar o cliente</b><p>Use o botão abaixo. O cliente atual é o Àagora Agora 0.1, interno 1.2.4, para Windows, com cerca de 142 MB.</p></section>
+<section class="passo"><b>2. Instalar o cliente</b><p>Ele ainda não tem assinatura digital. Se o Windows avisar, escolha “Mais informações” e depois “Executar assim mesmo”.</p></section>
+<section class="passo"><b>3. Instalar o jogo dentro</b><p id="passoJogo">Abra o cliente, entre em JOGAR e instale o jogo escolhido por dentro dele.</p></section>
+</div>
+<a class="btn" id="baixarCliente" href="https://drive.google.com/file/d/1HH9kxRe-Ti5ObWLpsZiMcwN2nu0xG2tp/view?usp=drivesdk" rel="noopener">Baixar o cliente principal</a>
+<a class="btn ghost" href="/baixar/">Voltar para baixar</a>
+<h2>Com o cliente, você também acessa</h2>
+<p class="lead">A rede social, a exploração do Universo e o modo de direção com racha fazem parte do caminho do cliente principal.</p>
+<div class="acessos">
+<a class="btn ghost" href="/">Rede social</a>
+<a class="btn ghost" href="/universo/">Explorar o Universo</a>
+<a class="btn ghost" href="/universo/">Direção e racha</a>
+</div>
+<p class="lead">Ressalva honesta: esta máquina não executou a instalação num Windows de verdade. O caminho baixar, instalar e abrir ainda precisa da conferência no computador de Felipe.</p>
+</main>
+<footer>Àagora Play — um universo, quatro jogos, uma comunidade.<br>aagoraplay.com.br</footer>
+<script>
+const jogos={duelo:"Duelo",autochess:"Autochess","age-agora":"Age Agora",virada:"Virada"};
+const escolhido=new URLSearchParams(location.search).get("jogo");
+if(Object.prototype.hasOwnProperty.call(jogos,escolhido)){
+  const nome=jogos[escolhido];
+  document.title="Instalar "+nome+" pelo cliente Àagora";
+  document.querySelector("#titulo").textContent="Instalar "+nome+" pelo cliente";
+  document.querySelector("#resumo").textContent="Você escolheu "+nome+". Primeiro baixe e instale o cliente. Depois, dentro do cliente, instale "+nome+".";
+  document.querySelector("#passoJogo").textContent="Abra o cliente, entre em JOGAR e clique em “Instalar dentro do cliente” no cartão de "+nome+".";
+  try{localStorage.setItem("aagora-jogo-escolhido",escolhido);}catch(e){}
+}
+</script>
+</body>
+</html>
