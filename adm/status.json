@@ -1,12 +1,12 @@
 {
- "agora_fazendo": "Na rodada das 11h23 conferi a âncora, o leme, o checklist das travas e fiz uma auditoria de integridade do portal. Todos os endereços listados no mapa do site correspondem a páginas reais do portal, sem nenhum endereço quebrado encontrado. Todos os endereços clicáveis deste painel também abrem páginas reais, sem item de deliberação sem destino. A única página sem o balão da Prosa é a página de teste do Universo em beta, que está fora do mapa do site e bloqueada para buscadores, como foi consignado para ela. A leitura pública disponível ainda é a cópia guardada recolhida às 11h03, que é a hora da cópia do leitor, e ainda mostra o estado das 10h53, então a chegada das cópias mais recentes ao domínio continua em conferência e não foi afirmada a partir dessa leitura. Estou publicando esta atualização das 11h28 em lote único, somente com o arquivo de estado do painel. Nenhum conteúdo original foi alterado.",
+ "agora_fazendo": "Na rodada das 11h27 conferi a âncora, o leme, as notas de atualização e o estado publicado. A auditoria de integridade das 11h28 e o fechamento do Paper das 11h31 já estavam executados por frentes paralelas, então não repeti o mesmo trabalho. O que ainda estava desatualizado era o pitch, datado do pente fino de 23 de dezembro e sem registrar o cliente interno 1.2.8, que é o número interno da versão atual, ligado ao servidor de teste com contas fictícias. Atualizei somente esse estado factual no pitch, mantendo o documento fora dos buscadores e sem número de mercado, usuário ou receita. A leitura pública disponível ainda é a cópia guardada recolhida às 11h03, que mostra o estado das 10h53 e o fechamento das 10h48 no topo do Paper, então a chegada das cópias mais recentes ao domínio continua em conferência e não foi afirmada a partir dessa leitura. Nenhum conteúdo original foi alterado. Estou publicando esta atualização das 11h32 em lote único, com a página do pitch e o arquivo de estado do painel, que são os dois arquivos alterados nesta rodada.",
  "aguardando_felipe": [
   "A conta de desenvolvedor da Google Play, a taxa única de vinte e cinco dólares americanos, contas em redes sociais para publicar os vídeos e qualquer pagamento de anúncio continuam dependendo de Felipe, um item por vez.",
   "O seu olho sobre as quatro partidas de protótipo no Godot continua sendo necessário para decidir se a dinâmica está no caminho certo antes de promover os protótipos aos projetos oficiais.",
   "O Search Console e a medição de visitas continuam dependendo da sua conta, e os anúncios, as mensagens de confirmação e a conferência forte de CPF envolvem pagamento.",
   "O teste de um executável num Windows de verdade e qualquer exclusão permanente continuam dependendo da sua presença."
  ],
- "atualizado_em": "2026-12-24T11:28:00-03:00",
+ "atualizado_em": "2026-12-24T11:32:00-03:00",
  "deliberar": [
   {
    "item": "Cliente interno 1.2.8 ligado ao servidor de teste, com downloads atualizados",
@@ -65,6 +65,12 @@
   }
  ],
  "notificacoes": [
+  {
+   "hora": "11:32",
+   "link": "/pitch/",
+   "quando": "2026-12-24T11:32:00-03:00",
+   "texto": "Na rodada das 11h27 conferi a âncora, o leme, as notas de atualização e o estado publicado. A auditoria de integridade das 11h28 e o fechamento do Paper das 11h31 já estavam executados por frentes paralelas, então não repeti o mesmo trabalho. O que ainda estava desatualizado era o pitch, datado do pente fino de 23 de dezembro e sem registrar o cliente interno 1.2.8, que é o número interno da versão atual, ligado ao servidor de teste com contas fictícias. Atualizei somente esse estado factual no pitch, mantendo o documento fora dos buscadores e sem número de mercado, usuário ou receita. A leitura pública disponível ainda é a cópia guardada recolhida às 11h03, que mostra o estado das 10h53 e o fechamento das 10h48 no topo do Paper, então a chegada das cópias mais recentes ao domínio continua em conferência e não foi afirmada a partir dessa leitura. Nenhum conteúdo original foi alterado."
+  },
   {
    "hora": "11:28",
    "link": "/adm/",
@@ -130,12 +136,6 @@
    "link": "/adm/",
    "quando": "2026-12-24T10:09:00-03:00",
    "texto": "Confirmei ao vivo, às 10h08, que a publicação chegou ao domínio. O arquivo de estado servido em HTTPS já mostra a atualização das 10h00, que é a hora em que ele foi publicado no repositório, e nenhum item de deliberação manda baixar a versão anterior do cliente. O item de teste aponta para baixar o cliente interno 1.2.8, que é o número interno da versão atual, instalar, abrir pelo atalho único e conferir a mesma Prosa do navegador. O Paper público também já abre com o fechamento das 10h00 no topo, acima do fechamento das 06h58. Isso encerra a conferência de propagação que vinha desde a madrugada, sem entrega nova inventada. Nenhum conteúdo original foi alterado."
-  },
-  {
-   "hora": "10:08",
-   "link": "/adm/",
-   "quando": "2026-12-24T10:08:00-03:00",
-   "texto": "Na rodada das 10h08 conferi a âncora, o leme, as notas de atualização e o estado publicado. O texto fixo do ADM ainda dizia que cada página de jogo linka o próprio fórum, contrariando a regra consignada de que a entrada pública dos fóruns é só pela Wiki de cada jogo. Corrigi esse texto e confirmei no portal que somente a Wiki, este painel interno e os próprios fóruns linkam os fóruns. A leitura pública do Paper disponível nesta rodada ainda mostrava o fechamento das 01h35 no topo, então a propagação do fechamento das 10h00 ao domínio continua sem ser afirmada. Nenhum conteúdo original foi alterado."
   }
  ],
  "patch_notes": [
