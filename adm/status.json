@@ -1,12 +1,16 @@
 {
-  "agora_fazendo": "Concatenei a direção a todo o Universo. A carruzinha entra no modo de direção a partir do globo, da Liga, do mapa da região e da cena, e voltar cai onde a pessoa estava. A Prosa mostra onde cada amigo fictício está no Universo e o clique abre o GPS.",
+  "agora_fazendo": "Corrigi a navegação da Lore dentro da Wiki. Ela abre direto na Frente Popular, o leme flutuante troca o ponto de vista sem rolar a página e a troca permanece na mesma carta correlacionada pelo número.",
   "aguardando_felipe": [
     "O seu olho sobre as quatro partidas de protótipo no Godot continua sendo necessário para decidir se a dinâmica está no caminho certo antes de promover os protótipos aos projetos oficiais.",
     "O Search Console e a medição de visitas continuam dependendo da sua conta, e os anúncios, as mensagens de confirmação e a conferência forte de CPF envolvem pagamento.",
     "O teste de um executável num Windows de verdade e qualquer exclusão permanente continuam dependendo da sua presença."
   ],
-  "atualizado_em": "2026-12-23T23:02:00-03:00",
+  "atualizado_em": "2026-12-23T23:05:00-03:00",
   "deliberar": [
+    {
+      "item": "Lore com leme flutuante e mesma carta correlacionada ao trocar de ponto de vista",
+      "link": "/wiki/lore/"
+    },
     {
       "item": "Direção concatenada ao Universo inteiro, com presença localizada e GPS na Prosa",
       "link": "/universo/"
@@ -249,6 +253,11 @@
   ],
   "notificacoes": [
     {
+      "quando": "2026-12-23T23:05:00-03:00",
+      "texto": "Lore abre direto na Frente Popular, com leme flutuante arrastável. Trocar de ponto de vista fica na mesma carta correlacionada pelo número, e voltar para a Wiki ficou claro.",
+      "link": "/wiki/lore/"
+    },
+    {
       "quando": "2026-12-23T23:02:00-03:00",
       "texto": "Direção concatenada ao Universo inteiro: carruzinha no globo, na Liga, na região e na cena, com retorno à origem. Prosa com presença localizada e GPS para o Universo.",
       "link": "/universo/"
@@ -301,14 +310,14 @@
       "link": "/adm/",
       "quando": "2026-12-23T22:33:00-03:00",
       "texto": "Corrigi o terceiro botão de copiar do painel do ADM, o das notas da aba de controle. Ele ainda dizia que tinha copiado sem esperar o navegador confirmar, e uma recusa da cópia podia fazer Felipe colar no chat um texto antigo achando que era a nota nova. Agora ele só avisa que copiou depois da confirmação, tenta o caminho reserva quando a cópia moderna é recusada e, se os dois caminhos falharem, avisa com clareza e orienta copiar com Ctrl+C. O teste do código real da tela passou nas onze conferências. Nenhum conteúdo original foi alterado."
-    },
-    {
-      "link": "/adm/",
-      "quando": "2026-12-23T22:22:00-03:00",
-      "texto": "Corrigi os botões de copiar a deliberação do painel do ADM, no dashboard e na aba de métricas. Antes, eles diziam que tinham copiado sem esperar o navegador confirmar, e uma recusa da cópia podia fazer Felipe colar um texto antigo achando que era a deliberação nova. Agora o aviso de copiado só aparece depois da confirmação, o caminho reserva é tentado quando a cópia moderna é recusada e, se os dois caminhos falharem, o painel avisa com clareza e orienta copiar com Ctrl+C. Nenhum conteúdo original foi alterado."
     }
   ],
   "patch_notes": [
+    {
+      "quando": "2026-12-23T23:05:00-03:00",
+      "texto": "Lore: leme flutuante com as quatro situações, mesma carta ao trocar de deck e navegação clara entre Wiki e Lore.",
+      "link": "/wiki/lore/"
+    },
     {
       "quando": "2026-12-23T23:02:00-03:00",
       "texto": "Universo: direção a partir do globo, da Liga, da região e da cena. Prosa: presença localizada com GPS.",

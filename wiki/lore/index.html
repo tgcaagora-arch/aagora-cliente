@@ -71,23 +71,34 @@
  .palco img.cena{max-height:58vh}
  .cena-texto{margin-top:32px}
 }
+
+.trilha{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:0 0 34px}
+.trilha a{color:#e8c15a;text-decoration:none;border:1px solid rgba(201,162,39,.55);border-radius:999px;padding:9px 18px;font-size:15px;background:rgba(16,30,61,.55)}
+.trilha a:hover{background:rgba(201,162,39,.2)}
+.trilha .onde{color:#93a2c4;font-size:15px}
+.tetra-wrap{position:fixed;right:22px;bottom:22px;z-index:80;touch-action:none}
+.tetra-btn{width:64px;height:64px;border-radius:50%;border:1px solid rgba(232,193,90,.85);background:rgba(7,15,34,.94);cursor:grab;display:grid;place-items:center;box-shadow:0 18px 44px rgba(0,0,0,.5);padding:0}
+.tetra-btn:active{cursor:grabbing}
+.tetra-btn svg{width:36px;height:36px;fill:none;stroke:#e8c15a;stroke-width:1.6;stroke-linejoin:round}
+.tetra-btn .face{fill:rgba(232,193,90,.14)}
+.tetra-dica{position:absolute;right:74px;bottom:18px;white-space:nowrap;color:#f3e5bb;background:rgba(7,15,34,.92);border:1px solid rgba(201,162,39,.45);border-radius:999px;padding:7px 14px;font-size:13px;pointer-events:none}
+.tetra-painel{position:fixed;right:22px;bottom:98px;z-index:79;width:min(340px,calc(100vw - 32px));background:rgba(7,15,34,.97);border:1px solid rgba(201,162,39,.55);border-radius:22px;padding:16px;box-shadow:0 30px 80px rgba(0,0,0,.55);display:none}
+.tetra-painel.aberto{display:block}
+.tetra-painel h2{font-size:15px;letter-spacing:.12em;text-transform:uppercase;color:#e8c15a;margin:2px 4px 12px;font-weight:normal}
+.tetra-opcao{display:flex;gap:14px;align-items:center;width:100%;text-align:left;background:rgba(16,30,61,.55);border:1px solid rgba(201,162,39,.25);border-radius:16px;padding:10px;margin:0 0 10px;color:inherit;font:inherit;cursor:pointer}
+.tetra-opcao:last-child{margin-bottom:2px}
+.tetra-opcao:hover{border-color:rgba(232,193,90,.85)}
+.tetra-opcao.ativa{border-color:#e8c15a;box-shadow:0 0 0 1px #e8c15a}
+.tetra-opcao img{width:76px;height:52px;object-fit:cover;border-radius:10px;flex:0 0 auto}
+.tetra-opcao b{color:#fff;font-size:17px;font-weight:normal;display:block}
+.tetra-opcao small{color:#b9c6e2;font-size:13px;line-height:1.45;display:block;margin-top:2px}
+.tetra-opcao .lendo{color:#e8c15a;font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+@media(max-width:860px){.tetra-wrap{right:14px;bottom:14px}.tetra-painel{right:14px;bottom:90px}.tetra-dica{display:none}}
 </style></head><body>
-<nav class="menu-icones" aria-label="Principal"><a class="logo menu-a" href="/" title="Àagora" aria-label="Àagora"><span class="logo-icone" aria-hidden="true">À</span></a><a class="menu-icone" href="/universo/" title="Universo" aria-label="Universo"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.7 2.6 4 5.7 4 9s-1.3 6.4-4 9c-2.7-2.6-4-5.7-4-9s1.3-6.4 4-9Z"/></svg></a><a class="menu-icone menu-play" href="/jogar/" title="Jogar" aria-label="Jogar"><svg class="icone-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7z"/></svg></a></nav>
+<nav class="menu-icones" aria-label="Principal"><a class="logo menu-a" href="/" title="Àagora" aria-label="Àagora"><span class="logo-icone" aria-hidden="true">À</span></a><a class="menu-icone" href="/universo/" title="Universo" aria-label="Universo"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.7 2.6 4 5.7 4 9s-1.3 6.4-4 9c-2.7-2.6-4-5.7-4-9s1.3-6.4 4-9Z"/></svg></a><a class="menu-icone menu-play" href="/jogar/" title="Jogar" aria-label="Jogar"><svg class="icone-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7z"/></svg></a><a class="menu-icone" href="/wiki/" title="Wiki" aria-label="Wiki"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3Z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg></a></nav>
 <main class="loreh">
-<div class="abertura">
-<span class="selo">Wiki · Lore em formato história</span><span class="selo">história nova é proposta para Felipe deliberar</span>
-<h1>Quatro histórias,<br><em>contadas pelas cartas</em></h1>
-<p>Escolha um dos quatro decks liberados. Cada deck é um ponto de vista, e a história dele é contada numa apresentação de cenas compostas em concatenação dos cards: um resumo das ilustrações daquele deck, cena depois de cena.</p>
-<p>Cada história é uma história. Nenhuma precisa amarrar na outra, e não há problema se ficarem discrepantes. No caminho, cartas mestres e campeões de outros decks aparecem presentes na demonstração. Lendo, você entende cada região já explorada através da composição das cartas e identifica o que mais gosta, independente do jogo.</p>
-</div>
-
-<section class="secao" aria-label="Escolha o ponto de vista">
-<h2>Escolha o ponto de vista</h2>
-<p class="ajuda">Quatro decks liberados, quatro maneiras de ver o mesmo mundo. Toque numa história para começar a ler.</p>
-<div class="escolhas" id="escolhas"></div>
-</section>
-
-<section class="secao" id="historia" aria-label="História contada">
+<nav class="trilha" aria-label="Você está aqui"><a href="/wiki/">← Voltar para a Wiki</a><span class="onde">Wiki · Lore · história contada pelas cartas · proposta para Felipe deliberar</span></nav>
+<section id="historia" aria-label="História contada">
 <div class="cabeca-historia"><h2 id="h-titulo"></h2><p id="h-desc"></p></div>
 <div class="filtros">
 <label>Personagem <select id="f-personagem"><option value="">todos</option></select></label>
@@ -102,10 +113,13 @@
 </div>
 <p class="filme-titulo">Todas as cenas desta história</p>
 <div class="filme" id="filme" aria-label="Todas as cenas desta história"></div>
-<p class="fecho">Quer outro ponto de vista? Volte às quatro escolhas acima e troque de história. O registro bruto de cada carta continua na <a href="/wiki/biblioteca/">biblioteca da Wiki</a>, e a região de cada história pode ser explorada no <a href="/universo/">Universo</a>.</p>
+<p class="fecho">Quer outro ponto de vista? Toque no tetraedro flutuante e troque de história sem rolar a página. O registro bruto de cada carta continua na <a href="/wiki/biblioteca/">biblioteca da Wiki</a>, e a região de cada história pode ser explorada no <a href="/universo/">Universo</a>.</p>
 </section>
 </main>
 <footer>Wiki Àagora · Lore em formato história · cartas, textos e ilustrações originais intocados · história nova é proposta até o veredito de Felipe</footer>
+
+<div class="tetra-painel" id="tetra-painel" role="menu" aria-label="Quatro pontos de vista da Lore"><h2>Quatro pontos de vista</h2><div id="tetra-opcoes"></div></div>
+<div class="tetra-wrap" id="tetra-wrap"><span class="tetra-dica">leme · mesma carta, outro ponto de vista</span><button class="tetra-btn" id="tetra-btn" aria-label="Abrir os quatro pontos de vista da Lore" aria-expanded="false" aria-controls="tetra-painel" title="Leme da Lore: mesma carta, outro ponto de vista — arraste para mover"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21"/><path d="M3 24h42M24 3c6 5.8 9 12.8 9 21s-3 15.2-9 21c-6-5.8-9-12.8-9-21s3-15.2 9-21Z"/><path class="face" d="M24 10 37 34H11Z"/><path d="M24 10 37 34H11Z"/><path d="M24 10v16M11 34l13-8 13 8"/><circle cx="24" cy="26" r="2.2"/></svg></button></div>
 <script src="/assets/lore-historias.js?v=20261223-historia"></script>
 <script>
 (function(){
@@ -122,7 +136,7 @@ function mostra(){
  $('f-conta').textContent=lista.length+' de '+total+' cenas nesta história';
  $('barra').style.width=((cena+1)/lista.length*100)+'%';
  $('palco').innerHTML='<figure><img class="cena" src="'+c.img+'" alt="Ilustração de '+c.nome+'"></figure>'
-  +'<div class="cena-texto"><div class="meta"><span class="selo">Cena '+(lista[cena][1]+1)+' de '+total+'</span><span class="selo">'+rotulo(c)+'</span></div>'
+  +'<div class="cena-texto"><div class="meta"><span class="selo">Carta '+(lista[cena][1]+1)+' de '+total+' · mesma situação nos quatro decks</span><span class="selo">'+rotulo(c)+'</span></div>'
   +'<h2>'+c.nome+'</h2><p class="frase">“'+c.frase+'”</p>'
   +(c.ambiente?'<p>'+c.ambiente+'.</p>':'')
   +'<p>Na história de '+H[atual].deck+', esta ilustração entra como '+c.tipo.toLowerCase()+' e empurra a região para a próxima cena. É a composição das cartas que conta o que aconteceu aqui.</p>'
@@ -134,22 +148,38 @@ function mostra(){
  var ativa=$('filme').querySelector('button.ativa');
  if(ativa&&ativa.scrollIntoView)ativa.scrollIntoView({block:'nearest',inline:'center'});
 }
-function escolhe(i){atual=i;cena=0;var h=H[i];
+function escolhe(i,numero){atual=i;var h=H[i];
  $('h-titulo').textContent=h.deck+' — '+h.titulo;$('h-desc').textContent=h.descricao+' São '+h.cenas.length+' cenas: as vinte cartas do deck em sequência, com cartas mestres e campeões convidados aparecendo no caminho.';
  var nomes=[];h.cenas.forEach(function(c){if(nomes.indexOf(c.personagem)<0)nomes.push(c.personagem)});
  $('f-personagem').innerHTML='<option value="">todos</option>'+nomes.map(function(n){return '<option>'+n+'</option>'}).join('');
- $('f-elemento').value='';$('f-busca').value='';
- Array.prototype.forEach.call($('escolhas').children,function(el,j){el.classList.toggle('ativa',j===i)});
+ if(numero===undefined){$('f-elemento').value='';$('f-busca').value='';}
+ Array.prototype.forEach.call($('tetra-opcoes').children,function(el,j){el.classList.toggle('ativa',j===i);var l=el.querySelector('.lendo');if(l)l.textContent=j===i?'Lendo agora':'Ponto de vista '+(j+1)+' de 4'});
  if(location.hash!=='#'+h.slug)history.replaceState(null,'','#'+h.slug);
+ if(numero===undefined){cena=0}else{var lista=visiveis(),pos=lista.findIndex(function(x){return x[1]===numero});if(pos<0){$('f-elemento').value='';$('f-busca').value='';lista=visiveis();pos=lista.findIndex(function(x){return x[1]===numero});}cena=pos>=0?pos:0;}
  mostra();}
-$('escolhas').innerHTML=H.map(function(h,i){return '<button class="escolha" data-i="'+i+'"><img src="'+h.capa+'" alt=""><span class="corpo"><span class="ponto">Ponto de vista '+(i+1)+' de 4</span><b>'+h.deck+'</b><span class="titulo-historia">'+h.titulo+'</span><small>'+h.descricao+'</small><span class="lendo">Lendo agora</span></span></button>'}).join('');
-Array.prototype.forEach.call($('escolhas').children,function(el){el.onclick=function(){escolhe(+el.dataset.i);$('historia').scrollIntoView({behavior:'smooth'})}});
+$('tetra-opcoes').innerHTML=H.map(function(h,i){return '<button class="tetra-opcao" role="menuitem" data-i="'+i+'"><img src="'+h.capa+'" alt=""><span><span class="lendo">Ponto de vista '+(i+1)+' de 4</span><b>'+h.deck+'</b><small>'+h.titulo+'</small></span></button>'}).join('');
+var painel=$('tetra-painel'),btnT=$('tetra-btn'),wrapT=$('tetra-wrap');
+function abreTetra(v){painel.classList.toggle('aberto',v);btnT.setAttribute('aria-expanded',v?'true':'false');}
+Array.prototype.forEach.call($('tetra-opcoes').children,function(el){el.onclick=function(){var lista=visiveis(),numero=lista.length?lista[Math.min(cena,lista.length-1)][1]:0;escolhe(+el.dataset.i,numero);abreTetra(false);}});
+var arrastou=false;
+btnT.addEventListener('click',function(){if(arrastou){arrastou=false;return;}abreTetra(!painel.classList.contains('aberto'));});
+wrapT.addEventListener('mouseenter',function(){if(window.matchMedia('(hover:hover) and (pointer:fine)').matches)abreTetra(true);});
+painel.addEventListener('mouseleave',function(){abreTetra(false);});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')abreTetra(false);});
+btnT.addEventListener('pointerdown',function(e){var x0=e.clientX,y0=e.clientY,r=wrapT.getBoundingClientRect(),dx=x0-r.left,dy=y0-r.top;arrastou=false;
+ function move(ev){if(Math.abs(ev.clientX-x0)+Math.abs(ev.clientY-y0)>6)arrastou=true;if(!arrastou)return;
+  var nx=Math.min(Math.max(8,ev.clientX-dx),window.innerWidth-r.width-8),ny=Math.min(Math.max(8,ev.clientY-dy),window.innerHeight-r.height-8);
+  wrapT.style.left=nx+'px';wrapT.style.top=ny+'px';wrapT.style.right='auto';wrapT.style.bottom='auto';
+  painel.style.right=Math.max(8,window.innerWidth-nx-r.width)+'px';painel.style.bottom=(window.innerHeight-ny+12)+'px';}
+ function solta(){document.removeEventListener('pointermove',move);document.removeEventListener('pointerup',solta);}
+ document.addEventListener('pointermove',move);document.addEventListener('pointerup',solta);});
 $('anterior').onclick=function(){cena--;mostra()};$('proxima').onclick=function(){cena++;mostra()};
 ['f-personagem','f-elemento'].forEach(function(id){$(id).onchange=function(){cena=0;mostra()}});
 $('f-busca').oninput=function(){cena=0;mostra()};
 $('tocar').onclick=function(){if(timer){clearInterval(timer);timer=null;this.textContent='▶ Apresentar';return;}
  this.textContent='⏸ Pausar';timer=setInterval(function(){var n=visiveis().length;if(cena>=n-1){clearInterval(timer);timer=null;$('tocar').textContent='▶ Apresentar';return;}cena++;mostra();},3500);};
 document.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){cena++;mostra()}if(e.key==='ArrowLeft'){cena--;mostra()}});
-var ini=H.findIndex(function(h){return '#'+h.slug===location.hash});escolhe(ini>=0?ini:0);
+function daHash(){var i=H.findIndex(function(h){return '#'+h.slug===location.hash});return i>=0?i:H.findIndex(function(h){return h.slug==='frente-popular'});}
+window.addEventListener('hashchange',function(){escolhe(daHash());});escolhe(daHash());
 })();
 </script></body></html>
