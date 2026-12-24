@@ -407,6 +407,73 @@ function textoProximoFechamentoPaper(agora){
 }
 function textoAtualizado(atualizadoEm){var q=atualizadoEm?new Date(atualizadoEm):null;if(!q||isNaN(q.getTime()))return 'atualização sem data válida';return 'atualizado '+q.toLocaleString('pt-BR',{timeZone:'America/Sao_Paulo',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});}
 function textoProximaAtualizacao(atualizadoEm,agora){var q=atualizadoEm?new Date(atualizadoEm):null;if(!q||isNaN(q.getTime()))return 'a cada 10 minutos, em rodada automática do estúdio';var a=agora&&!isNaN(agora.getTime())?agora:new Date();var proxima=new Date(q.getTime()+10*60000);var hora=proxima.toLocaleTimeString('pt-BR',{timeZone:'America/Sao_Paulo',hour:'2-digit',minute:'2-digit',hour12:false});if(proxima.getTime()>a.getTime())return 'por volta das '+hora+', no horário de São Paulo';var atraso=Math.floor((a.getTime()-q.getTime())/60000);return 'rodada seguinte a caminho, porque a última atualização foi há '+atraso+' '+(atraso===1?'minuto':'minutos');}
+function votosValidos(v){var o=objeto(v),r={};Object.keys(o).forEach(function(k){if(['aprovado','barrar','corrigir'].indexOf(o[k])>=0)r[k]=o[k];});return r;}
+var votos={};try{votos=votosValidos(JSON.parse(localStorage.getItem('aagora-adm-dashboard-votos')||'{}'));}catch(e){}
+function resumo(itens){
+  var linhas=['Deliberação do dashboard ADM Àagora:'];
+  lista(itens).forEach(function(it){it=objeto(it);var nome=textoLimpo(it.item);if(!nome)return;linhas.push('- '+nome+': '+(votos[it.item]||'sem deliberação'));});
+  var r=document.getElementById('dash-resumo');if(r)r.value=linhas.join('\n');
+  try{localStorage.setItem('aagora-adm-dashboard-votos',JSON.stringify(votos));}catch(e){}
+}
+var ultimoStatus=null;var ultimoStatusTexto='';
+function atualizarLinhaTempo(d){
+  document.getElementById('dash-proxima').textContent='Próxima atualização: '+textoProximaAtualizacao(d.atualizado_em)+' · Próximo fechamento do Paper: '+textoProximoFechamentoPaper()+' (fechamento de quatro em quatro horas)';
+}
+function renderStatus(d,forcar){
+  d=objeto(d);
+  var textoStatus=JSON.stringify(d);
+  if(!forcar&&textoStatus===ultimoStatusTexto){document.getElementById('dash-atualizado').textContent=textoAtualizado(d.atualizado_em);atualizarLinhaTempo(d);return;}
+  ultimoStatusTexto=textoStatus;
+  ultimoStatus=d;
+  document.getElementById('dash-agora').textContent=textoLimpo(d.agora_fazendo);
+  document.getElementById('dash-atualizado').textContent=textoAtualizado(d.atualizado_em);
+  atualizarLinhaTempo(d);
+  var n=document.getElementById('dash-notificacoes');n.innerHTML='';
+  ordenarNotificacoes(d.notificacoes,d.atualizado_em).forEach(function(x){x=objeto(x);var texto=textoLimpo(x.texto);if(!texto)return;var h=horaNotificacao(x);n.appendChild(li((h?'<b>'+esc(h)+'</b> — ':'')+esc(texto)+(linkValido(x.link)?' <a href="'+esc(linkValido(x.link))+'">abrir</a>':'')));});
+  var pl=document.getElementById('dash-patch');pl.innerHTML='';
+  var pl2=document.getElementById('patch-lista');pl2.innerHTML='';
+  ordenarPatchNotes(d.patch_notes).forEach(function(x){x=objeto(x);var q=x.quando?new Date(x.quando):null;var data=textoLimpo(x.data)||(q&&!isNaN(q.getTime())?q.toLocaleString('pt-BR',{timeZone:'America/Sao_Paulo',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):'');var titulo=textoLimpo(x.titulo)||textoLimpo(x.texto);if(!titulo)return;var h=(data?'<b>'+esc(data)+'</b> — ':'')+(linkValido(x.link)?'<a href="'+esc(linkValido(x.link))+'">'+esc(titulo)+'</a>':esc(titulo));pl.appendChild(li(h));pl2.appendChild(li(h));});
+  var ag=document.getElementById('dash-aguardando');ag.innerHTML='';
+  lista(d.aguardando_felipe).forEach(function(x){var texto=textoLimpo(x);if(!texto)return;ag.appendChild(li(esc(texto)));});
+  var caixa=document.getElementById('dash-deliberar');caixa.innerHTML='';
+  lista(d.deliberar).forEach(function(it){it=objeto(it);var nomeItem=textoLimpo(it.item);if(!nomeItem)return;
+    var div=document.createElement('div');div.style.margin='10px 0';
+    div.innerHTML='<b>'+esc(nomeItem)+'</b> '+(linkValido(it.link)?'<a href="'+esc(linkValido(it.link))+'">abrir</a> ':'');
+    ['aprovado','barrar','corrigir'].forEach(function(op){
+      var b=document.createElement('button');b.type='button';b.textContent=op;b.className='botao';b.style.margin='2px';
+      b.setAttribute('aria-pressed',votos[it.item]===op?'true':'false');
+      if(votos[it.item]!==op){b.style.background='rgba(10,20,40,.9)';b.style.color='#dbe7ff';b.style.border='1px solid rgba(201,162,39,.55)';}
+      b.addEventListener('click',function(){if(votos[it.item]===op)delete votos[it.item];else votos[it.item]=op;renderStatus(d,true);});
+      div.appendChild(b);
+    });
+    caixa.appendChild(div);
+  });
+  resumo(d.deliberar);
+}
+function carregarStatus(){
+  fetch('/adm/status.json?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('status '+r.status);return r.json();}).then(renderStatus)
+  .catch(function(){
+    if(ultimoStatus){
+      var selo=document.getElementById('dash-atualizado');
+      if(selo.textContent.indexOf('última leitura')<0)selo.textContent+=' — nova busca falhou, mostrando a última leitura';
+    }else{
+      document.getElementById('dash-agora').textContent='Não consegui buscar o status agora. Tente o botão de atualizar da página.';
+    }
+  });
+}
+document.getElementById('dash-recarregar').addEventListener('click',carregarStatus);
+function copiarTexto(campo,aviso){
+  function feito(){document.getElementById(aviso).textContent='Copiado. Cola no chat para Muse executar.';}
+  function falhou(){campo.select();document.getElementById(aviso).textContent='Não consegui copiar automaticamente. O texto ficou selecionado para você copiar com Ctrl+C e colar no chat.';}
+  function reserva(){try{if(document.execCommand('copy'))feito();else falhou();}catch(e){falhou();}}
+  campo.select();
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(campo.value).then(feito,reserva);}
+  else reserva();
+}
+document.getElementById('dash-copiar').addEventListener('click',function(){
+  copiarTexto(document.getElementById('dash-resumo'),'dash-copiado');
+});
+carregarStatus();setInterval(carregarStatus,60000);
 function opcoes(id,valores){
  var sel=document.getElementById(id),atual=sel.value;
  sel.innerHTML='<option value="">'+(id==='metricas-area'?'Todas':'Todos')+'</option>';
