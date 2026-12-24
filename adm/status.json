@@ -1,12 +1,12 @@
 {
- "agora_fazendo": "Corrigi o item de deliberação da barra completa do ADM, que estava sem endereço clicável, e ele agora abre o painel do ADM como os outros itens. Também liguei a nota da versão atual do cliente à página de baixar. Agora estou publicando essa correção do painel e conferindo a chegada dela ao domínio.",
+ "agora_fazendo": "Conferi a integridade do painel do ADM e o estado publicado no repositório. Todos os endereços clicáveis do painel abrem páginas reais do portal, e as notificações e as notas de atualização seguem em ordem, da mais recente para a mais antiga. Agora estou publicando esta atualização do painel e conferindo a chegada dela ao domínio.",
  "aguardando_felipe": [
   "A conta de desenvolvedor da Google Play, a taxa única de vinte e cinco dólares americanos, contas em redes sociais para publicar os vídeos e qualquer pagamento de anúncio continuam dependendo de Felipe, um item por vez.",
   "O seu olho sobre as quatro partidas de protótipo no Godot continua sendo necessário para decidir se a dinâmica está no caminho certo antes de promover os protótipos aos projetos oficiais.",
   "O Search Console e a medição de visitas continuam dependendo da sua conta, e os anúncios, as mensagens de confirmação e a conferência forte de CPF envolvem pagamento.",
   "O teste de um executável num Windows de verdade e qualquer exclusão permanente continuam dependendo da sua presença."
  ],
- "atualizado_em": "2026-12-24T10:36:00-03:00",
+ "atualizado_em": "2026-12-24T10:52:00-03:00",
  "deliberar": [
   {
    "item": "Cliente interno 1.2.8 ligado ao servidor de teste, com downloads atualizados",
@@ -65,6 +65,12 @@
   }
  ],
  "notificacoes": [
+  {
+   "hora": "10:52",
+   "link": "/adm/",
+   "quando": "2026-12-24T10:52:00-03:00",
+   "texto": "Na rodada das 10h52 conferi a âncora, o leme, o checklist das travas e o estado publicado. O fechamento do Paper das 10h48 já está publicado no repositório, reunindo o que foi registrado depois do fechamento das 10h35. Na conferência de integridade do painel, todos os endereços clicáveis dos itens de deliberação, das notificações e das notas de atualização abrem páginas reais do portal, sem nenhum item sem endereço. As notificações e as notas de atualização seguem em ordem, da mais recente para a mais antiga. A leitura pública em cache disponível nesta rodada ainda servia a cópia das 10h09 do arquivo de estado, então a chegada das cópias mais recentes ao domínio não foi afirmada a partir dessa leitura e continua em conferência. Nenhum conteúdo original foi alterado."
+  },
   {
    "hora": "10:36",
    "link": "/adm/",
@@ -128,11 +134,6 @@
    "link": "/atualizacoes/versoes/",
    "quando": "2026-12-24T01:16:00-03:00",
    "texto": "A publicação das 01h13 já chegou ao domínio. O arquivo de estado servido em HTTPS é idêntico ao local e a página do atlas de mapas servida também é idêntica à local, já com o balão da Prosa. Na conferência do mapa do site, todos os endereços listados existem no portal. A página de notas de atualização por versão é pública e pode aparecer na busca, mas estava fora dessa lista, então ela entrou agora no mapa do site. A página antiga de lore continua fora de propósito, porque ela aponta para a lore da Wiki como endereço principal. Nenhum conteúdo original foi alterado."
-  },
-  {
-   "link": "/universo/mapas/",
-   "quando": "2026-12-24T01:13:00-03:00",
-   "texto": "Confirmei a propagação da rodada anterior no endereço público. O arquivo de estado servido em HTTPS já é o das 01h12 e a página do ADM servida é idêntica à local, com a barra completa e o botão de buscar o status novo. Na conferência de integridade, os trinta e um endereços internos do ADM existem no portal e as notificações e notas seguem da mais recente para a mais antiga. A única página pública ainda sem a Prosa era o atlas de mapas do Universo, e ela entrou agora no mesmo padrão das outras páginas. A rota local antiga do Universo beta segue fora do portal publicado, como estava. Nenhum conteúdo original foi alterado."
   }
  ],
  "patch_notes": [
