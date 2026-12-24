@@ -1,12 +1,16 @@
 {
-  "agora_fazendo": "Terminei a exploração sem árvore no meio da pista e com todos os carros do trânsito desafiáveis. Clicar num carro persegue o campeão dele, ele aceita automaticamente ao encostar e o mapa vira circuito. Falta Felipe clicar e dirigir o racha com mouse e teclado.",
+  "agora_fazendo": "Estou corrigindo os botões de copiar do painel do ADM para eles só avisarem que copiaram depois que o navegador confirmar a cópia. A exploração sem árvore no meio da pista, registrada às 22h20, continua preservada sem regressão.",
   "aguardando_felipe": [
     "O seu olho sobre as quatro partidas de protótipo no Godot continua sendo necessário para decidir se a dinâmica está no caminho certo antes de promover os protótipos aos projetos oficiais.",
     "O Search Console e a medição de visitas continuam dependendo da sua conta, e os anúncios, as mensagens de confirmação e a conferência forte de CPF envolvem pagamento.",
     "O teste de um executável num Windows de verdade e qualquer exclusão permanente continuam dependendo da sua presença."
   ],
-  "atualizado_em": "2026-12-23T22:20:00-03:00",
+  "atualizado_em": "2026-12-23T22:22:00-03:00",
   "deliberar": [
+    {
+      "item": "Botões de copiar do ADM só avisando copiado depois da confirmação",
+      "link": "/adm/"
+    },
     {
       "item": "Exploração sem árvore na pista e trânsito todo desafiável, com perseguição e racha em circuito",
       "link": "/paper/#universo-transito-desafiavel-2026-12-23"
@@ -213,6 +217,11 @@
   ],
   "notificacoes": [
     {
+      "quando": "2026-12-23T22:22:00-03:00",
+      "link": "/adm/",
+      "texto": "Corrigi os botões de copiar a deliberação do painel do ADM, no dashboard e na aba de métricas. Antes, eles diziam que tinham copiado sem esperar o navegador confirmar, e uma recusa da cópia podia fazer Felipe colar um texto antigo achando que era a deliberação nova. Agora o aviso de copiado só aparece depois da confirmação, o caminho reserva é tentado quando a cópia moderna é recusada e, se os dois caminhos falharem, o painel avisa com clareza e orienta copiar com Ctrl+C. Nenhum conteúdo original foi alterado."
+    },
+    {
       "quando": "2026-12-23T22:20:00-03:00",
       "texto": "Tirei as árvores do meio da pista: agora elas nascem só nas calçadas, fora do asfalto, e o autoteste confere árvore por árvore. Todos os carros do trânsito podem ser desafiados, porque cada um é um campeão real das cartas da região, com placa, ilustração sobre o carro e anel no radar. Clicar num carro persegue aquele campeão com GPS. Ao encostar, ele aceita automaticamente e aparece na tela para a pessoa aceitar e largar no circuito sobre as avenidas. O autoteste completo do Universo foi aprovado no Godot e as fotos foram olhadas.",
       "link": "/paper/#universo-transito-desafiavel-2026-12-23"
@@ -266,14 +275,14 @@
       "link": "/adm/",
       "quando": "2026-12-23T21:41:00-03:00",
       "texto": "O painel do ADM foi corrigido para avisar com clareza quando a data da última atualização estiver inválida ou ausente. Antes, nesse caso, a tela mostrava um texto quebrado em inglês no lugar da data. Agora ela mostra o aviso em português e o restante do painel continua funcionando normalmente."
-    },
-    {
-      "link": "/paper/#universo-exploracao-radar-2026-12-23",
-      "quando": "2026-12-23T21:36:00-03:00",
-      "texto": "O modo de exploração do Universo ganhou radar maior com rio, avenidas, quadras, Congresso, trânsito e os vinte acontecimentos numerados. A tecla M troca o zoom do radar entre região inteira, bairro e quadras, e a roda do mouse aproxima ou afasta a câmera enquanto a pessoa roda."
     }
   ],
   "patch_notes": [
+    {
+      "data": "2026-12-23",
+      "titulo": "Botões de copiar do ADM avisando a verdade sobre a cópia",
+      "link": "/adm/"
+    },
     {
       "data": "2026-12-23",
       "titulo": "Universo: pista sem árvore e trânsito desafiável com racha em circuito",
@@ -328,16 +337,6 @@
       "data": "2026-12-23",
       "link": "/adm/",
       "titulo": "Painel do ADM mostrando a hora de cada notificação"
-    },
-    {
-      "data": "2026-12-23",
-      "link": "/paper/#aaa-top-gear-2026-12-23",
-      "titulo": "Àagora Automóvel (AAA) ajustado ao espírito de Top Gear"
-    },
-    {
-      "data": "2026-12-23",
-      "link": "/paper/#age-virada-conferencia-godot-2026-12-23",
-      "titulo": "Age Agora e Virada em conferência isolada no Godot"
     }
   ],
   "proxima_atualizacao": "a cada 10 minutos (rodada automática do estúdio)",

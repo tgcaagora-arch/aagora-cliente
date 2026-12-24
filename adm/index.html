@@ -416,10 +416,16 @@ function carregar(){
   });
 }
 document.getElementById('dash-recarregar').addEventListener('click',carregar);
+function copiarTexto(campo,aviso){
+  function feito(){document.getElementById(aviso).textContent='Copiado. Cola no chat para Muse executar.';}
+  function falhou(){campo.select();document.getElementById(aviso).textContent='Não consegui copiar automaticamente. O texto ficou selecionado para você copiar com Ctrl+C e colar no chat.';}
+  function reserva(){try{if(document.execCommand('copy'))feito();else falhou();}catch(e){falhou();}}
+  campo.select();
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(campo.value).then(feito,reserva);}
+  else reserva();
+}
 document.getElementById('dash-copiar').addEventListener('click',function(){
-  var r=document.getElementById('dash-resumo');r.select();
-  if(navigator.clipboard)navigator.clipboard.writeText(r.value);
-  document.getElementById('dash-copiado').textContent='Copiado. Cola no chat para Muse executar.';
+  copiarTexto(document.getElementById('dash-resumo'),'dash-copiado');
 });
 carregar();setInterval(carregar,60000);
 })();
@@ -492,10 +498,16 @@ fetch('/adm/metricas.json?t='+Date.now(),{cache:'no-store'}).then(function(r){if
  numeros();render();
 }).catch(function(){document.getElementById('metricas-resumo-texto').textContent='Não consegui carregar metricas.json agora.';});
 ['metricas-busca','metricas-area','metricas-estado'].forEach(function(id){document.getElementById(id).addEventListener('input',render);});
+function copiarTexto(campo,aviso){
+  function feito(){document.getElementById(aviso).textContent='Copiado. Cola no chat para Muse executar.';}
+  function falhou(){campo.select();document.getElementById(aviso).textContent='Não consegui copiar automaticamente. O texto ficou selecionado para você copiar com Ctrl+C e colar no chat.';}
+  function reserva(){try{if(document.execCommand('copy'))feito();else falhou();}catch(e){falhou();}}
+  campo.select();
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(campo.value).then(feito,reserva);}
+  else reserva();
+}
 document.getElementById('metricas-copiar').addEventListener('click',function(){
- var r=document.getElementById('metricas-deliberacao');r.select();
- if(navigator.clipboard)navigator.clipboard.writeText(r.value);
- document.getElementById('metricas-copiado').textContent='Copiado. Cola no chat para Muse executar.';
+ copiarTexto(document.getElementById('metricas-deliberacao'),'metricas-copiado');
 });
 function num(id){return Number(document.getElementById(id).value);}
 function fmt(n){return Number(n).toLocaleString('pt-BR',{maximumFractionDigits:2});}
