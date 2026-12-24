@@ -1,12 +1,16 @@
 {
-  "agora_fazendo": "SEO orgânico conferido e corrigido: Lore canônica no sitemap, dados estruturados na Wiki e links internos na página inicial, para o Google encontrar o Àagora sem depender de convite.",
+  "agora_fazendo": "O modo de tiro em primeira pessoa agora também funciona no celular. Na tela de toque aparecem os botões de andar, o botão de atirar e o botão de recarregar, e soltar o dedo para o movimento na hora. Também corrigi o nome da sala criada para ele aparecer só como texto, sem quebrar a tela, e o rival do X1 agora é a pessoa que estava esperando naquela sala. O teste passou nas dezesseis conferências. A publicação da versão anterior já foi conferida no ar, e esta correção entra agora em lote único.",
   "aguardando_felipe": [
     "O seu olho sobre as quatro partidas de protótipo no Godot continua sendo necessário para decidir se a dinâmica está no caminho certo antes de promover os protótipos aos projetos oficiais.",
     "O Search Console e a medição de visitas continuam dependendo da sua conta, e os anúncios, as mensagens de confirmação e a conferência forte de CPF envolvem pagamento.",
     "O teste de um executável num Windows de verdade e qualquer exclusão permanente continuam dependendo da sua presença."
   ],
-  "atualizado_em": "2026-12-24T00:31:33-03:00",
+  "atualizado_em": "2026-12-24T00:31:48-03:00",
   "deliberar": [
+    {
+      "item": "Modo de tiro no celular, com botões de andar, atirar e recarregar",
+      "link": "/universo/"
+    },
     {
       "item": "SEO orgânico e caminho do Google Ads: verificar o domínio no Search Console na conta de Felipe",
       "link": "/wiki/lore/"
@@ -301,6 +305,11 @@
   ],
   "notificacoes": [
     {
+      "link": "/universo/",
+      "quando": "2026-12-24T00:31:48-03:00",
+      "texto": "O modo de tiro em primeira pessoa agora também funciona no celular. Na tela de toque aparecem os botões de andar, o botão de atirar e o botão de recarregar, e soltar o dedo para o movimento na hora. Também corrigi o nome da sala criada para ele aparecer só como texto, sem quebrar a tela, e o rival do X1 agora é a pessoa que estava esperando naquela sala."
+    },
+    {
       "hora": "00:31",
       "texto": "SEO orgânico: busca ainda não mostra o site indexado; corrigidos sitemap da Lore, dados estruturados da Wiki e links internos da página inicial. Google Ads preparado sem conta nem pagamento."
     },
@@ -352,14 +361,14 @@
       "link": "/adm/",
       "quando": "2026-12-23T23:09:00-03:00",
       "texto": "O painel do ADM parou de anunciar o fechamento do Paper das 22h15 como se ele ainda fosse acontecer. Agora ele calcula o próximo fechamento a partir do horário atual e mostra 24 de dezembro às 02h15."
-    },
-    {
-      "link": "/universo/",
-      "quando": "2026-12-23T23:08:00-03:00",
-      "texto": "O carro de quem explora agora carrega a identidade da Prosa, com nome, avatar, status e região. Marina, Rafael, Luiza e Tomás dirigem no trânsito: clicar persegue, encostar desafia para o racha e abre a conversa da Prosa."
     }
   ],
   "patch_notes": [
+    {
+      "link": "/universo/",
+      "quando": "2026-12-24T00:31:48-03:00",
+      "texto": "Universo: modo de tiro com controles de toque no celular, nome de sala só como texto e rival conforme a sala."
+    },
     {
       "link": "/universo/",
       "quando": "2026-12-24T00:27:48-03:00",
@@ -413,11 +422,6 @@
       "link": "/wiki/lore/",
       "quando": "2026-12-23T23:05:00-03:00",
       "texto": "Lore: leme flutuante com as quatro situações, mesma carta ao trocar de deck e navegação clara entre Wiki e Lore."
-    },
-    {
-      "link": "/universo/",
-      "quando": "2026-12-23T23:02:00-03:00",
-      "texto": "Universo: direção a partir do globo, da Liga, da região e da cena. Prosa: presença localizada com GPS."
     }
   ],
   "proxima_atualizacao": "a cada 10 minutos (rodada automática do estúdio)",

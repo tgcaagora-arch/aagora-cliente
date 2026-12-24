@@ -19,12 +19,12 @@
   ];
   var CORES = ['#7a4a2b', '#2e5f8a', '#8a2e3c', '#4a5d23', '#c9a227', '#1f6f6b', '#5b4a8a'];
   var salas = [
-    { nome: 'X1 na Ágora', regiao: 1, distrito: 'Ágora', jogadores: '1/2', espera: 'Marina, da Prosa, esperando' },
-    { nome: 'Porto fechado', regiao: 0, distrito: 'Porto', jogadores: '1/2', espera: 'Rafael, da Prosa, esperando' },
+    { nome: 'X1 na Ágora', regiao: 1, distrito: 'Ágora', jogadores: '1/2', espera: 'Marina, da Prosa, esperando', rival: 'Marina' },
+    { nome: 'Porto fechado', regiao: 0, distrito: 'Porto', jogadores: '1/2', espera: 'Rafael, da Prosa, esperando', rival: 'Rafael' },
     { nome: 'Campus à noite', regiao: 0, distrito: 'Campus', jogadores: '0/2', espera: 'sala vazia, entre e espere' },
-    { nome: 'Rua de protesto', regiao: 0, distrito: 'Rua de protesto', jogadores: '1/2', espera: 'Luiza, da Prosa, esperando' },
+    { nome: 'Rua de protesto', regiao: 0, distrito: 'Rua de protesto', jogadores: '1/2', espera: 'Luiza, da Prosa, esperando', rival: 'Luiza' },
     { nome: 'Zona industrial', regiao: 2, distrito: 'Zona industrial', jogadores: '0/2', espera: 'sala vazia, entre e espere' },
-    { nome: 'Avenida de marcha', regiao: 3, distrito: 'Avenida de marcha', jogadores: '1/2', espera: 'Tomás, da Prosa, esperando' }
+    { nome: 'Avenida de marcha', regiao: 3, distrito: 'Avenida de marcha', jogadores: '1/2', espera: 'Tomás, da Prosa, esperando', rival: 'Tomás' }
   ];
 
   var css = document.createElement('style');
@@ -66,7 +66,11 @@
     '#tiro .hud .barra{height:8px;background:#13264d;border-radius:999px;overflow:hidden;margin-top:5px}',
     '#tiro .hud .barra i{display:block;height:100%;background:#e8c15a;border-radius:999px}',
     '#tiro .hud button{pointer-events:auto}',
-    '@media (max-width:700px){#tiro .hud .dica{display:none}}'
+    '#tiro .toque{position:absolute;left:50%;bottom:78px;transform:translateX(-50%);display:none;gap:8px;align-items:center;pointer-events:none}',
+    '#tiro .toque button{pointer-events:auto;min-width:52px;min-height:52px;border-radius:50%;border:1px solid #c9a22788;background:rgba(16,30,61,.78);color:#eef1f8;font-size:15px;font-weight:700;touch-action:none}',
+    '#tiro .toque button:active{background:#c9a227;color:#101e3d}',
+    '#tiro .toque .fogo{min-width:68px;min-height:68px;background:rgba(138,46,60,.85)}',
+    '@media (max-width:700px),(pointer:coarse){#tiro .hud .dica{display:none}#tiro .toque{display:flex}}'
   ].join('\n');
   document.head.appendChild(css);
 
@@ -99,6 +103,13 @@
       '<div class="caixa onde"></div><div class="caixa placar"></div>' +
       '<div class="caixa vida"></div><div class="caixa municao"></div>' +
       '<div class="caixa dica">W A S D anda · arraste mira · clique atira · R recarrega · Esc sai da sala</div>' +
+      '<div class="toque" aria-label="Controles de toque">' +
+      '<button type="button" data-tecla="a" aria-label="Andar para a esquerda">◀</button>' +
+      '<button type="button" data-tecla="w" aria-label="Andar para a frente">▲</button>' +
+      '<button type="button" data-tecla="s" aria-label="Andar para trás">▼</button>' +
+      '<button type="button" data-tecla="d" aria-label="Andar para a direita">▶</button>' +
+      '<button type="button" class="fogo" data-acao-toque="atirar">Atirar</button>' +
+      '<button type="button" data-acao-toque="recarregar" aria-label="Recarregar">R</button></div>' +
     '</div></div>';
   document.body.appendChild(raiz);
 
@@ -112,12 +123,16 @@
   var hudVida = raiz.querySelector('.vida');
   var hudMunicao = raiz.querySelector('.municao');
 
+  function esc(texto) {
+    return String(texto).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
   function desenharSalas() {
     grade.innerHTML = salas.map(function (s, i) {
       var r = REGIOES[s.regiao];
-      return '<div class="sala"><h3>' + s.nome + '</h3>' +
+      return '<div class="sala"><h3>' + esc(s.nome) + '</h3>' +
         '<p class="mapa">' + r.nome + ' · ' + s.distrito + '</p>' +
-        '<p>Jogadores: ' + s.jogadores + ' · ' + s.espera + '</p>' +
+        '<p>Jogadores: ' + esc(s.jogadores) + ' · ' + esc(s.espera) + '</p>' +
         '<button class="acao" data-sala="' + i + '">Entrar na sala</button></div>';
     }).join('');
     Array.prototype.forEach.call(grade.querySelectorAll('[data-sala]'), function (b) {
@@ -171,7 +186,7 @@
     jogo = {
       sala: sala, regiao: regiao,
       eu: { x: 1.5, y: 13.5, ang: -Math.PI / 2, vida: 100, municao: 12, recarregando: 0, recuo: 0, clarão: 0, pontos: 0 },
-      rival: { x: 13.5, y: 2.5, vida: 100, nome: 'Marina', letra: 'M', pontos: 0, tiroEm: 2.5, alvoX: 13.5, alvoY: 7.5, espera: 0 },
+      rival: { x: 13.5, y: 2.5, vida: 100, nome: sala.rival || 'Marina', letra: (sala.rival || 'Marina').charAt(0), pontos: 0, tiroEm: 2.5, alvoX: 13.5, alvoY: 7.5, espera: 0 },
       aviso: 'X1 valendo. Boa mira, Felipe.', avisoEm: 3, tempo: 0
     };
     telaSalas.style.display = 'none';
@@ -208,7 +223,7 @@
   raiz.querySelector('[data-acao="criar"]').addEventListener('click', function () {
     var nome = raiz.querySelector('.criar input').value.trim() || 'Sala do Felipe';
     var regiao = Number(raiz.querySelector('.criar select').value);
-    var sala = { nome: nome.slice(0, 32), regiao: regiao, distrito: 'Ágora', jogadores: '1/2', espera: 'você criou, rival fictício entrou' };
+    var sala = { nome: nome.slice(0, 32), regiao: regiao, distrito: 'Ágora', jogadores: '1/2', espera: 'você criou, rival fictício entrou', rival: 'Marina' };
     salas.unshift(sala);
     entrarSala(sala);
   });
@@ -244,6 +259,21 @@
   canvas.addEventListener('pointerup', function () {
     if (arrasto && arrasto.moveu < 6) atirar();
     arrasto = null;
+  });
+  canvas.addEventListener('pointercancel', function () { arrasto = null; });
+  window.addEventListener('blur', function () { teclas = {}; arrasto = null; });
+  Array.prototype.forEach.call(raiz.querySelectorAll('[data-tecla]'), function (b) {
+    var tecla = b.getAttribute('data-tecla');
+    var soltar = function (e) { e.preventDefault(); teclas[tecla] = false; };
+    b.addEventListener('pointerdown', function (e) { e.preventDefault(); teclas[tecla] = true; });
+    b.addEventListener('pointerup', soltar);
+    b.addEventListener('pointercancel', soltar);
+    b.addEventListener('pointerleave', soltar);
+  });
+  Array.prototype.forEach.call(raiz.querySelectorAll('[data-acao-toque]'), function (b) {
+    b.addEventListener('click', function () {
+      if (b.getAttribute('data-acao-toque') === 'atirar') atirar(); else recarregar();
+    });
   });
 
   function recarregar() {
@@ -530,7 +560,7 @@
       ctx.fillText(texto, W / 2, ty + H * 0.028);
     }
 
-    hudOnde.innerHTML = '<b>' + jogo.sala.nome + '</b><br>' + jogo.regiao.nome + ' · ' + distritoDe(eu, jogo.regiao) +
+    hudOnde.innerHTML = '<b>' + esc(jogo.sala.nome) + '</b><br>' + jogo.regiao.nome + ' · ' + distritoDe(eu, jogo.regiao) +
       '<br><button class="voltar" type="button" id="tiro-sair">← Salas</button>';
     var sair = document.getElementById('tiro-sair');
     if (sair && !sair.__ligado) { sair.__ligado = true; sair.addEventListener('click', sairDaSala); }
@@ -551,7 +581,7 @@
         aberto: true, jogando: true, sala: jogo.sala.nome,
         x: jogo.eu.x, y: jogo.eu.y, ang: jogo.eu.ang,
         vida: jogo.eu.vida, municao: jogo.eu.municao,
-        rivalVida: jogo.rival.vida, pontos: jogo.eu.pontos,
+        rivalVida: jogo.rival.vida, rivalNome: jogo.rival.nome, pontos: jogo.eu.pontos,
         distrito: distritoDe(jogo.eu, jogo.regiao)
       };
     },
