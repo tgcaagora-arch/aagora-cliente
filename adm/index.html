@@ -401,7 +401,7 @@ function atualizarLinhaTempo(d){
 function render(d,forcar){
   d=objeto(d);
   var textoStatus=JSON.stringify(d);
-  if(!forcar&&textoStatus===ultimoStatusTexto){atualizarLinhaTempo(d);return;}
+  if(!forcar&&textoStatus===ultimoStatusTexto){document.getElementById('dash-atualizado').textContent=textoAtualizado(d.atualizado_em);atualizarLinhaTempo(d);return;}
   ultimoStatusTexto=textoStatus;
   ultimoStatus=d;
   document.getElementById('dash-agora').textContent=textoLimpo(d.agora_fazendo);
