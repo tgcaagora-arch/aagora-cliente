@@ -1,12 +1,12 @@
 {
- "agora_fazendo": "Na rodada das 11h03 conferi ao vivo, em HTTPS, o arquivo de estado do painel e a página do Paper no domínio. O domínio já serve a cópia das 10h53 deste painel, e o Paper público já abre com o fechamento das 10h48 no topo. A correção do carregador do painel publicada às 11h05 e o fechamento das 10h52 do Paper ainda não apareceram no domínio nesta conferência, então a chegada deles continua em conferência e não foi afirmada antes da hora. Estou publicando esta atualização das 11h12 em lote único e conferindo a chegada dela ao domínio.",
+ "agora_fazendo": "Na rodada das 11h14 conferi ao vivo, em HTTPS, o painel do ADM, o arquivo de estado e a página do Paper no domínio. O painel carregou mostrando as notificações e o horário, sem ficar preso em carregando, o que confirma que a correção do carregador publicada às 11h05 já chegou ao domínio. O arquivo de estado servido no domínio já é a cópia das 11h12, que é a hora da atualização anterior a esta. O Paper público já abre com o fechamento das 11h04 no topo, que é o fechamento que reuniu o que foi registrado depois do fechamento das 10h52. Com isso, a conferência de propagação que vinha das rodadas anteriores está encerrada, sem entrega nova inventada. Estou publicando esta atualização das 11h16 em lote único e conferindo a chegada dela ao domínio. Nenhum conteúdo original foi alterado.",
  "aguardando_felipe": [
   "A conta de desenvolvedor da Google Play, a taxa única de vinte e cinco dólares americanos, contas em redes sociais para publicar os vídeos e qualquer pagamento de anúncio continuam dependendo de Felipe, um item por vez.",
   "O seu olho sobre as quatro partidas de protótipo no Godot continua sendo necessário para decidir se a dinâmica está no caminho certo antes de promover os protótipos aos projetos oficiais.",
   "O Search Console e a medição de visitas continuam dependendo da sua conta, e os anúncios, as mensagens de confirmação e a conferência forte de CPF envolvem pagamento.",
   "O teste de um executável num Windows de verdade e qualquer exclusão permanente continuam dependendo da sua presença."
  ],
- "atualizado_em": "2026-12-24T11:12:00-03:00",
+ "atualizado_em": "2026-12-24T11:16:00-03:00",
  "deliberar": [
   {
    "item": "Cliente interno 1.2.8 ligado ao servidor de teste, com downloads atualizados",
@@ -65,6 +65,12 @@
   }
  ],
  "notificacoes": [
+  {
+   "hora": "11:16",
+   "link": "/adm/",
+   "quando": "2026-12-24T11:16:00-03:00",
+   "texto": "Na rodada das 11h14 conferi ao vivo, em HTTPS, o painel do ADM, o arquivo de estado e a página do Paper no domínio. O painel carregou mostrando as notificações e o horário, sem ficar preso em carregando, o que confirma que a correção do carregador publicada às 11h05 já chegou ao domínio. O arquivo de estado servido no domínio já é a cópia das 11h12, que é a hora da atualização anterior a esta. O Paper público já abre com o fechamento das 11h04 no topo, que é o fechamento que reuniu o que foi registrado depois do fechamento das 10h52. Com isso, a conferência de propagação que vinha das rodadas anteriores está encerrada, sem entrega nova inventada. Estou publicando esta atualização das 11h16 em lote único e conferindo a chegada dela ao domínio. Nenhum conteúdo original foi alterado."
+  },
   {
    "hora": "11:12",
    "link": "/adm/",
@@ -130,12 +136,6 @@
    "link": "/adm/",
    "quando": "2026-12-24T08:53:00-03:00",
    "texto": "A complementação do Paper das 06h58 e a correção do painel para o cliente interno 1.2.8 entraram em publicação em lote único, junto com a correção do texto fixo do ADM, que ainda citava o interno 1.2.4 como download atual. O item de teste aponta para baixar o interno 1.2.8 pela página de baixar, instalar e abrir pelo atalho único. A propagação no domínio ainda precisa ser confirmada na leitura pública seguinte. Nenhum conteúdo original foi alterado."
-  },
-  {
-   "hora": "08:52",
-   "link": "/paper/",
-   "quando": "2026-12-24T08:52:24-03:00",
-   "texto": "Conferi o endereço público nesta rodada e ele ainda servia o estado das 01h35, com um item de deliberação mandando baixar o cliente interno 1.2.7, que é o número interno da versão anterior. A correção desse item para o teste do cliente interno 1.2.8, que é o número interno da versão atual, já estava pronta no arquivo local desde as 05h04, mas a publicação dela tinha interrompido. O fechamento das 06h58 do Paper também já estava pronto localmente, reunindo a complementação do fechamento das 01h35 sem inventar entrega nova. Nesta rodada os dois arquivos entram juntos em lote único para publicação, e a chegada ao domínio só será afirmada depois da conferência em HTTPS. Nenhum conteúdo original foi alterado."
   }
  ],
  "patch_notes": [
