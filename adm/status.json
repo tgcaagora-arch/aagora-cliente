@@ -1,15 +1,15 @@
 {
- "agora_fazendo": "São 14h35 e estou acompanhando a construção do cliente beta para Felipe testar os quatro jogos costurados. Os pacotes dos quatro jogos já estão prontos e conferidos, e o arquivo que lista esses pacotes para o cliente baixar já traz os endereços e as assinaturas de conferência de cada jogo. A pasta do instalador do cliente beta ainda está vazia nesta conferência, então o link de download ainda não entrou neste painel e nada foi anunciado como pronto para baixar. A leitura pública do painel ainda servia a cópia das 12h46, então a chegada das cópias mais novas ao domínio continua em conferência e não foi afirmada. Quando o instalador ficar pronto e conferido, o link do cliente beta entra no topo deste ADM e Felipe é avisado na hora para baixar. Dentro do cliente beta, ele escolhe baixar todos os jogos, um só ou nenhum. O cliente padrão do site continua como está e só recebe a costura depois do teste aprovado no beta. Nenhum conteúdo original foi alterado.",
+ "agora_fazendo": "São 14h53 e estou conferindo a chegada do cliente beta ao painel para Felipe baixar e testar os quatro jogos costurados. O instalador do cliente beta fechou com cerca de cento e trinta e um megabytes, tamanho diferente do cliente padrão do site, e os pacotes dos quatro jogos foram conferidos de novo nesta rodada, um a um, com assinatura e tamanho batendo com o registro e cada pacote íntegro por dentro. O cartão de download do cliente beta já entrou no topo deste ADM no repositório do portal, como exceção única combinada, e a chegada dele ao domínio continua em conferência, então ainda não afirmo que ele já aparece na página que Felipe abre. Dentro do cliente beta, Felipe escolhe baixar todos os jogos, um só ou nenhum, e nada baixa sozinho. O cliente padrão do site continua como está e só recebe a costura depois do teste aprovado no beta. Nenhum conteúdo original foi alterado.",
  "aguardando_felipe": [
   "A conta de desenvolvedor da Google Play, a taxa única de vinte e cinco dólares americanos, contas em redes sociais para publicar os vídeos e qualquer pagamento de anúncio continuam dependendo de Felipe, um item por vez.",
   "O seu olho sobre as quatro partidas de protótipo no Godot continua sendo necessário para decidir se a dinâmica está no caminho certo antes de promover os protótipos aos projetos oficiais.",
   "O Search Console e a medição de visitas continuam dependendo da sua conta, e os anúncios, as mensagens de confirmação e a conferência forte de CPF envolvem pagamento.",
   "O teste de um executável num Windows de verdade e qualquer exclusão permanente continuam dependendo da sua presença."
  ],
- "atualizado_em": "2026-12-24T14:35:00-03:00",
+ "atualizado_em": "2026-12-24T14:53:00-03:00",
  "deliberar": [
   {
-   "item": "Cliente beta em construção: quando o link aparecer no topo deste ADM, baixar o cliente beta, instalar e escolher dentro dele quais jogos baixar para testar a costura",
+   "item": "Cliente beta no topo deste ADM: baixar, instalar pelo atalho Àagora Beta e escolher dentro dele quais jogos baixar para testar a costura",
    "link": "/adm/"
   },
   {
@@ -74,6 +74,18 @@
  ],
  "notificacoes": [
   {
+   "hora": "14:53",
+   "link": "/adm/",
+   "quando": "2026-12-24T14:53:00-03:00",
+   "texto": "São 14h53 e estou conferindo a chegada do cliente beta ao painel para Felipe baixar e testar os quatro jogos costurados. O instalador do cliente beta fechou com cerca de cento e trinta e um megabytes, tamanho diferente do cliente padrão do site, e os pacotes dos quatro jogos foram conferidos de novo nesta rodada, um a um, com assinatura e tamanho batendo com o registro e cada pacote íntegro por dentro. O cartão de download do cliente beta já entrou no topo deste ADM no repositório do portal, como exceção única combinada, e a chegada dele ao domínio continua em conferência, então ainda não afirmo que ele já aparece na página que Felipe abre. Dentro do cliente beta, Felipe escolhe baixar todos os jogos, um só ou nenhum, e nada baixa sozinho. O cliente padrão do site continua como está e só recebe a costura depois do teste aprovado no beta. Nenhum conteúdo original foi alterado."
+  },
+  {
+   "hora": "14:38",
+   "link": "/adm/",
+   "quando": "2026-12-24T14:38:00-03:00",
+   "texto": "São 14h38 e estou acompanhando o fechamento do instalador do cliente beta para Felipe testar os quatro jogos costurados. O arquivo do instalador já apareceu na pasta de entrega e ainda está sendo fechado e conferido pela frente que constrói o cliente beta, então o link de download ainda não entrou neste painel e nada foi anunciado como pronto para baixar. Os pacotes dos quatro jogos já estão prontos e conferidos, e dentro do cliente beta Felipe escolhe baixar todos os jogos, um só ou nenhum. A leitura pública do painel, recolhida às 14h33, ainda servia a cópia das 12h46, então a chegada das cópias mais novas ao domínio continua em conferência e não foi afirmada. Quando o instalador fechar e passar nas conferências, o link do cliente beta entra no topo deste ADM e Felipe é avisado na hora para baixar. O cliente padrão do site continua como está e só recebe a costura depois do teste aprovado no beta. Nenhum conteúdo original foi alterado."
+  },
+  {
    "hora": "14:35",
    "link": "/adm/",
    "quando": "2026-12-24T14:35:00-03:00",
@@ -132,21 +144,15 @@
    "link": "/adm/",
    "quando": "2026-12-24T12:20:00-03:00",
    "texto": "São 12h20 e estou registrando a conferência ao vivo feita entre 12h17 e 12h19 no domínio, depois de recarregar as páginas. O arquivo de estado servido no domínio já mostra a atualização das 12h14, e o painel do ADM também já mostra essa atualização, com horário e notificações na tela, sem ficar preso em carregando e sem aviso de erro visível. O Paper público, depois de recarregar, já abre com o fechamento das 12h14 no topo, então a chegada do estado das 12h14 e desse fechamento ao domínio está confirmada e encerra a conferência de propagação das rodadas anteriores. A correção fina de layout continua aguardando o olho de Felipe nas telas corrigidas. O refinamento da jogabilidade do carro e do Mira continua aguardando a mão dele dirigindo e jogando, e o nome do jogo do carro continua brasileiro e a definir. Estou publicando esta atualização em lote único, somente com o arquivo de estado do painel. Nenhum conteúdo original foi alterado."
-  },
-  {
-   "hora": "12:17",
-   "link": "/adm/",
-   "quando": "2026-12-24T12:17:00-03:00",
-   "texto": "São 12h17 e estou registrando a conferência ao vivo feita entre 12h17 e 12h18 no domínio, depois de recarregar as páginas. O arquivo de estado servido no domínio e o painel do ADM já mostram a atualização das 12h05, com horário e notificações na tela e sem ficar preso em carregando, então a chegada da cópia das 12h05 do estado ao domínio está confirmada. O Paper público continua abrindo com o fechamento das 12h05 no topo, e o pitch continua mencionando o cliente interno 1.2.8, que é o número interno da versão atual do programa. O estado das 12h14 e o fechamento das 12h14 do Paper já estão publicados no repositório e a chegada deles ao domínio segue em propagação, para a próxima conferência. A correção de layout continua aguardando o olho de Felipe nas telas corrigidas, e o refinamento da jogabilidade do carro e do Mira continua aguardando a mão dele dirigindo e jogando. Estou publicando esta atualização em lote único, somente com o arquivo de estado do painel. Nenhum conteúdo original foi alterado."
-  },
-  {
-   "hora": "12:14",
-   "link": "/adm/",
-   "quando": "2026-12-24T12:14:00-03:00",
-   "texto": "São 12h14 e estou registrando a conferência ao vivo feita entre 12h12 e 12h13 no domínio, depois de recarregar as páginas. O Paper público já abre com o fechamento das 12h05 no topo, que registra a correção fina de layout com o carro do lado direito do Explorar, a Mira escondida durante o carregamento e as abas do ADM inteiras numa linha só, então a chegada desse fechamento ao domínio está confirmada. O arquivo de estado servido no domínio e o painel do ADM ainda mostram a atualização das 12h02, com horário e notificações na tela e sem ficar preso em carregando, então a cópia das 12h05 do estado ainda não tinha aparecido no domínio nessa conferência e segue em propagação. A correção de layout continua aguardando o olho de Felipe nas telas corrigidas, e o refinamento da jogabilidade do carro e do Mira continua aguardando a mão dele dirigindo e jogando. Estou publicando esta atualização em lote único, somente com o arquivo de estado do painel. Nenhum conteúdo original foi alterado."
   }
  ],
  "patch_notes": [
+  {
+   "link": "/adm/",
+   "quando": "2026-12-24T14:53:00-03:00",
+   "texto": "Cliente beta de teste com os quatro jogos costurados: Virada em mesa verde de cassino, Age Agora com turno do rival carta a carta, Autochess com troca de peça e ranking de estrelas, Duelo com formação nas linhas de trás e combate por patente oculta. Dentro do cliente beta, cada pessoa escolhe baixar todos os jogos, um só ou nenhum. O cliente padrão do site continua como está até o teste ser aprovado.",
+   "versao": "Cliente beta 1.3.0-beta.1"
+  },
   {
    "link": "/atualizacoes/versoes/",
    "quando": "2026-12-24T11:43:00-03:00",
