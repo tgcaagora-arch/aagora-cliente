@@ -1,12 +1,16 @@
 {
-  "agora_fazendo": "Integração final da reconstrução dos quatro jogos concluída nesta frente: Autochess, Age Agora e Virada promovidos aos projetos oficiais do Godot, Duelo fechado, autoteste aprovado nos quatro, exportações Windows e web feitas e pacote único para baixar pelo Drive, com a página de download, o Paper e este painel atualizados em lote único. O Autochess reconstruído continua abaixo da referência antiga e não está consignado. Ninguém jogou com o mouse ainda, e as versões web ainda não jogam direto no portal porque os binários do motor não sobem pela rota de texto do site.",
+  "agora_fazendo": "O modo de exploração do Universo, aprovado por Felipe como carro-chefe, ganhou radar legível com zoom, câmera com zoom pela roda do mouse, nomes de zonas e orientação até o acontecimento mais perto, sem mudar o conceito aprovado.",
   "aguardando_felipe": [
     "O seu olho sobre as quatro partidas de protótipo no Godot continua sendo necessário para decidir se a dinâmica está no caminho certo antes de promover os protótipos aos projetos oficiais.",
     "O Search Console e a medição de visitas continuam dependendo da sua conta, e os anúncios, as mensagens de confirmação e a conferência forte de CPF envolvem pagamento.",
     "O teste de um executável num Windows de verdade e qualquer exclusão permanente continuam dependendo da sua presença."
   ],
-  "atualizado_em": "2026-12-23T21:30:00-03:00",
+  "atualizado_em": "2026-12-23T21:36:00-03:00",
   "deliberar": [
+    {
+      "item": "Prosa com presença localizada em protótipo local",
+      "link": "/paper/#prosa-presenca-localizada-2026-12-23"
+    },
     {
       "item": "Quatro jogos reconstruídos promovidos e para baixar, com Autochess ainda abaixo da referência",
       "link": "/paper/#quatro-jogos-reconstruidos-2026-12-23"
@@ -166,6 +170,16 @@
   ],
   "notificacoes": [
     {
+      "quando": "2026-12-23T21:36:00-03:00",
+      "texto": "O modo de exploração do Universo ganhou radar maior com rio, avenidas, quadras, Congresso, trânsito e os vinte acontecimentos numerados. A tecla M troca o zoom do radar entre região inteira, bairro e quadras, e a roda do mouse aproxima ou afasta a câmera enquanto a pessoa roda.",
+      "link": "/paper/#universo-exploracao-radar-2026-12-23"
+    },
+    {
+      "quando": "2026-12-23T21:35:00-03:00",
+      "texto": "A presença localizada da Prosa foi prototipada com contas fictícias. A localização aparece na Prosa, clicar nela abre o GPS sobre o carro com seta e rumo, e quem explora vê quem está presente no mundo.",
+      "link": "/paper/#prosa-presenca-localizada-2026-12-23"
+    },
+    {
       "quando": "2026-12-23T21:30:00-03:00",
       "texto": "Os quatro jogos reconstruídos dos prints foram promovidos aos projetos oficiais do Godot e exportados para Windows e web. O autoteste aprovou nos quatro. O pacote para baixar está na página de download, com as ressalvas honestas: sem assinatura digital, ninguém jogou com o mouse ainda e o Autochess ainda está abaixo da referência antiga.",
       "link": "/baixar/#quatro-jogos-20261223"
@@ -209,25 +223,14 @@
     {
       "quando": "2026-12-23T20:46:00-03:00",
       "texto": "Pente fino dos quatro jogos terminado, com Duelo e Age Agora corrigidos, Virada fiel sem mexer e Autochess pendente da reserva com hologramas."
-    },
-    {
-      "quando": "2026-12-23T20:42:00-03:00",
-      "texto": "Corrigi a hora das notificações neste painel. As notificações novas guardavam a data completa num campo que a tela não lia, então dez das doze notificações recentes apareciam sem hora. Agora cada notificação mostra a hora e o minuto da rodada, e o formato antigo continua funcionando. Nenhum conteúdo original foi alterado."
-    },
-    {
-      "quando": "2026-12-23T20:41:00-03:00",
-      "texto": "Ajustei o Àagora Automóvel, o AAA, pela correção de Felipe: a inspiração de dirigir dentro do mundo é Top Gear, não Need for Speed. A estrada ganhou bordas claras e placas de curva, doze carros da região andam pelas avenidas para ultrapassar, o nitro enche ultrapassando e o campo de visão abre com a velocidade. Autoteste no Godot aprovado, com ultrapassagem contada e fotos olhadas. Nada foi promovido antes do veredito de Felipe."
-    },
-    {
-      "quando": "2026-12-23T20:40:00-03:00",
-      "texto": "Auditoria da tela do Duelo concluída por Muse, como Felipe pediu. Mapa central, mão, painéis, presença, medalhões, pilhas, turno, relógio, velocidade, fases, Apoio, Planalto, carta mestre, tabela de movimento, registro, cartas jogadas, botões, hologramas, placas, prévia e confirmação foram conferidos. Corrigidos placas cortadas no topo da mesa, tabela sumindo na prévia, texto da mão transbordando e Apoio inicial de seis com custo descontado. Autoteste aprovado com partida até o fim."
-    },
-    {
-      "quando": "2026-12-23T20:36:00-03:00",
-      "texto": "Refinei o mapa aberto do Universo com leitura estratégica vista de cima, no espírito pedido por Felipe e sem copiar jogo nenhum. Cada região ganhou identidade visual própria, a Liga das Nações ganhou leitura própria de mesa diplomática e a barra de exploração desceu para baixo dos ícones principais, para clicar no globo sem manobra. Clicar num pino entra na cena e voltar retorna ao mapa para clicar em outro pino. Falta o olho de Felipe."
     }
   ],
   "patch_notes": [
+    {
+      "data": "2026-12-23",
+      "link": "/universo/",
+      "titulo": "Exploração do Universo com radar legível, zoom de câmera e orientação ao acontecimento"
+    },
     {
       "data": "2026-12-23",
       "link": "/adm/",
