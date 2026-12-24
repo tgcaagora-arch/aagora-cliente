@@ -1,13 +1,17 @@
 {
-  "agora_fazendo": "Corrigi um defeito do painel do ADM em que o aviso de falha de busca ficava preso na tela mesmo depois de a busca seguinte voltar a funcionar.",
+  "agora_fazendo": "Corrigi a deliberação do painel do ADM para que clicar de novo na opção já marcada desmarque a escolha, em vez de deixar a marcação presa.",
   "aguardando_felipe": [
     "A conta de desenvolvedor da Google Play, a taxa única de vinte e cinco dólares americanos, contas em redes sociais para publicar os vídeos e qualquer pagamento de anúncio continuam dependendo de Felipe, um item por vez.",
     "O seu olho sobre as quatro partidas de protótipo no Godot continua sendo necessário para decidir se a dinâmica está no caminho certo antes de promover os protótipos aos projetos oficiais.",
     "O Search Console e a medição de visitas continuam dependendo da sua conta, e os anúncios, as mensagens de confirmação e a conferência forte de CPF envolvem pagamento.",
     "O teste de um executável num Windows de verdade e qualquer exclusão permanente continuam dependendo da sua presença."
   ],
-  "atualizado_em": "2026-12-24T01:01:00-03:00",
+  "atualizado_em": "2026-12-24T01:06:00-03:00",
   "deliberar": [
+    {
+      "item": "Deliberação do ADM desmarcando ao clicar de novo na opção já marcada",
+      "link": "/adm/"
+    },
     {
       "item": "Painel do ADM sem aviso de falha de busca preso na tela depois que a busca volta",
       "link": "/adm/"
@@ -43,10 +47,6 @@
     {
       "item": "Modo de tiro em primeira pessoa com salas de X1, separado do modo de carro",
       "link": "/universo/"
-    },
-    {
-      "item": "Painel do ADM com a linha de tempo sempre viva, sem horário vencido congelado",
-      "link": "/adm/"
     }
   ],
   "notas": [
@@ -57,6 +57,11 @@
     }
   ],
   "notificacoes": [
+    {
+      "link": "/adm/",
+      "quando": "2026-12-24T01:06:00-03:00",
+      "texto": "Corrigi um defeito de funcionamento da deliberação do painel do ADM. Antes, depois de marcar aprovado, barrar ou corrigir num item, não havia como desmarcar clicando de novo na mesma opção, e uma marcação feita por engano ficava presa no resumo. Agora clicar de novo na opção já marcada desmarca a escolha, e clicar em outra opção continua trocando a marcação. A mesma correção vale para a deliberação das métricas. O teste passou nas oito conferências, incluindo marcar, desmarcar e trocar de opção. Nenhum conteúdo original foi alterado."
+    },
     {
       "link": "/adm/",
       "quando": "2026-12-24T01:01:00-03:00",
@@ -108,14 +113,14 @@
     {
       "quando": "2026-12-24T00:33:02-03:00",
       "texto": "Frente de público e investidor preparada, com três vídeos verticais prontos para aprovar em lote único e caminho da Google Play conferido sem conta e sem pagamento."
-    },
-    {
-      "link": "/universo/",
-      "quando": "2026-12-24T00:31:48-03:00",
-      "texto": "O modo de tiro em primeira pessoa agora também funciona no celular. Na tela de toque aparecem os botões de andar, o botão de atirar e o botão de recarregar, e soltar o dedo para o movimento na hora. Também corrigi o nome da sala criada para ele aparecer só como texto, sem quebrar a tela, e o rival do X1 agora é a pessoa que estava esperando naquela sala."
     }
   ],
   "patch_notes": [
+    {
+      "link": "/adm/",
+      "quando": "2026-12-24T01:06:00-03:00",
+      "texto": "ADM: clicar de novo na opção já marcada da deliberação desmarca a escolha, no painel e nas métricas."
+    },
     {
       "link": "/adm/",
       "quando": "2026-12-24T01:01:00-03:00",

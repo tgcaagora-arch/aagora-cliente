@@ -422,7 +422,7 @@ function render(d,forcar){
       var b=document.createElement('button');b.type='button';b.textContent=op;b.className='botao';b.style.margin='2px';
       b.setAttribute('aria-pressed',votos[it.item]===op?'true':'false');
       if(votos[it.item]!==op){b.style.background='rgba(10,20,40,.9)';b.style.color='#dbe7ff';b.style.border='1px solid rgba(201,162,39,.55)';}
-      b.addEventListener('click',function(){votos[it.item]=op;render(d,true);});
+      b.addEventListener('click',function(){if(votos[it.item]===op)delete votos[it.item];else votos[it.item]=op;render(d,true);});
       div.appendChild(b);
     });
     caixa.appendChild(div);
@@ -504,7 +504,7 @@ function render(){
   ['aprovado','barrar','corrigir'].forEach(function(op){
    var b=document.createElement('button');b.type='button';b.textContent=op;
    b.setAttribute('aria-pressed',votos[a.id]===op?'true':'false');
-   b.addEventListener('click',function(){votos[a.id]=op;render();});
+   b.addEventListener('click',function(){if(votos[a.id]===op)delete votos[a.id];else votos[a.id]=op;render();});
    caixa.appendChild(b);
   });
   card.appendChild(caixa);grade.appendChild(card);
