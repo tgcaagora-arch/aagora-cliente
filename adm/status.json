@@ -1,12 +1,16 @@
 {
-  "agora_fazendo": "Estou corrigindo a ordem das notificações do painel do ADM na virada da meia-noite. Uma notificação gravada só com a hora da noite anterior agora é reconhecida como sendo de ontem, no horário de São Paulo, e não pula para o topo como se fosse de hoje. O teste passou nas onze conferências em cada um dos quatro fusos simulados.",
+  "agora_fazendo": "Estou corrigindo o aviso de próxima atualização do painel do ADM. O painel agora calcula esse horário a partir da última atualização registrada, no horário de São Paulo. Quando a rodada seguinte atrasa, o painel diz que ela está a caminho e há quantos minutos foi a última atualização, em vez de anunciar um horário que já passou. O teste passou nas nove conferências em cada um dos quatro fusos simulados.",
   "aguardando_felipe": [
     "O seu olho sobre as quatro partidas de protótipo no Godot continua sendo necessário para decidir se a dinâmica está no caminho certo antes de promover os protótipos aos projetos oficiais.",
     "O Search Console e a medição de visitas continuam dependendo da sua conta, e os anúncios, as mensagens de confirmação e a conferência forte de CPF envolvem pagamento.",
     "O teste de um executável num Windows de verdade e qualquer exclusão permanente continuam dependendo da sua presença."
   ],
-  "atualizado_em": "2026-12-24T00:03:00-03:00",
+  "atualizado_em": "2026-12-24T00:10:00-03:00",
   "deliberar": [
+    {
+      "item": "Painel do ADM calculando a próxima atualização sem anunciar horário vencido",
+      "link": "/adm/"
+    },
     {
       "item": "Painel do ADM com a ordem das notificações certa na virada da meia-noite",
       "link": "/adm/"
@@ -286,6 +290,11 @@
   "notificacoes": [
     {
       "link": "/adm/",
+      "quando": "2026-12-24T00:10:00-03:00",
+      "texto": "O painel do ADM agora calcula a próxima atualização a partir da última atualização registrada. Se a rodada seguinte atrasar, o painel avisa que ela está a caminho e há quantos minutos foi a última atualização, sem anunciar horário vencido."
+    },
+    {
+      "link": "/adm/",
       "quando": "2026-12-24T00:03:00-03:00",
       "texto": "A ordem das notificações do painel do ADM agora atravessa a meia-noite sem se confundir. Uma notificação gravada só com a hora da noite anterior é reconhecida como sendo de ontem, no horário de São Paulo, e a mais recente continua no topo."
     },
@@ -337,14 +346,14 @@
       "link": "/adm/",
       "quando": "2026-12-23T23:00:00-03:00",
       "texto": "Hora das notificações do ADM conferida antes de aparecer. Hora impossível não aparece mais na tela e não bagunça a ordem das notificações."
-    },
-    {
-      "link": "/adm/",
-      "quando": "2026-12-23T22:52:00-03:00",
-      "texto": "Links do painel do ADM conferidos antes de aparecer. Frase gravada no lugar do endereço não vira mais link quebrado, e o link da notificação do cliente foi corrigido."
     }
   ],
   "patch_notes": [
+    {
+      "link": "/adm/",
+      "quando": "2026-12-24T00:10:00-03:00",
+      "texto": "ADM: próxima atualização calculada da última registrada, com aviso claro quando a rodada seguinte atrasa."
+    },
     {
       "link": "/adm/",
       "quando": "2026-12-24T00:03:00-03:00",

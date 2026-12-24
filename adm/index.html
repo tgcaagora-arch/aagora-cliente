@@ -383,6 +383,7 @@ function textoProximoFechamentoPaper(agora){
   return ('0'+amanha.getUTCDate()).slice(-2)+'/'+('0'+(amanha.getUTCMonth()+1)).slice(-2)+' às 02h15';
 }
 function textoAtualizado(atualizadoEm){var q=atualizadoEm?new Date(atualizadoEm):null;if(!q||isNaN(q.getTime()))return 'atualização sem data válida';return 'atualizado '+q.toLocaleString('pt-BR',{timeZone:'America/Sao_Paulo',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});}
+function textoProximaAtualizacao(atualizadoEm,agora){var q=atualizadoEm?new Date(atualizadoEm):null;if(!q||isNaN(q.getTime()))return 'a cada 10 minutos, em rodada automática do estúdio';var a=agora&&!isNaN(agora.getTime())?agora:new Date();var proxima=new Date(q.getTime()+10*60000);var hora=proxima.toLocaleTimeString('pt-BR',{timeZone:'America/Sao_Paulo',hour:'2-digit',minute:'2-digit',hour12:false});if(proxima.getTime()>a.getTime())return 'por volta das '+hora+', no horário de São Paulo';var atraso=Math.floor((a.getTime()-q.getTime())/60000);return 'rodada seguinte a caminho, porque a última atualização foi há '+atraso+' '+(atraso===1?'minuto':'minutos');}
 function votosValidos(v){var o=objeto(v),r={};Object.keys(o).forEach(function(k){if(['aprovado','barrar','corrigir'].indexOf(o[k])>=0)r[k]=o[k];});return r;}
 var votos={};try{votos=votosValidos(JSON.parse(localStorage.getItem('aagora-adm-dashboard-votos')||'{}'));}catch(e){}
 function resumo(itens){
@@ -400,7 +401,7 @@ function render(d,forcar){
   ultimoStatus=d;
   document.getElementById('dash-agora').textContent=textoLimpo(d.agora_fazendo);
   document.getElementById('dash-atualizado').textContent=textoAtualizado(d.atualizado_em);
-  document.getElementById('dash-proxima').textContent='Próxima atualização: '+textoLimpo(d.proxima_atualizacao)+' · Próximo fechamento do Paper: '+textoProximoFechamentoPaper()+' (fechamento de quatro em quatro horas)';
+  document.getElementById('dash-proxima').textContent='Próxima atualização: '+textoProximaAtualizacao(d.atualizado_em)+' · Próximo fechamento do Paper: '+textoProximoFechamentoPaper()+' (fechamento de quatro em quatro horas)';
   var n=document.getElementById('dash-notificacoes');n.innerHTML='';
   ordenarNotificacoes(d.notificacoes,d.atualizado_em).forEach(function(x){x=objeto(x);var texto=textoLimpo(x.texto);if(!texto)return;var h=horaNotificacao(x);n.appendChild(li((h?'<b>'+esc(h)+'</b> — ':'')+esc(texto)+(linkValido(x.link)?' <a href="'+esc(linkValido(x.link))+'">abrir</a>':'')));});
   var pl=document.getElementById('dash-patch');pl.innerHTML='';
