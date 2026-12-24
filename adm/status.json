@@ -1,13 +1,20 @@
 {
-  "agora_fazendo": "Corrigi o comportamento deste painel quando ele busca o estado a cada minuto. Antes, a tela era reconstruída inteira mesmo quando nada tinha mudado, o que podia tirar o foco de um botão de deliberação no meio da leitura. Agora, quando o estado buscado é igual ao que já está na tela, o painel mantém tudo como está. Quando Felipe clica em aprovar, barrar ou corrigir, a tela continua se atualizando na hora para mostrar a escolha. Nenhum conteúdo original foi alterado.",
+  "agora_fazendo": "Integração final da reconstrução dos quatro jogos concluída nesta frente: Autochess, Age Agora e Virada promovidos aos projetos oficiais do Godot, Duelo fechado, autoteste aprovado nos quatro, exportações Windows e web feitas e pacote único para baixar pelo Drive, com a página de download, o Paper e este painel atualizados em lote único. O Autochess reconstruído continua abaixo da referência antiga e não está consignado. Ninguém jogou com o mouse ainda, e as versões web ainda não jogam direto no portal porque os binários do motor não sobem pela rota de texto do site.",
   "aguardando_felipe": [
-    "Autorizar explicitamente prosseguir mesmo assim com a conferência do Autochess que falhou na verificação de risco de execução, para ela entrar no pacote junto dos outros três jogos.",
     "O seu olho sobre as quatro partidas de protótipo no Godot continua sendo necessário para decidir se a dinâmica está no caminho certo antes de promover os protótipos aos projetos oficiais.",
     "O Search Console e a medição de visitas continuam dependendo da sua conta, e os anúncios, as mensagens de confirmação e a conferência forte de CPF envolvem pagamento.",
     "O teste de um executável num Windows de verdade e qualquer exclusão permanente continuam dependendo da sua presença."
   ],
-  "atualizado_em": "2026-12-23T21:21:00-03:00",
+  "atualizado_em": "2026-12-23T21:30:00-03:00",
   "deliberar": [
+    {
+      "item": "Quatro jogos reconstruídos promovidos e para baixar, com Autochess ainda abaixo da referência",
+      "link": "/paper/#quatro-jogos-reconstruidos-2026-12-23"
+    },
+    {
+      "item": "Universo com pinos sobre o globo, nomes legíveis, barra inteira e modelo único",
+      "link": "/paper/#universo-pinos-globo-2026-12-23"
+    },
     {
       "item": "Painel do ADM sem reconstruir a tela quando o estado não mudou",
       "link": "/adm/"
@@ -158,6 +165,16 @@
     }
   ],
   "notificacoes": [
+    {
+      "quando": "2026-12-23T21:30:00-03:00",
+      "texto": "Os quatro jogos reconstruídos dos prints foram promovidos aos projetos oficiais do Godot e exportados para Windows e web. O autoteste aprovou nos quatro. O pacote para baixar está na página de download, com as ressalvas honestas: sem assinatura digital, ninguém jogou com o mouse ainda e o Autochess ainda está abaixo da referência antiga.",
+      "link": "/baixar/#quatro-jogos-20261223"
+    },
+    {
+      "quando": "2026-12-23T21:24:00-03:00",
+      "texto": "Corrigi o Universo a partir do print de Felipe. Os pinos de personagens agora moram sobre o globo, agrupados ao redor do pino de cada região e presos dentro do disco do planeta, sem flutuar no espaço. Os nomes das quatro regiões ficaram legíveis e sem sobreposição, sumindo quando a região gira para trás do planeta. A barra inferior ficou inteira, acima da instrução de clique e dos botões de região. O modo de direção passou a ter um modelo só, sem tela de escolha, entrando direto na exploração sobre o mapa, preservando a sensação que Felipe aprovou no celular. O autoteste dentro do Godot foi aprovado e o pacote do portal foi remontado idêntico ao exportado. Falta publicar em lote único e o olho de Felipe no celular de novo.",
+      "link": "/universo/"
+    },
     {
       "quando": "2026-12-23T21:21:00-03:00",
       "texto": "Corrigi o comportamento deste painel quando ele busca o estado a cada minuto. Antes, a tela era reconstruída inteira mesmo quando nada tinha mudado, o que podia tirar o foco de um botão de deliberação no meio da leitura. Agora, quando o estado buscado é igual ao que já está na tela, o painel mantém tudo como está. Quando Felipe clica em aprovar, barrar ou corrigir, a tela continua se atualizando na hora para mostrar a escolha. Nenhum conteúdo original foi alterado.",
