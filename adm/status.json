@@ -1,184 +1,189 @@
 {
-  "agora_fazendo": "Conferi a integridade do painel do ADM, com todos os endereços clicáveis existentes e as listas em ordem, e confirmei que o arquivo de estado publicado no repositório já é o das 01h08, com o cliente interno 1.2.7.",
-  "aguardando_felipe": [
-    "A conta de desenvolvedor da Google Play, a taxa única de vinte e cinco dólares americanos, contas em redes sociais para publicar os vídeos e qualquer pagamento de anúncio continuam dependendo de Felipe, um item por vez.",
-    "O seu olho sobre as quatro partidas de protótipo no Godot continua sendo necessário para decidir se a dinâmica está no caminho certo antes de promover os protótipos aos projetos oficiais.",
-    "O Search Console e a medição de visitas continuam dependendo da sua conta, e os anúncios, as mensagens de confirmação e a conferência forte de CPF envolvem pagamento.",
-    "O teste de um executável num Windows de verdade e qualquer exclusão permanente continuam dependendo da sua presença."
-  ],
-  "atualizado_em": "2026-12-24T01:09:00-03:00",
-  "deliberar": [
-    {
-      "item": "Deliberação do ADM desmarcando ao clicar de novo na opção já marcada",
-      "link": "/adm/"
-    },
-    {
-      "item": "Painel do ADM sem aviso de falha de busca preso na tela depois que a busca volta",
-      "link": "/adm/"
-    },
-    {
-      "item": "Baixar o cliente interno 1.2.7, instalar, abrir pelo atalho único, conferir o selo interno 1.2.7 no login, logar e abrir um jogo",
-      "link": "/baixar/"
-    },
-    {
-      "item": "Prosa em todos os jogos e no cliente, arrastável nos jogos e fixa na lateral do cliente",
-      "link": "/universo/"
-    },
-    {
-      "item": "Barra e ícones do Universo no estilo aprovado da rede social",
-      "link": "/universo/"
-    },
-    {
-      "item": "Mira na região inteira explorável e barra À, jogar, carro e Mira",
-      "link": "/universo/"
-    },
-    {
-      "item": "Aprovar lote de três vídeos verticais para atrair público e recrutar testadores, antes de gastar com Google Play ou anúncio",
-      "link": "/pitch/"
-    },
-    {
-      "item": "Modo de tiro no celular, com botões de andar, atirar e recarregar",
-      "link": "/universo/"
-    },
-    {
-      "item": "SEO orgânico e caminho do Google Ads: verificar o domínio no Search Console na conta de Felipe",
-      "link": "/wiki/lore/"
-    },
-    {
-      "item": "Modo de tiro em primeira pessoa com salas de X1, separado do modo de carro",
-      "link": "/universo/"
-    }
-  ],
-  "notas": [
-    {
-      "data": "2026-12-23",
-      "link": "/paper/#universo-racha-2026-12-23",
-      "titulo": "Racha no Universo: chegar perto, clicar e o mapa virar circuito"
-    }
-  ],
-  "notificacoes": [
-    {
-      "link": "/adm/",
-      "quando": "2026-12-24T01:09:00-03:00",
-      "texto": "Conferi a integridade do painel do ADM nesta rodada. Todos os endereços que o painel oferece para clicar existem no portal, incluindo a âncora do fechamento no Paper, e as notificações e as notas de atualização continuam em ordem, da mais recente para a mais antiga. O arquivo de estado publicado no repositório já é o das 01h08, com o cliente interno 1.2.7. A leitura em cache do endereço público ainda mostrava uma cópia mais antiga, então a propagação para o domínio segue sendo confirmada nas próximas rodadas, sem afirmar que já chegou. Nenhum conteúdo original foi alterado."
-    },
-    {
-      "link": "/baixar/",
-      "quando": "2026-12-24T01:08:00-03:00",
-      "texto": "Cliente verificado e reconstruído como interno 1.2.7: o 1.2.6 estava modificado, mas só 3.473 bytes maior que o 1.2.5, por isso o tamanho arredondado parecia igual. O 1.2.7 tem selo de versão visível no login, Prosa nos jogos, atalho único e reparo de atalhos, e os quatro jogos do Godot foram exportados de novo com autotestes aprovados."
-    },
-    {
-      "link": "/adm/",
-      "quando": "2026-12-24T01:06:00-03:00",
-      "texto": "Corrigi um defeito de funcionamento da deliberação do painel do ADM. Antes, depois de marcar aprovado, barrar ou corrigir num item, não havia como desmarcar clicando de novo na mesma opção, e uma marcação feita por engano ficava presa no resumo. Agora clicar de novo na opção já marcada desmarca a escolha, e clicar em outra opção continua trocando a marcação. A mesma correção vale para a deliberação das métricas. O teste passou nas oito conferências, incluindo marcar, desmarcar e trocar de opção. Nenhum conteúdo original foi alterado."
-    },
-    {
-      "link": "/adm/",
-      "quando": "2026-12-24T01:01:00-03:00",
-      "texto": "Corrigi um defeito do painel do ADM. Se uma busca do estado falhava uma vez, o aviso de falha ficava preso na tela mesmo depois de a busca seguinte voltar a funcionar, porque a tela não é reconstruída quando nada mudou. Agora cada leitura que volta a funcionar restaura o selo de atualizado, e o aviso de falha só aparece enquanto a busca está falhando de verdade. Também confirmei no domínio que a versão das 00h58 já está sendo servida, igual à local, e que os seis endereços que o painel oferece para clicar respondem normalmente."
-    },
-    {
-      "quando": "2026-12-24T01:00:00-03:00",
-      "texto": "Notas de atualização de todas as versões registradas na página de versões, no ADM e no Paper. A 1.4.6 não foi encontrada nos registros nem nos pacotes."
-    },
-    {
-      "link": "/adm/",
-      "quando": "2026-12-24T00:58:00-03:00",
-      "texto": "Corrigi um defeito do painel do ADM nas notas de atualização. As notificações já eram ordenadas da mais recente para a mais antiga, mas as notas de atualização apareciam na ordem em que estavam gravadas no arquivo, então uma nota nova gravada fora do lugar podia aparecer no meio da lista como se fosse antiga. Agora as notas também são ordenadas pela data e pela hora, da mais nova para a mais antiga, e a nota que só tem o dia registrado entra na ordem por esse dia. O teste executou o código real da tela e passou nas nove conferências, incluindo o arquivo de estado de verdade, que foi preservado inteiro. Nenhum conteúdo original foi alterado. O que continua dependendo de Felipe é o olho dele sobre a Prosa nos jogos e as contas e pagamentos já listados, um item por vez."
-    },
-    {
-      "link": "/baixar/",
-      "quando": "2026-12-24T00:58:00-03:00",
-      "texto": "Pente fino feito sem apagar o consignado. Downloads recolocados com cliente interno 1.2.6 e quatro jogos com Prosa. Só caches regeneráveis saíram."
-    },
-    {
-      "link": "/adm/",
-      "quando": "2026-12-24T00:52:00-03:00",
-      "texto": "Corrigi um defeito da aba de métricas do painel do ADM. Quando um registro de aplicação medida vinha incompleto, a tela podia mostrar opções de filtro sem sentido e campos quebrados, porque os campos eram usados do jeito que chegavam. Agora cada campo só entra quando é texto de verdade, aplicação sem título não aparece, e área ou estado vazio não vira opção de filtro. O teste executou o código real da tela e passou nas dez conferências, incluindo o arquivo de métricas de verdade, que foi preservado inteiro. Nenhum conteúdo original foi alterado. O que continua dependendo de Felipe é o olho dele sobre a Prosa nos jogos e as contas e pagamentos já listados, um item por vez."
-    },
-    {
-      "link": "/adm/",
-      "quando": "2026-12-24T00:47:00-03:00",
-      "texto": "Corrigi um defeito do painel do ADM que escondia o horário de várias notificações e jogava essas notificações para o fim da lista, fora da ordem em que as coisas aconteceram. A causa era o horário completo gravado num campo que o painel só lê quando ele traz apenas hora e minuto. Agora cada notificação e cada nota de atualização guarda o horário completo no campo que o painel lê, e a lista volta a mostrar hora e ordem certas. Nenhum texto de notificação foi alterado, e nenhum conteúdo original foi tocado. O que continua dependendo de Felipe é o olho dele sobre a Prosa nos jogos e as contas e pagamentos já listados, um item por vez."
-    },
-    {
-      "link": "/universo/",
-      "quando": "2026-12-24T00:47:00-03:00",
-      "texto": "A Prosa agora aparece em todos os jogos e também no cliente. Nos jogos, o balão mora no canto, clique curto abre e fecha, e segurar e arrastar põe a conversa onde você quiser, sem pausar a partida, para continuar jogando vendo o chat. A voz é de ensaio, com contas fictícias, tempo de chamada, silenciar e desligar, sem dado real e sem servidor de produção. No cliente, que é a interface da rede social com acesso a tudo, as barras laterais ficam fixas em tela larga e a Prosa mora fixa na barra da direita, sem balão duplicado. A barra principal completa do cliente comporta Wiki, Lore, Universo, carro, Mira e Jogar. Personagens no mapa não entram no cliente, porque isso é só do acesso ao Universo. O teste executou o código real e passou nas vinte e três conferências, e os autotestes dos quatro jogos foram aprovados no Godot."
-    },
-    {
-      "link": "/wiki/lore/",
-      "quando": "2026-12-24T00:42:00-03:00",
-      "texto": "Confirmei no domínio que o mapa do site publicado já está sendo servido na versão nova. Ele lista quatrocentos e dez endereços públicos, que é o total de páginas que o Google pode descobrir pelo mapa, inclui a Lore no endereço canônico dentro da Wiki e não expõe a página de apresentação nem a área de administração. A conferência local também passou, sem endereço repetido e sem página faltando. O que continua dependendo de Felipe é verificar o domínio no Search Console, na conta dele, para o Google medir a indexação. O cliente é a interface da rede social com acesso a tudo: as barras laterais do cliente são fixas, a Prosa fica fixa numa delas, e a barra principal completa do cliente comporta Wiki, Lore, Universo, carro, Mira e Jogar, todos na mesma circunferência aprovada, com acesso direto que abre a Mira e o carro no Universo. Personagens no mapa não entram no cliente, porque isso é só do acesso ao Universo."
-    },
-    {
-      "link": "/universo/",
-      "quando": "2026-12-24T00:40:00-03:00",
-      "texto": "A barra do Universo foi refeita no estilo aprovado da rede social. Circunferência de trinta e dois pontos, glifo de dezesseis, traço único, borda dourada fina e o À dourado padrão, que volta para a rede social. Carro entre o jogar e a Mira, alinhado e sem sobreposição. Personagens no mapa virou ícone circular de pessoa, sem pílula de texto. Enquanto o mundo carrega, nem carro, nem Mira, nem personagens aparecem."
-    }
-  ],
-  "patch_notes": [
-    {
-      "link": "/baixar/",
-      "quando": "2026-12-24T01:08:00-03:00",
-      "texto": "Cliente interno 1.2.7: selo de versão visível no login, Prosa nos jogos, atalho único e reparo de atalhos; quatro jogos do Godot exportados de novo com Prosa."
-    },
-    {
-      "link": "/adm/",
-      "quando": "2026-12-24T01:06:00-03:00",
-      "texto": "ADM: clicar de novo na opção já marcada da deliberação desmarca a escolha, no painel e nas métricas."
-    },
-    {
-      "link": "/adm/",
-      "quando": "2026-12-24T01:01:00-03:00",
-      "texto": "ADM: aviso de falha de busca some quando a busca volta a funcionar, sem ficar preso na tela."
-    },
-    {
-      "link": "/atualizacoes/versoes/",
-      "quando": "2026-12-24T00:56:00-03:00",
-      "texto": "Versão 1.2.6: Cliente reconstruído com login travado na abertura, atalho único, reparo de atalhos sem reinstalar e balão da Prosa arrastável nos jogos embutidos. Os quatro jogos do Godot foram exportados de novo com a Prosa arrastável e a voz de ensaio. Os downloads foram recolocados nas páginas de baixar e de jogar. Limites honestos: sem teste em Windows real, sem assinatura digital e a Prosa fixa da barra lateral ainda fora do executável. Felipe notou o mesmo tamanho do download anterior e pediu verificação, que está em andamento em outra frente; até ela fechar, a igualdade de tamanho não prova nem desmente a modificação."
-    },
-    {
-      "link": "/atualizacoes/versoes/",
-      "quando": "2026-12-23T23:59:00-03:00",
-      "texto": "Versão 1.2.5: Correções a partir do teste de Felipe. Age Agora ganhou segurar, arrastar e soltar a carta no patamar certo, com o patamar válido acendendo, e clicar sem arrastar amplia a carta. Virada ganhou arrastar a carta para a pilha numa mesa verde grande, sem layout comprimido. A Prosa entrou nos quatro jogos pelo balão. O cliente passou a abrir na tela inicial travada pedindo login. Instalador interno 1.2.5, cerca de 136 megabytes, por usuário sem administrador, atalho único e reparo de atalhos sem reinstalar. Sem teste em Windows real e sem assinatura digital."
-    },
-    {
-      "link": "/atualizacoes/versoes/",
-      "quando": "2026-12-22T02:19:00-03:00",
-      "texto": "Versão 1.2.4: Cliente apontado pelo portal na época do portal rede social, com login travado, comunidade limpa e Jogar levando a baixar o cliente. Não há nota própria desta versão guardada nos arquivos, então este texto é reconstrução a partir do roadmap e da data do instalador em disco. O que mudou por dentro em relação ao 1.2.3 não foi verificado."
-    },
-    {
-      "link": "/atualizacoes/versoes/",
-      "quando": "2026-12-21T22:51:00-03:00",
-      "texto": "Versão 1.2.3: Pacote de atualização gerado na mesma noite do 1.2.2, com manifesto em rascunho guardado em disco. O LEIA-ME desta pasta repete o texto do 1.2.2, inclusive mandando rodar o instalador 1.2.2, então não existe nota própria confiável. Reconstrução honesta: foi uma iteração do pacote de atualização automática, e a diferença exata para o 1.2.2 não foi verificada."
-    },
-    {
-      "link": "/atualizacoes/versoes/",
-      "quando": "2026-12-21T22:07:00-03:00",
-      "texto": "Versão 1.2.2 — Àagora Agora 0.1: Divisor de águas. O cliente virou a porta única do universo: comunidade, Universo e os quatro jogos dentro dele, com um atalho só e nenhum atalho próprio de jogo. Corrigiu o atalho quebrado do 1.2.1, instalando por cima com os dados preservados e apagando os atalhos antigos dos jogos. O nome da fase é Àagora Agora 0.1 e o número interno que o atualizador compara é 1.2.2. Atualização automática por dentro, conta local e dados preservados ao desinstalar."
-    },
-    {
-      "link": "/atualizacoes/versoes/",
-      "quando": "2026-12-21T21:28:00-03:00",
-      "texto": "Versão 1.2.1: Atualização automática embutida: o endereço oficial já vem pré-configurado e o cliente procura versão nova sozinho ao abrir, sem colar link. Comunidade corrigida, com balões redondos, abrir consagrando a mídia, RIP em linha contínua num sentido só, conta master moderadora e feed filtrável. Universo com globo distribuído e retalhos atemporais. Defeito conhecido depois: atalhos que não abriam, corrigido no 1.2.2."
-    },
-    {
-      "link": "/atualizacoes/versoes/",
-      "quando": "2026-12-21T21:21:00-03:00",
-      "texto": "Versão 1.2.0: Versão final offline do cliente completo, sem site e sem domínio. Trouxe a atualização pelo link do Google Drive: colar o link do manifesto, verificar o que há de novo, baixar conferindo tamanho e assinatura de arquivo antes de aplicar, guardar a versão anterior para voltar e voltar sozinho se a nova não abrir. Também importar pacote offline. Conta local, sem login fingido."
-    },
-    {
-      "link": "/atualizacoes/versoes/",
-      "quando": "2026-12-21T19:57:00-03:00",
-      "texto": "Versão 1.1.0: Cliente com o feed primeiro e canal do servidor, aba Universo com globo, mídia ripada com janela de seis horas e loja por destino. Os quatro jogos sincronizados: Duelo na mesa e no layout da beta.3 com hologramas, Autochess sem Pinóquio com fases e forja, Age Agora com mestre como item acoplável e Virada intacta."
-    },
-    {
-      "link": "/atualizacoes/versoes/",
-      "quando": "2026-12-21T19:52:00-03:00",
-      "texto": "Versão 1.0.0: Primeiro cliente único completo para instalar. Dentro dele: feed da praça, Universo e Explorar com globo, Jogar com os quatro jogos, loja do cliente e Coleção, com os arquivos de arte uma vez só. Instalação por usuário, sem administrador e sem assinatura digital."
-    }
-  ],
-  "proxima_atualizacao": "a cada 10 minutos (rodada automática do estúdio)",
-  "proximo_fechamento_paper": "2026-12-24 02:15 (fechamento de quatro em quatro horas)"
+ "agora_fazendo": "Apliquei o parecer de Felipe ao abrir o ADM, o Paper e o pitch: barra completa do ADM, botão de status claro, voltar ao topo, métricas sob responsabilidade de Muse, Prosa em todos os lugares principais e miniatura atual da Virada no pitch.",
+ "aguardando_felipe": [
+  "A conta de desenvolvedor da Google Play, a taxa única de vinte e cinco dólares americanos, contas em redes sociais para publicar os vídeos e qualquer pagamento de anúncio continuam dependendo de Felipe, um item por vez.",
+  "O seu olho sobre as quatro partidas de protótipo no Godot continua sendo necessário para decidir se a dinâmica está no caminho certo antes de promover os protótipos aos projetos oficiais.",
+  "O Search Console e a medição de visitas continuam dependendo da sua conta, e os anúncios, as mensagens de confirmação e a conferência forte de CPF envolvem pagamento.",
+  "O teste de um executável num Windows de verdade e qualquer exclusão permanente continuam dependendo da sua presença."
+ ],
+ "atualizado_em": "2026-12-24T01:12:00-03:00",
+ "deliberar": [
+  "Barra completa do ADM, métricas de Muse, Prosa em todos os lugares e Virada atual no pitch",
+  {
+   "item": "Deliberação do ADM desmarcando ao clicar de novo na opção já marcada",
+   "link": "/adm/"
+  },
+  {
+   "item": "Painel do ADM sem aviso de falha de busca preso na tela depois que a busca volta",
+   "link": "/adm/"
+  },
+  {
+   "item": "Baixar o cliente interno 1.2.7, instalar, abrir pelo atalho único, conferir o selo interno 1.2.7 no login, logar e abrir um jogo",
+   "link": "/baixar/"
+  },
+  {
+   "item": "Prosa em todos os jogos e no cliente, arrastável nos jogos e fixa na lateral do cliente",
+   "link": "/universo/"
+  },
+  {
+   "item": "Barra e ícones do Universo no estilo aprovado da rede social",
+   "link": "/universo/"
+  },
+  {
+   "item": "Mira na região inteira explorável e barra À, jogar, carro e Mira",
+   "link": "/universo/"
+  },
+  {
+   "item": "Aprovar lote de três vídeos verticais para atrair público e recrutar testadores, antes de gastar com Google Play ou anúncio",
+   "link": "/pitch/"
+  },
+  {
+   "item": "Modo de tiro no celular, com botões de andar, atirar e recarregar",
+   "link": "/universo/"
+  },
+  {
+   "item": "SEO orgânico e caminho do Google Ads: verificar o domínio no Search Console na conta de Felipe",
+   "link": "/wiki/lore/"
+  },
+  {
+   "item": "Modo de tiro em primeira pessoa com salas de X1, separado do modo de carro",
+   "link": "/universo/"
+  }
+ ],
+ "notas": [
+  {
+   "data": "2026-12-23",
+   "link": "/paper/#universo-racha-2026-12-23",
+   "titulo": "Racha no Universo: chegar perto, clicar e o mapa virar circuito"
+  }
+ ],
+ "notificacoes": [
+  {
+   "quando": "2026-12-24T01:12:00-03:00",
+   "texto": "Barra do ADM refeita com acesso completo no estilo aprovado, botão de status explicado, voltar ao topo acessível, métricas sem deliberação de Felipe, Prosa em quarenta e quatro páginas onde faltava e Virada do pitch na mesa verde atual."
+  },
+  {
+   "link": "/adm/",
+   "quando": "2026-12-24T01:09:00-03:00",
+   "texto": "Conferi a integridade do painel do ADM nesta rodada. Todos os endereços que o painel oferece para clicar existem no portal, incluindo a âncora do fechamento no Paper, e as notificações e as notas de atualização continuam em ordem, da mais recente para a mais antiga. O arquivo de estado publicado no repositório já é o das 01h08, com o cliente interno 1.2.7. A leitura em cache do endereço público ainda mostrava uma cópia mais antiga, então a propagação para o domínio segue sendo confirmada nas próximas rodadas, sem afirmar que já chegou. Nenhum conteúdo original foi alterado."
+  },
+  {
+   "link": "/baixar/",
+   "quando": "2026-12-24T01:08:00-03:00",
+   "texto": "Cliente verificado e reconstruído como interno 1.2.7: o 1.2.6 estava modificado, mas só 3.473 bytes maior que o 1.2.5, por isso o tamanho arredondado parecia igual. O 1.2.7 tem selo de versão visível no login, Prosa nos jogos, atalho único e reparo de atalhos, e os quatro jogos do Godot foram exportados de novo com autotestes aprovados."
+  },
+  {
+   "link": "/adm/",
+   "quando": "2026-12-24T01:06:00-03:00",
+   "texto": "Corrigi um defeito de funcionamento da deliberação do painel do ADM. Antes, depois de marcar aprovado, barrar ou corrigir num item, não havia como desmarcar clicando de novo na mesma opção, e uma marcação feita por engano ficava presa no resumo. Agora clicar de novo na opção já marcada desmarca a escolha, e clicar em outra opção continua trocando a marcação. A mesma correção vale para a deliberação das métricas. O teste passou nas oito conferências, incluindo marcar, desmarcar e trocar de opção. Nenhum conteúdo original foi alterado."
+  },
+  {
+   "link": "/adm/",
+   "quando": "2026-12-24T01:01:00-03:00",
+   "texto": "Corrigi um defeito do painel do ADM. Se uma busca do estado falhava uma vez, o aviso de falha ficava preso na tela mesmo depois de a busca seguinte voltar a funcionar, porque a tela não é reconstruída quando nada mudou. Agora cada leitura que volta a funcionar restaura o selo de atualizado, e o aviso de falha só aparece enquanto a busca está falhando de verdade. Também confirmei no domínio que a versão das 00h58 já está sendo servida, igual à local, e que os seis endereços que o painel oferece para clicar respondem normalmente."
+  },
+  {
+   "quando": "2026-12-24T01:00:00-03:00",
+   "texto": "Notas de atualização de todas as versões registradas na página de versões, no ADM e no Paper. A 1.4.6 não foi encontrada nos registros nem nos pacotes."
+  },
+  {
+   "link": "/adm/",
+   "quando": "2026-12-24T00:58:00-03:00",
+   "texto": "Corrigi um defeito do painel do ADM nas notas de atualização. As notificações já eram ordenadas da mais recente para a mais antiga, mas as notas de atualização apareciam na ordem em que estavam gravadas no arquivo, então uma nota nova gravada fora do lugar podia aparecer no meio da lista como se fosse antiga. Agora as notas também são ordenadas pela data e pela hora, da mais nova para a mais antiga, e a nota que só tem o dia registrado entra na ordem por esse dia. O teste executou o código real da tela e passou nas nove conferências, incluindo o arquivo de estado de verdade, que foi preservado inteiro. Nenhum conteúdo original foi alterado. O que continua dependendo de Felipe é o olho dele sobre a Prosa nos jogos e as contas e pagamentos já listados, um item por vez."
+  },
+  {
+   "link": "/baixar/",
+   "quando": "2026-12-24T00:58:00-03:00",
+   "texto": "Pente fino feito sem apagar o consignado. Downloads recolocados com cliente interno 1.2.6 e quatro jogos com Prosa. Só caches regeneráveis saíram."
+  },
+  {
+   "link": "/adm/",
+   "quando": "2026-12-24T00:52:00-03:00",
+   "texto": "Corrigi um defeito da aba de métricas do painel do ADM. Quando um registro de aplicação medida vinha incompleto, a tela podia mostrar opções de filtro sem sentido e campos quebrados, porque os campos eram usados do jeito que chegavam. Agora cada campo só entra quando é texto de verdade, aplicação sem título não aparece, e área ou estado vazio não vira opção de filtro. O teste executou o código real da tela e passou nas dez conferências, incluindo o arquivo de métricas de verdade, que foi preservado inteiro. Nenhum conteúdo original foi alterado. O que continua dependendo de Felipe é o olho dele sobre a Prosa nos jogos e as contas e pagamentos já listados, um item por vez."
+  },
+  {
+   "link": "/adm/",
+   "quando": "2026-12-24T00:47:00-03:00",
+   "texto": "Corrigi um defeito do painel do ADM que escondia o horário de várias notificações e jogava essas notificações para o fim da lista, fora da ordem em que as coisas aconteceram. A causa era o horário completo gravado num campo que o painel só lê quando ele traz apenas hora e minuto. Agora cada notificação e cada nota de atualização guarda o horário completo no campo que o painel lê, e a lista volta a mostrar hora e ordem certas. Nenhum texto de notificação foi alterado, e nenhum conteúdo original foi tocado. O que continua dependendo de Felipe é o olho dele sobre a Prosa nos jogos e as contas e pagamentos já listados, um item por vez."
+  },
+  {
+   "link": "/universo/",
+   "quando": "2026-12-24T00:47:00-03:00",
+   "texto": "A Prosa agora aparece em todos os jogos e também no cliente. Nos jogos, o balão mora no canto, clique curto abre e fecha, e segurar e arrastar põe a conversa onde você quiser, sem pausar a partida, para continuar jogando vendo o chat. A voz é de ensaio, com contas fictícias, tempo de chamada, silenciar e desligar, sem dado real e sem servidor de produção. No cliente, que é a interface da rede social com acesso a tudo, as barras laterais ficam fixas em tela larga e a Prosa mora fixa na barra da direita, sem balão duplicado. A barra principal completa do cliente comporta Wiki, Lore, Universo, carro, Mira e Jogar. Personagens no mapa não entram no cliente, porque isso é só do acesso ao Universo. O teste executou o código real e passou nas vinte e três conferências, e os autotestes dos quatro jogos foram aprovados no Godot."
+  },
+  {
+   "link": "/wiki/lore/",
+   "quando": "2026-12-24T00:42:00-03:00",
+   "texto": "Confirmei no domínio que o mapa do site publicado já está sendo servido na versão nova. Ele lista quatrocentos e dez endereços públicos, que é o total de páginas que o Google pode descobrir pelo mapa, inclui a Lore no endereço canônico dentro da Wiki e não expõe a página de apresentação nem a área de administração. A conferência local também passou, sem endereço repetido e sem página faltando. O que continua dependendo de Felipe é verificar o domínio no Search Console, na conta dele, para o Google medir a indexação. O cliente é a interface da rede social com acesso a tudo: as barras laterais do cliente são fixas, a Prosa fica fixa numa delas, e a barra principal completa do cliente comporta Wiki, Lore, Universo, carro, Mira e Jogar, todos na mesma circunferência aprovada, com acesso direto que abre a Mira e o carro no Universo. Personagens no mapa não entram no cliente, porque isso é só do acesso ao Universo."
+  }
+ ],
+ "patch_notes": [
+  {
+   "quando": "2026-12-24T01:12:00-03:00",
+   "link": "/adm/",
+   "texto": "ADM com barra completa e métricas sob responsabilidade de Muse; Prosa em todos os lugares principais; pitch com a Virada na mesa verde atual."
+  },
+  {
+   "link": "/baixar/",
+   "quando": "2026-12-24T01:08:00-03:00",
+   "texto": "Cliente interno 1.2.7: selo de versão visível no login, Prosa nos jogos, atalho único e reparo de atalhos; quatro jogos do Godot exportados de novo com Prosa."
+  },
+  {
+   "link": "/adm/",
+   "quando": "2026-12-24T01:06:00-03:00",
+   "texto": "ADM: clicar de novo na opção já marcada da deliberação desmarca a escolha, no painel e nas métricas."
+  },
+  {
+   "link": "/adm/",
+   "quando": "2026-12-24T01:01:00-03:00",
+   "texto": "ADM: aviso de falha de busca some quando a busca volta a funcionar, sem ficar preso na tela."
+  },
+  {
+   "link": "/atualizacoes/versoes/",
+   "quando": "2026-12-24T00:56:00-03:00",
+   "texto": "Versão 1.2.6: Cliente reconstruído com login travado na abertura, atalho único, reparo de atalhos sem reinstalar e balão da Prosa arrastável nos jogos embutidos. Os quatro jogos do Godot foram exportados de novo com a Prosa arrastável e a voz de ensaio. Os downloads foram recolocados nas páginas de baixar e de jogar. Limites honestos: sem teste em Windows real, sem assinatura digital e a Prosa fixa da barra lateral ainda fora do executável. Felipe notou o mesmo tamanho do download anterior e pediu verificação, que está em andamento em outra frente; até ela fechar, a igualdade de tamanho não prova nem desmente a modificação."
+  },
+  {
+   "link": "/atualizacoes/versoes/",
+   "quando": "2026-12-23T23:59:00-03:00",
+   "texto": "Versão 1.2.5: Correções a partir do teste de Felipe. Age Agora ganhou segurar, arrastar e soltar a carta no patamar certo, com o patamar válido acendendo, e clicar sem arrastar amplia a carta. Virada ganhou arrastar a carta para a pilha numa mesa verde grande, sem layout comprimido. A Prosa entrou nos quatro jogos pelo balão. O cliente passou a abrir na tela inicial travada pedindo login. Instalador interno 1.2.5, cerca de 136 megabytes, por usuário sem administrador, atalho único e reparo de atalhos sem reinstalar. Sem teste em Windows real e sem assinatura digital."
+  },
+  {
+   "link": "/atualizacoes/versoes/",
+   "quando": "2026-12-22T02:19:00-03:00",
+   "texto": "Versão 1.2.4: Cliente apontado pelo portal na época do portal rede social, com login travado, comunidade limpa e Jogar levando a baixar o cliente. Não há nota própria desta versão guardada nos arquivos, então este texto é reconstrução a partir do roadmap e da data do instalador em disco. O que mudou por dentro em relação ao 1.2.3 não foi verificado."
+  },
+  {
+   "link": "/atualizacoes/versoes/",
+   "quando": "2026-12-21T22:51:00-03:00",
+   "texto": "Versão 1.2.3: Pacote de atualização gerado na mesma noite do 1.2.2, com manifesto em rascunho guardado em disco. O LEIA-ME desta pasta repete o texto do 1.2.2, inclusive mandando rodar o instalador 1.2.2, então não existe nota própria confiável. Reconstrução honesta: foi uma iteração do pacote de atualização automática, e a diferença exata para o 1.2.2 não foi verificada."
+  },
+  {
+   "link": "/atualizacoes/versoes/",
+   "quando": "2026-12-21T22:07:00-03:00",
+   "texto": "Versão 1.2.2 — Àagora Agora 0.1: Divisor de águas. O cliente virou a porta única do universo: comunidade, Universo e os quatro jogos dentro dele, com um atalho só e nenhum atalho próprio de jogo. Corrigiu o atalho quebrado do 1.2.1, instalando por cima com os dados preservados e apagando os atalhos antigos dos jogos. O nome da fase é Àagora Agora 0.1 e o número interno que o atualizador compara é 1.2.2. Atualização automática por dentro, conta local e dados preservados ao desinstalar."
+  },
+  {
+   "link": "/atualizacoes/versoes/",
+   "quando": "2026-12-21T21:28:00-03:00",
+   "texto": "Versão 1.2.1: Atualização automática embutida: o endereço oficial já vem pré-configurado e o cliente procura versão nova sozinho ao abrir, sem colar link. Comunidade corrigida, com balões redondos, abrir consagrando a mídia, RIP em linha contínua num sentido só, conta master moderadora e feed filtrável. Universo com globo distribuído e retalhos atemporais. Defeito conhecido depois: atalhos que não abriam, corrigido no 1.2.2."
+  },
+  {
+   "link": "/atualizacoes/versoes/",
+   "quando": "2026-12-21T21:21:00-03:00",
+   "texto": "Versão 1.2.0: Versão final offline do cliente completo, sem site e sem domínio. Trouxe a atualização pelo link do Google Drive: colar o link do manifesto, verificar o que há de novo, baixar conferindo tamanho e assinatura de arquivo antes de aplicar, guardar a versão anterior para voltar e voltar sozinho se a nova não abrir. Também importar pacote offline. Conta local, sem login fingido."
+  },
+  {
+   "link": "/atualizacoes/versoes/",
+   "quando": "2026-12-21T19:57:00-03:00",
+   "texto": "Versão 1.1.0: Cliente com o feed primeiro e canal do servidor, aba Universo com globo, mídia ripada com janela de seis horas e loja por destino. Os quatro jogos sincronizados: Duelo na mesa e no layout da beta.3 com hologramas, Autochess sem Pinóquio com fases e forja, Age Agora com mestre como item acoplável e Virada intacta."
+  },
+  {
+   "link": "/atualizacoes/versoes/",
+   "quando": "2026-12-21T19:52:00-03:00",
+   "texto": "Versão 1.0.0: Primeiro cliente único completo para instalar. Dentro dele: feed da praça, Universo e Explorar com globo, Jogar com os quatro jogos, loja do cliente e Coleção, com os arquivos de arte uma vez só. Instalação por usuário, sem administrador e sem assinatura digital."
+  }
+ ],
+ "proxima_atualizacao": "a cada 10 minutos (rodada automática do estúdio)",
+ "proximo_fechamento_paper": "2026-12-24 02:15 (fechamento de quatro em quatro horas)"
 }
