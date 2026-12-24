@@ -1,12 +1,16 @@
 {
-  "agora_fazendo": "Corrigi o ícone do modo de direção do Universo. A frente do automóvel agora é só traço claro, na mesma circunferência escura e na mesma força dos botões À e jogar.",
+  "agora_fazendo": "Corrigi os links do painel do ADM. Agora o painel só mostra o botão de abrir quando o endereço gravado é um endereço de verdade, e uma frase gravada por engano no lugar do link não vira mais um link quebrado.",
   "aguardando_felipe": [
     "O seu olho sobre as quatro partidas de protótipo no Godot continua sendo necessário para decidir se a dinâmica está no caminho certo antes de promover os protótipos aos projetos oficiais.",
     "O Search Console e a medição de visitas continuam dependendo da sua conta, e os anúncios, as mensagens de confirmação e a conferência forte de CPF envolvem pagamento.",
     "O teste de um executável num Windows de verdade e qualquer exclusão permanente continuam dependendo da sua presença."
   ],
-  "atualizado_em": "2026-12-23T22:49:00-03:00",
+  "atualizado_em": "2026-12-23T22:52:00-03:00",
   "deliberar": [
+    {
+      "item": "Links do painel do ADM conferidos antes de aparecer, sem botão de abrir quebrado",
+      "link": "/adm/"
+    },
     {
       "item": "Ícone de direção do Universo em traço minimalista, ao lado dos botões À e jogar",
       "link": "/universo/"
@@ -237,6 +241,11 @@
   ],
   "notificacoes": [
     {
+      "quando": "2026-12-23T22:52:00-03:00",
+      "texto": "Links do painel do ADM conferidos antes de aparecer. Frase gravada no lugar do endereço não vira mais link quebrado, e o link da notificação do cliente foi corrigido.",
+      "link": "/adm/"
+    },
+    {
       "quando": "2026-12-23T22:49:00-03:00",
       "texto": "Carruzinha do Universo em traço minimalista, sem carro colorido preenchido, no mesmo estilo dos botões À e jogar.",
       "link": "/universo/"
@@ -259,7 +268,7 @@
     {
       "quando": "22:40",
       "texto": "Cliente como programa principal fechado no portal, com teste aprovado e ressalva de Windows real.",
-      "link": "Cliente como programa principal fechado no portal, com teste aprovado e ressalva de Windows real."
+      "link": "/baixar/cliente/"
     },
     {
       "quando": "2026-12-23T22:36:00-03:00",
@@ -289,14 +298,14 @@
       "link": "/adm/",
       "quando": "2026-12-23T22:12:00-03:00",
       "texto": "Corrigi a aba de métricas do painel do ADM para ela não quebrar quando o arquivo de métricas vier em formato inesperado. Antes, se a lista de aplicações medidas estivesse ausente ou em outro formato, a aba podia quebrar ao abrir, e uma data inválida aparecia como texto quebrado em inglês. Agora somente as aplicações em formato válido são aproveitadas, a data inválida é avisada em português e o restante do painel continua funcionando normalmente. Nenhum conteúdo original foi alterado."
-    },
-    {
-      "link": "/wiki/lore/",
-      "quando": "2026-12-23T22:10:00-03:00",
-      "texto": "Refiz a diagramação visual da Lore dentro da Wiki, porque Felipe disse que o print estava mal diagramado e que ele nem clica. Preservei o conceito aprovado: escolher um dos quatro decks liberados, história contada em cenas concatenadas dos cards, filtros de personagem e de elemento, cartas mestres e campeões convidados e navegação entre histórias. A apresentação ficou limpa e espaçosa, com escolhas grandes, ilustração da cena respirando em largura inteira e texto em coluna confortável. História nova continua marcada como proposta para Felipe deliberar."
     }
   ],
   "patch_notes": [
+    {
+      "quando": "2026-12-23T22:52:00-03:00",
+      "texto": "Painel do ADM só mostrando o botão de abrir quando o endereço é válido.",
+      "link": "/adm/"
+    },
     {
       "quando": "2026-12-23T22:49:00-03:00",
       "texto": "Ícone de direção do Universo em traço minimalista, na mesma circunferência dos outros botões.",
