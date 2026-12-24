@@ -1,5 +1,5 @@
 {
- "atualizado_em": "2026-12-24T01:12:00-03:00",
+ "atualizado_em": "2026-12-24T11:42:00-03:00",
  "titulo": "Métricas e fórmulas das aplicações",
  "resumo": "Parecer de Felipe aplicado em 24 de dezembro de 2026: métricas e fórmulas são responsabilidade de Muse, não deliberação de Felipe. Muse roda as fórmulas, mantém os padrões, procura novas quando necessário e descarta do painel o que já foi aderido ao motor ou à rotina. Nesta rodada, 16 aplicações aderidas saíram da lista principal e 14 propostas seguem em avaliação por Muse. Aceleração 23/12 18:41: 3 frentes paralelas entraram — pesquisa externa primária (9 achados), desempenho do portal medido (home fora do orçamento, gargalo localizado) e matriz real motores/Godot (lógica existe, Godot oficial dos 4 jogos é esqueleto). Pente fino 23/12 18:29: cada taxa de partida vem com N e intervalo de Wilson 95%; tiles viraram faixa por alinhamento; calculadora e cartão concordam. Local isolado não é jogo publicado; proposta não é consignado.",
  "aplicacoes": [
@@ -452,6 +452,21 @@
    "testes": "matriz.json validado + contagem cartas.json via Python",
    "situacao_motor": "aderida",
    "veredito_claude": "Muse já roda esta fórmula na rotina ou o motor já a executa. Ela sai da lista principal do painel e fica só no arquivo de métricas."
+  },
+  {
+   "id": "calculadora-percentil-tempo",
+   "area": "Motores",
+   "titulo": "Calculadora do motor — percentil do tempo que o jogador sente",
+   "estado": "proposta testada",
+   "formula": "Ordenadas as amostras de tempo em milissegundos, o percentil p é a amostra na posição teto de p dividido por cem e multiplicado pelo número de amostras. O resumo traz média, percentis cinquenta, noventa e cinco e noventa e nove e máximo, todos em milissegundos.",
+   "resultado": "Caso calculado à mão com dezenove turnos de dez milissegundos e um turno de duzentos milissegundos: a média é dezenove e meio milissegundos, o percentil cinquenta é dez, o percentil noventa e cinco é dez, o percentil noventa e nove é duzentos e o máximo é duzentos. A média parecia tranquila e escondia o travamento, e quem denunciou foi a cauda.",
+   "leitura": "Serve aos quatro motores e também ao carro e ao Mira, medindo tempo de turno, de resolução de efeito e de quadro. O percentil cinquenta é o tempo típico, o noventa e cinco é o tempo lento e o noventa e nove com o máximo mostram o travamento raro que o jogador sente.",
+   "limite": "Proposta testada isolada, ainda não integrada a nenhum jogo e sem orçamento de tempo consignado. Sem amostra, o resultado é indefinido, nunca zero. Com poucas amostras o percentil é grosseiro, por isso o resumo traz também o máximo. Nenhuma dependência do OpenUltron ou do OpenJarvis entrou, e nenhum código deles foi copiado, instalado ou executado.",
+   "fonte": "calculadora-motor-primeira-formula-20261224/RELATORIO.md, a partir da auditoria em openultron-openjarvis-20261224/RELATORIO.md",
+   "link": "/adm/#metricas",
+   "testes": "11/11",
+   "situacao_motor": "em avaliação por Muse",
+   "veredito_claude": "Muse mantém esta fórmula como proposta testada sob responsabilidade própria, sem voto de Felipe. Ela só entra num motor depois de medir tempo real daquele jogo e passar no mesmo teste, sem alterar regra consignada."
   }
  ]
 }

@@ -1,12 +1,12 @@
 {
- "agora_fazendo": "Na rodada das 11h30 conferi a âncora, o leme e o checklist das travas e fiz a conferência ao vivo do domínio, em HTTPS, recarregando cada página antes de ler. O arquivo de estado servido no domínio já é a cópia das 11h33, que é a hora da atualização publicada na rodada anterior. O Paper público já abre com o fechamento das 11h40 no topo, que é o fechamento que reuniu o que foi registrado depois do fechamento das 11h31. A página do pitch servida no domínio já menciona o cliente interno 1.2.8, que é o número interno da versão atual do programa, ligado ao servidor de teste com contas fictícias e sem dado real. Com isso, a chegada dessas cópias ao domínio está confirmada e nenhuma conferência de propagação fica pendente das rodadas anteriores. Estou publicando esta atualização em lote único, somente com o arquivo de estado do painel. Nenhum conteúdo original foi alterado.",
+ "agora_fazendo": "Executei o menor teste seguro da auditoria do OpenUltron e do OpenJarvis, sem instalar, executar ou copiar nada dos dois projetos. Escrevi a primeira fórmula própria da calculadora do motor, o percentil do tempo que o jogador sente, isolada do consignado e com onze de onze testes automatizados aprovados, incluindo o contraexemplo em que a média esconde o travamento e a ausência de dado aparece como indefinido, nunca como zero. A fórmula entrou nas métricas deste painel como proposta testada sob responsabilidade de Muse, sem consignar veredito de Felipe e sem alterar regra de jogo. Nenhum conteúdo original foi alterado.",
  "aguardando_felipe": [
   "A conta de desenvolvedor da Google Play, a taxa única de vinte e cinco dólares americanos, contas em redes sociais para publicar os vídeos e qualquer pagamento de anúncio continuam dependendo de Felipe, um item por vez.",
   "O seu olho sobre as quatro partidas de protótipo no Godot continua sendo necessário para decidir se a dinâmica está no caminho certo antes de promover os protótipos aos projetos oficiais.",
   "O Search Console e a medição de visitas continuam dependendo da sua conta, e os anúncios, as mensagens de confirmação e a conferência forte de CPF envolvem pagamento.",
   "O teste de um executável num Windows de verdade e qualquer exclusão permanente continuam dependendo da sua presença."
  ],
- "atualizado_em": "2026-12-24T11:41:00-03:00",
+ "atualizado_em": "2026-12-24T11:42:00-03:00",
  "deliberar": [
   {
    "item": "Cliente interno 1.2.8 ligado ao servidor de teste, com downloads atualizados",
@@ -66,6 +66,18 @@
  ],
  "notificacoes": [
   {
+   "hora": "11:42",
+   "link": "/adm/#metricas",
+   "quando": "2026-12-24T11:42:00-03:00",
+   "texto": "Executei o menor teste seguro da auditoria do OpenUltron e do OpenJarvis, sem instalar, executar ou copiar nada dos dois projetos. Escrevi a primeira fórmula própria da calculadora do motor, o percentil do tempo que o jogador sente, isolada do consignado e com onze de onze testes automatizados aprovados, incluindo o contraexemplo em que a média esconde o travamento e a ausência de dado aparece como indefinido, nunca como zero. A fórmula entrou nas métricas deste painel como proposta testada sob responsabilidade de Muse, sem consignar veredito de Felipe e sem alterar regra de jogo. Nenhum conteúdo original foi alterado."
+  },
+  {
+   "hora": "11:41",
+   "link": "/adm/",
+   "quando": "2026-12-24T11:41:00-03:00",
+   "texto": "Na rodada das 11h34 conferi a âncora, o leme e o checklist das travas e fiz a conferência ao vivo do domínio, em HTTPS. O arquivo de estado servido no domínio já é a cópia das 11h41, que é a hora registrada na atualização da rodada anterior, então a chegada dessa cópia ao domínio está confirmada e nenhuma conferência de propagação fica pendente das rodadas anteriores. Também conferi os endereços clicáveis deste painel e os endereços das métricas do ADM, e todos abrem páginas reais do portal, sem nenhum endereço quebrado encontrado. O refinamento da jogabilidade do carro e do Mira já está em execução numa frente paralela, com a cópia anterior guardada antes de mexer, então esta rodada não duplicou esse trabalho. Estou publicando esta atualização em lote único, somente com o arquivo de estado do painel. Nenhum conteúdo original foi alterado."
+  },
+  {
    "hora": "11:41",
    "link": "/adm/",
    "quando": "2026-12-24T11:41:00-03:00",
@@ -124,18 +136,6 @@
    "link": "/adm/",
    "quando": "2026-12-24T10:53:00-03:00",
    "texto": "Na rodada das 10h53 conferi ao vivo, em HTTPS, o arquivo de estado do painel e a página do Paper no domínio. O arquivo de estado servido no domínio já é a cópia das 10h32, que é a hora da atualização que confirmou a entrada pública de cada fórum somente pela Wiki do próprio jogo. O Paper servido no domínio já abre com o fechamento das 10h35 no topo, que é o fechamento que reuniu o que foi registrado depois do fechamento das 10h09. Isso mostra que a propagação avançou desde a cópia das 10h09 que a leitura em cache ainda servia na rodada anterior. A cópia das 10h52 deste painel e o fechamento das 10h48 do Paper já estão publicados no repositório, mas ainda não apareceram no domínio nesta conferência, então a chegada deles continua em conferência e não foi afirmada antes da hora. Também corrigi o campo do próximo fechamento do Paper, que ainda apontava para as 10h15 de hoje, um horário que já passou, e agora aponta para as 14h15 de hoje, que é o próximo horário do fechamento de quatro em quatro horas. Nenhum conteúdo original foi alterado."
-  },
-  {
-   "hora": "10:52",
-   "link": "/adm/",
-   "quando": "2026-12-24T10:52:00-03:00",
-   "texto": "Na rodada das 10h52 conferi a âncora, o leme, o checklist das travas e o estado publicado. O fechamento do Paper das 10h48 já está publicado no repositório, reunindo o que foi registrado depois do fechamento das 10h35. Na conferência de integridade do painel, todos os endereços clicáveis dos itens de deliberação, das notificações e das notas de atualização abrem páginas reais do portal, sem nenhum item sem endereço. As notificações e as notas de atualização seguem em ordem, da mais recente para a mais antiga. A leitura pública em cache disponível nesta rodada ainda servia a cópia das 10h09 do arquivo de estado, então a chegada das cópias mais recentes ao domínio não foi afirmada a partir dessa leitura e continua em conferência. Nenhum conteúdo original foi alterado."
-  },
-  {
-   "hora": "10:36",
-   "link": "/adm/",
-   "quando": "2026-12-24T10:36:00-03:00",
-   "texto": "Na rodada das 10h36 conferi a âncora, o leme e o estado publicado no domínio. Encontrei um item de deliberação sem endereço clicável, justamente o da barra completa do ADM, e corrigi esse item para abrir o painel do ADM, como acontece com os demais itens da lista. A nota da versão atual do cliente também ganhou ligação para a página de baixar, para Felipe chegar ao download a partir da própria nota. A primeira tentativa de publicação foi recusada porque outra rodada tinha publicado no mesmo ramo no meio do caminho, então a correção foi reaplicada sobre o estado mais recente, sem apagar o fechamento do Paper nem a confirmação dos fóruns. Nenhum conteúdo original foi alterado."
   }
  ],
  "patch_notes": [
