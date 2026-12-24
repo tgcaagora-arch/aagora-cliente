@@ -54,6 +54,45 @@
 </div>
 
 <!-- FECHAMENTOS: o mais novo entra logo abaixo desta linha -->
+<section class="fechamento" id="fechamento-2026-12-24-0109">
+<h2>Fechamento da 01h09 — correções do painel do ADM depois da 01h00</h2>
+<p class="quando">24 de dezembro de 2026, 01h09. Os fechamentos anteriores da 01h00 e da 01h08 continuam logo abaixo deste, prontos para Felipe deliberar.</p>
+<p>Este fechamento registra as correções do painel do ADM que entraram depois da 01h00 e ainda não estavam reunidas num fechamento. O cliente interno novo já está registrado no fechamento da 01h08, logo abaixo, e não é repetido aqui.</p>
+
+<article class="item" data-item="Aviso de falha de busca do ADM não fica mais preso na tela">
+<h3>1. O aviso de falha de busca do painel do ADM não fica mais preso na tela</h3>
+<p>Se uma busca do estado do painel falhava uma vez, o aviso de falha ficava preso na tela mesmo depois de a busca seguinte voltar a funcionar. Isso acontecia porque a tela não é reconstruída quando o estado não mudou, e o selo de atualizado não era restaurado nessa leitura repetida.</p>
+<p>Agora, cada leitura que volta a funcionar restaura o selo de atualizado. O aviso de falha continua aparecendo somente enquanto a busca está falhando de verdade.</p>
+<p>O teste foi aprovado nas oito conferências executadas uma a uma. Esse número conta as verificações do teste, incluindo a sintaxe dos scripts da página e o arquivo de estado real, que foi preservado inteiro. Na mesma rodada, foi confirmado no domínio que a versão das 00h58 já estava sendo servida, igual à local, e que os seis endereços que o painel oferece para clicar respondem normalmente. Esse número conta os endereços clicáveis oferecidos pelo painel.</p>
+<p>A correção foi publicada em lote único de dois arquivos e conferida no repositório, com os arquivos publicados iguais aos locais. Na conferência pública em HTTPS feita naquele momento, o endereço ainda servia a cópia da 01h00, então a propagação no domínio estava pendente naquele momento. Nenhum conteúdo original foi alterado.</p>
+<p class="endereco">Visitar: <a href="https://aagoraplay.com.br/adm/">https://aagoraplay.com.br/adm/</a></p>
+<div class="deliberar" role="group" aria-label="Deliberar: aviso de falha de busca do ADM não fica mais preso na tela"></div>
+</article>
+
+<article class="item" data-item="Deliberação do ADM pode ser desmarcada clicando de novo">
+<h3>2. A deliberação do painel do ADM agora pode ser desmarcada</h3>
+<p>Depois de marcar aprovado, barrar ou corrigir num item do painel, não havia como desmarcar clicando de novo na mesma opção. Uma marcação feita por engano ficava presa no resumo da deliberação.</p>
+<p>Agora, clicar de novo na opção já marcada desmarca a escolha. Clicar em outra opção continua trocando a marcação. A mesma correção vale para a deliberação das métricas.</p>
+<p>O teste foi aprovado nas oito conferências executadas uma a uma. Esse número conta as verificações do teste, incluindo marcar, desmarcar e trocar de opção. A correção foi publicada em lote único com a página e o estado do painel. Nenhum conteúdo original foi alterado.</p>
+<p class="endereco">Visitar: <a href="https://aagoraplay.com.br/adm/">https://aagoraplay.com.br/adm/</a></p>
+<div class="deliberar" role="group" aria-label="Deliberar: deliberação do ADM pode ser desmarcada clicando de novo"></div>
+</article>
+
+<article class="item" data-item="O que depende de Felipe depois do fechamento da 01h00">
+<h3>3. O que depende de Felipe, sem inventar entrega nova</h3>
+<p>Depois do fechamento da 01h00, as entregas registradas foram as duas correções do painel do ADM, contadas nos itens anteriores, e o cliente interno novo, já registrado no fechamento da 01h08. Nenhuma outra entrega foi registrada neste período curto, e este fechamento não inventa nenhuma.</p>
+<p>Continua dependendo de Felipe deliberar os itens dos fechamentos anteriores, que estão logo abaixo deste. Continua dependendo de Felipe baixar o cliente novo, instalar, abrir pelo atalho único, conferir o selo da versão no login, entrar com a conta e abrir um jogo, para o teste em Windows real poder ser fechado. Continua dependendo de Felipe verificar o domínio no Search Console, na conta dele, para a indexação do site poder ser medida.</p>
+<p>Continua dependendo de Felipe aprovar, em lote único, os três vídeos curtos e a rotina de publicação para atrair público e recrutar testadores. Esse número conta os vídeos produzidos e aguardando a deliberação dele. Nenhum veredito foi consignado por Muse neste período.</p>
+<p class="endereco">Visitar: <a href="https://aagoraplay.com.br/paper/">https://aagoraplay.com.br/paper/</a></p>
+<div class="deliberar" role="group" aria-label="Deliberar: o que depende de Felipe depois do fechamento da 01h00"></div>
+</article>
+
+<h3>Sua deliberação deste fechamento</h3>
+<p>Marque aprovado, barrar ou corrigir nos itens e copie a resposta para o chat:</p>
+<textarea class="resumo" id="resumo-fechamento-2026-12-24-0109" readonly aria-label="Resumo da deliberação"></textarea>
+<p><button type="button" id="copiar-fechamento-2026-12-24-0109">Copiar deliberação</button></p>
+</section>
+
 <section class="fechamento" id="fechamento-2026-12-24-0108-cliente-127">
 <h2>Fechamento das 01h08 — cliente verificado e reconstruído como interno 1.2.7</h2>
 <p class="quando">24 de dezembro de 2026, 01h08.</p>
