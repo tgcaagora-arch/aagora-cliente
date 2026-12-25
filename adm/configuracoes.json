@@ -1,0 +1,102 @@
+{
+ "gerado_em": "2026-12-25",
+ "campos": [
+  {
+   "id": "previa_titulo",
+   "rotulo": "Título da prévia do link",
+   "tipo": "texto",
+   "valor": "Àagora, explore o universo e conheça a comunidade",
+   "onde": "home, Jogar e Baixar (og:title e twitter:title)",
+   "max": 90
+  },
+  {
+   "id": "previa_descricao",
+   "rotulo": "Descrição da prévia do link",
+   "tipo": "area",
+   "valor": "Baixe o cliente do Àagora Play e jogue Disputa Àagora, Chess Àagora, Age Àagora e Virada Àagora.",
+   "onde": "home, Jogar e Baixar (og:description)",
+   "max": 200
+  },
+  {
+   "id": "cor_tarja",
+   "rotulo": "Cor da tarja (barra principal)",
+   "tipo": "cor",
+   "valor": "#081124",
+   "onde": "portal inteiro, todas as barras"
+  },
+  {
+   "id": "cor_fundo",
+   "rotulo": "Cor do fundo",
+   "tipo": "cor",
+   "valor": "#0a1428",
+   "onde": "portal inteiro, todas as telas"
+  },
+  {
+   "id": "cor_janela",
+   "rotulo": "Cor da janela/painel",
+   "tipo": "cor",
+   "valor": "#101e3d",
+   "onde": "portal inteiro, painéis e botões"
+  },
+  {
+   "id": "cor_dourado",
+   "rotulo": "Dourado fino (delimitação)",
+   "tipo": "cor",
+   "valor": "#c9a227",
+   "onde": "fios, bordas e brilho de letra"
+  },
+  {
+   "id": "social_caracteres",
+   "rotulo": "Rede social: caracteres por post",
+   "tipo": "numero",
+   "valor": 200,
+   "onde": "motor da rede social, por parâmetros",
+   "min": 1,
+   "max": 2000
+  },
+  {
+   "id": "social_midias",
+   "rotulo": "Rede social: mídias por post",
+   "tipo": "numero",
+   "valor": 1,
+   "onde": "motor da rede social, por parâmetros",
+   "min": 0,
+   "max": 10
+  },
+  {
+   "id": "social_midia_horas",
+   "rotulo": "Rede social: horas de vida da mídia",
+   "tipo": "numero",
+   "valor": 6,
+   "onde": "motor da rede social, por parâmetros",
+   "min": 1,
+   "max": 720
+  },
+  {
+   "id": "paper_ordem",
+   "rotulo": "Paper: ordem",
+   "tipo": "selecao",
+   "valor": "mais novo primeiro",
+   "opcoes": [
+    "mais novo primeiro",
+    "mais antigo primeiro"
+   ],
+   "onde": "/paper/, só entrega real"
+  },
+  {
+   "id": "patch_nota_antes",
+   "rotulo": "Patch note registrada antes de publicar versão",
+   "tipo": "simnao",
+   "valor": true,
+   "onde": "/atualizacoes/ e cliente; sem nota, versão não publica"
+  },
+  {
+   "id": "beta_canal",
+   "rotulo": "Canal beta",
+   "tipo": "texto",
+   "valor": "1.3.0-beta.5 congelado até Felipe baixar e testar",
+   "onde": "cliente beta; mudar aqui não descongela nada, só registra no pacote",
+   "max": 120
+  }
+ ]
+}
