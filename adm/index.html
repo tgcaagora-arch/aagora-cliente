@@ -68,11 +68,11 @@ summary{cursor:pointer;color:var(--dourado);font-weight:600}
 <tr><td>Universo, carro e Mira</td><td>portal ao vivo</td><td><a href="/universo/">/universo/</a></td></tr></table></section>
 
 <section class="card" id="cartas" data-view="cartas"><h2>Catálogo de cartas · todos os jogos</h2>
-<p>Disputa com as 293 da fonte única, Chess com as 80 peças derivadas da mesma carta e da mesma mídia, Age com as 133 do modelo aprovado por Felipe em 25/12/2026 às 13h33 (40 aliados 1–10, 20 suportes attachment 11–15, 20 magias 16–20 e 53 itens mestres do campeão com poder e usos) e Virada com as 80 da mesa mais a Pauta Bomba. Clicar numa carta abre a página dela aqui no ADM, com imagem no canto, detalhes expansíveis e histórico da carta.</p>
-<p class="muted">Honestidade de mídia: 133 cartas têm ilustração real e 160 seguem sem ilustração na fonte única, os decks não liberados. A Virada usa hoje a arte real da carta; a mídia própria com signo, número e pin ainda falta refazer e guardar no Drive organizado, sem tocar o original.</p>
+<p>Disputa com as 293 da fonte única, Chess com as 80 peças derivadas da mesma carta e da mesma mídia, Age com as 133 do modelo aprovado por Felipe em 25/12/2026 às 13h33 (40 aliados 1–10, 20 suportes attachment 11–15, 20 magias 16–20 e 53 itens mestres do campeão com poder e usos) e Virada com as 80 do baralho aprovado em 25/12/2026 às 14h09 (1–10 número, corte valete a presidente por símbolo, sem nome na carta, centro transparente, deck Spin 1–16) mais a Pauta Bomba fora do modelo. Clicar numa carta abre a página dela aqui no ADM, com imagem no canto, detalhes expansíveis e histórico da carta.</p>
+<p class="muted">Honestidade de mídia: 133 cartas têm ilustração real e 160 seguem sem ilustração na fonte única, os decks não liberados. A Virada mostra a carta nova inteira do baralho aprovado, sem nome impresso e com o efeito no centro transparente; o nome vive no catálogo, na coleção e na loja.</p>
 <div class="row"><select id="carta-jogo">
 <option value="disputa">Disputa Àagora · 293</option><option value="chess">Chess Àagora · 80 peças</option>
-<option value="age">Age Àagora · 133 aprovadas</option><option value="virada">Virada Àagora · 80 + Pauta Bomba</option></select>
+<option value="age">Age Àagora · 133 aprovadas</option><option value="virada">Virada Àagora · 80 do baralho + Spin</option></select>
 <input id="carta-busca" type="search" placeholder="Buscar carta pelo nome, código ou grupo"></div>
 <p id="carta-contagem" class="muted" role="status"></p><div id="carta-lista" class="carta-grade"></div></section>
 
@@ -261,7 +261,7 @@ function renderCartas(){if(!CARTAS)return;
  const f=CARTAS.filter(c=>c.jogo===jogo&&(!q||(c.nome+' '+c.id+' '+c.grupo).toLowerCase().includes(q)));
  $('carta-contagem').textContent=f.length+' carta(s) de '+NOME_JOGO[jogo]+' · fonte única com 293 cartas, 133 com ilustração e 160 sem.';
  $('carta-lista').innerHTML=f.map(c=>'<button class="carta-item" data-carta="'+c.jogo+'/'+encodeURIComponent(c.id)+'">'
-  +(c.img?'<img loading="lazy"'+(c.jogo==='age'?' style="height:250px;object-fit:contain;background:#081124"':'')+' src="'+c.img+'" alt="'+(c.jogo==='age'?'Carta nova de ':'Ilustração de ')+escHtml(c.nome)+'">'
+  +(c.img?'<img loading="lazy"'+((c.jogo==='age'||c.jogo==='virada')?' style="height:250px;object-fit:contain;background:#081124"':'')+' src="'+c.img+'" alt="'+((c.jogo==='age'||c.jogo==='virada')?'Carta nova de ':'Ilustração de ')+escHtml(c.nome)+'">'
         :'<span class="semimg">sem ilustração<br>'+escHtml(c.midia)+'</span>')
   +'<b>'+escHtml(c.nome)+'</b><small>'+escHtml(c.id)+' · '+escHtml(c.grupo)
   +(c.numero!=null?' · número '+escHtml(c.numero):'')+'</small></button>').join('');
@@ -284,7 +284,7 @@ function mostrarCarta(chave){const [jogo,id]=chave.split('/');const alvo=decodeU
   +linha('Seção',c.secao)+linha('Tipo',c.tipo)+linha('Custo',c.custo)
   +linha('Papel no Age',c.papel)+linha('Destino na mesa',c.destino)+linha('Ataque',c.ataque)+linha('Defesa',c.defesa)+linha('Vida',c.vida)+linha('Bônus de ataque do suporte',c.bonus_ataque==null?null:'+'+c.bonus_ataque)+linha('Bônus de vida do suporte',c.bonus_vida==null?null:'+'+c.bonus_vida)+linha('Poder do item mestre',c.poder_item)+linha('Usos do item mestre',c.usos)
   +linha('Estrelas',c.estrela)+linha('Vínculo',c.vinculo)+linha('Naipe',c.naipe)
-  +linha('Seção da mesa',c.secao_mesa)+linha('Deck Pin',c.pin?'sim, gira a roleta':null)
+  +linha('Papel no baralho',c.papel)+linha('Deck Spin',c.spin?'posição presente no Spin 1–16':null)
   +linha('Liberada no demo',c.liberado?'sim':'não')+'</table>'
   +'<p><b>Efeito:</b> '+escHtml(c.efeito||'indefinido')+'</p>'
   +'<details><summary>Detalhes · quando usar, como usar e por quê</summary>'
