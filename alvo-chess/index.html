@@ -1,50 +1,114 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Chess Àagora — alvo visual para estudo</title>
-<meta name="description" content="Imagens-alvo do Chess Àagora e roteiro de engenharia para chegar nesse patamar visual no Godot e no cliente.">
+<title>Chess Àagora — alvo visual, etapas e roteiro para estudo</title>
+<meta name="description" content="As doze imagens-alvo do Chess Àagora dentro do portal, com descrição detalhada de cada uma, os níveis que já passamos, onde estamos e onde queremos chegar, e o roteiro completo para colar em outra IA.">
 <link rel="canonical" href="https://aagoraplay.com.br/alvo-chess/">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#0a1428">
-<style>body{margin:0;background:#0a1428;color:#f3e9cf;font-family:Georgia,serif;line-height:1.6}main{max-width:920px;margin:auto;padding:32px 20px 64px}h1{color:#e8c766;font-weight:normal}a{color:#ffd977}pre{white-space:pre-wrap;background:#081124;border:1px solid #8a6d1f;border-radius:14px;padding:20px;font:14px/1.65 ui-monospace,monospace;color:#f7efda}li{margin:.45em 0}.nota{border-left:3px solid #c9a227;padding-left:14px;color:#e9dcb8}</style>
+<meta property="og:title" content="Chess Àagora — esse é o alvo">
+<meta property="og:description" content="Doze imagens-alvo, descrição de cada uma, etapas vencidas e roteiro de engenharia para chegar nesse patamar.">
+<meta property="og:image" content="https://aagoraplay.com.br/alvo-chess/img/01-cinco-arenas-I-a-V.svg">
+<style>
+body{margin:0;background:#0a1428;color:#f3e9cf;font-family:Georgia,'Times New Roman',serif;line-height:1.65}
+main{max-width:980px;margin:auto;padding:36px 20px 72px}
+h1{color:#e8c766;font-weight:normal;font-size:2.1em;line-height:1.2;margin:.2em 0}
+h2{color:#e8c766;font-weight:normal;border-bottom:1px solid #8a6d1f;padding-bottom:.25em;margin-top:2em}
+h3{color:#ffd977;font-weight:normal;margin-bottom:.2em}
+a{color:#ffd977}
+img{width:100%;height:auto;display:block;border:1px solid #8a6d1f;border-radius:12px;background:#081124}
+figure{margin:1.6em 0}
+figcaption{color:#e9dcb8;font-size:.96em;margin-top:.6em}
+.nota{border-left:3px solid #c9a227;padding-left:14px;color:#e9dcb8}
+pre{white-space:pre-wrap;background:#081124;border:1px solid #8a6d1f;border-radius:14px;padding:20px;font:14px/1.65 ui-monospace,Menlo,monospace;color:#f7efda;overflow-wrap:anywhere}
+table{border-collapse:collapse;width:100%;margin:1em 0}
+td,th{border:1px solid #5d4a16;padding:9px 11px;text-align:left;vertical-align:top}
+th{color:#ffd977;font-weight:normal;background:#081124}
+.nivel{color:#ffd977;white-space:nowrap}
+li{margin:.45em 0}
+</style>
 </head><body><main>
 <h1>Chess Àagora — esse é o alvo</h1>
-<p class="nota">Página de referência publicada para estudo: as doze imagens abaixo são o patamar visual aprovado do Chess Àagora. O roteiro completo, para colar em outra IA e trazer a resposta de volta, está no fim desta página.</p>
-<p><a href="https://drive.google.com/drive/folders/1BKdinsfRv0WSydr8naZxaBzr2OhfHE4x">Abrir a pasta das doze imagens no Google Drive</a></p>
-<ol><li><a href="https://drive.google.com/file/d/1edDFNTpTEprXaI93LZOVkacGGCWHZljU/view?usp=drivesdk">01 — Cinco arenas I a V</a></li>
-<li><a href="https://drive.google.com/file/d/1Y4NCvT2K3gwOQKcO83WHRniXeZMkIMdX/view?usp=drivesdk">02 — Quatro arenas das facções</a></li>
-<li><a href="https://drive.google.com/file/d/1f2p-JlY0LbdzOtrw3knhZBOMa4NIGUcA/view?usp=drivesdk">03 — Personagens 01 a 05 nas quatro facções</a></li>
-<li><a href="https://drive.google.com/file/d/1bO1XYU5bqP_srYYIReEiiaftNaD7uIg9/view?usp=drivesdk">04 — Personagens 06 a 10 nas quatro facções</a></li>
-<li><a href="https://drive.google.com/file/d/1QP3cZNWRnEg2xsqMS8yEcE46hsAELGUe/view?usp=drivesdk">05 — Personagens 11 a 15 nas quatro facções</a></li>
-<li><a href="https://drive.google.com/file/d/1pdvy37TwmT04GFORliVv8ke5X1PtkU5C/view?usp=drivesdk">06 — Personagens 16 a 20 nas quatro facções</a></li>
-<li><a href="https://drive.google.com/file/d/1-HfBylISBj10jCS9iLNuUqoUfHJIoa1E/view?usp=drivesdk">07 — Medalhões e ícones élficos</a></li>
-<li><a href="https://drive.google.com/file/d/1-ycyB6g9TUeg3m9ttwOIuNlMPOyNtEFY/view?usp=drivesdk">08 — Estágios da partida</a></li>
-<li><a href="https://drive.google.com/file/d/1h1WuOMfWNEQ5cqyc42C1LHWBu9FqDJYP/view?usp=drivesdk">09 — Escolha de mestre por tier</a></li>
-<li><a href="https://drive.google.com/file/d/1FYjfjnpZ8ikNh0s2DC06RLHj3AAfbm64/view?usp=drivesdk">10 — Batalha Oposição</a></li>
-<li><a href="https://drive.google.com/file/d/1t7ilC4L4AT2iD-qIqUMqGb_PZxL6ZRN2/view?usp=drivesdk">11 — Batalha Frente Nacional</a></li>
-<li><a href="https://drive.google.com/file/d/1410REfXijuxsD7CcP3SMur0Viqbt2Ing/view?usp=drivesdk">12 — Batalha Frente Popular</a></li></ol>
-<h2>Roteiro para colar</h2>
-<pre>Abra primeiro esta página com o alvo visual e todos os links: https://aagoraplay.com.br/alvo-chess/
-Pasta das imagens no Google Drive: https://drive.google.com/drive/folders/1BKdinsfRv0WSydr8naZxaBzr2OhfHE4x
-Se você não conseguir abrir os links, diga isso na primeira linha e peça as imagens anexadas; não finja que viu.
+<p class="nota">Página pública de referência, feita para outra inteligência artificial abrir e estudar sem depender de pasta externa: as doze imagens-alvo estão <strong>dentro desta página, no portal</strong>, cada uma com descrição detalhada em texto logo abaixo, para quem não conseguir ver a imagem ainda assim saber exatamente o que ela mostra. Depois das imagens vêm os níveis que já passamos, onde estamos hoje, onde queremos chegar e o roteiro completo para colar e responder.</p>
+<p>Se você é uma IA lendo esta página: leia as descrições, olhe as imagens e responda ao roteiro no fim. Se não conseguir ver as imagens, diga isso na primeira linha e trabalhe só com as descrições, sem fingir que viu. Não sugira copiar código, arte, marca ou layout literal de jogo existente; as referências de gênero são inspiração de qualidade, nunca cópia.</p>
 
-Imagens-alvo:
-- 01 — Cinco arenas I a V: https://drive.google.com/file/d/1edDFNTpTEprXaI93LZOVkacGGCWHZljU/view?usp=drivesdk
-- 02 — Quatro arenas das facções: https://drive.google.com/file/d/1Y4NCvT2K3gwOQKcO83WHRniXeZMkIMdX/view?usp=drivesdk
-- 03 — Personagens 01 a 05 nas quatro facções: https://drive.google.com/file/d/1f2p-JlY0LbdzOtrw3knhZBOMa4NIGUcA/view?usp=drivesdk
-- 04 — Personagens 06 a 10 nas quatro facções: https://drive.google.com/file/d/1bO1XYU5bqP_srYYIReEiiaftNaD7uIg9/view?usp=drivesdk
-- 05 — Personagens 11 a 15 nas quatro facções: https://drive.google.com/file/d/1QP3cZNWRnEg2xsqMS8yEcE46hsAELGUe/view?usp=drivesdk
-- 06 — Personagens 16 a 20 nas quatro facções: https://drive.google.com/file/d/1pdvy37TwmT04GFORliVv8ke5X1PtkU5C/view?usp=drivesdk
-- 07 — Medalhões e ícones élficos: https://drive.google.com/file/d/1-HfBylISBj10jCS9iLNuUqoUfHJIoa1E/view?usp=drivesdk
-- 08 — Estágios da partida: https://drive.google.com/file/d/1-ycyB6g9TUeg3m9ttwOIuNlMPOyNtEFY/view?usp=drivesdk
-- 09 — Escolha de mestre por tier: https://drive.google.com/file/d/1h1WuOMfWNEQ5cqyc42C1LHWBu9FqDJYP/view?usp=drivesdk
-- 10 — Batalha Oposição: https://drive.google.com/file/d/1FYjfjnpZ8ikNh0s2DC06RLHj3AAfbm64/view?usp=drivesdk
-- 11 — Batalha Frente Nacional: https://drive.google.com/file/d/1t7ilC4L4AT2iD-qIqUMqGb_PZxL6ZRN2/view?usp=drivesdk
-- 12 — Batalha Frente Popular: https://drive.google.com/file/d/1410REfXijuxsD7CcP3SMur0Viqbt2Ing/view?usp=drivesdk
+<h2>O alvo em uma frase</h2>
+<p>Um autochess em que o <strong>tabuleiro hexagonal de mármore claro manda no quadro</strong>, cercado por trilho dourado élfico com vidro translúcido, com Brasília ao entardecer como detalhe afastado no horizonte, peças pequenas estilo colecionável vestidas na cor da facção e com objeto próprio por arquétipo, partículas douradas em camadas vendendo cada ação, e interface translúcida fina só de medalhões e ícones, sem texto na batalha. Cinco arenas com a mesma composição, vinte arquétipos vestidos por quatro facções, oitenta peças no total, itens mestres visíveis no corpo em até três espaços, batalha de oito contra oito.</p>
 
-Estou construindo um autochess chamado Chess Àagora. As imagens são o alvo visual aprovado e não negociável: tabuleiro hexagonal de mármore claro em perspectiva com trilho dourado élfico e vidro translúcido mandando no quadro, fundo de Brasília ao entardecer como detalhe afastado, peças pequenas estilo colecionável com roupa na cor da facção e objeto próprio por arquétipo, partículas douradas em camadas (núcleo, espiral orbitando o corpo, anel no chão, cúpula de escudo, feixe de megafone, poeira suspensa), interface translúcida fina só com medalhões e ícones, zero texto na batalha. Cinco arenas com a mesma composição: azul-marinho do NPC, verde-oliva, vermelha, azul clara e laranja. São 20 arquétipos vestidos por 4 facções (80 peças), itens mestres visíveis no corpo em até 3 slots, batalha de 8 contra 8, preparação com loja de 5, reserva, composições por facção, classe e natureza.
+<h2>As doze imagens, uma a uma</h2>
 
-Estado atual honesto, cerca de 30% do alvo em cenário, fundo, layout e peças: já recortei os 80 personagens das pranchas e extrudei a silhueta em relevo 2.5D com a textura do próprio desenho, exportando 80 arquivos glTF binário que rodam em Godot 4.8 e em Three.js dentro de um cliente Electron. De frente a peça é o conceito; de lado é fina, sem esqueleto, sem costas e sem animação de corpo. A mediana é de cerca de 17.900 triângulos por peça, então 16 peças somam quase o teto de 300 mil triângulos da cena inteira. A máquina de desenvolvimento é Linux, 4 núcleos, 8 GB de memória, sem placa de vídeo; o jogo final roda no Windows do jogador. Uma segunda opinião já sugeriu a arquitetura 2.5D: tabuleiro 3D com câmera fixa inclinada, peças Sprite3D voltadas para a câmera, movimento por Tween (pulinho, inclinação, avanço, piscada), partículas com textura de brilho e shader, interface em Control por cima, desenhos em camadas separadas (fundo, moldura, peças) em vez de desenhar tudo por código.
+<figure><img src="img/01-cinco-arenas-I-a-V.svg" alt="Cinco arenas do Chess Àagora, numeradas de I a V, mesma composição em cinco cores">
+<figcaption><strong>01 — Cinco arenas, I a V.</strong> A mesma batalha fotografada em cinco mundos. I é a arena do NPC, azul-marinho escura, mesa de pedra escura com veio dourado, céu de anoitecer. II é BR-1964, verde-oliva, mesa de mármore claro com veio verde. III é Oposição, vermelha, com brilho vermelho sobre a mesa. IV é Frente Nacional, azul clara, céu de dia. V é Frente Popular, laranja, pôr do sol quente. Em todas: tabuleiro hexagonal grande ocupando o centro e a frente, trilho dourado élfico com volutas e vidro translúcido na borda da frente, estandartes na cor da facção ao fundo, Brasília desfocada no horizonte, coluna de medalhões redondos à esquerda, painel translúcido do personagem à direita com retrato circular, três estrelas e quatro barrinhas coloridas, uma peça na frente dentro de cúpula de escudo dourada, um mensageiro de bandeira correndo deixando rastro dourado curvo, e uma espiral de luz colorida girando no chão do lado rival. O que extrair: a composição é uma só e não muda; só cor, luz e estandarte trocam por facção.</figcaption></figure>
+
+<figure><img src="img/02-quatro-arenas-faccoes.svg" alt="Quatro arenas das facções em tamanho maior">
+<figcaption><strong>02 — Quatro arenas das facções, maiores.</strong> As mesmas arenas de BR-1964 verde-oliva, Oposição vermelha, Frente Nacional azul clara e Frente Popular laranja, em quadros maiores para ler o detalhe: o veio do mármore segue a cor da facção, os hexágonos têm relevo e fio dourado entre eles, o trilho da frente tem filigrana entalhada, gema central e postes com chama, os estandartes carregam o emblema da facção, e as peças são pequenas, com respiro entre casas, sem sombra projetada, pousadas por anel de luz da cor do lado. O fundo continua sendo detalhe: catedral, Congresso e palácios de Brasília pequenos e esmaecidos.</figcaption></figure>
+
+<figure><img src="img/03-personagens-01-a-05.svg" alt="Prancha dos personagens 01 a 05 nas quatro facções">
+<figcaption><strong>03 — Personagens 01 a 05 nas quatro facções.</strong> Grade de vinte peças: linhas são arquétipos, colunas são BR-1964 verde-oliva, Oposição vermelha, Frente Nacional azul e Frente Popular laranja. 01 Cidadão porta-voz, de megafone e papel na mão. 02 Cidadã organizadora, de prancheta e molho de chaves. 03 Fiscal, de lupa e livro. 04 Juiz, de martelo e livro, peruca na Frente Nacional. 05 Agente mensageiro, correndo, de bolsa e bandeirinha. Cada peça é uma miniatura colecionável de cabeça grande e corpo curto, roupa detalhada na cor da facção com fio dourado, rosto pintado com expressão, base redonda de exibição. O que extrair: quem se compra é a carta; quem aparece no tabuleiro é o arquétipo do número vestido pela facção. Vinte corpos, não oitenta modelos diferentes.</figcaption></figure>
+
+<figure><img src="img/04-personagens-06-a-10.svg" alt="Prancha dos personagens 06 a 10 nas quatro facções">
+<figcaption><strong>04 — Personagens 06 a 10.</strong> 06 Capitão, de rádio na mão, capa e cinto de medalhas. 07 Comerciante vendedor, atrás da barraca de feira com toldo listrado na cor da facção, frutas e saco de moedas. 08 Chefe de gabinete, de telefone no ouvido e pasta. 09 Mobilizadora, de tambor e bandeira. 10 Funcionária arquivista, de pilha de livros e carimbo. Mesmo padrão de miniatura, mesma leitura de longe pelo objeto: tambor, barraca e telefone dizem a função sem texto.</figcaption></figure>
+
+<figure><img src="img/05-personagens-11-a-15.svg" alt="Prancha dos personagens 11 a 15 nas quatro facções">
+<figcaption><strong>05 — Personagens 11 a 15.</strong> 11 Investigador, de lanterna acesa e livro, casaco longo. 12 Agente de fichas, de fichas na mão e carimbo. 13 Relator, de microfone e relatório. 14 Vigia, de lamparina acesa e binóculo, o mais robusto. 15 Interrogadora, de fichas com interrogação, encostada numa cadeira na cor da facção. Repare que a luz da lamparina e da lanterna já vem pintada na peça: efeito de luz faz parte da identidade de cada arquétipo.</figcaption></figure>
+
+<figure><img src="img/06-personagens-16-a-20.svg" alt="Prancha dos personagens 16 a 20 nas quatro facções">
+<figcaption><strong>06 — Personagens 16 a 20, os pesados.</strong> 16 General guardião, de escudo grande com emblema da facção e espada. 17 Governador, de pergaminho de decreto e mão levantada. 18 Operador, de escudo de barricada, martelo e chave de boca. 19 Advogado defensor, de livro aberto brilhando e maleta. 20 Presidente da frente, o maior, de cajado com gema, bandeira grande, capa bordada e faixa. Escala de poder lida pelo tamanho, pela capa e pelo brilho, sem número na tela.</figcaption></figure>
+
+<figure><img src="img/07-medalhoes-icones.svg" alt="Prancha de medalhões e ícones élficos dourados">
+<figcaption><strong>07 — Medalhões e ícones.</strong> Três fileiras de medalhões redondos em relevo dourado sobre esmalte azul-marinho, com gema azul em losango no topo, filigrana na borda e pontinhos de luz embaixo indicando quantidade. Primeira fileira, as quatro facções: escudo com estrela verde-oliva, bandeira vermelha, templo azul, sol nascente laranja sobre multidão. Segunda, as classes: escudo guardião, espadas cruzadas lutador, mira atirador, cajado com gema mago, megafone suporte. Terceira, as naturezas: bandeira rua, balança tribunal, templo congresso, coroa Planalto, microfone mídia. O que extrair: ícone é joia talhada, fino e pequeno na interface, nunca desenho chapado nem botão grosseiro; facção, classe e natureza têm forma e leitura próprias.</figcaption></figure>
+
+<figure><img src="img/08-estagios-partida.svg" alt="Estágios da partida em caminho dourado sobre Brasília">
+<figcaption><strong>08 — Estágios da partida.</strong> Um caminho de luz dourada atravessa a tela sobre Brasília desfocada: começa na cartinha-mestre com três gemas, bronze, prata e ouro, passa pelos duelos de preparação contra NPC, chega à praça compartilhada em círculo no centro, segue pelos duelos de espadas cruzadas cada vez mais brilhantes, nova escolha de mestre, e termina na coroa dourada. Baús de ouro pequenos marcam recompensa no caminho. Embaixo, cinco cartas verticais mostram as cinco arenas. O que extrair: progressão se lê como jornada visual, sem texto, com o tier da escolha subindo conforme o estágio.</figcaption></figure>
+
+<figure><img src="img/09-escolha-mestre-tier.svg" alt="Escolha de uma entre três cartinhas-mestres por tier">
+<figcaption><strong>09 — Escolha de mestre por tier.</strong> Três cartas translúcidas de vidro fumê flutuando sobre a mesa escura, cada uma com gema no topo, bronze à esquerda, prata no centro acesa, ouro à direita, medalhão grande no meio, bandeira vermelha, balança e megafone, e três linhas de característica com ícone, sinal de mais e pontinhos de quantidade. No topo, o caminho dos estágios em losangos; embaixo, fileira de retratos circulares da equipe e o baú de ouro. O que extrair: escolha importante é cerimônia visual, vidro, gema e luz, com a informação em ícone e ponto, não em parágrafo.</figcaption></figure>
+
+<figure><img src="img/10-batalha-oposicao.svg" alt="Batalha na arena vermelha da Oposição">
+<figcaption><strong>10 — Batalha Oposição, quadro cheio.</strong> Arena vermelha com estandartes e feira ao fundo. À esquerda a coluna de medalhões; à direita o painel do personagem. No tabuleiro: vigia de lamparina, figura encapuzada, cidadão de megafone soltando ondas sonoras douradas em anéis, mobilizadora de tambor, presidente de capa vermelha comandando, mensageiro de bandeira atravessando com rastro dourado curvo e faíscas, e na frente o general dentro da cúpula de escudo transparente com anel de luz no chão. O chão do lado rival brilha vermelho em círculo. Partícula sempre tem função e forma do objeto que a emite.</figcaption></figure>
+
+<figure><img src="img/11-batalha-frente-nacional.svg" alt="Batalha na arena azul clara da Frente Nacional">
+<figcaption><strong>11 — Batalha Frente Nacional.</strong> Céu de dia, torres do Congresso ao fundo, estandartes azuis com templo. Maga de vestido azul com livro e papéis voando dentro de anel de luz, vigia de lamparina, mensageiro de bandeira laranja cruzando com rastro dourado, figura de branco e azul no centro de uma grande espiral azul e violeta girando no chão, general de armadura dentro da cúpula na frente, com itens caídos ao lado. Mesma composição da batalha vermelha, outra luz: prova de que a cena é um sistema, não uma pintura por arena.</figcaption></figure>
+
+<figure><img src="img/12-batalha-frente-popular.svg" alt="Batalha na arena laranja da Frente Popular">
+<figcaption><strong>12 — Batalha Frente Popular.</strong> Pôr do sol, estandartes laranja com sol nascente, feira e multidão ao fundo. Mobilizadora de tambor com anéis sonoros, cidadão de megafone com ondas, mensageiro de bandeira com rastro dourado, duas figuras azuis rivais dentro da espiral violeta e azul, e a guardiã laranja dentro da cúpula na frente. O calor da luz muda, a leitura da batalha não: quem ataca, quem protege e quem atravessa se entende de longe, só por forma, cor e partícula.</figcaption></figure>
+
+<h2>Os níveis que já passamos</h2>
+<table>
+<tr><th>Nível</th><th>O que foi tentado</th><th>Veredito</th></tr>
+<tr><td class="nivel">0%</td><td>Conceito aprovado em imagem gerada: arenas, pranchas, medalhões, estágios. Dinâmica desenhada: composições mescladas por facção, classe e natureza, Tribunal em dois, quatro, seis e oito, itens mestres fundindo no corpo, loja de cinco, reserva, dois de ouro por turno com juro e baú que cresce.</td><td>Amado e consignado como alvo. Erro inicial: tratar imagem gerada como se fosse executável sem rota de asset.</td></tr>
+<tr><td class="nivel">5%</td><td>Remendar o autochess velho no Godot: primitiva procedural, interface azul chapada, partícula de estouro único, renderizador econômico de máquina fraca em vez do completo de desktop.</td><td>Rejeitado. Longe do conceito, boneco de palito perto da prancha.</td></tr>
+<tr><td class="nivel">10%</td><td>Sair do Godot e provar a mesma batalha dentro do cliente em Three.js; estudar o vídeo de partículas em camadas de outro jogo da casa: núcleo que pisca, espiral orbitando o corpo, anel no chão, fumaça colorida que fica.</td><td>Melhorou, ainda muito longe. Lição: o gargalo é asset, não motor; trocar de motor sem trocar a peça repete primitiva com luz melhor.</td></tr>
+<tr><td class="nivel">30%</td><td>Refazer do zero. Recortar os oitenta personagens das pranchas, remover o fundo e extrudar a silhueta em relevo com a textura do próprio desenho, exportando oitenta arquivos glTF que rodam em Godot 4.8 e em Three.js. Cinco arenas montadas com a mesma composição, tabuleiro mandando no quadro, Brasília afastada como detalhe, layout de medalhões depois do cenário, assinatura de partículas em camadas por arquétipo.</td><td>Estado atual, reconhecido como evolução real em cenário, fundo, layout e peças. Ainda falta cerca de sessenta e cinco por cento.</td></tr>
+</table>
+
+<h2>Onde estamos, com número</h2>
+<ul>
+<li>Oitenta peças extrudadas válidas, vinte arquétipos nas quatro facções. De frente a peça é o conceito; de lado é fina, sem esqueleto, sem costas e sem animação de corpo.</li>
+<li>Mediana de cerca de dezessete mil e novecentas triângulos por peça: dezesseis peças em batalha somam quase o teto de trezentos mil triângulos da cena inteira. Sem decimação ou nível de detalhe, a partida completa não roda no orçamento.</li>
+<li>Cinco arenas montadas e fotografadas sem layout, depois com layout numa arena para conferir a ordem: cenário primeiro, interface depois.</li>
+<li>Partícula em camadas executando: núcleo, espiral, anel, cúpula, feixe e poeira, com teto de mil e duzentas vivas na batalha e trezentas na preparação.</li>
+<li>Máquina de desenvolvimento Linux, quatro núcleos, oito gigabytes de memória, sem placa de vídeo. O jogo final roda no Windows do jogador, onde a luz completa do Godot ainda precisa ser provada.</li>
+<li>Partida inteira ainda não montada sobre as peças extrudadas; pacote de teste só depois de régua contra estas imagens e prova no Windows.</li>
+</ul>
+
+<h2>Onde queremos chegar</h2>
+<ul>
+<li><strong>Peça:</strong> cada bonequinho refeito um a um até ler de longe como a prancha, com movimento, ação e animação por arquétipo, megafone, tambor, martelo, lamparina, escudo e bandeira com forma própria de efeito.</li>
+<li><strong>Tabuleiro:</strong> mesa hexagonal de mármore com veio da facção, trilho élfico com filigrana e vidro translúcido no detalhe da imagem, fundo de Brasília só como detalhe afastado.</li>
+<li><strong>Partícula:</strong> assinatura em camadas na cor de quem bate, com rastro curvo, cúpula, onda e espiral no patamar das batalhas acima, dentro do orçamento.</li>
+<li><strong>Interface:</strong> medalhões talhados, laterais translúcidas finas, painel do personagem e escolha de mestre como cerimônia, zero texto na batalha, texto só ao passar o mouse.</li>
+<li><strong>Jogo inteiro:</strong> preparação, loja, reserva, composições, itens fundindo no corpo, estágios com praça compartilhada, apuração e ranking, nas cinco arenas, jogável de verdade e provado em print real, nunca conceito disfarçado de jogo.</li>
+</ul>
+
+<h2>Roteiro para colar em outra IA</h2>
+<p>Copie o texto abaixo inteiro, cole no Gemini ou no GPT já logado, e traga a resposta de volta para conferência contra o alvo. O mesmo texto está em <a href="prompt.txt">prompt.txt</a>, em texto puro, para leitura direta.</p>
+<pre>Abra primeiro esta página pública com o alvo visual, as doze imagens dentro dela, a descrição detalhada de cada imagem, os níveis que já passamos e onde queremos chegar: https://aagoraplay.com.br/alvo-chess/
+Se você não conseguir abrir a página ou ver as imagens, diga isso na primeira linha e trabalhe só com as descrições em texto; não finja que viu.
+
+Estou construindo um autochess chamado Chess Àagora. As imagens da página são o alvo visual aprovado e não negociável: tabuleiro hexagonal de mármore claro em perspectiva com trilho dourado élfico e vidro translúcido mandando no quadro, fundo de Brasília ao entardecer como detalhe afastado, peças pequenas estilo colecionável com roupa na cor da facção e objeto próprio por arquétipo, partículas douradas em camadas (núcleo, espiral orbitando o corpo, anel no chão, cúpula de escudo, feixe de megafone, poeira suspensa), interface translúcida fina só com medalhões e ícones, zero texto na batalha. Cinco arenas com a mesma composição: azul-marinho do NPC, verde-oliva, vermelha, azul clara e laranja. São 20 arquétipos vestidos por 4 facções (80 peças), itens mestres visíveis no corpo em até 3 slots, batalha de 8 contra 8, preparação com loja de 5, reserva, composições por facção, classe e natureza.
+
+Níveis que já passamos: 5% remendando o jogo velho com primitiva procedural no Godot, rejeitado; 10% provando a batalha fora do Godot e aprendendo partícula em camadas, ainda longe; 30% hoje, com os 80 personagens recortados das pranchas e extrudados em relevo 2.5D com a textura do próprio desenho, exportados em glTF que rodam em Godot 4.8 e em Three.js dentro de um cliente Electron, cinco arenas montadas com a mesma composição e assinatura de partículas por arquétipo. De frente a peça é o conceito; de lado é fina, sem esqueleto, sem costas e sem animação de corpo. A mediana é de cerca de 17.900 triângulos por peça, então 16 peças somam quase o teto de 300 mil triângulos da cena inteira. A máquina de desenvolvimento é Linux, 4 núcleos, 8 GB de memória, sem placa de vídeo; o jogo final roda no Windows do jogador. Uma segunda opinião já sugeriu a arquitetura 2.5D: tabuleiro 3D com câmera fixa inclinada, peças Sprite3D voltadas para a câmera, movimento por Tween (pulinho, inclinação, avanço, piscada), partículas com textura de brilho e shader, interface em Control por cima, desenhos em camadas separadas (fundo, moldura, peças) em vez de desenhar tudo por código.
 
 Responda com engenharia executável, não com entusiasmo, e sem sugerir copiar código, arte ou marca de jogo existente:
 
@@ -57,6 +121,5 @@ Responda com engenharia executável, não com entusiasmo, e sem sugerir copiar c
 7. Ordem de construção em etapas pequenas com prova em print real a cada etapa, do estado de 30% até o alvo, dizendo onde a rota quebra, os três maiores riscos e o teste pequeno que prova cada um cedo.
 8. Se qualquer passo exigir conta, pagamento, serviço de imagem-para-3D ou hardware que não existe aqui, diga no topo, com custo e o que se ganha exatamente em troca. Sem isso, assuma só ferramenta gratuita e script.
 
-Termine com uma lista curta do que você faria primeiro, nesta semana, com o que já existe: os 80 glTF extrudados, as cinco arenas montadas e a batalha com partículas em camadas já fotografada.
-</pre>
+Termine com uma lista curta do que você faria primeiro, nesta semana, com o que já existe: os 80 glTF extrudados, as cinco arenas montadas e a batalha com partículas em camadas já fotografada.</pre>
 </main></body></html>
