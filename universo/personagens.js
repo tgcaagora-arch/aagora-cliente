@@ -317,19 +317,19 @@
     } else { desenhar(); animar(0); }
   }
   btn.addEventListener('click', alternar);
-  /* No globo e na Liga, o botão de personagens fica, para a pessoa
-     escolher onde ir. No mapa bidimensional ele some: os pinos do mapa
-     já são os personagens, presentes sem precisar mandar exibir
-     (Felipe, 2026-12-23 noite). O vigia acompanha a tela atual mesmo
-     com a camada fechada. */
+  /* A fileira é a mesma em todo contexto (desenho de Felipe no PSD,
+     25/12/2026 às 11h55): carro, Mira e personagens também no mapa
+     bidimensional da região, três ícones no mesmo padrão. Isso
+     substitui a regra de 23/12 que escondia personagens no 2D. O
+     vigia acompanha a tela atual mesmo com a camada fechada. */
   setInterval(function () {
     var u = estadoUniverso();
     var ctx = contexto(u);
     /* Enquanto o mundo carrega e na tela de clicar para entrar,
        nenhum ícone de exploração aparece: o jogo publica "pronto"
        só depois da abertura (Felipe, 2026-12-24). */
-    btn.style.display = (document.getElementById('carregando') || !u || !u.pronto || ctx === 'regiao') ? 'none' : 'grid';
-    if (ctx === 'regiao' || ctx === 'outro') {
+    btn.style.display = (document.getElementById('carregando') || !u || !u.pronto) ? 'none' : 'grid';
+    if (ctx === 'outro') {
       mapa.style.display = 'none';
       det.classList.remove('aberto');
     }
