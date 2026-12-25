@@ -3,7 +3,7 @@ a{color:#e8c15a;text-decoration:none}a:hover{text-decoration:underline}
 a:focus-visible{outline:2px solid #e8c15a;outline-offset:3px;border-radius:4px}
 .skip{position:absolute;left:-9999px;top:0;background:#c9a227;color:#0a1428;font-weight:bold;padding:12px 20px;z-index:20}
 .skip:focus{left:0}
-header{position:sticky;top:0;background:rgba(8,17,36,.94);border-bottom:1px solid #c9a22755;z-index:9}
+header{position:sticky;top:0;background:#081124;border-bottom:1px solid #c9a22755;z-index:9}
 nav{max-width:1100px;margin:auto;display:flex;gap:18px;align-items:center;padding:14px 20px;flex-wrap:wrap}
 .logo{font-size:24px;letter-spacing:2px;color:#e8c15a;font-weight:bold;margin-right:auto}
 nav a{color:#eef1f8;font-size:15px;padding:10px 2px}
@@ -706,9 +706,10 @@ body{padding-top:49px}
    Prosa mora fixa na barra da direita, sem balao flutuante duplicado
    na rede social. Nos jogos, o balao continua arrastavel. Em tela
    estreita, as barras voltam a se recolher para nao cobrir o feed. */
-@media(min-width:1280px){
- body:has(.feed-shell) #balao-mensagem,body:has(.feed-shell) #mini-direct{display:none!important}
-}
+/* Revogado em 2026-12-25: a regra que escondia balão e janelinha em
+   tela larga saiu, porque as laterais auto-ocultas deixaram a rede
+   social sem entrada visível da Prosa (ver bloco de identidade única
+   no fim do arquivo). */
 
 /* Laterais do portal auto-ocultas de verdade (Felipe, 2026-12-24):
    sem mouse na borda elas não aparecem, sem faixa, linha ou degradê.
@@ -743,3 +744,55 @@ body:has(.borda-direita:hover) .feed-shell>.direita-side>*,
 @media(prefers-reduced-motion:reduce){
  .feed-shell>.profile-side,.feed-shell>.direita-side,.feed-shell>.feed-side>*{transition:none}
 }
+
+/* Identidade única + balão da Prosa na rede social (Felipe, 2026-12-25
+   10h58): ele jogou o portal ao vivo e viu duas coisas — a rede social
+   sem o balão da Prosa (em Jogar e no Universo ele aparece) e as cores
+   mudando entre telas e barras. Causa do balão sumido: a regra de
+   2026-12-24 escondia balão e janelinha em tela larga porque a Prosa
+   moraria fixa na lateral direita; depois as laterais viraram
+   auto-ocultas, então a Prosa fixa também fica fora da tela e a rede
+   social ficou sem entrada visível da Prosa. Correção: o mesmo balão
+   arrastável dos jogos aparece também na rede social, em qualquer
+   largura; a Prosa fixa da lateral direita continua onde está, sem
+   duplicar painel fixo. Paleta única medida no portal: o fundo
+   dominante já era #0a1428 (corpo, theme-color e 22 ocorrências) e o
+   dourado fino #e8c15a sobre #c9a227; divergiam as barras em
+   rgba(7,15,34) (#070f22), o cabeçalho em rgba(8,17,36), a tarja do
+   Universo em #040a18 e o balão dos jogos com azuis próprios. Agora
+   barra, lateral e janela usam o mesmo azul-marinho do fundo. */
+:root{
+ --aag-fundo:#0a1428;
+ --aag-barra:rgba(10,20,40,.97);
+ --aag-janela:#101e3d;
+ --aag-campo:#0d1a33;
+ --aag-dourado:#e8c15a;
+ --aag-dourado-escuro:#c9a227;
+}
+body{background:var(--aag-fundo)}
+header{background:var(--aag-barra)}
+.menu-topo{background:linear-gradient(180deg,rgba(10,20,40,.97) 55%,rgba(10,20,40,.88) 82%,transparent)}
+.feed-shell>.profile-side,.feed-shell>.direita-side,.feed-shell>.feed-side:last-child,
+.universo-tarja{background:var(--aag-barra)}
+.feed-shell>.profile-side:hover,.feed-shell>.profile-side:focus-within,
+.feed-shell>.direita-side:hover,.feed-shell>.direita-side:focus-within,
+.feed-shell>.feed-side:last-child:hover,.feed-shell>.feed-side:last-child:focus-within,
+.universo-tarja:hover,.universo-tarja:focus-within,.universo-tarja.aberta{background:var(--aag-barra)}
+.profile-card,.side-card,.post,.composer,.card,.gate-card,.conta-form{background:var(--aag-janela)}
+#mini-direct{background:var(--aag-janela);border:1px solid var(--aag-dourado-escuro);z-index:60;bottom:82px}
+.hero2x2 .hero-centro{background:var(--aag-fundo);box-shadow:0 18px 50px rgba(0,0,0,.65),0 0 0 5px rgba(10,20,40,.55)}
+/* O balão da rede social é o mesmo dos jogos: 52px, mesmo degradê,
+   mesma borda dourada, arrastável, acima das laterais auto-ocultas. */
+#balao-mensagem{display:grid!important;place-items:center;width:52px;height:52px;min-width:52px;min-height:52px;z-index:60;color:var(--aag-dourado);border:2px solid var(--aag-dourado);background:radial-gradient(circle at 35% 30%,#2b5f8a,#101e3d)}
+#balao-mensagem .icone-svg{width:22px;height:22px}
+body.sem-conta #balao-mensagem,body.sem-conta #mini-direct{display:none!important}
+
+/* Ajuste Felipe 2026-12-25 11h35: tarja da barra mais escura, mesma em todas;
+   fundo um pouco menos escuro, mesmo em todas; laterais no mesmo padrao;
+   A dourado na mesma proporcao dos outros icones. */
+:root{--barra:#081124;--fundo:#0a1428;--janela:#101e3d}
+body{background:var(--fundo)}
+body>header,header{background:var(--barra)}
+.feed-side .profile-card,.feed-side .side-card{background:var(--janela)}
+.menu-icones .logo-icone{width:var(--icone);height:var(--icone);font-size:15px;border:1px solid #c9a227;box-sizing:border-box}
+.menu-icones .logo.ativo .logo-icone{box-shadow:none}

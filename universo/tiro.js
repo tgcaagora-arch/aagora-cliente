@@ -39,14 +39,16 @@
     { id: 'br1964', nome: 'BR-1964', pesos: [2, 1, 1, 2, 1, 2, 5], semente: 37 },
     { id: 'frente-nacional', nome: 'Frente Nacional', pesos: [2, 2, 3, 2, 1, 2, 4], semente: 41 }
   ];
-  var salas = [
-    { nome: 'X1 na Ágora', regiao: 1, distrito: 'Ágora', jogadores: '1/2', espera: 'Marina, da Prosa, esperando', rival: 'Marina' },
-    { nome: 'Porto fechado', regiao: 0, distrito: 'Porto', jogadores: '1/2', espera: 'Rafael, da Prosa, esperando', rival: 'Rafael' },
-    { nome: 'Campus à noite', regiao: 0, distrito: 'Campus', jogadores: '0/2', espera: 'sala vazia, entre e espere' },
-    { nome: 'Rua de protesto', regiao: 0, distrito: 'Rua de protesto', jogadores: '1/2', espera: 'Luiza, da Prosa, esperando', rival: 'Luiza' },
-    { nome: 'Zona industrial', regiao: 2, distrito: 'Zona industrial', jogadores: '0/2', espera: 'sala vazia, entre e espere' },
-    { nome: 'Avenida de marcha', regiao: 3, distrito: 'Ágora', jogadores: '1/2', espera: 'Tomás, da Prosa, esperando', rival: 'Tomás' }
+
+  /* Loadout enxuto (Felipe, 2026-12-24 17h22): três escolhas antes
+     da partida, sem economia de compra por rodada. Cosmético só com
+     arte das cartas quando existir; aqui é só o gesto da arma. */
+  var LOADOUTS = [
+    { id: 'equilibrado', nome: 'Equilibrado', desc: '12 no pente · ritmo médio', pente: 12, reserva: 48, cadencia: 0.16, dano: 1, dispersao: 1 },
+    { id: 'rajada', nome: 'Rajada', desc: '18 no pente · tiro rápido, abre mais', pente: 18, reserva: 72, cadencia: 0.11, dano: 0.8, dispersao: 1.5 },
+    { id: 'precisao', nome: 'Precisão', desc: '8 no pente · tiro pesado, fecha a mira', pente: 8, reserva: 40, cadencia: 0.24, dano: 1.35, dispersao: 0.55 }
   ];
+  var loadoutAtual = LOADOUTS[0];
 
   /* ---------- Mapa da região inteira ----------
      Grade de 29 por 29: ruas interligadas a cada quatro casas e
@@ -135,6 +137,42 @@
     }
     return { grade: grade, pontos: pontos, contagem: contagem };
   }
+  /* Mira é X1 do lugar (Felipe, 2026-12-24 17h38): sem tela de
+     introdução nem salas, só pelo explorar; o mapa do X1 é o mapa
+     daquele lugar e o tiro precisa de paredes e cobertura legível:
+     elevações como auditório, bancos, árvores e cercas. Cada espaço
+     de cada distrito tem o seu desenho; região muito grande, pelo
+     tamanho da proporção para preencher o cenário 2D, vira dois
+     distritos em um ou duas praças em um. Oficina customizável como
+     referência de gênero apenas, sem copiar nada de terceiro. */
+  function coberturasDoLugar(regiao, mapa) {
+    var lista = [];
+    function por(tipo, x, y, raio, altura, rotulo) {
+      lista.push({ tipo: tipo, x: x, y: y, raio: raio, altura: altura, rotulo: rotulo });
+    }
+    /* Praça única da Ágora: auditório em degraus ao norte, bancos,
+       árvores para se esconder atrás, cercas e parede baixa. */
+    por('auditorio', 14.5, 12.5, 0.55, 1.1, 'Auditório da praça');
+    por('parede', 12.5, 14.5, 0.45, 1.0, 'Parede da praça');
+    por('parede', 16.5, 14.5, 0.45, 1.0, 'Parede da praça');
+    por('banco', 13.6, 15.4, 0.34, 0.62, 'Banco');
+    por('banco', 15.4, 13.6, 0.34, 0.62, 'Banco');
+    por('arvore', 13.5, 13.5, 0.3, 1.4, 'Árvore');
+    por('arvore', 15.5, 15.5, 0.3, 1.4, 'Árvore');
+    por('cerca', 14.5, 16.5, 0.42, 0.8, 'Cerca');
+    por('cerca', 12.5, 16.5, 0.42, 0.8, 'Cerca');
+    /* Exceção de proporção: distrito que ocupa muito da região ganha
+       um segundo espaço do mesmo distrito, duas praças em um, para
+       preencher o cenário sem esvaziar o mapa. */
+    var grande = mapa.contagem.some(function (c) { return c >= 9; });
+    if (grande) {
+      por('auditorio', 8.5, 20.5, 0.55, 1.1, 'Segundo espaço do distrito');
+      por('banco', 9.4, 21.4, 0.34, 0.62, 'Banco');
+      por('arvore', 7.5, 21.5, 0.3, 1.4, 'Árvore');
+      por('cerca', 8.5, 22.5, 0.42, 0.8, 'Cerca');
+    }
+    return { lista: lista, duasPracas: grande, lugar: 'Praça da Ágora · ' + regiao.nome };
+  }
   var mapas = REGIOES.map(gerarMapa);
 
   /* Prova de exploração: busca em largura pelas ruas a partir do
@@ -177,50 +215,71 @@
     return rota;
   }
 
-  /* ---------- Tela das salas ---------- */
+  /* ---------- Tela do Mira: só pelo explorar ----------
+     Identidade única do portal (Felipe, 2026-12-25 10h58): fundo
+     #040a18, painel #0a1428, botão #101e3d, fio dourado fino
+     #c9a227 com realce #e8c15a e texto #eef1f8, tudo sólido.
+     Transparência e cor viva ficam no cenário do jogo, não nas
+     barras, janelas e botões. Voltar ao explorar é globozinho
+     circular de 32px, sem texto, no mesmo botão dos outros. */
   var css = document.createElement('style');
   css.textContent = [
-    '#tiro-btn{position:fixed;top:14px;right:54px;z-index:60;width:32px;height:32px;min-width:32px;min-height:32px;box-sizing:border-box;border-radius:50%;display:none;place-items:center;border:1px solid rgba(201,162,39,.55);background:rgba(16,30,61,.88);color:#eef1f8;cursor:pointer;padding:0}',
+    '#tiro-btn{position:fixed;top:14px;right:54px;z-index:60;width:32px;height:32px;min-width:32px;min-height:32px;box-sizing:border-box;border-radius:50%;display:none;place-items:center;border:1px solid #c9a227;background:#101e3d;color:#eef1f8;cursor:pointer;padding:0}',
     '#tiro-btn:hover,#tiro-btn:focus-visible{color:#e8c15a;border-color:#e8c15a;outline:none}',
     '#tiro-btn svg{width:16px;height:16px;display:block}',
     '#tiro{position:fixed;inset:0;z-index:70;display:none;background:#040a18;color:#eef1f8;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}',
     '#tiro.aberto{display:block}',
-    '#tiro .salas{height:100%;overflow:auto;padding:28px clamp(16px,5vw,64px);box-sizing:border-box;background:radial-gradient(900px 500px at 50% -10%,#13264d 0,#040a18 60%)}',
+    '#tiro .salas{height:100%;overflow:auto;padding:28px clamp(16px,5vw,64px);box-sizing:border-box;background:#040a18}',
     '#tiro .topo{display:flex;align-items:center;gap:14px;flex-wrap:wrap}',
     '#tiro h2{margin:0;font-size:clamp(24px,4vw,38px);letter-spacing:.06em;color:#e8c15a}',
-    '#tiro .sub{color:#b9c6e4;margin:8px 0 22px;font-size:15px;line-height:1.5;max-width:760px}',
-    '#tiro .eu{display:inline-flex;align-items:center;gap:8px;border:1px solid #c9a22766;border-radius:999px;padding:5px 12px 5px 6px;font-size:13px;color:#dbe2f2}',
+    '#tiro .sub{color:rgba(238,241,248,.75);margin:8px 0 22px;font-size:15px;line-height:1.5;max-width:760px}',
+    '#tiro .eu{display:inline-flex;align-items:center;gap:8px;border:1px solid #c9a227;background:#0a1428;border-radius:999px;padding:5px 12px 5px 6px;font-size:13px;color:#eef1f8}',
     '#tiro .eu b{width:24px;height:24px;border-radius:50%;background:#c9a227;color:#101e3d;display:grid;place-items:center;font-size:13px}',
+    '#tiro .loadout{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 20px}'+
+    '#tiro .loadout button{border:1px solid #c9a227;background:#101e3d;color:#eef1f8;border-radius:14px;padding:10px 14px;cursor:pointer;text-align:left;font-size:13px;line-height:1.4}'+
+    '#tiro .loadout button.ativo{border-color:#e8c15a;color:#eef1f8;box-shadow:0 0 0 1px #e8c15a inset}'+
+    '#tiro .loadout b{color:#e8c15a;display:block;font-size:14px}'+
+    '#tiro .revanche{position:absolute;left:50%;bottom:96px;transform:translateX(-50%);display:none;gap:10px;align-items:center;z-index:5}'+
+    '#tiro .revanche button{border:1px solid #e8c15a;background:#c9a227;color:#101e3d;border-radius:999px;padding:12px 22px;font-weight:700;cursor:pointer;font-size:15px}'+
+    '#tiro .revanche button.voltar{background:#101e3d;color:#eef1f8}'+
+    '#tiro .signos{position:absolute;right:14px;top:86px;display:none;flex-direction:column;gap:8px;z-index:5}'+
+    '#tiro .signos button{width:46px;height:46px;border-radius:50%;border:1px solid #c9a227;background:#101e3d;color:#e8c15a;font-size:19px;cursor:pointer}'+
+    '#tiro .signos button.ativo{background:#c9a227;color:#101e3d}'+
+    '#tiro .signos button:hover{border-color:#e8c15a;color:#eef1f8}'+
     '#tiro .grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}',
-    '#tiro .sala{background:rgba(16,30,61,.72);border:1px solid #c9a22744;border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:6px}',
+    '#tiro .sala{background:#0a1428;border:1px solid #c9a227;border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:6px}',
     '#tiro .sala:hover{border-color:#e8c15a}',
     '#tiro .sala h3{margin:0;font-size:18px}',
-    '#tiro .sala p{margin:0;color:#b9c6e4;font-size:13px;line-height:1.45}',
+    '#tiro .sala p{margin:0;color:rgba(238,241,248,.75);font-size:13px;line-height:1.45}',
     '#tiro .sala .mapa{color:#e8c15a;font-weight:600}',
-    '#tiro .sala canvas{width:100%;height:auto;border-radius:10px;border:1px solid #c9a22733;background:#0a1428}',
+    '#tiro .sala canvas{width:100%;height:auto;border-radius:10px;border:1px solid #c9a227;background:#0a1428}',
     '#tiro button.acao{margin-top:auto;background:#c9a227;color:#101e3d;border:0;border-radius:999px;padding:9px 16px;font-weight:700;cursor:pointer;font-size:14px}',
     '#tiro button.acao:hover{background:#e8c15a}',
-    '#tiro button.voltar{background:transparent;color:#eef1f8;border:1px solid #c9a22766;border-radius:999px;padding:8px 16px;cursor:pointer;font-size:14px}',
+    '#tiro button.voltar{background:#101e3d;color:#eef1f8;border:1px solid #c9a227;border-radius:999px;padding:8px 16px;cursor:pointer;font-size:14px}',
     '#tiro button.voltar:hover{color:#e8c15a;border-color:#e8c15a}',
+    '#tiro button.voltar-globo{width:32px;height:32px;min-width:32px;min-height:32px;box-sizing:border-box;border-radius:50%;display:inline-grid;place-items:center;border:1px solid #c9a227;background:#101e3d;color:#eef1f8;cursor:pointer;padding:0;vertical-align:middle}',
+    '#tiro button.voltar-globo:hover,#tiro button.voltar-globo:focus-visible{color:#e8c15a;border-color:#e8c15a;outline:none}',
+    '#tiro button.voltar-globo svg{width:16px;height:16px;display:block}',
+    '#tiro .hud .onde button.voltar-globo{margin-top:6px}',
     '#tiro .criar{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 6px;align-items:center}',
-    '#tiro .criar input{background:#0b1730;border:1px solid #c9a22766;border-radius:999px;color:#eef1f8;padding:10px 16px;font-size:14px;min-width:min(280px,80vw)}',
-    '#tiro .criar select{background:#0b1730;border:1px solid #c9a22766;border-radius:999px;color:#eef1f8;padding:10px 14px;font-size:14px}',
+    '#tiro .criar input{background:#0a1428;border:1px solid #c9a227;border-radius:999px;color:#eef1f8;padding:10px 16px;font-size:14px;min-width:min(280px,80vw)}',
+    '#tiro .criar select{background:#0a1428;border:1px solid #c9a227;border-radius:999px;color:#eef1f8;padding:10px 14px;font-size:14px}',
     '#tiro .jogo{position:absolute;inset:0;display:none}',
     '#tiro .jogo.ativo{display:block}',
     '#tiro .jogo>canvas{width:100%;height:100%;display:block;touch-action:none;cursor:crosshair}',
     '#tiro .hud{position:absolute;inset:0;pointer-events:none;font-size:14px}',
-    '#tiro .hud .caixa{position:absolute;background:rgba(4,10,24,.72);border:1px solid #c9a22755;border-radius:12px;padding:8px 12px;line-height:1.45}',
+    '#tiro .hud .caixa{position:absolute;background:#0a1428;border:1px solid #c9a227;border-radius:12px;padding:8px 12px;line-height:1.45}',
     '#tiro .hud .onde{top:14px;left:14px}',
     '#tiro .hud .placar{top:14px;right:14px;text-align:right}',
     '#tiro .hud .vida{left:14px;bottom:14px;min-width:160px}',
     '#tiro .hud .municao{right:14px;bottom:14px;text-align:right}',
-    '#tiro .hud .dica{left:50%;bottom:14px;transform:translateX(-50%);color:#b9c6e4;white-space:nowrap;font-size:12.5px}',
-    '#tiro .hud .barra{height:8px;background:#13264d;border-radius:999px;overflow:hidden;margin-top:5px}',
+    '#tiro .hud .dica{left:50%;bottom:14px;transform:translateX(-50%);color:rgba(238,241,248,.75);white-space:nowrap;font-size:12.5px}',
+    '#tiro .hud .barra{height:8px;background:#101e3d;border-radius:999px;overflow:hidden;margin-top:5px}',
     '#tiro .hud .barra i{display:block;height:100%;background:#e8c15a;border-radius:999px}',
     '#tiro .hud .barra.folego i{background:#7fc7a5}',
     '#tiro .hud button{pointer-events:auto}',
     '#tiro .toque{position:absolute;left:50%;bottom:78px;transform:translateX(-50%);display:none;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;width:max-content;max-width:min(580px,96vw);pointer-events:none}',
-    '#tiro .toque button{pointer-events:auto;min-width:52px;min-height:52px;border-radius:50%;border:1px solid #c9a22788;background:rgba(16,30,61,.78);color:#eef1f8;font-size:15px;font-weight:700;touch-action:none}',
+    '#tiro .toque button{pointer-events:auto;min-width:52px;min-height:52px;border-radius:50%;border:1px solid #c9a227;background:#101e3d;color:#eef1f8;font-size:15px;font-weight:700;touch-action:none}',
     '#tiro .toque button:active,#tiro .toque button.ativo{background:#c9a227;color:#101e3d}',
     '#tiro .toque .rotulo{min-width:58px;padding:0 10px;border-radius:999px;font-size:12px}',
     '#tiro .toque .fogo{min-width:68px;min-height:68px;background:rgba(138,46,60,.85)}',
@@ -255,24 +314,20 @@
     botao.style.display = globoPronto() ? 'grid' : 'none';
   }, 250);
 
+  var GLOBO_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><ellipse cx="12" cy="12" rx="3.8" ry="8.5"/><path d="M3.5 12h17M5.2 7h13.6M5.2 17h13.6"/></svg>';
   var raiz = document.createElement('div');
   raiz.id = 'tiro';
   raiz.setAttribute('role', 'dialog');
   raiz.setAttribute('aria-label', 'Mira, modo de tiro em primeira pessoa');
+  /* Sem introdução nem salas (Felipe 17h38): Mira só pelo explorar. */
   raiz.innerHTML =
-    '<div class="salas">' +
-      '<div class="topo"><h2>ÀAGORA · MIRA</h2><span class="eu"><b>F</b> Felipe · Prosa · Oposição</span>' +
-      '<span style="flex:1"></span><button class="voltar" data-acao="fechar">← Voltar ao Universo</button></div>' +
-      '<p class="sub">Primeira pessoa, separado do modo de carro: você não vê o bonequinho andando, só a ponta da arma. ' +
-      'O mapa é a região inteira do mapa bidimensional, com os distritos interligados pelas ruas e os vinte pontos ' +
-      'das cartas distribuídos por ela. Conforme a região, um distrito é um pouco maior ou menor, e a dinâmica é a mesma. ' +
-      'Escolha uma sala para o X1, ou crie a sua. Neste protótipo as salas e os oponentes são fictícios, sem servidor de produção.</p>' +
-      '<div class="grade"></div>' +
-      '<div class="criar"><input type="text" maxlength="32" placeholder="Nome da sua sala" aria-label="Nome da sua sala">' +
-      '<select aria-label="Região do mapa">' + REGIOES.map(function (r, i) { return '<option value="' + i + '">' + r.nome + ' · região inteira</option>'; }).join('') + '</select>' +
-      '<button class="acao" data-acao="criar">Criar sala e entrar</button></div>' +
-    '</div>' +
-    '<div class="jogo"><canvas></canvas><div class="hud">' +
+    '<div class="jogo"><canvas></canvas><div class="revanche"><button type="button" data-acao="revanche">Revanche em um clique</button><button type="button" class="voltar" data-acao="andar-de-novo">Voltar a andar</button><button type="button" class="voltar-globo" data-acao="salas" title="Voltar ao explorar" aria-label="Voltar ao explorar">' + GLOBO_SVG + '</button></div>' +
+    '<div class="signos" aria-label="Procurar X1 andando">' +
+      '<button type="button" data-signo="procurar" title="Procurando X1 (X)">⚔</button>' +
+      '<button type="button" data-signo="convidar" title="Convidar quem está perto (E)">✉</button>' +
+      '<button type="button" data-signo="aceitar" title="Aceitar convite (Enter)" style="display:none">✓</button>' +
+      '<button type="button" data-signo="loadout" title="Trocar loadout (L)">◐</button>' +
+      '<button type="button" data-signo="party" title="Party na praça — modo couple vem depois (P)">👥</button></div><div class="hud">' +
       '<div class="caixa onde"></div><div class="caixa placar"></div>' +
       '<div class="caixa vida"></div><div class="caixa municao"></div>' +
       '<div class="caixa dica">W A S D anda · Shift corre · Espaço pula · C agacha · mouse mira · clique atira, segure para sequência · botão direito mira fina · R recarrega · Esc sai</div>' +
@@ -288,8 +343,36 @@
     '</div></div>';
   document.body.appendChild(raiz);
 
-  var grade = raiz.querySelector('.grade');
-  var telaSalas = raiz.querySelector('.salas');
+  var caixaRevanche = raiz.querySelector('.revanche');
+  caixaRevanche.querySelector('[data-acao="revanche"]').addEventListener('click', function () {
+    if (jogo) entrarSala(jogo.sala); /* revanche sem voltar ao menu */
+  });
+  caixaRevanche.querySelector('[data-acao="salas"]').addEventListener('click', sairDaSala);
+  caixaRevanche.querySelector('[data-acao="andar-de-novo"]').addEventListener('click', function () { voltarAndar(); });
+  var caixaSignos = raiz.querySelector('.signos');
+  var botaoProcurar = caixaSignos.querySelector('[data-signo="procurar"]');
+  var botaoConvidar = caixaSignos.querySelector('[data-signo="convidar"]');
+  var botaoAceitar = caixaSignos.querySelector('[data-signo="aceitar"]');
+  botaoProcurar.addEventListener('click', function () { anunciarX1(); });
+  botaoConvidar.addEventListener('click', function () { convidarPerto(); });
+  botaoAceitar.addEventListener('click', function () { aceitarConvite(); });
+  caixaSignos.querySelector('[data-signo="loadout"]').addEventListener('click', function () { trocarLoadout(); });
+  caixaSignos.querySelector('[data-signo="party"]').addEventListener('click', function () { partyNaPraca(); });
+  function trocarLoadout() {
+    var i = LOADOUTS.indexOf(loadoutAtual);
+    loadoutAtual = LOADOUTS[(i + 1) % LOADOUTS.length];
+    if (jogo) { jogo.aviso = '◐ Loadout ' + loadoutAtual.nome + ' · ' + loadoutAtual.desc; jogo.avisoEm = 2.4;
+      jogo.eu.municao = loadoutAtual.pente; jogo.eu.reserva = loadoutAtual.reserva; }
+    return loadoutAtual.id;
+  }
+  /* Party na praça é desenho para o modo couple futuro (X3/X5
+     depois); hoje o X1 é só de duas pessoas, dito sem fingir. */
+  function partyNaPraca() {
+    if (!jogo) return false;
+    jogo.aviso = '👥 Party do modo couple vem depois. Hoje o Mira é X1: junte na praça e convide ⚔';
+    jogo.avisoEm = 3.4;
+    return jogo.party.estado;
+  }
   var telaJogo = raiz.querySelector('.jogo');
   var canvas = raiz.querySelector('canvas');
   var ctx = canvas.getContext('2d');
@@ -302,51 +385,6 @@
     return String(texto).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   }
-  /* Prévia do mapa da região na sala: distritos coloridos, ruas
-     interligadas e os vinte pontos numerados das cartas. */
-  function desenharPrevia(cv, indiceRegiao) {
-    var mapa = mapas[indiceRegiao];
-    var c = cv.getContext('2d');
-    var celula = cv.width / TAM;
-    c.fillStyle = '#0a1428';
-    c.fillRect(0, 0, cv.width, cv.height);
-    for (var y = 0; y < TAM; y++) {
-      for (var x = 0; x < TAM; x++) {
-        var tipo = mapa.grade[y][x];
-        if (tipo > 0) {
-          c.fillStyle = DISTRITOS[tipo - 1].cor;
-          c.fillRect(x * celula, y * celula, celula + 0.5, celula + 0.5);
-        }
-      }
-    }
-    mapa.pontos.forEach(function (p) {
-      c.fillStyle = '#e8c15a';
-      c.beginPath();
-      c.arc(p.x * celula, p.y * celula, Math.max(2.4, celula * 0.62), 0, Math.PI * 2);
-      c.fill();
-      c.fillStyle = '#101e3d';
-      c.font = '700 ' + Math.max(6, celula * 0.95) + 'px system-ui,sans-serif';
-      c.textAlign = 'center'; c.textBaseline = 'middle';
-      c.fillText(String(p.numero), p.x * celula, p.y * celula + 0.5);
-    });
-  }
-  function desenharSalas() {
-    grade.innerHTML = salas.map(function (s, i) {
-      var r = REGIOES[s.regiao];
-      return '<div class="sala"><h3>' + esc(s.nome) + '</h3>' +
-        '<canvas width="290" height="290" data-previa="' + s.regiao + '" aria-label="Mapa da região ' + r.nome + ' com distritos e vinte pontos"></canvas>' +
-        '<p class="mapa">' + r.nome + ' · região inteira · entrada pela ' + s.distrito + '</p>' +
-        '<p>Jogadores: ' + esc(s.jogadores) + ' · ' + esc(s.espera) + '</p>' +
-        '<button class="acao" data-sala="' + i + '">Entrar na sala</button></div>';
-    }).join('');
-    Array.prototype.forEach.call(grade.querySelectorAll('[data-previa]'), function (cv) {
-      desenharPrevia(cv, Number(cv.getAttribute('data-previa')));
-    });
-    Array.prototype.forEach.call(grade.querySelectorAll('[data-sala]'), function (b) {
-      b.addEventListener('click', function () { entrarSala(salas[Number(b.getAttribute('data-sala'))]); });
-    });
-  }
-  desenharSalas();
 
   /* ---------- Som sintetizado, sem arquivo de terceiro ---------- */
   var audio = null;
@@ -394,7 +432,33 @@
   function livre(mapa, x, y) {
     var cx = Math.floor(x), cy = Math.floor(y);
     if (cx < 0 || cy < 0 || cx >= TAM || cy >= TAM) return false;
-    return mapa.grade[cy][cx] === 0;
+    if (mapa.grade[cy][cx] !== 0) return false;
+    if (jogo && jogo.coberturas) {
+      for (var i = 0; i < jogo.coberturas.length; i++) {
+        var c = jogo.coberturas[i];
+        if (Math.hypot(x - c.x, y - c.y) < c.raio * 0.72) return false;
+      }
+    }
+    return true;
+  }
+  /* Cobertura bloqueia o tiro conforme a altura: banco protege
+     agachado, cerca protege o corpo, árvore, parede e auditório
+     tapam a linha inteira. */
+  function coberturaBloqueia(a, b) {
+    if (!jogo || !jogo.coberturas) return null;
+    var alturaA = a.agachado ? 0.55 : 1.0;
+    var alturaB = b.agachado ? 0.55 : 1.0;
+    var linha = Math.min(alturaA, alturaB);
+    for (var i = 0; i < jogo.coberturas.length; i++) {
+      var c = jogo.coberturas[i];
+      if (c.altura < linha) continue;
+      var dx = b.x - a.x, dy = b.y - a.y;
+      var comp2 = dx * dx + dy * dy || 1;
+      var t = Math.max(0.08, Math.min(0.92, ((c.x - a.x) * dx + (c.y - a.y) * dy) / comp2));
+      var px = a.x + dx * t, py = a.y + dy * t;
+      if (Math.hypot(c.x - px, c.y - py) < c.raio) return c;
+    }
+    return null;
   }
   /* Colisão por eixo com o mesmo raio de corpo nos dois eixos e em
      subpassos curtos: encostar na parede desliza ao longo dela em vez
@@ -434,14 +498,44 @@
       : { x: TAM - 4.5, y: 4.5, ang: Math.PI / 2 };
   }
 
-  function entrarSala(sala) {
+  /* Andando armado (Felipe, 2026-12-24 17h35): explorar a região a
+     pé com a arma no bolso, todo mundo sabendo que está armado,
+     chegar na praça única, anunciar procurando X1, convidar quem
+     está perto e aceitar convite; o X1 começa onde os dois estão e
+     ao fim volta a andar. Presença fictícia de teste. */
+  var PRACA = { x: 14.5, y: 14.5 }; /* Ágora, centro de toda região */
+  function presencasDaPraca() {
+    var nomes = ['Marina', 'Rafael', 'Luiza', 'Tomás', 'Beatriz', 'Caio', 'Duda', 'Enzo'];
+    /* Ruas do contorno da Ágora: x ou y em rua (múltiplo de 4 + 0,5),
+       espalhados pelos cantos e meios para não enfileirar na vista. */
+    var lugares = [[12.5, 12.5], [16.5, 12.5], [16.5, 16.5], [12.5, 16.5],
+                   [16.5, 14.5], [14.5, 12.5], [14.5, 16.5], [12.5, 14.5]];
+    return nomes.map(function (nome, i) {
+      return { nome: nome, letra: nome.charAt(0), x: lugares[i][0], y: lugares[i][1],
+               armado: true, procurando: i % 3 === 0, fase: i * 1.7 };
+    });
+  }
+  function entrarExploracao(indiceRegiao) {
+    entrarSala({ nome: 'Andando armado', regiao: indiceRegiao || 0, distrito: 'Ágora', rival: 'Marina' },
+      { explorando: true });
+  }
+  function entrarSala(sala, opcoes) {
+    opcoes = opcoes || {};
     var regiao = REGIOES[sala.regiao];
     var mapa = gerarMapa(regiao); /* pontos visitados zeram por partida */
-    var eu0 = nascimento(0), rival0 = nascimento(1);
+    var eu0 = opcoes.explorando ? { x: 12.5, y: 24.5, ang: -Math.PI / 2 } : nascimento(0);
+    var rival0 = nascimento(1);
     jogo = {
       sala: sala, regiao: regiao, mapa: mapa,
+      modo: opcoes.explorando ? 'explorando' : 'x1',
+      presencas: presencasDaPraca(), procurando: false,
+      coberturas: coberturasDoLugar(regiao, mapa).lista,
+      duasPracas: coberturasDoLugar(regiao, mapa).duasPracas,
+      lugar: coberturasDoLugar(regiao, mapa).lugar,
+      party: { estado: 'futuro', membros: [] },
+      convite: null, conviteEm: 0, anuncioEm: 0,
       eu: { x: eu0.x, y: eu0.y, ang: eu0.ang, inclinacao: 0, altura: 0, velAltura: 0,
-            vida: 100, municao: 12, reserva: 48, recarregando: 0, recuo: 0, clarão: 0,
+            vida: 100, municao: loadoutAtual.pente, reserva: loadoutAtual.reserva, recarregando: 0, recuo: 0, clarão: 0,
             pontos: 0, folego: 1, balanco: 0, miraFina: false, danoEm: 0, acertoEm: 0, renasceEm: 0,
             velX: 0, velY: 0, velocidade: 0, correndo: false, agachado: false, agachadoSuave: 0,
             dispersao: 0.004, dispersaoTiro: 0, dispersaoEm: 0, cadenciaEm: 0, gatilho: false,
@@ -452,11 +546,16 @@
                letra: (sala.rival || 'Marina').charAt(0), pontos: 0, tiroEm: 2.2,
                rota: [], passoRota: 0, repensaEm: 0, renasceEm: 0, clarão: 0,
                querAndar: false, janelaEm: 0, janelaX: rival0.x, janelaY: rival0.y, destravas: 0 },
-      aviso: 'X1 valendo na região inteira. Primeiro a ' + META + ' pontos vence.',
+      aviso: opcoes.explorando
+        ? 'Arma no bolso. Ande até a praça ⚔ e procure um X1.'
+        : 'X1 no mapa do lugar, loadout ' + loadoutAtual.nome + '. Primeiro a ' + META + ' pontos vence.',
       avisoEm: 3.4, tempo: 0, distritoAtual: '', visitados: 0, fim: false,
       tracadores: [], registro: []
     };
-    telaSalas.style.display = 'none';
+    caixaRevanche.style.display = 'none';
+    caixaSignos.style.display = jogo.modo === 'explorando' ? 'flex' : 'none';
+    botaoAceitar.style.display = 'none';
+    if (botaoProcurar.classList) botaoProcurar.classList.remove('ativo');
     telaJogo.classList.add('ativo');
     ajustarCanvas();
     cancelAnimationFrame(raf);
@@ -470,13 +569,84 @@
     };
     raf = requestAnimationFrame(passo);
   }
+  function presencaPerto(raio) {
+    if (!jogo) return null;
+    var melhor = null, menor = raio || 4.5;
+    jogo.presencas.forEach(function (p) {
+      var d = Math.hypot(p.x - jogo.eu.x, p.y - jogo.eu.y);
+      if (d < menor) { menor = d; melhor = p; }
+    });
+    return melhor;
+  }
+  function anunciarX1() {
+    if (!jogo || jogo.modo !== 'explorando') return false;
+    jogo.procurando = !jogo.procurando;
+    jogo.anuncioEm = jogo.procurando ? 2.5 : 0;
+    if (botaoProcurar.classList) botaoProcurar.classList.toggle('ativo', jogo.procurando);
+    jogo.aviso = jogo.procurando ? '⚔ Procurando X1…' : 'Parou de procurar X1.';
+    jogo.avisoEm = 2.2;
+    return jogo.procurando;
+  }
+  function convidarPerto() {
+    if (!jogo || jogo.modo !== 'explorando') return false;
+    var p = presencaPerto(4.5);
+    if (!p) { jogo.aviso = 'Ninguém perto. Chegue na praça ⚔.'; jogo.avisoEm = 2.2; return false; }
+    jogo.aviso = '✉ Convite enviado para ' + p.nome + '…';
+    jogo.avisoEm = 2.2;
+    jogo.convite = { de: p, meu: true, em: 1.6 };
+    return true;
+  }
+  function aceitarConvite() {
+    if (!jogo || jogo.modo !== 'explorando' || !jogo.convite) return false;
+    var p = jogo.convite.de;
+    jogo.convite = null;
+    botaoAceitar.style.display = 'none';
+    comecarX1NaPraca(p);
+    return true;
+  }
+  function comecarX1NaPraca(p) {
+    jogo.modo = 'x1';
+    jogo.procurando = false;
+    jogo.rival.nome = p.nome;
+    jogo.rival.letra = p.letra;
+    jogo.rival.x = p.x; jogo.rival.y = p.y;
+    jogo.rival.vida = 100; jogo.rival.pontos = 0; jogo.rival.rota = [];
+    jogo.rival.renasceEm = 0; jogo.rival.tiroEm = 2.2;
+    jogo.eu.vida = 100; jogo.eu.pontos = 0;
+    jogo.eu.municao = loadoutAtual.pente; jogo.eu.reserva = loadoutAtual.reserva;
+    jogo.fim = false;
+    jogo.presencas = jogo.presencas.filter(function (q) { return q !== p; });
+    caixaSignos.style.display = 'none';
+    caixaRevanche.style.display = 'none';
+    jogo.aviso = '⚔ X1 com ' + p.nome + ', onde vocês estão. Primeiro a ' + META + ' pontos.';
+    jogo.avisoEm = 3.2;
+    som('ponto');
+  }
+  function voltarAndar() {
+    if (!jogo) return false;
+    jogo.modo = 'explorando';
+    jogo.fim = false;
+    jogo.procurando = false;
+    jogo.convite = null;
+    jogo.eu.vida = 100; jogo.eu.gatilho = false; jogo.eu.miraFina = false;
+    jogo.eu.municao = loadoutAtual.pente; jogo.eu.reserva = loadoutAtual.reserva;
+    jogo.presencas = presencasDaPraca();
+    caixaRevanche.style.display = 'none';
+    caixaSignos.style.display = 'flex';
+    botaoAceitar.style.display = 'none';
+    if (botaoProcurar.classList) botaoProcurar.classList.remove('ativo');
+    jogo.aviso = 'Arma no bolso. Andando de novo ⚔';
+    jogo.avisoEm = 2.6;
+    return true;
+  }
   function sairDaSala() {
+    caixaRevanche.style.display = 'none';
+    caixaSignos.style.display = 'none';
     jogo = null;
     cancelAnimationFrame(raf);
     if (document.exitPointerLock) document.exitPointerLock();
     telaJogo.classList.remove('ativo');
-    telaSalas.style.display = '';
-    desenharSalas();
+    raiz.classList.remove('aberto');
   }
   function fechar() {
     sairDaSala();
@@ -484,7 +654,7 @@
   }
   function abrir() {
     raiz.classList.add('aberto');
-    desenharSalas();
+    entrarExploracao(0); /* só pelo explorar, sem introdução */
   }
   botao.addEventListener('click', abrir);
   /* Acesso direto da barra principal do cliente (Felipe, 2026-12-24):
@@ -512,14 +682,6 @@
       });
     }, 300);
   }
-  raiz.querySelector('[data-acao="fechar"]').addEventListener('click', fechar);
-  raiz.querySelector('[data-acao="criar"]').addEventListener('click', function () {
-    var nome = raiz.querySelector('.criar input').value.trim() || 'Sala do Felipe';
-    var regiao = Number(raiz.querySelector('.criar select').value);
-    var sala = { nome: nome.slice(0, 32), regiao: regiao, distrito: 'Ágora', jogadores: '1/2', espera: 'você criou, rival fictício entrou', rival: 'Marina' };
-    salas.unshift(sala);
-    entrarSala(sala);
-  });
 
   function ajustarCanvas() {
     var dpr = Math.min(1.75, window.devicePixelRatio || 1);
@@ -530,9 +692,16 @@
 
   document.addEventListener('keydown', function (e) {
     if (!raiz.classList.contains('aberto')) return;
-    if (e.key === 'Escape') { if (jogo) sairDaSala(); else fechar(); return; }
+    if (e.key === 'Escape') { fechar(); return; }
     teclas[e.key.toLowerCase()] = true;
     if (jogo && (e.key === 'r' || e.key === 'R') && !e.repeat) recarregar();
+    if (jogo && jogo.modo === 'explorando' && !e.repeat) {
+      if (e.key === 'x' || e.key === 'X') anunciarX1();
+      if (e.key === 'e' || e.key === 'E') convidarPerto();
+      if (e.key === 'Enter') aceitarConvite();
+      if (e.key === 'l' || e.key === 'L') trocarLoadout();
+      if (e.key === 'p' || e.key === 'P') partyNaPraca();
+    }
     if (jogo && e.key === ' ') { if (!e.repeat) pular(); e.preventDefault(); }
     if (jogo && ['arrowup', 'arrowdown', 'arrowleft', 'arrowright'].indexOf(e.key.toLowerCase()) >= 0) e.preventDefault();
   });
@@ -678,7 +847,7 @@
     return tentarPular();
   }
   function recarregar() {
-    if (!jogo || jogo.eu.recarregando > 0 || jogo.eu.municao === 12 || jogo.eu.reserva <= 0) return;
+    if (!jogo || jogo.eu.recarregando > 0 || jogo.eu.municao === loadoutAtual.pente || jogo.eu.reserva <= 0) return;
     jogo.eu.recarregando = 1.05;
     jogo.eu.gatilho = false;
     som('recarregar');
@@ -690,7 +859,7 @@
     for (var i = 1; i < passos; i++) {
       if (!livre(jogo.mapa, a.x + dx * i / passos, a.y + dy * i / passos)) return false;
     }
-    return true;
+    return !coberturaBloqueia(a, b);
   }
   function registrar(texto) {
     jogo.registro.unshift(texto);
@@ -711,9 +880,11 @@
     if (eu.pontos >= META || rival.pontos >= META) {
       jogo.fim = true;
       jogo.aviso = eu.pontos >= META
-        ? 'Vitória sua no X1, Felipe. A região é sua. Esc volta às salas.'
-        : rival.nome + ' venceu o X1 desta vez. Esc volta às salas.';
+        ? 'Vitória sua no X1, Felipe. A região é sua. Revanche em um clique ou Esc volta ao explorar.'
+        : rival.nome + ' venceu o X1 desta vez. Revanche em um clique ou Esc volta ao explorar.';
       jogo.avisoEm = 30;
+      caixaRevanche.style.display = 'flex';
+      if (document.exitPointerLock) document.exitPointerLock();
     } else {
       jogo.aviso = quem === 'eu' ? 'Ponto seu. ' + rival.nome + ' renasce do outro lado da região.'
                                  : 'Ponto de ' + rival.nome + '. Você renasce do outro lado da região.';
@@ -733,16 +904,16 @@
     if (eu.miraFina) movimento *= 0.55;
     if (eu.agachado) movimento *= 0.6;
     var noAr = eu.altura > 0 ? 0.032 : 0;
-    return Math.min(0.09, base + movimento + noAr + eu.dispersaoTiro);
+    return Math.min(0.09, (base + movimento + noAr + eu.dispersaoTiro) * loadoutAtual.dispersao);
   }
   var CADENCIA_TIRO = 0.16;
   function atirar() {
-    if (!jogo || jogo.fim || jogo.eu.renasceEm > 0) return false;
+    if (!jogo || jogo.modo === 'explorando' || jogo.fim || jogo.eu.renasceEm > 0) return false;
     var eu = jogo.eu, rival = jogo.rival;
     if (eu.recarregando > 0 || eu.cadenciaEm > 0) return false;
     if (eu.municao <= 0) { recarregar(); return false; }
     eu.municao -= 1;
-    eu.cadenciaEm = CADENCIA_TIRO;
+    eu.cadenciaEm = loadoutAtual.cadencia;
     eu.recuo = 1;
     eu.clarão = 0.07;
     som('tiro');
@@ -770,7 +941,7 @@
       vida: 0.09, meu: true
     });
     if (acertou) {
-      var dano = dist < 4 ? 36 : (dist < 9 ? 26 : 18);
+      var dano = Math.round((dist < 4 ? 36 : (dist < 9 ? 26 : 18)) * loadoutAtual.dano);
       if (eu.miraFina) dano = Math.round(dano * 1.25);
       rival.vida -= dano;
       eu.acertoEm = rival.vida <= 0 ? 0.45 : 0.22;
@@ -798,6 +969,28 @@
     if (eu.pouso < 0.01) eu.pouso = 0;
     rival.clarão = Math.max(0, rival.clarão - dt);
     jogo.tracadores = jogo.tracadores.filter(function (t) { t.vida -= dt; return t.vida > 0; });
+    /* Andando armado: anúncio atrai quem procura; convite meu é
+       aceito por quem foi convidado; convite recebido espera o ✓. */
+    if (jogo.modo === 'explorando') {
+      if (jogo.procurando && !jogo.convite) {
+        jogo.anuncioEm -= dt;
+        if (jogo.anuncioEm <= 0) {
+          var interessado = jogo.presencas.filter(function (p) { return p.procurando; })[0] || jogo.presencas[0];
+          if (interessado) {
+            jogo.convite = { de: interessado, meu: false, em: 0 };
+            botaoAceitar.style.display = '';
+            jogo.aviso = '✉ ' + interessado.nome + ' aceitou procurar: X1? Toque ✓';
+            jogo.avisoEm = 4;
+            som('ponto');
+          }
+          jogo.anuncioEm = 6;
+        }
+      }
+      if (jogo.convite && jogo.convite.meu) {
+        jogo.convite.em -= dt;
+        if (jogo.convite.em <= 0) aceitarConvite();
+      }
+    }
     /* Resto da suavização do mouse escoa rápido, sem atraso. */
     if (eu.mouseRestoAng !== 0 || eu.mouseRestoIncl !== 0) {
       var escoa = 1 - Math.exp(-28 * dt);
@@ -820,7 +1013,7 @@
     if (eu.recarregando > 0) {
       eu.recarregando -= dt;
       if (eu.recarregando <= 0) {
-        var falta = 12 - eu.municao;
+        var falta = loadoutAtual.pente - eu.municao;
         var entra = Math.min(falta, eu.reserva);
         eu.municao += entra;
         eu.reserva -= entra;
@@ -832,7 +1025,7 @@
       eu.renasceEm -= dt;
       if (eu.renasceEm <= 0 && !jogo.fim) {
         var n0 = nascimento(0);
-        eu.x = n0.x; eu.y = n0.y; eu.ang = n0.ang; eu.vida = 100; eu.municao = 12;
+        eu.x = n0.x; eu.y = n0.y; eu.ang = n0.ang; eu.vida = 100; eu.municao = loadoutAtual.pente;
         eu.velX = 0; eu.velY = 0; eu.velocidade = 0; eu.inclinacao = 0;
         eu.altura = 0; eu.velAltura = 0; eu.noChao = true; eu.coyoteEm = 0.1;
         eu.folego = 1; eu.exausto = false; eu.folegoAtraso = 0;
@@ -942,7 +1135,7 @@
        desvia de lado no combate e atira em rajada quando vê você. Se
        andar pouco por um tempo querendo andar, repensa a rota e volta
        para o meio da rua, sem ficar travado em canto. */
-    if (rival.renasceEm <= 0) {
+    if (jogo.modo === 'x1' && rival.renasceEm <= 0) {
       var distEu = Math.hypot(eu.x - rival.x, eu.y - rival.y);
       var ve = distEu < 13 && visivel(rival, eu);
       rival.repensaEm -= dt;
@@ -1071,13 +1264,35 @@
       var sx = ((s * 137.5) % 100) / 100 * W, sy = ((s * 89.3) % 42) / 100 * H;
       ctx.fillRect(sx, sy, 1.6, 1.6);
     }
-    var chao = ctx.createLinearGradient(0, horizonte, 0, H);
-    chao.addColorStop(0, '#33383f'); chao.addColorStop(1, '#0e1013');
-    ctx.fillStyle = chao; ctx.fillRect(0, horizonte, W, H - horizonte);
-    ctx.strokeStyle = 'rgba(232,193,90,.15)'; ctx.lineWidth = Math.max(1, H * 0.002);
-    for (var f = 0; f < 10; f++) {
-      var fy = horizonte + Math.pow(f / 10, 2.1) * (H - horizonte);
-      ctx.beginPath(); ctx.moveTo(0, fy); ctx.lineTo(W, fy); ctx.stroke();
+    /* Chão legível (Felipe 17h22): asfalto escuro na rua, passeio
+       claro junto à parede, faixa dourada no eixo e pedra clara na
+       Ágora/praça. Projeção inversa por faixa, sem custo de textura. */
+    var fovChao = eu.miraFina ? Math.PI / 5.2 : Math.PI / 2.9;
+    var faixasChao = 30;
+    for (var f = 0; f < faixasChao; f++) {
+      var t0 = f / faixasChao, t1 = (f + 1) / faixasChao;
+      var y0 = horizonte + Math.pow(t0, 2.0) * (H - horizonte);
+      var y1 = horizonte + Math.pow(t1, 2.0) * (H - horizonte) + 1;
+      var distChao = 0.55 / Math.max(0.035, t0);
+      if (distChao > 26) {
+        ctx.fillStyle = '#252b34'; ctx.fillRect(0, y0, W, y1 - y0); continue;
+      }
+      var passoX = Math.max(10, Math.floor(W / 72));
+      for (var px = 0; px < W; px += passoX) {
+        var angChao = eu.ang - fovChao / 2 + fovChao * (px + passoX / 2) / W;
+        var wx = eu.x + Math.cos(angChao) * distChao;
+        var wy = eu.y + Math.sin(angChao) * distChao;
+        var cx = Math.floor(wx), cy = Math.floor(wy);
+        var celula = (cx < 0 || cy < 0 || cx >= TAM || cy >= TAM) ? 1 : jogo.mapa.grade[cy][cx];
+        var fx = wx - cx, fy2 = wy - cy;
+        var borda = Math.min(fx, 1 - fx, fy2, 1 - fy2);
+        var luzChao = Math.max(0.35, 1 - distChao / 24);
+        if (celula === 5) ctx.fillStyle = 'rgb(' + Math.round(150*luzChao) + ',' + Math.round(132*luzChao) + ',' + Math.round(92*luzChao) + ')';
+        else if (celula > 0 || borda < 0.14) ctx.fillStyle = 'rgb(' + Math.round(158*luzChao) + ',' + Math.round(150*luzChao) + ',' + Math.round(132*luzChao) + ')';
+        else if (Math.abs(fx - 0.5) < 0.035 || Math.abs(fy2 - 0.5) < 0.035) ctx.fillStyle = 'rgba(232,193,90,' + (0.75*luzChao) + ')';
+        else ctx.fillStyle = 'rgb(' + Math.round(34*luzChao) + ',' + Math.round(38*luzChao) + ',' + Math.round(46*luzChao) + ')';
+        ctx.fillRect(px, y0, passoX + 1, y1 - y0);
+      }
     }
 
     var fov = eu.miraFina ? Math.PI / 5.2 : Math.PI / 2.9;
@@ -1123,8 +1338,18 @@
           }
         }
       }
-      ctx.fillStyle = 'rgba(0,0,0,.30)';
-      ctx.fillRect(i * largCol, topo + altParede * 0.88, largCol + 1, altParede * 0.12);
+      /* Onde o prédio começa: passeio claro ao pé, base escura e
+         entrada com verga dourada no centro da parede. */
+      ctx.fillStyle = 'rgba(190,180,155,.85)';
+      ctx.fillRect(i * largCol, topo + altParede * 0.965, largCol + 1, altParede * 0.035);
+      ctx.fillStyle = 'rgba(0,0,0,.42)';
+      ctx.fillRect(i * largCol, topo + altParede * 0.88, largCol + 1, altParede * 0.085);
+      if (u > 0.42 && u < 0.58) {
+        ctx.fillStyle = 'rgba(8,12,24,.92)';
+        ctx.fillRect(i * largCol, topo + altParede * 0.74, largCol + 1, altParede * 0.225);
+        ctx.fillStyle = 'rgba(232,193,90,.95)';
+        ctx.fillRect(i * largCol, topo + altParede * 0.725, largCol + 1, Math.max(1, altParede * 0.015));
+      }
       ctx.fillStyle = 'rgba(255,240,200,.35)';
       ctx.fillRect(i * largCol, topo, largCol + 1, Math.max(1, altParede * 0.015));
     }
@@ -1169,8 +1394,102 @@
       ctx.stroke();
     });
 
+    /* Cobertura do lugar: auditório, parede, banco, árvore e cerca
+       como volumes legíveis tapados pela parede certa. */
+    (jogo.coberturas || []).slice().sort(function (a, b) {
+      return Math.hypot(b.x - eu.x, b.y - eu.y) - Math.hypot(a.x - eu.x, a.y - eu.y);
+    }).forEach(function (c) {
+      var cdx = c.x - eu.x, cdy = c.y - eu.y;
+      var distC = Math.hypot(cdx, cdy);
+      var difC = Math.atan2(Math.sin(Math.atan2(cdy, cdx) - eu.ang), Math.cos(Math.atan2(cdy, cdx) - eu.ang));
+      if (Math.abs(difC) > fov / 2 + 0.3 || distC < 0.35) return;
+      var telaXC = W / 2 + Math.tan(difC) / Math.tan(fov / 2) * W / 2;
+      var colunaC = Math.max(0, Math.min(colunas - 1, Math.floor(telaXC / largCol)));
+      if (distC > profundidades[colunaC] + 0.25) return;
+      var altC = Math.min(H * 1.2, H * 0.82 * c.altura / Math.max(0.3, distC));
+      var baseC = horizonte + (H * 0.82 / Math.max(0.3, distC)) / 2;
+      var largC = altC * (c.tipo === 'auditorio' ? 1.5 : c.tipo === 'cerca' || c.tipo === 'parede' ? 1.25 : 0.85);
+      ctx.fillStyle = 'rgba(0,0,0,.38)';
+      ctx.beginPath(); ctx.ellipse(telaXC, baseC, largC * 0.62, altC * 0.05, 0, 0, Math.PI * 2); ctx.fill();
+      if (c.tipo === 'arvore') {
+        ctx.fillStyle = '#4a3421'; ctx.fillRect(telaXC - largC * 0.07, baseC - altC * 0.55, largC * 0.14, altC * 0.55);
+        ctx.fillStyle = '#2e6b3e'; ctx.beginPath(); ctx.arc(telaXC, baseC - altC * 0.78, largC * 0.52, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#3d8a52'; ctx.beginPath(); ctx.arc(telaXC - largC * 0.2, baseC - altC * 0.62, largC * 0.34, 0, Math.PI * 2); ctx.fill();
+      } else if (c.tipo === 'banco') {
+        ctx.fillStyle = '#6b4a2a'; ctx.fillRect(telaXC - largC / 2, baseC - altC * 0.72, largC, altC * 0.16);
+        ctx.fillRect(telaXC - largC / 2, baseC - altC * 0.45, largC, altC * 0.14);
+        ctx.fillStyle = '#2b2f38'; ctx.fillRect(telaXC - largC * 0.42, baseC - altC * 0.45, largC * 0.09, altC * 0.45);
+        ctx.fillRect(telaXC + largC * 0.33, baseC - altC * 0.45, largC * 0.09, altC * 0.45);
+      } else if (c.tipo === 'cerca') {
+        ctx.strokeStyle = '#8a93a5'; ctx.lineWidth = Math.max(2, altC * 0.035);
+        for (var fi = -2; fi <= 2; fi++) { ctx.beginPath(); ctx.moveTo(telaXC + fi * largC * 0.22, baseC); ctx.lineTo(telaXC + fi * largC * 0.22, baseC - altC); ctx.stroke(); }
+        ctx.beginPath(); ctx.moveTo(telaXC - largC / 2, baseC - altC * 0.92); ctx.lineTo(telaXC + largC / 2, baseC - altC * 0.92); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(telaXC - largC / 2, baseC - altC * 0.45); ctx.lineTo(telaXC + largC / 2, baseC - altC * 0.45); ctx.stroke();
+      } else if (c.tipo === 'auditorio') {
+        for (var deg = 0; deg < 3; deg++) {
+          ctx.fillStyle = deg % 2 ? '#9a8a68' : '#b3a37e';
+          ctx.fillRect(telaXC - largC / 2 + deg * largC * 0.09, baseC - altC * (0.34 + deg * 0.3), largC - deg * largC * 0.18, altC * 0.3);
+        }
+        ctx.fillStyle = '#e8c15a'; ctx.fillRect(telaXC - largC / 2, baseC - altC * 0.97, largC, Math.max(2, altC * 0.03));
+      } else {
+        ctx.fillStyle = '#5d6678'; ctx.fillRect(telaXC - largC / 2, baseC - altC, largC, altC);
+        ctx.fillStyle = 'rgba(0,0,0,.3)';
+        for (var li = 1; li < 4; li++) ctx.fillRect(telaXC - largC / 2, baseC - altC * li / 4, largC, Math.max(1, altC * 0.02));
+        ctx.fillStyle = '#e8c15a'; ctx.fillRect(telaXC - largC / 2, baseC - altC, largC, Math.max(2, altC * 0.03));
+      }
+    });
+
+    /* Presenças armadas na praça: figura, nome curto e signo ⚔ de
+       quem procura X1. Todo mundo sabe que está armado. */
+    if (jogo.modo === 'explorando') {
+      jogo.presencas.forEach(function (p) {
+        var pdx = p.x - eu.x, pdy = p.y - eu.y;
+        var distP = Math.hypot(pdx, pdy);
+        var difP = Math.atan2(Math.sin(Math.atan2(pdy, pdx) - eu.ang), Math.cos(Math.atan2(pdy, pdx) - eu.ang));
+        if (Math.abs(difP) > fov / 2 + 0.2 || distP < 0.4) return;
+        var telaXP = W / 2 + Math.tan(difP) / Math.tan(fov / 2) * W / 2;
+        var colunaP = Math.max(0, Math.min(colunas - 1, Math.floor(telaXP / largCol)));
+        if (distP > profundidades[colunaP] + 0.25) return;
+        var altP = Math.min(H * 1.15, H * 0.82 / Math.max(0.3, distP));
+        var baseP = horizonte + altP / 2, largP = altP * 0.36;
+        ctx.fillStyle = 'rgba(0,0,0,.4)';
+        ctx.beginPath(); ctx.ellipse(telaXP, baseP, largP * 0.75, altP * 0.045, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = '#141c30'; ctx.lineWidth = Math.max(3, altP * 0.09); ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(telaXP - largP * 0.14, baseP - altP * 0.42); ctx.lineTo(telaXP - largP * 0.2, baseP);
+        ctx.moveTo(telaXP + largP * 0.14, baseP - altP * 0.42); ctx.lineTo(telaXP + largP * 0.2, baseP);
+        ctx.stroke();
+        ctx.fillStyle = '#1d3358';
+        ctx.beginPath();
+        ctx.moveTo(telaXP - largP / 2, baseP - altP * 0.4);
+        ctx.lineTo(telaXP - largP * 0.34, baseP - altP * 0.74);
+        ctx.lineTo(telaXP + largP * 0.34, baseP - altP * 0.74);
+        ctx.lineTo(telaXP + largP / 2, baseP - altP * 0.4);
+        ctx.closePath(); ctx.fill();
+        /* Arma no bolso, visível na cintura com fio dourado. */
+        ctx.strokeStyle = '#0b0e14'; ctx.lineWidth = Math.max(2, altP * 0.045);
+        ctx.beginPath();
+        ctx.moveTo(telaXP + largP * 0.3, baseP - altP * 0.46);
+        ctx.lineTo(telaXP + largP * 0.52, baseP - altP * 0.3);
+        ctx.stroke();
+        ctx.fillStyle = '#e8c15a';
+        ctx.fillRect(telaXP + largP * 0.44, baseP - altP * 0.36, Math.max(2, altP * 0.03), Math.max(2, altP * 0.03));
+        ctx.fillStyle = '#c9a227';
+        ctx.beginPath(); ctx.arc(telaXP, baseP - altP * 0.86, altP * 0.125, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#101e3d';
+        ctx.font = '700 ' + Math.round(altP * 0.145) + 'px system-ui,sans-serif';
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText(p.letra, telaXP, baseP - altP * 0.86);
+        if (distP < 15) {
+          ctx.fillStyle = '#eef1f8';
+          ctx.font = '600 ' + Math.max(11, Math.round(H * 0.02)) + 'px system-ui,sans-serif';
+          ctx.fillText(p.nome + (p.procurando ? '  ⚔' : ''), telaXP, baseP - altP * 1.04);
+        }
+      });
+    }
+
     /* Rival com avatar da Prosa, tapado pela parede certa. */
-    if (rival.renasceEm <= 0) {
+    if (jogo.modo === 'x1' && rival.renasceEm <= 0) {
       var rdx = rival.x - eu.x, rdy = rival.y - eu.y;
       var distR = Math.hypot(rdx, rdy);
       var difR = Math.atan2(Math.sin(Math.atan2(rdy, rdx) - eu.ang), Math.cos(Math.atan2(rdy, rdx) - eu.ang));
@@ -1219,7 +1538,7 @@
             ctx.fillStyle = '#eef1f8';
             ctx.font = '600 ' + Math.max(11, Math.round(H * 0.02)) + 'px system-ui,sans-serif';
             ctx.fillText(rival.nome + ' · Prosa', telaXR, baseR - altR * 1.04);
-            ctx.fillStyle = 'rgba(4,10,24,.7)';
+            ctx.fillStyle = '#040a18';
             ctx.fillRect(telaXR - largR / 2, baseR - altR * 1.0, largR, Math.max(3, H * 0.007));
             ctx.fillStyle = '#e8c15a';
             ctx.fillRect(telaXR - largR / 2, baseR - altR * 1.0,
@@ -1234,8 +1553,9 @@
     var recuo = eu.recuo * H * 0.02;
     var balancoX = Math.sin(eu.balanco) * W * 0.006;
     var balancoY = Math.abs(Math.cos(eu.balanco)) * H * 0.008 * (1 - (eu.pouso || 0) * 0.5);
-    var armaX = eu.miraFina ? W * 0.5 : W * 0.56 + balancoX;
-    var armaY = H + recuo + balancoY + (eu.recarregando > 0 ? H * 0.05 : 0);
+    var noBolso = jogo.modo === 'explorando';
+    var armaX = noBolso ? W * 0.68 + balancoX : (eu.miraFina ? W * 0.5 : W * 0.56 + balancoX);
+    var armaY = H + recuo + balancoY + (eu.recarregando > 0 ? H * 0.05 : 0) + (noBolso ? H * 0.24 : 0);
     ctx.save();
     ctx.translate(armaX, armaY);
     ctx.rotate((eu.miraFina ? 0 : -0.045) - eu.recuo * 0.035);
@@ -1278,6 +1598,7 @@
     /* Mira central, que fecha na mira fina, abre com a dispersão de
        verdade do tiro e marca o acerto. */
     var cx = W / 2, cy = horizonte;
+    if (jogo.modo === 'x1') {
     var gap = Math.min(H * 0.085,
       H * (eu.miraFina ? 0.008 : 0.014) + (eu.dispersao || 0) * H * 1.05 + eu.recuo * H * 0.006);
     var braco = H * 0.026;
@@ -1298,6 +1619,7 @@
     ctx.stroke();
     ctx.fillStyle = '#e8c15a';
     ctx.beginPath(); ctx.arc(cx, cy, Math.max(1.6, H * 0.0026), 0, Math.PI * 2); ctx.fill();
+    }
 
     /* Dano recebido: vinheta vermelha; vida baixa pulsa. */
     var pulso = eu.vida < 35 ? 0.14 + 0.1 * Math.sin(jogo.tempo * 6) : 0;
@@ -1331,9 +1653,9 @@
 
     /* Radar da região inteira: distritos, vinte pontos, rival e você. */
     var radar = Math.min(W, H) * 0.24, rx = W - radar - 16, ry = H * 0.15;
-    ctx.fillStyle = 'rgba(4,10,24,.7)';
+    ctx.fillStyle = '#0a1428';
     ctx.beginPath(); ctx.arc(rx + radar / 2, ry + radar / 2, radar / 2, 0, Math.PI * 2); ctx.fill();
-    ctx.strokeStyle = '#c9a22788'; ctx.lineWidth = 1.5; ctx.stroke();
+    ctx.strokeStyle = '#c9a227'; ctx.lineWidth = 1.5; ctx.stroke();
     ctx.save();
     ctx.beginPath(); ctx.arc(rx + radar / 2, ry + radar / 2, radar / 2 - 2, 0, Math.PI * 2); ctx.clip();
     var escala = radar / TAM;
@@ -1352,13 +1674,25 @@
       ctx.arc(rx + p.x * escala, ry + p.y * escala, Math.max(1.8, radar * 0.012), 0, Math.PI * 2);
       ctx.fill();
     });
-    if (rival.renasceEm <= 0) {
+    if (jogo.modo === 'explorando') {
+      /* Praça única em anel dourado e presenças armadas em dourado. */
+      ctx.strokeStyle = '#e8c15a'; ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.arc(rx + PRACA.x * escala, ry + PRACA.y * escala, radar * 0.085, 0, Math.PI * 2); ctx.stroke();
+      (jogo.coberturas || []).forEach(function (c) {
+      ctx.fillStyle = c.tipo === 'arvore' ? '#3d8a52' : '#e8c15a';
+      ctx.fillRect(rx + c.x * escala - 2, ry + c.y * escala - 2, 4, 4);
+    });
+    jogo.presencas.forEach(function (p) {
+        ctx.fillStyle = p.procurando ? '#e8c15a' : '#eef1f8';
+        ctx.beginPath(); ctx.arc(rx + p.x * escala, ry + p.y * escala, Math.max(2.6, radar * 0.022), 0, Math.PI * 2); ctx.fill();
+      });
+    } else if (rival.renasceEm <= 0) {
       ctx.fillStyle = '#ff5d5d';
       ctx.beginPath(); ctx.arc(rx + rival.x * escala, ry + rival.y * escala, Math.max(3, radar * 0.026), 0, Math.PI * 2); ctx.fill();
     }
-    ctx.fillStyle = '#ffffff';
+    ctx.fillStyle = '#eef1f8';
     ctx.beginPath(); ctx.arc(rx + eu.x * escala, ry + eu.y * escala, Math.max(3, radar * 0.028), 0, Math.PI * 2); ctx.fill();
-    ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 2;
+    ctx.strokeStyle = '#eef1f8'; ctx.lineWidth = 2;
     ctx.beginPath();
     ctx.moveTo(rx + eu.x * escala, ry + eu.y * escala);
     ctx.lineTo(rx + (eu.x + Math.cos(eu.ang) * 2.2) * escala, ry + (eu.y + Math.sin(eu.ang) * 2.2) * escala);
@@ -1369,10 +1703,10 @@
       ctx.font = '600 ' + Math.max(14, Math.round(H * 0.026)) + 'px system-ui,sans-serif';
       var tw = ctx.measureText(jogo.aviso).width + 38;
       var tx = (W - tw) / 2, ty = H * 0.12;
-      ctx.fillStyle = 'rgba(4,10,24,.8)';
+      ctx.fillStyle = '#0a1428';
       ctx.beginPath();
       if (ctx.roundRect) ctx.roundRect(tx, ty, tw, H * 0.056, 999); else ctx.rect(tx, ty, tw, H * 0.056);
-      ctx.fill();
+      ctx.fill(); ctx.strokeStyle = '#c9a227'; ctx.lineWidth = 1; ctx.stroke();
       ctx.fillStyle = '#eef1f8'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       ctx.fillText(jogo.aviso, W / 2, ty + H * 0.029);
     }
@@ -1385,12 +1719,15 @@
       });
     }
 
-    hudOnde.innerHTML = '<b>' + esc(jogo.sala.nome) + '</b><br>' + jogo.regiao.nome + ' · ' + distritoDe(eu) +
+    hudOnde.innerHTML = '<b>' + esc(jogo.lugar) + '</b><br>' + jogo.regiao.nome + ' · ' + distritoDe(eu) +
       '<br>Pontos das cartas: <b>' + jogo.visitados + ' de 20</b>' +
-      '<br><button class="voltar" type="button" id="tiro-sair">← Salas</button>';
+      '<br><button class="voltar-globo" type="button" id="tiro-sair" title="Voltar ao explorar" aria-label="Voltar ao explorar">' + GLOBO_SVG + '</button>';
     var sair = document.getElementById('tiro-sair');
     if (sair && !sair.__ligado) { sair.__ligado = true; sair.addEventListener('click', sairDaSala); }
-    hudPlacar.innerHTML = 'X1 · primeiro a ' + META + '<br><b>Felipe ' + eu.pontos + ' × ' + rival.pontos + ' ' + rival.nome + '</b>';
+    hudPlacar.innerHTML = jogo.modo === 'explorando'
+      ? '⚔ praça · <b>' + jogo.presencas.length + ' online</b>' +
+        (jogo.procurando ? '<br>procurando X1…' : '<br>X procura · E convida')
+      : 'X1 · primeiro a ' + META + '<br><b>Felipe ' + eu.pontos + ' × ' + rival.pontos + ' ' + rival.nome + '</b>';
     hudVida.innerHTML = 'Vida <b>' + Math.max(0, Math.round(eu.vida)) + '</b>' +
       '<div class="barra"><i style="width:' + Math.max(0, eu.vida) + '%"></i></div>' +
       '<div class="barra folego"><i style="width:' + Math.round(eu.folego * 100) + '%' +
@@ -1398,16 +1735,17 @@
       (eu.exausto ? '<div style="color:#e8a08a;font-size:12px">Fôlego exausto, recupere para correr</div>' : '');
     if (botaoToqueMira && botaoToqueMira.classList) botaoToqueMira.classList.toggle('ativo', !!eu.miraFina);
     if (botaoToqueCorrer && botaoToqueCorrer.classList) botaoToqueCorrer.classList.toggle('ativo', !!teclas['shift']);
-    hudMunicao.innerHTML = (eu.recarregando > 0 ? 'Recarregando…'
-      : 'Munição <b>' + eu.municao + ' / 12</b> · reserva ' + eu.reserva);
+    hudMunicao.innerHTML = jogo.modo === 'explorando'
+      ? '⚔ no bolso · ' + loadoutAtual.nome
+      : (eu.recarregando > 0 ? 'Recarregando…'
+        : 'Munição <b>' + eu.municao + ' / ' + loadoutAtual.pente + '</b> · reserva ' + eu.reserva + ' · ' + loadoutAtual.nome);
   }
 
   /* Ganchos de teste: exercitam o código real sem depender de clique. */
   window.__aagoraTiro = {
     abrir: abrir,
     fechar: fechar,
-    salas: function () { return salas.length; },
-    entrarPrimeira: function () { entrarSala(salas[0]); },
+    salas: function () { return 0; },
     entrarRegiao: function (i) { entrarSala({ nome: 'Teste', regiao: i, distrito: 'Ágora', rival: 'Marina' }); },
     /* Exploração da região inteira, provada por busca nas ruas. */
     exploracao: function () {
@@ -1431,7 +1769,7 @@
       });
     },
     estado: function () {
-      if (!jogo) return { aberto: raiz.classList.contains('aberto'), jogando: false, salas: salas.length };
+      if (!jogo) return { aberto: raiz.classList.contains('aberto'), jogando: false, salas: 0, semSalas: true };
       return {
         aberto: true, jogando: true, sala: jogo.sala.nome, regiao: jogo.regiao.nome,
         x: jogo.eu.x, y: jogo.eu.y, ang: jogo.eu.ang, inclinacao: jogo.eu.inclinacao,
@@ -1448,8 +1786,19 @@
         vida: jogo.eu.vida, municao: jogo.eu.municao, reserva: jogo.eu.reserva,
         rivalVida: jogo.rival.vida, rivalNome: jogo.rival.nome,
         rivalX: jogo.rival.x, rivalY: jogo.rival.y, rivalDestravas: jogo.rival.destravas,
-        pontos: jogo.eu.pontos, rivalPontos: jogo.rival.pontos,
-        distrito: distritoDe(jogo.eu), visitados: jogo.visitados, fim: jogo.fim
+        pontos: jogo.eu.pontos, rivalPontos: jogo.rival.pontos, loadout: loadoutAtual.id, pente: loadoutAtual.pente,
+        distrito: distritoDe(jogo.eu), visitados: jogo.visitados, fim: jogo.fim,
+        modo: jogo.modo, armaBolso: jogo.modo === 'explorando',
+        procurando: !!jogo.procurando,
+        presencas: jogo.presencas.length,
+        lugar: jogo.lugar, coberturas: (jogo.coberturas || []).length,
+        tiposCobertura: (jogo.coberturas || []).map(function (c) { return c.tipo; }),
+        duasPracas: !!jogo.duasPracas, party: jogo.party.estado, semSalas: true,
+        presencasProcurando: jogo.presencas.filter(function (p) { return p.procurando; }).length,
+        convite: jogo.convite ? jogo.convite.de.nome : null,
+        conviteMeu: !!(jogo.convite && jogo.convite.meu),
+        perto: (function () { var p = presencaPerto(4.5); return p ? p.nome : null; })(),
+        distanciaPraca: Math.hypot(jogo.eu.x - PRACA.x, jogo.eu.y - PRACA.y)
       };
     },
     mirarRival: function () {
@@ -1461,12 +1810,20 @@
       if (!jogo) return false;
       jogo.rival.x = jogo.eu.x + Math.cos(jogo.eu.ang) * 3;
       jogo.rival.y = jogo.eu.y + Math.sin(jogo.eu.ang) * 3;
-      if (!livre(jogo.mapa, jogo.rival.x, jogo.rival.y)) {
-        jogo.rival.x = jogo.eu.x; jogo.rival.y = jogo.eu.y - 3; jogo.eu.ang = -Math.PI / 2;
+      if (!livre(jogo.mapa, jogo.rival.x, jogo.rival.y) || !visivel(jogo.eu, jogo.rival)) {
+        jogo.eu.x = 12.5; jogo.eu.y = 20.5; jogo.eu.ang = -Math.PI / 2;
+        jogo.rival.x = 12.5; jogo.rival.y = 17.5;
       }
       jogo.rival.rota = [];
       return true;
     },
+    loadout: function (id) {
+      if (id) { loadoutAtual = LOADOUTS.filter(function (l) { return l.id === id; })[0] || loadoutAtual; }
+      return loadoutAtual.id;
+    },
+    revancheVisivel: function () { return caixaRevanche.style.display === 'flex'; },
+    revanche: function () { if (jogo && jogo.fim) entrarSala(jogo.sala); return !!jogo && !jogo.fim; },
+    forcarFim: function () { if (!jogo) return false; jogo.eu.pontos = META - 1; jogo.rival.vida = 1; return true; },
     atirar: atirar,
     recarregar: recarregar,
     pular: pular,
@@ -1501,6 +1858,24 @@
       return jogo.visitados;
     },
     desenhar: desenhar,
-    sairDaSala: sairDaSala
+    sairDaSala: sairDaSala,
+    andarArmado: function (i) { entrarExploracao(i || 0); return jogo.modo; },
+    abrir: function () { abrir(); return jogo ? jogo.modo : null; },
+    trocarLoadout: trocarLoadout, partyNaPraca: partyNaPraca,
+    coberturaEntre: function (ax, ay, bx, by, agachado) {
+      var c = coberturaBloqueia({ x: ax, y: ay, agachado: !!agachado }, { x: bx, y: by, agachado: !!agachado });
+      return c ? c.tipo : null;
+    },
+    anunciar: anunciarX1,
+    convidar: convidarPerto,
+    aceitarConvite: aceitarConvite,
+    voltarAndar: voltarAndar,
+    irPraca: function () {
+      if (!jogo) return false;
+      jogo.eu.x = 12.5; jogo.eu.y = 18.5; jogo.eu.ang = -Math.PI / 2;
+      jogo.eu.velX = 0; jogo.eu.velY = 0;
+      atualizar(0.05); desenhar();
+      return distritoDe(jogo.eu);
+    }
   };
 }());

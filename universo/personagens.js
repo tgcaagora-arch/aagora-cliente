@@ -15,26 +15,31 @@
    de explorar: z-index 60, acima do canvas/menu da região e do detalhe. */
 (function () {
   'use strict';
+  /* Identidade única do portal (Felipe, 2026-12-25 10h58): fundo
+     #040a18, painel #0a1428, botão #101e3d, fio dourado fino
+     #c9a227 com realce #e8c15a e texto #eef1f8, tudo sólido;
+     transparência é coisa dos jogos, não das barras e janelas. */
   var css = document.createElement('style');
   css.textContent = [
-    '#pers-btn{position:fixed;top:14px;right:14px;z-index:60;width:32px;height:32px;min-width:32px;min-height:32px;box-sizing:border-box;padding:0;border-radius:50%;display:none;place-items:center;border:1px solid rgba(201,162,39,.55);background:rgba(16,30,61,.88);color:#eef1f8;cursor:pointer}',
+    '#pers-btn{position:fixed;top:14px;right:14px;z-index:60;width:32px;height:32px;min-width:32px;min-height:32px;box-sizing:border-box;padding:0;border-radius:50%;display:none;place-items:center;border:1px solid #c9a227;background:#101e3d;color:#eef1f8;cursor:pointer}',
     '#pers-btn svg{width:16px;height:16px;display:block;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}',
     '#pers-btn:hover,#pers-btn:focus-visible,#pers-btn[aria-pressed="true"]{color:#e8c15a;border-color:#e8c15a;outline:none}',
     '#pers-mapa{position:fixed;inset:0;z-index:30;display:none;pointer-events:none}',
     '#pers-mapa.aberto{display:block}',
     '#pers-mapa .pino{position:absolute;width:44px;height:44px;margin:-38px 0 0 -22px;border-radius:50% 50% 50% 4px;transform:rotate(-45deg);border:2px solid #e8c15a;background:#101e3d;padding:0;cursor:pointer;pointer-events:auto;box-shadow:0 4px 14px rgba(0,0,0,.55)}',
     '#pers-mapa .pino img{width:100%;height:100%;object-fit:cover;border-radius:50%;transform:rotate(45deg);display:block}',
-    '#pers-mapa .pino:hover,#pers-mapa .pino:focus-visible{border-color:#fff;z-index:5}',
-    '#pers-mapa .pino .rot{position:absolute;left:50%;top:112%;transform:translateX(-50%) rotate(45deg);white-space:nowrap;background:rgba(4,10,24,.85);color:#eef1f8;font:600 11px system-ui,sans-serif;padding:2px 8px;border-radius:999px;opacity:0;pointer-events:none}',
+    '#pers-mapa .pino:hover,#pers-mapa .pino:focus-visible{border-color:#e8c15a;z-index:5}',
+    '#pers-mapa .pino .rot{position:absolute;left:50%;top:112%;transform:translateX(-50%) rotate(45deg);white-space:nowrap;background:#040a18;color:#eef1f8;font:600 11px system-ui,sans-serif;padding:2px 8px;border-radius:999px;opacity:0;pointer-events:none}',
     '#pers-mapa .pino:hover .rot,#pers-mapa .pino:focus-visible .rot{opacity:1}',
-    '#pers-det{position:fixed;right:14px;top:58px;z-index:50;width:min(360px,calc(100vw - 28px));max-height:calc(100vh - 140px);overflow:auto;background:rgba(10,20,40,.96);border:1px solid #c9a22766;border-radius:16px;padding:14px;box-sizing:border-box;display:none;color:#eef1f8;font-family:system-ui,sans-serif}',
+    '#pers-det{position:fixed;right:14px;top:58px;z-index:50;width:min(360px,calc(100vw - 28px));max-height:calc(100vh - 140px);overflow:auto;background:#0a1428;border:1px solid #c9a227;border-radius:16px;padding:14px;box-sizing:border-box;display:none;color:#eef1f8;font-family:system-ui,sans-serif}',
     '#pers-det.aberto{display:block}',
     '#pers-det img{width:100%;max-height:220px;object-fit:cover;border-radius:12px;display:block}',
     '#pers-det h3{color:#e8c15a;margin:10px 0 2px;font-size:20px}',
-    '#pers-det p{color:#dbe2f2;line-height:1.5;font-size:13px;margin:6px 0}',
-    '#pers-det .fechar{float:right;width:32px;height:32px;border-radius:50%;border:1px solid #c9a22766;background:transparent;color:#eef1f8;cursor:pointer}',
+    '#pers-det p{color:rgba(238,241,248,.85);line-height:1.5;font-size:13px;margin:6px 0}',
+    '#pers-det .fechar{float:right;width:32px;height:32px;min-width:32px;min-height:32px;box-sizing:border-box;padding:0;border-radius:50%;border:1px solid #c9a227;background:#101e3d;color:#eef1f8;cursor:pointer}',
+    '#pers-det .fechar:hover,#pers-det .fechar:focus-visible{color:#e8c15a;border-color:#e8c15a;outline:none}',
     '#pers-det .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}',
-    '#pers-det .links a{border:1px solid #c9a22766;border-radius:999px;padding:8px 12px;color:#eef1f8;text-decoration:none;font-size:13px}',
+    '#pers-det .links a{border:1px solid #c9a227;background:#101e3d;border-radius:999px;padding:8px 12px;color:#eef1f8;text-decoration:none;font-size:13px}',
     '#pers-det .links a:hover{color:#e8c15a;border-color:#e8c15a}',
   ].join('\n');
   document.head.appendChild(css);
@@ -345,7 +350,7 @@
     var faixa = document.createElement('div');
     faixa.setAttribute('role', 'status');
     faixa.style.cssText = 'position:fixed;left:50%;top:58px;transform:translateX(-50%);z-index:65;' +
-      'background:rgba(10,20,40,.94);border:1px solid #c9a22788;border-radius:999px;' +
+      'background:#0a1428;border:1px solid #c9a227;border-radius:999px;' +
       'padding:9px 16px;color:#eef1f8;font:600 13px system-ui,sans-serif;' +
       'display:flex;gap:12px;align-items:center;max-width:94vw;box-sizing:border-box';
     var texto = document.createElement('span');
@@ -354,7 +359,7 @@
     var fechar = document.createElement('button');
     fechar.type = 'button'; fechar.textContent = '×';
     fechar.setAttribute('aria-label', 'Fechar o GPS');
-    fechar.style.cssText = 'background:transparent;border:0;color:#e8c15a;font-size:18px;cursor:pointer;padding:0 2px';
+    fechar.style.cssText = 'width:32px;height:32px;min-width:32px;min-height:32px;box-sizing:border-box;padding:0;border-radius:50%;border:1px solid #c9a227;background:#101e3d;color:#eef1f8;font-size:16px;cursor:pointer;display:grid;place-items:center';
     fechar.onclick = function () { faixa.remove(); };
     faixa.appendChild(texto); faixa.appendChild(fechar);
     document.body.appendChild(faixa);
