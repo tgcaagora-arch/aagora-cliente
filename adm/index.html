@@ -1,651 +1,118 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ADM — Àagora</title>
-<meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
-<meta name="referrer" content="no-referrer">
-<meta name="theme-color" content="#0a1428">
-<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/portal.css?v=20261223-prosa-amigos-v1">
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet"><title>ADM — Àagora</title>
 <style>
-.adm{max-width:1080px;margin:0 auto;padding:18px 14px 56px;color:#dbe7ff}
-.adm h1{color:#fff;font-size:34px;margin:8px 0 2px}
-.adm .sub{color:#9fb6dd;margin:0 0 14px;font-style:italic}
-.aviso{background:rgba(60,30,10,.55);border:1px solid rgba(232,193,90,.55);border-radius:16px;padding:12px 16px;margin:14px 0;line-height:1.55}
-.aviso b{color:#e8c15a}
-nav.abas{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
-nav.abas button{background:rgba(16,30,61,.9);color:#dbe7ff;border:1px solid rgba(201,162,39,.5);border-radius:999px;padding:9px 18px;cursor:pointer;font-size:16px}
-nav.abas button[aria-pressed="true"]{background:#c9a227;color:#0a1428;font-weight:700}
-section.painel{display:none}
-section.painel.ativo{display:block}
-.cartao{background:linear-gradient(180deg,rgba(16,30,61,.98),rgba(10,20,40,.98));border:1px solid rgba(201,162,39,.4);border-radius:20px;padding:18px;margin:0 0 18px}
-.cartao h2{color:#fff;margin:0 0 6px;font-size:23px}
-.cartao p{line-height:1.55;margin:6px 0}
-.cartao a{color:#e8c15a}
-.grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:12px}
-.atalho{display:block;background:rgba(10,20,40,.85);border:1px solid rgba(159,182,221,.3);border-radius:14px;padding:14px;text-decoration:none;color:#dbe7ff}
-.atalho b{color:#fff;display:block;font-size:17px;margin-bottom:4px}
-.atalho span{color:#9fb6dd;font-size:14px;line-height:1.45;display:block}
-.selo{display:inline-block;border:1px solid rgba(201,162,39,.6);border-radius:999px;padding:2px 10px;font-size:13px;color:#e8c15a;margin-left:8px;vertical-align:middle}
-iframe.paper{width:100%;height:78vh;border:1px solid rgba(201,162,39,.4);border-radius:16px;background:#0a1428}
-textarea{width:100%;min-height:110px;background:rgba(10,20,40,.9);color:#dbe7ff;border:1px solid rgba(201,162,39,.45);border-radius:12px;padding:10px;font-size:15px}
-.botao{background:#c9a227;color:#0a1428;border:0;border-radius:999px;padding:9px 20px;cursor:pointer;font-weight:700;font-size:15px;margin-top:10px}
-ul.lista{line-height:1.7;padding-left:20px}
-code{background:rgba(10,20,40,.9);padding:1px 7px;border-radius:6px;color:#e8c15a}
+:root{--tarja:#081124;--fundo:#0a1428;--janela:#101e3d;--campo:#0d1a33;--dourado:#e8c15a;--fio:#c9a227;--texto:#eef1f8;--muted:#a9b4cc}
+*{box-sizing:border-box}body{margin:0;background:var(--fundo);color:var(--texto);font-family:Barlow,system-ui,sans-serif}
+header{background:var(--tarja);border-bottom:1px solid var(--fio);padding:10px 18px;display:flex;gap:14px;align-items:center;position:sticky;top:0;z-index:5}
+.a{width:32px;height:32px;border-radius:50%;background:var(--dourado);color:#081124;display:grid;place-items:center;font-weight:700;font-family:Cinzel,serif}
+header b{font-family:Cinzel,serif;letter-spacing:.08em}nav{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+nav a{color:var(--texto);text-decoration:none;border:1px solid var(--fio);border-radius:999px;padding:5px 12px;font-size:14px}
+main{max-width:1180px;margin:0 auto;padding:18px}
+.card{background:var(--janela);border:1px solid var(--fio);border-radius:14px;padding:16px;margin:14px 0}
+h2{font-family:Cinzel,serif;color:var(--dourado);margin:0 0 10px;font-size:20px}
+.botao{background:var(--dourado);color:#081124;border:0;border-radius:999px;padding:9px 18px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block}
+input,select,textarea{background:var(--campo);color:var(--texto);border:1px solid var(--fio);border-radius:8px;padding:8px;width:100%}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+.item{background:var(--campo);border:1px solid #2a3a63;border-radius:10px;padding:10px}.item a{color:var(--dourado);text-decoration:none;font-weight:600}
+.item small{color:var(--muted);display:block;word-break:break-all}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1;min-width:180px}
+.muted{color:var(--muted)}table{width:100%;border-collapse:collapse;font-size:14px}td,th{border-bottom:1px solid #2a3a63;padding:6px;text-align:left}
+pre{white-space:pre-wrap;background:var(--campo);border-radius:8px;padding:10px;max-height:300px;overflow:auto}
+.ok{color:#8fe3a8}.erro{color:#ff9c9c}
+</style></head><body>
+<header><span class="a">À</span><b>ADM ÀAGORA</b><nav>
+<a href="#beta">Cliente beta</a><a href="#catalogo">Catálogo</a><a href="#jogos">Jogos</a><a href="#editar">Editar conteúdo</a><a href="#config">Configurações</a><a href="#metricas">Métricas</a><a href="#historico">Histórico</a>
+</nav></header><main>
 
-.metricas-resumo{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
-.metrica-numero{background:rgba(10,20,40,.88);border:1px solid rgba(201,162,39,.45);border-radius:14px;padding:14px}
-.metrica-numero b{display:block;color:#fff;font-size:30px;line-height:1}
-.metrica-numero span{color:#9fb6dd;font-size:14px}
-.metricas-controles{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px;margin:14px 0}
-.metricas-controles input,.metricas-controles select,.calc input{width:100%;box-sizing:border-box;background:rgba(10,20,40,.92);color:#dbe7ff;border:1px solid rgba(201,162,39,.45);border-radius:10px;padding:10px;font-size:15px}
-.metricas-grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
-.aplicacao{background:rgba(10,20,40,.88);border:1px solid rgba(159,182,221,.3);border-radius:16px;padding:16px}
-.aplicacao h3{color:#fff;margin:0 0 8px;font-size:19px}
-.aplicacao .formula{display:block;white-space:normal;line-height:1.5;padding:10px;margin:10px 0}
-.aplicacao p{font-size:15px}
-.aplicacao .rotulo{color:#e8c15a;font-weight:700}
-.aplicacao .fonte{color:#9fb6dd;font-size:13px;word-break:break-word}
-.aplicacao .votos{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
-.aplicacao .votos button{background:rgba(16,30,61,.95);color:#dbe7ff;border:1px solid rgba(201,162,39,.55);border-radius:999px;padding:7px 13px;cursor:pointer}
-.aplicacao .votos button[aria-pressed="true"]{background:#c9a227;color:#0a1428;font-weight:700}
-.calc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
-.calc{background:rgba(10,20,40,.88);border:1px solid rgba(159,182,221,.3);border-radius:16px;padding:16px}
-.calc h3{color:#fff;margin-top:0}
-.calc label{display:block;color:#9fb6dd;font-size:14px;margin:8px 0 3px}
-.calc output{display:block;color:#e8c15a;font-size:19px;font-weight:700;line-height:1.45;margin-top:12px}
-/* Layout aprovado por Felipe no print de 24/12: menu lateral fixo com
-   todas as opções e ícones, conteúdo efetivo logo ao lado no topo.
-   Nada de classe de menus gigante empurrando a página para baixo. */
-body{padding-top:0}
-.adm-barra{position:fixed;left:0;top:0;bottom:0;width:96px;max-width:96px;margin:0;
- display:flex;flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:6px;
- padding:10px 8px 18px;overflow-y:auto;overflow-x:hidden;z-index:60;
- background:rgba(8,17,36,.97);border-right:1px solid rgba(201,162,39,.35);
- scrollbar-width:thin;scrollbar-color:rgba(201,162,39,.55) transparent}
-.adm-barra::-webkit-scrollbar{width:6px}
-.adm-barra::-webkit-scrollbar-thumb{background:rgba(201,162,39,.55);border-radius:999px}
-.adm-barra .menu-icone,.adm-barra .logo{display:flex;flex-direction:column;align-items:center;
- justify-content:center;gap:3px;flex:none;width:100%;min-width:0;height:auto;min-height:54px;
- box-sizing:border-box;border-radius:16px;padding:7px 3px;text-align:center}
-.adm-barra .logo{margin-right:0}
-.adm-barra .logo-icone{width:34px;height:34px;min-width:34px;min-height:34px;margin:0;font-size:19px}
-.menu-rotulo{display:block;max-width:100%;font-size:10.5px;line-height:1.15;color:#9fb6dd;
- letter-spacing:.01em;white-space:normal;overflow-wrap:break-word}
-.adm-barra .menu-icone:hover .menu-rotulo,.adm-barra .logo:hover .menu-rotulo{color:#e8c15a}
-main.adm{margin:0 0 0 96px;max-width:1120px;padding:18px 28px 56px}
-/* Abas numa linha só, sem corte e sem rolagem horizontal: a fileira
-   encolhe fonte, respiro e vão conforme a largura, e Deliberar fica
-   alinhada na mesma linha (correção fina de 24/12/2026). */
-nav.abas{flex-wrap:nowrap;overflow:hidden;gap:clamp(3px,.55vw,8px)}
-nav.abas button{flex:1 1 auto;min-width:0;white-space:nowrap;text-align:center;
- padding:7px clamp(3px,.65vw,12px);font-size:clamp(10px,1.32vw,14.5px)}
-@media(max-width:640px){
- nav.abas{flex-wrap:wrap}
- nav.abas button{flex:1 1 29%;font-size:13px;padding:7px 4px}
-}
-#prosa-jogo-balao{left:112px!important}
-#prosa-jogo-painel{left:112px!important}
-@media(max-width:720px){
- .adm-barra{width:76px;max-width:76px;padding:8px 5px 14px}
- main.adm{margin-left:76px;padding:14px 12px 48px}
- .menu-rotulo{font-size:9.5px}
- .adm-barra .menu-icone,.adm-barra .logo{min-height:50px}
- #prosa-jogo-balao{left:92px!important}
- #prosa-jogo-painel{left:92px!important}
-}
-#voltar-topo{position:fixed;right:16px;bottom:16px;z-index:82;display:none;align-items:center;gap:6px;background:rgba(16,30,61,.96);color:#e8c15a;border:1px solid #c9a227;border-radius:999px;padding:10px 16px;cursor:pointer;font-weight:700;font-size:14px;box-shadow:0 10px 28px rgba(0,0,0,.5)}
-#voltar-topo.visivel{display:inline-flex}
-@media(max-width:720px){.metricas-controles{grid-template-columns:1fr}.adm h1{font-size:29px}}
-</style>
-</head>
-<body>
-<nav class="menu-icones adm-barra" aria-label="Acesso completo do Àagora">
-<a class="logo menu-a" href="/" title="Rede social" aria-label="Rede social"><span class="logo-icone" aria-hidden="true">À</span><span class="menu-rotulo">Rede social</span></a>
-<a class="menu-icone" href="/wiki/" title="Wiki" aria-label="Wiki"><svg class="icone-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 4h13a1 1 0 0 1 1 1v14H6a2 2 0 0 1-2-2z"/><path d="M4 17a2 2 0 0 1 2-2h13"/></svg><span class="menu-rotulo">Wiki</span></a>
-<a class="menu-icone" href="/wiki/lore/" title="Lore" aria-label="Lore"><svg class="icone-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 3h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6z"/><path d="M6 3v18M10 8h6M10 12h6"/></svg><span class="menu-rotulo">Lore</span></a>
-<a class="menu-icone" href="/universo/" title="Universo" aria-label="Universo"><svg class="icone-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.7 2.6 4 5.7 4 9s-1.3 6.4-4 9c-2.7-2.6-4-5.7-4-9s1.3-6.4 4-9Z"/></svg><span class="menu-rotulo">Universo</span></a>
-<a class="menu-icone" href="/universo/#carro" title="Carro" aria-label="Carro"><svg class="icone-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g transform="translate(2.6 3.1) scale(.78)"><path d="M5.2 11.2 6.8 6.6c.2-.7.8-1.1 1.5-1.1h7.4c.7 0 1.3.4 1.5 1.1l1.6 4.6"/><path d="M4 11.2h16v5.1c0 .5-.4.9-.9.9H17M4 11.2v5.1c0 .5.4.9.9.9H7"/><circle cx="7.6" cy="14.2" r="1.15"/><circle cx="16.4" cy="14.2" r="1.15"/><path d="M10.2 17.2h3.6M6.4 17.2v1.6M17.6 17.2v1.6"/></g></svg><span class="menu-rotulo">Carro</span></a>
-<a class="menu-icone" href="/universo/#mira" title="Mira" aria-label="Mira"><svg class="icone-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="5.5"/><path d="M12 3.5v3.5M12 17v3.5M3.5 12H7M17 12h3.5"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/></svg><span class="menu-rotulo">Mira</span></a>
-<a class="menu-icone" href="/jogar/" title="Jogar" aria-label="Jogar"><svg class="icone-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7z"/></svg><span class="menu-rotulo">Jogar</span></a>
-<a class="menu-icone" href="/prosa/" title="Prosa" aria-label="Prosa"><svg class="icone-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12.5h5"/></svg><span class="menu-rotulo">Prosa</span></a>
-<a class="menu-icone" href="/paper/" title="Paper" aria-label="Paper"><svg class="icone-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h6M9 16h6"/></svg><span class="menu-rotulo">Paper</span></a>
-<a class="menu-icone" href="/pitch/" title="Pitch" aria-label="Pitch"><svg class="icone-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 19V6M4 19h16"/><path d="M7 15l4-5 3 3 5-7"/></svg><span class="menu-rotulo">Pitch</span></a>
-<a class="menu-icone" href="/atualizacoes/versoes/" title="Versões" aria-label="Versões"><svg class="icone-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 19h16"/></svg><span class="menu-rotulo">Versões</span></a>
-<a class="menu-icone" href="/foruns/" title="Fóruns" aria-label="Fóruns"><svg class="icone-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="8" cy="9" r="3.2"/><circle cx="16.5" cy="10" r="2.6"/><path d="M3.5 19c.8-2.6 2.6-4 4.5-4s3.7 1.4 4.5 4M14.5 15.4c2 .1 3.6 1.4 4.3 3.6"/></svg><span class="menu-rotulo">Fóruns</span></a>
-<a class="menu-icone" href="/duelo/" title="Duelo" aria-label="Duelo"><svg class="icone-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 19L17 7M14 4l6 6M19 5l-4 1 3 3zM5 5l14 14M5 5v4M5 5h4"/></svg><span class="menu-rotulo">Duelo</span></a>
-<a class="menu-icone" href="/autochess/" title="Autochess" aria-label="Autochess"><svg class="icone-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l7.8 4.5v9L12 21l-7.8-4.5v-9z"/><path d="M12 12l7.8-4.5M12 12v9M12 12L4.2 7.5"/></svg><span class="menu-rotulo">Autochess</span></a>
-<a class="menu-icone" href="/age-agora/" title="Age Agora" aria-label="Age Agora"><svg class="icone-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 21V9l3 2V7h3v3l2-2 2 2V7h3v4l3-2v12z"/><path d="M10 21v-4a2 2 0 0 1 4 0v4"/></svg><span class="menu-rotulo">Age Agora</span></a>
-<a class="menu-icone" href="/virada/" title="Virada" aria-label="Virada"><svg class="icone-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 3v5h-5"/></svg><span class="menu-rotulo">Virada</span></a>
-<a class="menu-icone" href="/adm/" title="ADM" aria-label="ADM"><svg class="icone-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg><span class="menu-rotulo">ADM</span></a>
-</nav>
-<main class="adm">
-<h1>ADM Àagora</h1>
-<p class="sub">Dashboard do estúdio: o que Muse está fazendo agora, métricas e fórmulas das aplicações, notificações de 10 em 10 minutos, patch notes geral, Paper e deliberação — monitorar por aqui, sem depender do chat.</p>
-<div class="aviso"><b>Segurança honesta:</b> esta área é <b>oculta</b> (nenhum link público aponta para cá e ela pede para não ser indexada), mas o portal atual é estático e <b>não tem senha de servidor</b> — quem tiver este endereço, abre. Não guarde segredo aqui. Senha de verdade entra com servidor/conta (Supabase) ou com o subdomínio <code>adm.aagoraplay.com.br</code> quando Felipe liberar o DNS. Nada aqui edita conteúdo original: editar carta/texto/lore continua só com aprovação dele.</div>
+<section class="card" id="beta"><h2>Cliente beta</h2>
+<p>Cliente beta <b>1.3.0-beta.1</b>, separado do cliente padrão, com os quatro jogos em <b>1.3.0-beta.5</b> no canal. Instalador de cerca de 131 MB, para Windows. Se o Windows avisar aplicativo sem assinatura: <b>Mais informações</b> e <b>Executar assim mesmo</b>.</p>
+<p><a class="botao" href="https://drive.google.com/file/d/1W2PCQMIyrhKMq4RWuYh8Zfx_Kpm7m-9I/view?usp=drivesdk">Baixar o cliente beta</a></p>
+<p class="muted">Canal congelado até o seu teste. Nada aqui altera o beta.</p></section>
 
-<nav class="abas" aria-label="Áreas do ADM">
-<button type="button" data-aba="dashboard" aria-pressed="true">Dashboard</button>
-<button type="button" data-aba="metricas" aria-pressed="false">Métricas e fórmulas</button>
-<button type="button" data-aba="paper" aria-pressed="false">Paper</button>
-<button type="button" data-aba="patch" aria-pressed="false">Patch notes</button>
-<button type="button" data-aba="lore" aria-pressed="false">Lore</button>
-<button type="button" data-aba="wiki" aria-pressed="false">Wiki</button>
-<button type="button" data-aba="foruns" aria-pressed="false">Fóruns</button>
-<button type="button" data-aba="jogos-godot" aria-pressed="false">Jogos Godot</button>
-<button type="button" data-aba="portal" aria-pressed="false">Portal</button>
-<button type="button" data-aba="controle" aria-pressed="false">Deliberar</button>
-</nav>
+<section class="card" id="catalogo"><h2>Catálogo do portal · 419 páginas</h2>
+<div class="row"><input id="busca" type="search" placeholder="Buscar por título ou endereço…"><select id="secao"><option value="">Todas as seções</option><option value="acontecimentos">acontecimentos</option><option value="adm">adm</option><option value="age-agora">age-agora</option><option value="atualizacoes">atualizacoes</option><option value="autochess">autochess</option><option value="baixar">baixar</option><option value="cartas">cartas</option><option value="comunidade">comunidade</option><option value="criadores">criadores</option><option value="duelo">duelo</option><option value="empresas">empresas</option><option value="foruns">foruns</option><option value="guias">guias</option><option value="home">home</option><option value="jogar">jogar</option><option value="jogos-web">jogos-web</option><option value="lore">lore</option><option value="nacoes">nacoes</option><option value="paper">paper</option><option value="pitch">pitch</option><option value="privacidade">privacidade</option><option value="prosa">prosa</option><option value="termos">termos</option><option value="universo">universo</option><option value="universo-beta">universo-beta</option><option value="virada">virada</option><option value="wiki">wiki</option></select></div>
+<p class="muted" id="contagem"></p><div class="grid" id="lista"></div></section>
 
-<section class="painel ativo" id="painel-dashboard">
-<div class="cartao">
-<h2>Cliente beta para baixar <span class="selo">CLIENTE BETA · interno 1.3.0-beta.1</span></h2>
-<p>Felipe, aqui está o <b>cliente beta</b> com os quatro jogos costurados, para você testar. Ele é separado do cliente padrão do site, que continua como está: pasta, atalho e dados próprios, para os dois conviverem no seu computador. Instalador de cerca de 131 MB, para Windows.</p>
-<p><a class="botao" style="display:inline-block;text-decoration:none" href="https://drive.google.com/file/d/1W2PCQMIyrhKMq4RWuYh8Zfx_Kpm7m-9I/view?usp=drivesdk">Baixar o cliente beta</a></p>
-<ul class="lista">
-<li>Baixe e instale. Se o Windows avisar que o programa não tem assinatura, é o aviso esperado desta versão de teste.</li>
-<li>Abra pelo atalho novo, chamado <b>Àagora Beta</b>, e confira o selo CLIENTE BETA na tela de login.</li>
-<li>Entre com a conta fictícia de teste, a mesma do navegador.</li>
-<li>Na tela <b>JOGAR</b>, escolha dentro do cliente: baixar um jogo só, baixar todos ou não baixar nenhum agora. Nada baixa sozinho.</li>
-<li>Com o jogo baixado, clique em JOGAR no cartão dele: o jogo abre em janela própria, de dentro do cliente beta.</li>
-</ul>
-<p>Os jogos continuam contra o computador, neste aparelho, e a Prosa segue no servidor de teste com contas fictícias. O que você aprovar, barrar ou mandar corrigir aqui é o que depois vai para o cliente padrão.</p>
-</div>
-<div class="cartao">
-<h2>Agora <span class="selo" id="dash-atualizado">carregando…</span></h2>
-<p id="dash-agora" style="font-size:19px">Buscando o status do estúdio…</p>
-<p id="dash-proxima"></p>
-<button class="botao" type="button" id="dash-recarregar">Buscar o status novo do estúdio</button>
-<p>Este botão relê agora o arquivo de status que Muse publica a cada rodada, sem recarregar a página. Ele atualiza o que Muse está fazendo, as notificações, as notas de atualização e a deliberação a partir desse arquivo. A tela também faz essa leitura sozinha a cada minuto.</p>
-</div>
-<div class="cartao">
-<h2>Notificações — de 10 em 10 minutos</h2>
-<p>O que o estúdio fez em cada rodada. Esta tela se atualiza sozinha a cada minuto; o status novo entra a cada rodada de 10 minutos.</p>
-<ul class="lista" id="dash-notificacoes"></ul>
-</div>
-<div class="cartao">
-<h2>Patch notes geral</h2>
-<ul class="lista" id="dash-patch"></ul>
-<p><a href="/atualizacoes/">Todas as atualizações</a> · <a href="/paper/">Fechamentos do Paper (4 em 4 horas)</a></p>
-</div>
-<div class="cartao">
-<h2>Para deliberar</h2>
-<p>Marque aprovado, barrar ou corrigir. Fica salvo neste navegador; copie e cole no chat para Muse executar.</p>
-<div id="dash-deliberar"></div>
-<textarea id="dash-resumo" readonly aria-label="Resumo da deliberação do dashboard"></textarea>
-<button class="botao" type="button" id="dash-copiar">Copiar deliberação</button>
-<p id="dash-copiado" role="status" aria-live="polite"></p>
-</div>
-<div class="cartao">
-<h2>Aguardando Felipe (sem travar o resto)</h2>
-<ul class="lista" id="dash-aguardando"></ul>
-</div>
-</section>
+<section class="card" id="jogos"><h2>Jogos</h2><table><tr><th>Jogo</th><th>Canal beta</th><th>Página</th></tr>
+<tr><td>Disputa Àagora</td><td>1.3.0-beta.5</td><td><a href="/duelo/">/duelo/</a></td></tr>
+<tr><td>Chess Àagora</td><td>1.3.0-beta.5</td><td><a href="/autochess/">/autochess/</a></td></tr>
+<tr><td>Age Àagora</td><td>1.3.0-beta.5</td><td><a href="/age-agora/">/age-agora/</a></td></tr>
+<tr><td>Virada Àagora</td><td>1.3.0-beta.5</td><td><a href="/virada/">/virada/</a></td></tr>
+<tr><td>Universo, carro e Mira</td><td>portal ao vivo</td><td><a href="/universo/">/universo/</a></td></tr></table></section>
 
+<section class="card" id="editar"><h2>Editar conteúdo · fóruns, Lore, Wiki e patch notes</h2>
+<p>Suba uma planilha CSV ou um JSON padronizado, ou cole o conteúdo. O ADM valida campos obrigatórios, slug e duplicados, mostra a prévia e gera o <b>pacote de mudança</b> para aplicar e publicar conferindo ao vivo.</p>
+<p class="muted">Honestidade: o portal é estático e este ADM não tem senha, então nada é gravado direto no site daqui e nenhum segredo mora nesta página. O pacote gerado é o caminho real de publicação.</p>
+<div class="row"><select id="tipo">
+<option value="foruns">Fóruns</option><option value="lore">Lore</option><option value="wiki">Wiki</option>
+<option value="patch-notes">Patch notes</option><option value="cartas">Cartas</option><option value="nacoes-guias-acontecimentos">Nações, guias e acontecimentos</option></select>
+<input id="arquivo" type="file" accept=".csv,.json,.txt"></div>
+<p><button class="botao" id="modelo">Baixar modelo do tipo</button></p>
+<textarea id="entrada" rows="8" placeholder="Cole aqui o CSV ou JSON, ou escolha o arquivo acima."></textarea>
+<p><button class="botao" id="validar">Validar e ver prévia</button> <button class="botao" id="pacote" disabled>Gerar pacote de mudança</button></p>
+<div id="resultado"></div><pre id="previa" hidden></pre></section>
 
-<section class="painel" id="painel-metricas">
-<div class="cartao">
-<h2>Métricas e fórmulas <span class="selo">responsabilidade de Muse</span></h2>
-<p>Felipe não precisa aprovar, barrar nem corrigir fórmula nenhuma. Muse roda as fórmulas, mantém os padrões, procura novas quando necessário e descarta desta lista o que já foi aderido ao motor ou à rotina, porque o motor já executa. Aqui ficam só as propostas ainda em avaliação por Muse.</p>
-<p id="metricas-resumo-texto">Carregando as aplicações medidas…</p>
-<div class="metricas-resumo" id="metricas-numeros" aria-label="Resumo das métricas"></div>
-<div class="metricas-controles">
-<label>Buscar aplicação, fórmula ou resultado<input id="metricas-busca" type="search" placeholder="Ex.: Euler, Duelo, ambiente, Wilson"></label>
-<label>Área<select id="metricas-area"><option value="">Todas</option></select></label>
-<label>Estado<select id="metricas-estado"><option value="">Todos</option></select></label>
-</div>
-<p id="metricas-contagem" role="status" aria-live="polite"></p>
-<div class="metricas-grade" id="metricas-grade"></div>
-<p id="metricas-arquivadas" role="status"></p>
-</div>
-<div class="cartao">
-<h2>Calculadoras do estúdio</h2>
-<p>Troque os números e veja a fórmula responder na hora. Os valores iniciais são os medidos no Àagora.</p>
-<div class="calc-grid">
-<div class="calc"><h3>Euler — forma</h3><code>χ = V − A + F</code>
-<label>Vértices V<input id="calc-euler-v" type="number" value="170"></label>
-<label>Arestas A<input id="calc-euler-a" type="number" value="313"></label>
-<label>Faces F<input id="calc-euler-f" type="number" value="145"></label>
-<output id="calc-euler-out"></output></div>
-<div class="calc"><h3>Grafo — ciclos</h3><code>ciclos = A − V + componentes</code>
-<label>Nós V<input id="calc-grafo-v" type="number" value="453"></label>
-<label>Arestas A<input id="calc-grafo-a" type="number" value="1428"></label>
-<label>Componentes<input id="calc-grafo-c" type="number" value="1"></label>
-<output id="calc-grafo-out"></output></div>
-<div class="calc"><h3>Monte Carlo — viés</h3><code>taxa = vitórias ÷ partidas; Wilson 95%</code>
-<label>Vitórias<input id="calc-mc-v" type="number" value="414"></label>
-<label>Partidas<input id="calc-mc-n" type="number" value="600"></label>
-<label>Taxa justa (%)<input id="calc-mc-justa" type="number" value="50" step="0.1"></label>
-<output id="calc-mc-out"></output></div>
-<div class="calc"><h3>Duelo — distância de rei</h3><code>d = max(|dx|, |dy|)</code>
-<label>dx<input id="calc-rei-x" type="number" value="8"></label>
-<label>dy<input id="calc-rei-y" type="number" value="4"></label>
-<output id="calc-rei-out"></output></div>
-<div class="calc"><h3>Cobertura</h3><code>cobertura = feito ÷ total</code>
-<label>Feito<input id="calc-cob-feito" type="number" value="95"></label>
-<label>Total<input id="calc-cob-total" type="number" value="133"></label>
-<output id="calc-cob-out"></output></div>
-<div class="calc"><h3>Difusão da atmosfera</h3><code>força(k)=inicial×decaimento^k</code>
-<label>Força inicial<input id="calc-dif-inicial" type="number" value="100" step="any"></label>
-<label>Decaimento por passo (0–1)<input id="calc-dif-dec" type="number" value="0.65" step="0.01" min="0" max="1"></label>
-<label>Passos<input id="calc-dif-passos" type="number" value="3" min="0"></label>
-<output id="calc-dif-out"></output></div>
-<div class="calc"><h3>Render — frame e overdraw</h3><code>ms/frame=1000÷fps; fragmentos=pixels×overdraw</code>
-<label>FPS alvo<input id="calc-render-fps" type="number" value="60" min="1"></label>
-<label>Largura CSS<input id="calc-render-w" type="number" value="1920" min="1"></label>
-<label>Altura CSS<input id="calc-render-h" type="number" value="1080" min="1"></label>
-<label>DPR<input id="calc-render-dpr" type="number" value="2" min="0.1" step="0.1"></label>
-<label>Camadas médias (overdraw)<input id="calc-render-over" type="number" value="2" min="0" step="0.1"></label>
-<output id="calc-render-out"></output></div>
-<div class="calc"><h3>Textura — VRAM e LOD</h3><code>VRAM≈w×h×4×4/3 com mips; px=h·H/(2·d·tan(FOV/2))</code>
-<label>Largura da textura<input id="calc-tex-w" type="number" value="2048" min="1"></label>
-<label>Altura da textura<input id="calc-tex-h" type="number" value="2048" min="1"></label>
-<label>Altura do objeto (m)<input id="calc-tex-obj" type="number" value="1.8" min="0.01" step="0.1"></label>
-<label>Distância (m)<input id="calc-tex-dist" type="number" value="10" min="0.1" step="0.5"></label>
-<output id="calc-tex-out"></output></div>
-<div class="calc"><h3>Universo — tiles do viewport</h3><code>faixa por alinhamento: mín ⌈tamanho/tile⌉+2·anel · máx ⌊(tamanho−1)/tile⌋+2+2·anel</code>
-<label>Largura do mundo visível<input id="calc-tile-w" type="number" value="1600" min="1"></label>
-<label>Altura do mundo visível<input id="calc-tile-h" type="number" value="900" min="1"></label>
-<label>Tamanho do tile<input id="calc-tile-size" type="number" value="256" min="1"></label>
-<label>Anel de pré-carga<input id="calc-tile-ring" type="number" value="1" min="0"></label>
-<output id="calc-tile-out"></output></div>
-<div class="calc"><h3>Rede social — score explicável</h3><code>0,42 afinidade+0,28 Wilson inferior+0,22 frescor+0,08 exploração UCB normalizada</code>
-<label>Afinidade (0–1)<input id="calc-social-aff" type="number" value="0.9" min="0" max="1" step="0.01"></label>
-<label>Reações positivas<input id="calc-social-pos" type="number" value="90" min="0"></label>
-<label>Reações totais<input id="calc-social-total" type="number" value="100" min="0"></label>
-<label>Idade (horas)<input id="calc-social-age" type="number" value="2" min="0" step="0.5"></label>
-<label>Vezes mostrado<input id="calc-social-shown" type="number" value="20" min="0"></label>
-<output id="calc-social-out"></output></div>
-</div>
-<p><b>Regra do algoritmo:</b> bloqueio/privacidade e canal do servidor são regra dura antes do score; diversidade MMR reorganiza o resto. Pesos são proposta testada, não consignado.</p>
-</div>
-</section>
+<section class="card" id="config"><h2>Configurações práticas</h2>
+<table><tr><th>Item</th><th>Valor consignado</th><th>Onde muda</th></tr>
+<tr><td>Prévia do link</td><td>Àagora, explore o universo e conheça a comunidade</td><td>home, Jogar e Baixar</td></tr>
+<tr><td>Rede social</td><td>200 caracteres, uma mídia por post, mídia de 6 horas, RIP só num sentido</td><td>motor, por parâmetros</td></tr>
+<tr><td>Identidade</td><td>tarja #081124, fundo #0a1428, janela #101e3d, dourado fino</td><td>portal inteiro</td></tr>
+<tr><td>Paper</td><td>só entrega real, mais novo primeiro</td><td><a href="/paper/">/paper/</a></td></tr>
+<tr><td>Patch notes</td><td>nota registrada antes de publicar versão</td><td><a href="/atualizacoes/">/atualizacoes/</a></td></tr></table>
+<p class="muted">Mudança de configuração entra pelo mesmo caminho: pacote validado, prévia, publicar e conferir ao vivo. Pagamento, conta, DNS e dado real dependem de você.</p></section>
 
-<section class="painel" id="painel-patch">
-<div class="cartao">
-<h2>Patch notes — geral</h2>
-<p>Todas as atualizações publicadas, da mais nova para a mais antiga. O fechamento deliberável de 4 em 4 horas fica no Paper.</p>
-<ul class="lista" id="patch-lista"></ul>
-<p><a href="/atualizacoes/">Página pública de atualizações</a></p>
-</div>
-</section>
+<section class="card" id="metricas"><h2>Métricas em resumo</h2><div id="met" class="muted">Carregando…</div></section>
 
-<section class="painel" id="painel-paper">
-<div class="cartao">
-<h2>Paper — fechamentos a cada quatro horas <span class="selo">deliberar aqui</span></h2>
-<p>Tudo que foi feito entra no fechamento, com prints, endereços das telas e links. Felipe visita pelo Paper e delibera em cada item: aprovado, barrar ou corrigir.</p>
-<p>Endereço direto: <a href="/paper/">https://aagoraplay.com.br/paper/</a></p>
-<iframe class="paper" src="/paper/" title="Paper — fechamentos do Àagora" loading="lazy"></iframe>
-</div>
-</section>
-
-<section class="painel" id="painel-lore">
-<div class="cartao">
-<h2>Gerenciamento da Lore</h2>
-<p>Lore é a história contada do universo, uma por jogo. Aqui ficam os atalhos de controle; texto de lore é conteúdo original e só muda com aprovação de Felipe.</p>
-<div class="grade">
-<a class="atalho" href="/lore/"><b>Lore no portal</b><span>História contada, quatro jogos e âncoras.</span></a>
-<a class="atalho" href="/universo/"><b>Universo</b><span>Globo, 4 regiões conhecidas, mapa e cena das cartas.</span></a>
-<a class="atalho" href="/acontecimentos/"><b>Acontecimentos</b><span>53 mestres como acontecimentos do mundo.</span></a>
-<a class="atalho" href="/nacoes/"><b>Nações</b><span>12 nações, 4 liberadas e 8 em névoa.</span></a>
-<a class="atalho" href="/cartas/"><b>Cartas</b><span>293 cartas: 240 dos decks + 53 mestres.</span></a>
-<a class="atalho" href="/pitch/"><b>Pitch</b><span>Rascunho de apresentação, fora do Google até Felipe aprovar.</span></a>
-</div>
-<ul class="lista">
-<li>Estado: lore das 293 publicada; lore nova é proposta até Felipe consignar.</li>
-<li>Pendente dele: veredito nas marcas das 53 mestres nas 4 regiões e na lore proposta.</li>
-<li>Regra: nenhum nome, lugar ou valor inventado; sem fonte, fica indefinido.</li>
-</ul>
-</div>
-</section>
-
-<section class="painel" id="painel-wiki">
-<div class="cartao">
-<h2>Gerenciamento da Wiki</h2>
-<p>Wiki é o registro bruto de tudo: cartas, valores, regras, tabelas e atualizações. Uma wiki só, sem wiki por jogo.</p>
-<div class="grade">
-<a class="atalho" href="/wiki/"><b>Wiki no portal</b><span>Registro completo absorvido do Drive, nada apagado.</span></a>
-<a class="atalho" href="/guias/"><b>Guias</b><span>Guias dos quatro jogos.</span></a>
-<a class="atalho" href="/atualizacoes/"><b>Atualizações</b><span>Patch notes datadas do portal e dos jogos.</span></a>
-<a class="atalho" href="/cartas/"><b>Cartas (registro)</b><span>Página de cada carta para busca e conferência.</span></a>
-</div>
-<ul class="lista">
-<li>Estado: Wiki publicada em <code>/wiki/</code>; subdomínio <code>wiki.aagoraplay.com.br</code> ainda não está no ar (depende de DNS liberado por Felipe).</li>
-<li>Drive absorvido como registro histórico com selo de versão; físico antigo não vira regra vigente sem consignar.</li>
-<li>Pendente dele: olhar Wiki/Lore a fundo quando quiser; nada aqui cobra leitura.</li>
-</ul>
-</div>
-</section>
-
-<section class="painel" id="painel-foruns">
-<div class="cartao">
-<h2>Fóruns dos quatro jogos <span class="selo">onde a atualização nasce</span></h2>
-<p>Um espaço para cada jogo, endereçado aqui no ADM. <b>Atualização geral da Wiki vale para os quatro jogos</b> e aparece em cada fórum. <b>Atualização só de um jogo nasce no fórum dele</b> e depois entra na Wiki como registro — os outros jogos não mudam. O fórum é onde cada atualização é criada e discutida antes de virar registro.</p>
-<div class="grade">
-<a class="atalho" href="/foruns/"><b>Hub dos fóruns</b><span>Os quatro espaços num lugar só. aagoraplay.com.br/foruns/</span></a>
-<a class="atalho" href="/foruns/duelo/"><b>Fórum do Duelo</b><span>aagoraplay.com.br/foruns/duelo/</span></a>
-<a class="atalho" href="/foruns/age-agora/"><b>Fórum do Age Agora</b><span>aagoraplay.com.br/foruns/age-agora/</span></a>
-<a class="atalho" href="/foruns/autochess/"><b>Fórum do Autochess</b><span>aagoraplay.com.br/foruns/autochess/</span></a>
-<a class="atalho" href="/foruns/virada/"><b>Fórum do Virada</b><span>aagoraplay.com.br/foruns/virada/</span></a>
-</div>
-<ul class="lista">
-<li>Cada fórum tem filtro: <b>Da Wiki (vale p/ todos)</b> · <b>Só do jogo (vai p/ Wiki)</b> · <b>Discussão</b>, criar tópico e responder.</li>
-<li>Estado honesto: sem servidor ainda, tópico criado fica salvo no navegador de quem criou; com a conta real (Supabase), o fórum vira multiusuário.</li>
-<li>Conteúdo original (carta, texto, lore, regra) proposto no fórum só entra no jogo/Wiki com aprovação de Felipe.</li>
-<li>A entrada pública de cada fórum é só pela Wiki do próprio jogo. Página de jogo, página inicial, Lore e menus não linkam fórum, para a discussão nascer no lugar certo e depois entrar na Wiki como registro.</li>
-</ul>
-</div>
-</section>
-
-<section class="painel" id="painel-jogos-godot">
-<div class="cartao">
-<h2>Jogos Godot — gestão <span class="selo">fonte da verdade</span></h2>
-<p>Os quatro jogos refeitos em <b>Godot 4.8</b> são a <b>fonte dos jogos</b> daqui para frente: um projeto separado por jogo (Duelo, Autochess, Age Agora, Virada), dados das cartas na fonte única (293 cartas) e regra consignada na memória/roadmap do controle. O antigo (cliente, Space, projetos separados, executáveis) fica como <b>arquivo histórico consultável, sem apagar nada</b> — inclusive o Drive antigo, que continua intacto.</p>
-<div class="grade">
-<a class="atalho" href="/jogos-web/"><b>Espelho web dos 4 jogos</b><span>Jogar os quatro contra bot no navegador. aagoraplay.com.br/jogos-web/ (protótipo, fora da busca)</span></a>
-<a class="atalho" href="/jogar/"><b>Jogar / baixar cliente</b><span>Download atual continua o cliente; troca só quando o Godot estiver jogável e verificado.</span></a>
-<a class="atalho" href="/universo/"><b>Universo Godot</b><span>Globo, 4 regiões e mapa já publicados.</span></a>
-<a class="atalho" href="/wiki/"><b>Wiki (registro)</b><span>Dados brutos de tudo, absorveu o Drive sem apagar.</span></a>
-</div>
-<ul class="lista">
-<li><b>Estado honesto (2026-12-23):</b> projetos Godot novos dos 4 jogos criados do zero e conferidos só na leitura estática — <b>151/151</b> checagens. O motor Godot <b>não foi executado</b> (trava de segurança de rodar código local): nenhuma partida rodada no Godot ainda, nada consignado.</li>
-<li><b>Espelho web</b> (<code>/jogos-web/</code>): protótipo jogável contra bot para validar dinâmica rápido; <b>sem cartas nem ilustrações reais</b>, sem conta/servidor/save, <code>noindex</code> e fora do sitemap. Regra aprovada nele é proposta até Felipe consignar e entrar no projeto Godot.</li>
-<li><b>Links:</b> portal linka só o publicado e verificado; versão anunciada = registro = manifest. Download atual: cliente Àagora Agora 0.1 (interno 1.2.8) via <code>/baixar/</code>.</li>
-<li><b>Drive antigo:</b> nada apagado nem movido nesta integração. Artes-fonte, executáveis antigos e quarentena seguem como arquivo histórico; exclusão permanente só em lote com Felipe presente — e o pedido vigente é não apagar conteúdo.</li>
-<li><b>Próximo passo:</b> liberar rodar o Godot local para jogar uma partida de cada até o fim (Duelo primeiro); só depois export web/Windows e troca de link do download.</li>
-</ul>
-</div>
-</section>
-
-<section class="painel" id="painel-portal">
-<div class="cartao">
-<h2>Gerenciamento do Portal</h2>
-<p>Funcionamento (código, comportamento, interface) Muse faz, testa e publica; Felipe testa depois e barra se não estiver bom. Conteúdo original só com aprovação prévia.</p>
-<div class="grade">
-<a class="atalho" href="/"><b>Rede social</b><span>Login travado, feed, laterais e balão da Prosa arrastável.</span></a>
-<a class="atalho" href="/prosa/"><b>Prosa</b><span>Tela de conversa tipo Messenger, amigos e expandir.</span></a>
-<a class="atalho" href="/jogar/"><b>Jogar</b><span>Baixar o cliente, prints dos quatro jogos.</span></a>
-<a class="atalho" href="/baixar/"><b>Baixar</b><span>Download do cliente.</span></a>
-<a class="atalho" href="/duelo/"><b>Duelo</b><span>Página do jogo original.</span></a>
-<a class="atalho" href="/age-agora/"><b>Age Agora</b><span>Página do TCG de batalha.</span></a>
-<a class="atalho" href="/autochess/"><b>Autochess</b><span>Página do tabuleiro de composições.</span></a>
-<a class="atalho" href="/virada/"><b>Virada</b><span>Página do jogo de signos.</span></a>
-<a class="atalho" href="/empresas/"><b>Empresas</b><span>Parceiros opt-in, sem anúncio imposto.</span></a>
-<a class="atalho" href="/criadores/"><b>Criadores</b><span>Criadores e comunidade.</span></a>
-</div>
-<ul class="lista">
-<li>HTTPS válido no domínio; não editar o Registro.br de novo.</li>
-<li>Conta real, amigos de verdade e mídia no feed dependem de servidor (Supabase) — decisão/conta de Felipe, sem fingir.</li>
-<li>Busca/Google: páginas de cartas, nações, acontecimentos, guias e patch notes publicadas; indexação e Search Console dependem da conta dele.</li>
-</ul>
-</div>
-</section>
-
-<section class="painel" id="painel-controle">
-<div class="cartao">
-<h2>Controle e deliberação</h2>
-<p>A pauta é de Muse: criar, seguir e cobrar pendência é trabalho interno. Felipe só olha o pronto e delibera. Anotações abaixo ficam só neste navegador.</p>
-<label for="notas">Notas de deliberação (só neste navegador)</label>
-<textarea id="notas" placeholder="Ex.: Paper aprovado; corrigir o balão da Prosa; lore proposta barrada..."></textarea>
-<button class="botao" type="button" id="copiar">Copiar para colar no chat</button>
-<p id="copiado" role="status" aria-live="polite"></p>
-<ul class="lista">
-<li>Fechamento do Paper a cada quatro horas, com prints e links.</li>
-<li>Atualização de 10 em 10 minutos dizendo o que Muse está fazendo agora.</li>
-<li>Permissão necessária é trazida de imediato, facilitada; nada fica travado esperando.</li>
-<li>Pagamento, conta nova, exclusão, DNS e dado real: só com Felipe.</li>
-</ul>
-</div>
-</section>
+<section class="card" id="historico"><h2>Histórico</h2><div id="hist" class="muted">Pacotes gerados neste navegador aparecem aqui. Desfazer é gerar o pacote inverso e publicar conferindo ao vivo.</div></section>
 </main>
-<button type="button" id="voltar-topo" aria-label="Voltar para o topo da página">↑ Voltar ao topo</button>
 <script>
-(function(){
-var botoes=document.querySelectorAll('nav.abas button');
-function abrir(nome){
-  botoes.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.aba===nome?'true':'false');});
-  document.querySelectorAll('section.painel').forEach(function(s){s.classList.toggle('ativo',s.id==='painel-'+nome);});
-  try{history.replaceState(null,'','#'+nome);}catch(e){}
-}
-botoes.forEach(function(b){b.addEventListener('click',function(){abrir(b.dataset.aba);});});
-var inicial=(location.hash||'').replace('#','');
-if(['dashboard','metricas','paper','patch','lore','wiki','foruns','jogos-godot','portal','controle'].indexOf(inicial)>=0)abrir(inicial);
-var notas=document.getElementById('notas');
-try{notas.value=localStorage.getItem('aagora-adm-notas')||'';}catch(e){}
-notas.addEventListener('input',function(){try{localStorage.setItem('aagora-adm-notas',notas.value);}catch(e){}});
-function copiarNotas(){
-  var texto='Deliberação ADM Àagora:\n'+notas.value;
-  var aviso=document.getElementById('copiado');
-  function feito(){aviso.textContent='Copiado. Cola no chat para Muse executar.';}
-  function falhou(){notas.select();aviso.textContent='Não consegui copiar automaticamente. O texto ficou selecionado para você copiar com Ctrl+C e colar no chat.';}
-  function reserva(){try{if(document.execCommand('copy'))feito();else falhou();}catch(e){falhou();}}
-  notas.select();
-  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(texto).then(feito,reserva);}
-  else reserva();
-}
-document.getElementById('copiar').addEventListener('click',copiarNotas);
-})();
-
-// Dashboard: status ao vivo de status.json (atualizado a cada rodada de 10 min)
-(function(){
-function esc(t){var d=document.createElement('div');d.textContent=t==null?'':String(t);return d.innerHTML;}
-function lista(v){return Array.isArray(v)?v:[];}
-function objeto(v){return v&&typeof v==='object'&&!Array.isArray(v)?v:{};}
-function textoLimpo(v){return typeof v==='string'?v.trim():'';}
-function linkValido(v){if(typeof v!=='string')return '';var t=v.trim();if(!t||/[\s"'<>\\]/.test(t))return '';if(t.charAt(0)==='/'&&t.charAt(1)!=='/')return t;if(t.indexOf('https://')===0)return t;if(/^#[A-Za-z]/.test(t))return t;return '';}
-function li(html){var e=document.createElement('li');e.innerHTML=html;return e;}
-function horaValida(v){var m=typeof v==='string'?v.trim().match(/^(\d{1,2}):(\d{2})$/) :null;if(!m||+m[1]>23||+m[2]>59)return '';return ('0'+m[1]).slice(-2)+':'+m[2];}
-function horaNotificacao(x){var h=x?horaValida(x.hora):'';if(h)return h;var q=x&&x.quando?new Date(x.quando):null;if(!q||isNaN(q.getTime()))return '';return q.toLocaleTimeString('pt-BR',{timeZone:'America/Sao_Paulo',hour:'2-digit',minute:'2-digit',hour12:false});}
-function instanteNotificacao(x,base){var q=x&&x.quando?new Date(x.quando):null;if(q&&!isNaN(q.getTime()))return q.getTime();var h=x?horaValida(x.hora):'';if(!h)return -Infinity;var b=base&&!isNaN(base.getTime())?new Date(base):new Date();var partes={};new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).formatToParts(b).forEach(function(p){partes[p.type]=p.value;});var deslocamento=Date.UTC(+partes.year,+partes.month-1,+partes.day,+partes.hour,+partes.minute,+partes.second)-Math.floor(b.getTime()/1000)*1000;var instante=Date.UTC(+partes.year,+partes.month-1,+partes.day,+h.slice(0,2),+h.slice(3,5))-deslocamento;if(instante>b.getTime()+5*60000)instante-=86400000;return instante;}
-function ordenarNotificacoes(itens,atualizadoEm){var base=atualizadoEm?new Date(atualizadoEm):null;return lista(itens).map(function(x,i){return{x:x,i:i,t:instanteNotificacao(x,base)};}).sort(function(a,b){return b.t-a.t||a.i-b.i;}).map(function(o){return o.x;});}
-function instantePatch(x){x=objeto(x);var q=x.quando?new Date(x.quando):null;if(q&&!isNaN(q.getTime()))return q.getTime();var d=textoLimpo(x.data);if(/^\d{4}-\d{2}-\d{2}$/.test(d)){var t=Date.parse(d+'T12:00:00-03:00');if(!isNaN(t))return t;}return -Infinity;}
-function ordenarPatchNotes(itens){return lista(itens).map(function(x,i){return{x:x,i:i,t:instantePatch(x)};}).sort(function(a,b){return b.t-a.t||a.i-b.i;}).map(function(o){return o.x;});}
-function textoProximoFechamentoPaper(agora){
-  var partes={};
-  new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(agora||new Date()).forEach(function(x){partes[x.type]=x.value;});
-  var minutos=(+partes.hour)*60+(+partes.minute);
-  var horarios=[2,6,10,14,18,22];
-  for(var i=0;i<horarios.length;i++){
-    if(horarios[i]*60+15>minutos)return partes.day+'/'+partes.month+' às '+('0'+horarios[i]).slice(-2)+'h15';
-  }
-  var amanha=new Date(Date.UTC(+partes.year,+partes.month-1,+partes.day+1));
-  return ('0'+amanha.getUTCDate()).slice(-2)+'/'+('0'+(amanha.getUTCMonth()+1)).slice(-2)+' às 02h15';
-}
-function textoAtualizado(atualizadoEm){var q=atualizadoEm?new Date(atualizadoEm):null;if(!q||isNaN(q.getTime()))return 'atualização sem data válida';return 'atualizado '+q.toLocaleString('pt-BR',{timeZone:'America/Sao_Paulo',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});}
-function textoProximaAtualizacao(atualizadoEm,agora){var q=atualizadoEm?new Date(atualizadoEm):null;if(!q||isNaN(q.getTime()))return 'a cada 10 minutos, em rodada automática do estúdio';var a=agora&&!isNaN(agora.getTime())?agora:new Date();var proxima=new Date(q.getTime()+10*60000);var hora=proxima.toLocaleTimeString('pt-BR',{timeZone:'America/Sao_Paulo',hour:'2-digit',minute:'2-digit',hour12:false});if(proxima.getTime()>a.getTime())return 'por volta das '+hora+', no horário de São Paulo';var atraso=Math.floor((a.getTime()-q.getTime())/60000);return 'rodada seguinte a caminho, porque a última atualização foi há '+atraso+' '+(atraso===1?'minuto':'minutos');}
-function votosValidos(v){var o=objeto(v),r={};Object.keys(o).forEach(function(k){if(['aprovado','barrar','corrigir'].indexOf(o[k])>=0)r[k]=o[k];});return r;}
-var votos={};try{votos=votosValidos(JSON.parse(localStorage.getItem('aagora-adm-dashboard-votos')||'{}'));}catch(e){}
-function resumo(itens){
-  var linhas=['Deliberação do dashboard ADM Àagora:'];
-  lista(itens).forEach(function(it){it=objeto(it);var nome=textoLimpo(it.item);if(!nome)return;linhas.push('- '+nome+': '+(votos[it.item]||'sem deliberação'));});
-  var r=document.getElementById('dash-resumo');if(r)r.value=linhas.join('\n');
-  try{localStorage.setItem('aagora-adm-dashboard-votos',JSON.stringify(votos));}catch(e){}
-}
-var ultimoStatus=null;var ultimoStatusTexto='';
-function atualizarLinhaTempo(d){
-  document.getElementById('dash-proxima').textContent='Próxima atualização: '+textoProximaAtualizacao(d.atualizado_em)+' · Próximo fechamento do Paper: '+textoProximoFechamentoPaper()+' (fechamento de quatro em quatro horas)';
-}
-function renderStatus(d,forcar){
-  d=objeto(d);
-  var textoStatus=JSON.stringify(d);
-  if(!forcar&&textoStatus===ultimoStatusTexto){document.getElementById('dash-atualizado').textContent=textoAtualizado(d.atualizado_em);atualizarLinhaTempo(d);return;}
-  ultimoStatusTexto=textoStatus;
-  ultimoStatus=d;
-  document.getElementById('dash-agora').textContent=textoLimpo(d.agora_fazendo);
-  document.getElementById('dash-atualizado').textContent=textoAtualizado(d.atualizado_em);
-  atualizarLinhaTempo(d);
-  var n=document.getElementById('dash-notificacoes');n.innerHTML='';
-  ordenarNotificacoes(d.notificacoes,d.atualizado_em).forEach(function(x){x=objeto(x);var texto=textoLimpo(x.texto);if(!texto)return;var h=horaNotificacao(x);n.appendChild(li((h?'<b>'+esc(h)+'</b> — ':'')+esc(texto)+(linkValido(x.link)?' <a href="'+esc(linkValido(x.link))+'">abrir</a>':'')));});
-  var pl=document.getElementById('dash-patch');pl.innerHTML='';
-  var pl2=document.getElementById('patch-lista');pl2.innerHTML='';
-  ordenarPatchNotes(d.patch_notes).forEach(function(x){x=objeto(x);var q=x.quando?new Date(x.quando):null;var data=textoLimpo(x.data)||(q&&!isNaN(q.getTime())?q.toLocaleString('pt-BR',{timeZone:'America/Sao_Paulo',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):'');var titulo=textoLimpo(x.titulo)||textoLimpo(x.texto);if(!titulo)return;var h=(data?'<b>'+esc(data)+'</b> — ':'')+(linkValido(x.link)?'<a href="'+esc(linkValido(x.link))+'">'+esc(titulo)+'</a>':esc(titulo));pl.appendChild(li(h));pl2.appendChild(li(h));});
-  var ag=document.getElementById('dash-aguardando');ag.innerHTML='';
-  lista(d.aguardando_felipe).forEach(function(x){var texto=textoLimpo(x);if(!texto)return;ag.appendChild(li(esc(texto)));});
-  var caixa=document.getElementById('dash-deliberar');caixa.innerHTML='';
-  lista(d.deliberar).forEach(function(it){it=objeto(it);var nomeItem=textoLimpo(it.item);if(!nomeItem)return;
-    var div=document.createElement('div');div.style.margin='10px 0';
-    div.innerHTML='<b>'+esc(nomeItem)+'</b> '+(linkValido(it.link)?'<a href="'+esc(linkValido(it.link))+'">abrir</a> ':'');
-    ['aprovado','barrar','corrigir'].forEach(function(op){
-      var b=document.createElement('button');b.type='button';b.textContent=op;b.className='botao';b.style.margin='2px';
-      b.setAttribute('aria-pressed',votos[it.item]===op?'true':'false');
-      if(votos[it.item]!==op){b.style.background='rgba(10,20,40,.9)';b.style.color='#dbe7ff';b.style.border='1px solid rgba(201,162,39,.55)';}
-      b.addEventListener('click',function(){if(votos[it.item]===op)delete votos[it.item];else votos[it.item]=op;renderStatus(d,true);});
-      div.appendChild(b);
-    });
-    caixa.appendChild(div);
-  });
-  resumo(d.deliberar);
-}
-function carregarStatus(){
-  fetch('/adm/status.json?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('status '+r.status);return r.json();}).then(renderStatus)
-  .catch(function(){
-    if(ultimoStatus){
-      var selo=document.getElementById('dash-atualizado');
-      if(selo.textContent.indexOf('última leitura')<0)selo.textContent+=' — nova busca falhou, mostrando a última leitura';
-    }else{
-      document.getElementById('dash-agora').textContent='Não consegui buscar o status agora. Tente o botão de atualizar da página.';
-    }
-  });
-}
-document.getElementById('dash-recarregar').addEventListener('click',carregarStatus);
-function copiarTexto(campo,aviso){
-  function feito(){document.getElementById(aviso).textContent='Copiado. Cola no chat para Muse executar.';}
-  function falhou(){campo.select();document.getElementById(aviso).textContent='Não consegui copiar automaticamente. O texto ficou selecionado para você copiar com Ctrl+C e colar no chat.';}
-  function reserva(){try{if(document.execCommand('copy'))feito();else falhou();}catch(e){falhou();}}
-  campo.select();
-  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(campo.value).then(feito,reserva);}
-  else reserva();
-}
-document.getElementById('dash-copiar').addEventListener('click',function(){
-  copiarTexto(document.getElementById('dash-resumo'),'dash-copiado');
-});
-carregarStatus();setInterval(carregarStatus,60000);
-function opcoes(id,valores){
- var sel=document.getElementById(id),atual=sel.value;
- sel.innerHTML='<option value="">'+(id==='metricas-area'?'Todas':'Todos')+'</option>';
- valores.forEach(function(v){var o=document.createElement('option');o.value=v;o.textContent=v;sel.appendChild(o);});
- sel.value=atual;
-}
+const CATALOGO=[{"path": "/", "title": "Àagora, explore o universo e conheça a comunidade", "sec": "home"}, {"path": "/acontecimentos/", "title": "Acontecimentos do Àagora — as 53 cartas mestres | Àagora Play", "sec": "acontecimentos"}, {"path": "/acontecimentos/a-01-levantamento/", "title": "Levantamento — acontecimento A-01 do Àagora | Àagora Play", "sec": "acontecimentos"}, {"path": "/acontecimentos/a-02-mobilizacao-rapida/", "title": "Mobilização Rápida — acontecimento A-02 do Àagora | Àagora Play", "sec": "acontecimentos"}, {"path": "/acontecimentos/a-03-reforco-institucional/", "title": "Reforço Institucional — acontecimento A-03 do Àagora | Àagora Play", "sec": "acontecimentos"}, {"path": "/acontecimentos/a-04-articulacao/", "title": "Articulação — acontecimento A-04 do Àagora | Àagora Play", "sec": "acontecimentos"}, {"path": "/acontecimentos/a-05-fact-checking/", "title": "Fact-checking — acontecimento A-05 do Àagora | Àagora Play", "sec": "acontecimentos"}, {"path": "/acontecimentos/a-06-contra-ataque/", "title": "Contra-ataque — acontecimento A-06 do Àagora | Àagora Play", "sec": "acontecimentos"}, {"path": "/acontecimentos/a-07-recurso-juridico/", "title": "Recurso Jurídico — acontecimento A-07 do Àagora | Àagora Play", "sec": "acontecimentos"}, {"path": "/acontecimentos/a-08-campanha-territorial/", "title": "Campanha Territorial — acontecimento A-08 do Àagora | Àagora Play", "sec": "acontecimentos"}, {"path": "/acontecimentos/a-09-auditoria/", "title": "Auditoria — acontecimento A-09 do Àagora | Àagora Play", "sec": "acontecimentos"}, {"path": "/acontecimentos/d-01-reforma-administrativa/", "title": "Reforma Administrativa — acontecimento D-01 do Àagora | Àagora Play", "sec": "acontecimentos"}, {"path": "/acontecimentos/d-02-acordo-partidario/", "title": "Acordo Partidário — acontecimento D-02 do Àagora | Àagora Play", "sec": "acontecimentos"}, {"path": "/acontecimentos/d-03-ampliacao-de-base/", "title": "Ampliação de Base — acontecimento D-03 do Àagora | Àagora Play", "sec": "acontecimentos"}, {"path": "/acontecimentos/d-04-campanha-nacional/", "title": "Campanha Nacional — acontecimento D-04 do Àagora | Àagora Play", "sec": "acontecimentos"}, {"path": "/acontecimentos/d-05-rede-de-comunicacao/", "title": "Rede de Comunicação — acontecimento D-05 do Àagora | Àagora Play", "sec": "acontecimentos"}, {"path": "/acontecimentos/d-06-assessoria-de-imprensa/", "title": "Assessoria de Imprensa — acontecimento D-06 do Àagora | Àagora Play", "sec": "acontecimentos"}, {"path": "/acontecimentos/d-07-corpo-juridico/", "title": "Corpo Jurídico — acontecimento D-07 do Àagora | Àagora Play", "sec": "acontecimentos"}, {"path": "/acontecimentos/d-08-operacao-de-inteligencia/", "title": "Operação de Inteligência — acontecimento D-08 do Àagora | Àagora Play", "sec": "acontecimentos"}, {"path": "/acontecimentos/d-09-fundo-de-campanha/", "title": "Fundo de Campanha — acontecimento D-09 do Àagora | Àagora Play", "sec": "acontecimentos"}, {"path": "/acontecimentos/d-10-emergencia-institucional/", "title": "Emergência Institucional — acontecimento D-10 do Àagora | Àagora Play", "sec": "acontecimentos"}, {"path": "/acontecimentos/e-01-crise-economica/", "title": "Crise Econômica — acontecimento E-01 do Àagora | Àagora Play", "sec": "acontecimentos"}, {"path": "/acontecimentos/e-02-greve-ou-paralisacao/", "title": "Greve ou Paralisação — acontecimento E-02 do Àagora | Àagora Play", "sec": "acontecimentos"}, {"path": "/acontecimentos/e-03-eleicao-surpresa/", "title": "Eleição Surpresa — acontecimento E-03 do Àagora | Àagora Play", "sec": "acontecimentos"}, {"path": "/acontecimentos/e-04-plebiscito/", "title": "Plebiscito — acontecimento E-04 do Àagora | Àagora Play", "sec": "acontecimentos"}, {"path": "/acontecimentos/e-05-mobilizacao-nacional/", "title": "Mobilização Nacional — acontecimento E-05 do Àagora | Àagora Play", "sec": "acontecimentos"}, {"path": "/acontecimentos/e-06-panelaco-digital/", "title": "Panelaço Digital — acontecimento E-06 do Àagora | Àagora Play", "sec": "acontecimentos"}, {"path": "/acontecimentos/e-07-reforma-institucional/", "title": "Reforma Institucional — acontecimento E-07 do Àagora | Àagora Play", "sec": "acontecimentos"}, {"path": "/acontecimentos/e-08-decisao-judicial/", "title": "Decisão Judicial — acontecimento E-08 do Àagora | Àagora Play", "sec": "acontecimentos"}, {"path": "/acontecimentos/e-09-escassez-de-recursos/", "title": "Escassez de Recursos — acontecimento E-09 do Àagora | Àagora Play", "sec": "acontecimentos"}, {"path": "/acontecimentos/e-10-cade-o-dinheiro/", "title": "Cadê o Dinheiro? — acontecimento E-10 do Àagora | Àagora Play", "sec": "acontecimentos"}, {"path": "/acontecimentos/e-11-acordo-de-bastidores/", "title": "Acordo de Bastidores — acontecimento E-11 do Àagora | Àagora Play", "sec": "acontecimentos"}, {"path": "/acontecimentos/e-12-vazamento-em-massa/", "title": "Vazamento em Massa — acontecimento E-12 do Àagora | Àagora Play", "sec": "acontecimentos"}, {"path": "/acontecimentos/r-01-virada-de-base/", "title": "Virada de Base — acontecimento R-01 do Àagora | Àagora Play", "sec": "acontecimentos"}, {"path": "/acontecimentos/r-02-dissidencia-interna/", "title": "Dissidência Interna — acontecimento R-02 do Àagora | Àagora Play", "sec": "acontecimentos"}, {"path": "/acontecimentos/r-03-frente-unica/", "title": "Frente Única — acontecimento R-03 do Àagora | Àagora Play", "sec": "acontecimentos"}, {"path": "/acontecimentos/r-04-mudanca-de-regra/", "title": "Mudança de Regra — acontecimento R-04 do Àagora | Àagora Play", "sec": "acontecimentos"}, {"path": "/acontecimentos/r-05-mandato-questionado/", "title": "Mandato Questionado — acontecimento R-05 do Àagora | Àagora Play", "sec": "acontecimentos"}, {"path": "/acontecimentos/r-06-eleicao-antecipada/", "title": "Eleição Antecipada — acontecimento R-06 do Àagora | Àagora Play", "sec": "acontecimentos"}, {"path": "/acontecimentos/r-07-anistia-politica/", "title": "Anistia Política — acontecimento R-07 do Àagora | Àagora Play", "sec": "acontecimentos"}, {"path": "/acontecimentos/r-08-pauta-bomba/", "title": "Pauta Bomba — acontecimento R-08 do Àagora | Àagora Play", "sec": "acontecimentos"}, {"path": "/acontecimentos/r-09-contraofensiva-midiatica/", "title": "Contraofensiva Midiática — acontecimento R-09 do Àagora | Àagora Play", "sec": "acontecimentos"}, {"path": "/acontecimentos/r-10-reconfiguracao-institucional/", "title": "Reconfiguração Institucional — acontecimento R-10 | Àagora Play", "sec": "acontecimentos"}, {"path": "/acontecimentos/r-11-reviravolta-de-ultima-hora/", "title": "Reviravolta de Última Hora — acontecimento R-11 | Àagora Play", "sec": "acontecimentos"}, {"path": "/acontecimentos/r-12-bad-trip-institucional/", "title": "Bad Trip Institucional — acontecimento R-12 do Àagora | Àagora Play", "sec": "acontecimentos"}, {"path": "/acontecimentos/s-01-documento-vazado/", "title": "Documento Vazado — acontecimento S-01 do Àagora | Àagora Play", "sec": "acontecimentos"}, {"path": "/acontecimentos/s-02-contradicao-publica/", "title": "Contradição Pública — acontecimento S-02 do Àagora | Àagora Play", "sec": "acontecimentos"}, {"path": "/acontecimentos/s-03-conflito-de-interesses/", "title": "Conflito de Interesses — acontecimento S-03 do Àagora | Àagora Play", "sec": "acontecimentos"}, {"path": "/acontecimentos/s-04-operacao-investigativa/", "title": "Operação Investigativa — acontecimento S-04 do Àagora | Àagora Play", "sec": "acontecimentos"}, {"path": "/acontecimentos/s-05-depoimento-explosivo/", "title": "Depoimento Explosivo — acontecimento S-05 do Àagora | Àagora Play", "sec": "acontecimentos"}, {"path": "/acontecimentos/s-06-denuncia-anonima/", "title": "Denúncia Anônima — acontecimento S-06 do Àagora | Àagora Play", "sec": "acontecimentos"}, {"path": "/acontecimentos/s-07-acusacao-cruzada/", "title": "Acusação Cruzada — acontecimento S-07 do Àagora | Àagora Play", "sec": "acontecimentos"}, {"path": "/acontecimentos/s-08-repercussao-nacional/", "title": "Repercussão Nacional — acontecimento S-08 do Àagora | Àagora Play", "sec": "acontecimentos"}, {"path": "/acontecimentos/s-09-alianca-rompida/", "title": "Aliança Rompida — acontecimento S-09 do Àagora | Àagora Play", "sec": "acontecimentos"}, {"path": "/acontecimentos/s-10-interceptacao/", "title": "Interceptação — acontecimento S-10 do Àagora | Àagora Play", "sec": "acontecimentos"}, {"path": "/adm/", "title": "ADM — Àagora", "sec": "adm"}, {"path": "/age-agora/", "title": "Age Agora — Batalha de cartas do Àagora | Àagora Play", "sec": "age-agora"}, {"path": "/atualizacoes/", "title": "Atualizações e patch notes — Àagora Play", "sec": "atualizacoes"}, {"path": "/atualizacoes/2026-12-21-portal-e-dominio/", "title": "Portal no aagoraplay.com.br — patch notes 2026-12-21 | Àagora Play", "sec": "atualizacoes"}, {"path": "/atualizacoes/2026-12-22-laterais-feed-e-prosa/", "title": "Laterais, feed 760px e Prosa — patch notes 2026-12-22 | Àagora Play", "sec": "atualizacoes"}, {"path": "/atualizacoes/2026-12-22-universo-mapa-wiki-e-lore/", "title": "Universo, Wiki e Lore — patch notes 2026-12-22 | Àagora Play", "sec": "atualizacoes"}, {"path": "/atualizacoes/2026-12-23-acontecimentos-guias-e-patch-notes/", "title": "Acontecimentos e guias — patch notes 2026-12-23 | Àagora Play", "sec": "atualizacoes"}, {"path": "/atualizacoes/2026-12-23-cartas-e-nacoes-na-busca/", "title": "293 cartas e 12 nações — patch notes 2026-12-23 | Àagora Play", "sec": "atualizacoes"}, {"path": "/atualizacoes/2026-12-23-https-e-seo-do-portal/", "title": "HTTPS e SEO do portal — patch notes 2026-12-23 | Àagora Play", "sec": "atualizacoes"}, {"path": "/atualizacoes/versoes/", "title": "Notas de atualização por versão — Àagora Play", "sec": "atualizacoes"}, {"path": "/autochess/", "title": "Autochess do Àagora — estratégia automática | Àagora Play", "sec": "autochess"}, {"path": "/baixar/", "title": "Àagora, explore o universo e conheça a comunidade", "sec": "baixar"}, {"path": "/baixar/cliente/", "title": "Instalar pelo cliente Àagora", "sec": "baixar"}, {"path": "/cartas/", "title": "Cartas do Àagora — as 293 cartas dos 12 decks e mestres | Àagora Play", "sec": "cartas"}, {"path": "/cartas/a-01-levantamento/", "title": "Levantamento (A-01) — Carta mestre do Àagora | Àagora Play", "sec": "cartas"}, {"path": "/cartas/a-02-mobilizacao-rapida/", "title": "Mobilização Rápida (A-02) — Carta mestre do Àagora | Àagora Play", "sec": "cartas"}, {"path": "/cartas/a-03-reforco-institucional/", "title": "Reforço Institucional (A-03) — Carta mestre do Àagora | Àagora Play", "sec": "cartas"}, {"path": "/cartas/a-04-articulacao/", "title": "Articulação (A-04) — Carta mestre do Àagora | Àagora Play", "sec": "cartas"}, {"path": "/cartas/a-05-fact-checking/", "title": "Fact-checking (A-05) — Carta mestre do Àagora | Àagora Play", "sec": "cartas"}, {"path": "/cartas/a-06-contra-ataque/", "title": "Contra-ataque (A-06) — Carta mestre do Àagora | Àagora Play", "sec": "cartas"}, {"path": "/cartas/a-07-recurso-juridico/", "title": "Recurso Jurídico (A-07) — Carta mestre do Àagora | Àagora Play", "sec": "cartas"}, {"path": "/cartas/a-08-campanha-territorial/", "title": "Campanha Territorial (A-08) — Carta mestre do Àagora | Àagora Play", "sec": "cartas"}, {"path": "/cartas/a-09-auditoria/", "title": "Auditoria (A-09) — Carta mestre do Àagora | Àagora Play", "sec": "cartas"}, {"path": "/cartas/br-1964-01-ordem-unida/", "title": "Ordem Unida — Carta 01 de BR-1964 | Àagora Play", "sec": "cartas"}, {"path": "/cartas/br-1964-02-doutrina/", "title": "Doutrina — Carta 02 de BR-1964 | Àagora Play", "sec": "cartas"}, {"path": "/cartas/br-1964-03-inquerito-sigiloso/", "title": "Inquérito Sigiloso — Carta 03 de BR-1964 | Àagora Play", "sec": "cartas"}, {"path": "/cartas/br-1964-04-censura-previa/", "title": "Censura Prévia — Carta 04 de BR-1964 | Àagora Play", "sec": "cartas"}, {"path": "/cartas/br-1964-05-rondas/", "title": "Rondas — Carta 05 de BR-1964 | Àagora Play", "sec": "cartas"}, {"path": "/cartas/br-1964-06-comando-unificado/", "title": "Comando Unificado — Carta 06 de BR-1964 | Àagora Play", "sec": "cartas"}, {"path": "/cartas/br-1964-07-parada-civica/", "title": "Parada Cívica — Carta 07 de BR-1964 | Àagora Play", "sec": "cartas"}, {"path": "/cartas/br-1964-08-pronunciamento-oficial/", "title": "Pronunciamento Oficial — Carta 08 de BR-1964 | Àagora Play", "sec": "cartas"}, {"path": "/cartas/br-1964-09-disciplina-de-quartel/", "title": "Disciplina de Quartel — Carta 09 de BR-1964 | Àagora Play", "sec": "cartas"}, {"path": "/cartas/br-1964-10-triagem/", "title": "Triagem — Carta 10 de BR-1964 | Àagora Play", "sec": "cartas"}, {"path": "/cartas/br-1964-11-dossie-reservado/", "title": "Dossiê Reservado — Carta 11 de BR-1964 | Àagora Play", "sec": "cartas"}, {"path": "/cartas/br-1964-12-ficha-corrida/", "title": "Ficha Corrida — Carta 12 de BR-1964 | Àagora Play", "sec": "cartas"}, {"path": "/cartas/br-1964-13-delacao-dirigida/", "title": "Delação Dirigida — Carta 13 de BR-1964 | Àagora Play", "sec": "cartas"}, {"path": "/cartas/br-1964-14-vigilancia/", "title": "Vigilância — Carta 14 de BR-1964 | Àagora Play", "sec": "cartas"}, {"path": "/cartas/br-1964-15-interrogatorio/", "title": "Interrogatório — Carta 15 de BR-1964 | Àagora Play", "sec": "cartas"}, {"path": "/cartas/br-1964-16-estado-de-excecao/", "title": "Estado de Exceção — Carta 16 de BR-1964 | Àagora Play", "sec": "cartas"}, {"path": "/cartas/br-1964-17-decreto/", "title": "Decreto — Carta 17 de BR-1964 | Àagora Play", "sec": "cartas"}, {"path": "/cartas/br-1964-18-operacao-limpeza/", "title": "Operação Limpeza — Carta 18 de BR-1964 | Àagora Play", "sec": "cartas"}, {"path": "/cartas/br-1964-19-habeas-negado/", "title": "Habeas Negado — Carta 19 de BR-1964 | Àagora Play", "sec": "cartas"}, {"path": "/cartas/br-1964-20-cadeia-de-comando/", "title": "Cadeia de Comando — Carta 20 de BR-1964 | Àagora Play", "sec": "cartas"}, {"path": "/cartas/comunista-01-assembleia-popular/", "title": "Assembleia Popular — Carta 01 de Comunista | Àagora Play", "sec": "cartas"}, {"path": "/cartas/comunista-02-celula-de-bairro/", "title": "Célula de Bairro — Carta 02 de Comunista | Àagora Play", "sec": "cartas"}, {"path": "/cartas/comunista-03-formacao-politica/", "title": "Formação Política — Carta 03 de Comunista | Àagora Play", "sec": "cartas"}, {"path": "/cartas/comunista-04-jornal-operario/", "title": "Jornal Operário — Carta 04 de Comunista | Àagora Play", "sec": "cartas"}, {"path": "/cartas/comunista-05-comite-central/", "title": "Comitê Central — Carta 05 de Comunista | Àagora Play", "sec": "cartas"}, {"path": "/cartas/comunista-06-palavra-de-ordem/", "title": "Palavra de Ordem — Carta 06 de Comunista | Àagora Play", "sec": "cartas"}, {"path": "/cartas/comunista-07-ocupacao-simbolica/", "title": "Ocupação Simbólica — Carta 07 de Comunista | Àagora Play", "sec": "cartas"}, {"path": "/cartas/comunista-08-fundo-de-greve/", "title": "Fundo de Greve — Carta 08 de Comunista | Àagora Play", "sec": "cartas"}, {"path": "/cartas/comunista-09-frente-de-massas/", "title": "Frente de Massas — Carta 09 de Comunista | Àagora Play", "sec": "cartas"}, {"path": "/cartas/comunista-10-rodada-de-estudos/", "title": "Rodada de Estudos — Carta 10 de Comunista | Àagora Play", "sec": "cartas"}, {"path": "/cartas/comunista-11-denuncia-do-latifundio/", "title": "Denúncia do Latifúndio — Carta 11 de Comunista | Àagora Play", "sec": "cartas"}, {"path": "/cartas/comunista-12-exposicao-de-privilegios/", "title": "Exposição de Privilégios — Carta 12 de Comunista | Àagora Play", "sec": "cartas"}, {"path": "/cartas/comunista-13-dossie-patronal/", "title": "Dossiê Patronal — Carta 13 de Comunista | Àagora Play", "sec": "cartas"}, {"path": "/cartas/comunista-14-campanha-de-denuncia/", "title": "Campanha de Denúncia — Carta 14 de Comunista | Àagora Play", "sec": "cartas"}, {"path": "/cartas/comunista-15-lista-de-doadores/", "title": "Lista de Doadores — Carta 15 de Comunista | Àagora Play", "sec": "cartas"}, {"path": "/cartas/comunista-16-greve-geral/", "title": "Greve Geral — Carta 16 de Comunista | Àagora Play", "sec": "cartas"}, {"path": "/cartas/comunista-17-conversao-de-base/", "title": "Conversão de Base — Carta 17 de Comunista | Àagora Play", "sec": "cartas"}, {"path": "/cartas/comunista-18-mobilizacao-total/", "title": "Mobilização Total — Carta 18 de Comunista | Àagora Play", "sec": "cartas"}, {"path": "/cartas/comunista-19-contrainformacao/", "title": "Contrainformação — Carta 19 de Comunista | Àagora Play", "sec": "cartas"}, {"path": "/cartas/comunista-20-reforma-agraria/", "title": "Reforma Agrária — Carta 20 de Comunista | Àagora Play", "sec": "cartas"}, {"path": "/cartas/conservador-01-ordem-do-dia/", "title": "Ordem do Dia — Carta 01 de Conservador | Àagora Play", "sec": "cartas"}, {"path": "/cartas/conservador-02-parecer-previo/", "title": "Parecer Prévio — Carta 02 de Conservador | Àagora Play", "sec": "cartas"}, {"path": "/cartas/conservador-03-guardiao-da-ordem/", "title": "Guardião da Ordem — Carta 03 de Conservador | Àagora Play", "sec": "cartas"}, {"path": "/cartas/conservador-04-missa-de-domingo/", "title": "Missa de Domingo — Carta 04 de Conservador | Àagora Play", "sec": "cartas"}, {"path": "/cartas/conservador-05-jurisprudencia/", "title": "Jurisprudência — Carta 05 de Conservador | Àagora Play", "sec": "cartas"}, {"path": "/cartas/conservador-06-recolhimento/", "title": "Recolhimento — Carta 06 de Conservador | Àagora Play", "sec": "cartas"}, {"path": "/cartas/conservador-07-codigo-de-conduta/", "title": "Código de Conduta — Carta 07 de Conservador | Àagora Play", "sec": "cartas"}, {"path": "/cartas/conservador-08-sessao-solene/", "title": "Sessão Solene — Carta 08 de Conservador | Àagora Play", "sec": "cartas"}, {"path": "/cartas/conservador-09-guarda-de-fronteira/", "title": "Guarda de Fronteira — Carta 09 de Conservador | Àagora Play", "sec": "cartas"}, {"path": "/cartas/conservador-10-inquerito-reservado/", "title": "Inquérito Reservado — Carta 10 de Conservador | Àagora Play", "sec": "cartas"}, {"path": "/cartas/conservador-11-quebra-de-decoro/", "title": "Quebra de Decoro — Carta 11 de Conservador | Àagora Play", "sec": "cartas"}, {"path": "/cartas/conservador-12-desvio-de-finalidade/", "title": "Desvio de Finalidade — Carta 12 de Conservador | Àagora Play", "sec": "cartas"}, {"path": "/cartas/conservador-13-processo-disciplinar/", "title": "Processo Disciplinar — Carta 13 de Conservador | Àagora Play", "sec": "cartas"}, {"path": "/cartas/conservador-14-ata-divulgada/", "title": "Ata Divulgada — Carta 14 de Conservador | Àagora Play", "sec": "cartas"}, {"path": "/cartas/conservador-15-escandalo-de-costumes/", "title": "Escândalo de Costumes — Carta 15 de Conservador | Àagora Play", "sec": "cartas"}, {"path": "/cartas/conservador-16-recurso-extraordinario/", "title": "Recurso Extraordinário — Carta 16 de Conservador | Àagora Play", "sec": "cartas"}, {"path": "/cartas/conservador-17-voto-de-qualidade/", "title": "Voto de Qualidade — Carta 17 de Conservador | Àagora Play", "sec": "cartas"}, {"path": "/cartas/conservador-18-clausula-petrea/", "title": "Cláusula Pétrea — Carta 18 de Conservador | Àagora Play", "sec": "cartas"}, {"path": "/cartas/conservador-19-habeas-corpus/", "title": "Habeas Corpus — Carta 19 de Conservador | Àagora Play", "sec": "cartas"}, {"path": "/cartas/conservador-20-restauracao/", "title": "Restauração — Carta 20 de Conservador | Àagora Play", "sec": "cartas"}, {"path": "/cartas/d-01-reforma-administrativa/", "title": "Reforma Administrativa (D-01) — Carta mestre do Àagora | Àagora Play", "sec": "cartas"}, {"path": "/cartas/d-02-acordo-partidario/", "title": "Acordo Partidário (D-02) — Carta mestre do Àagora | Àagora Play", "sec": "cartas"}, {"path": "/cartas/d-03-ampliacao-de-base/", "title": "Ampliação de Base (D-03) — Carta mestre do Àagora | Àagora Play", "sec": "cartas"}, {"path": "/cartas/d-04-campanha-nacional/", "title": "Campanha Nacional (D-04) — Carta mestre do Àagora | Àagora Play", "sec": "cartas"}, {"path": "/cartas/d-05-rede-de-comunicacao/", "title": "Rede de Comunicação (D-05) — Carta mestre do Àagora | Àagora Play", "sec": "cartas"}, {"path": "/cartas/d-06-assessoria-de-imprensa/", "title": "Assessoria de Imprensa (D-06) — Carta mestre do Àagora | Àagora Play", "sec": "cartas"}, {"path": "/cartas/d-07-corpo-juridico/", "title": "Corpo Jurídico (D-07) — Carta mestre do Àagora | Àagora Play", "sec": "cartas"}, {"path": "/cartas/d-08-operacao-de-inteligencia/", "title": "Operação de Inteligência (D-08) — Carta mestre do Àagora | Àagora Play", "sec": "cartas"}, {"path": "/cartas/d-09-fundo-de-campanha/", "title": "Fundo de Campanha (D-09) — Carta mestre do Àagora | Àagora Play", "sec": "cartas"}, {"path": "/cartas/d-10-emergencia-institucional/", "title": "Emergência Institucional (D-10) — Carta mestre do Àagora | Àagora Play", "sec": "cartas"}, {"path": "/cartas/e-01-crise-economica/", "title": "Crise Econômica (E-01) — Carta mestre do Àagora | Àagora Play", "sec": "cartas"}, {"path": "/cartas/e-02-greve-ou-paralisacao/", "title": "Greve ou Paralisação (E-02) — Carta mestre do Àagora | Àagora Play", "sec": "cartas"}, {"path": "/cartas/e-03-eleicao-surpresa/", "title": "Eleição Surpresa (E-03) — Carta mestre do Àagora | Àagora Play", "sec": "cartas"}, {"path": "/cartas/e-04-plebiscito/", "title": "Plebiscito (E-04) — Carta mestre do Àagora | Àagora Play", "sec": "cartas"}, {"path": "/cartas/e-05-mobilizacao-nacional/", "title": "Mobilização Nacional (E-05) — Carta mestre do Àagora | Àagora Play", "sec": "cartas"}, {"path": "/cartas/e-06-panelaco-digital/", "title": "Panelaço Digital (E-06) — Carta mestre do Àagora | Àagora Play", "sec": "cartas"}, {"path": "/cartas/e-07-reforma-institucional/", "title": "Reforma Institucional (E-07) — Carta mestre do Àagora | Àagora Play", "sec": "cartas"}, {"path": "/cartas/e-08-decisao-judicial/", "title": "Decisão Judicial (E-08) — Carta mestre do Àagora | Àagora Play", "sec": "cartas"}, {"path": "/cartas/e-09-escassez-de-recursos/", "title": "Escassez de Recursos (E-09) — Carta mestre do Àagora | Àagora Play", "sec": "cartas"}, {"path": "/cartas/e-10-cade-o-dinheiro/", "title": "Cadê o Dinheiro? (E-10) — Carta mestre do Àagora | Àagora Play", "sec": "cartas"}, {"path": "/cartas/e-11-acordo-de-bastidores/", "title": "Acordo de Bastidores (E-11) — Carta mestre do Àagora | Àagora Play", "sec": "cartas"}, {"path": "/cartas/e-12-vazamento-em-massa/", "title": "Vazamento em Massa (E-12) — Carta mestre do Àagora | Àagora Play", "sec": "cartas"}, {"path": "/cartas/frente-nacional-01-sessao-plenaria/", "title": "Sessão Plenária — Carta 01 de Frente Nacional | Àagora Play", "sec": "cartas"}, {"path": "/cartas/frente-nacional-02-emenda-constitucional/", "title": "Emenda Constitucional — Carta 02 de Frente Nacional | Àagora Play", "sec": "cartas"}, {"path": "/cartas/frente-nacional-03-bancada-unida/", "title": "Bancada Unida — Carta 03 de Frente Nacional | Àagora Play", "sec": "cartas"}, {"path": "/cartas/frente-nacional-04-escola-juridica/", "title": "Escola Jurídica — Carta 04 de Frente Nacional | Àagora Play", "sec": "cartas"}, {"path": "/cartas/frente-nacional-05-alianca-de-direita/", "title": "Aliança de Direita — Carta 05 de Frente Nacional | Àagora Play", "sec": "cartas"}, {"path": "/cartas/frente-nacional-06-comite-de-ordem/", "title": "Comitê de Ordem — Carta 06 de Frente Nacional | Àagora Play", "sec": "cartas"}, {"path": "/cartas/frente-nacional-07-votacao-nominal/", "title": "Votação Nominal — Carta 07 de Frente Nacional | Àagora Play", "sec": "cartas"}, {"path": "/cartas/frente-nacional-08-cota-de-cargos/", "title": "Cota de Cargos — Carta 08 de Frente Nacional | Àagora Play", "sec": "cartas"}, {"path": "/cartas/frente-nacional-09-marketing-institucional/", "title": "Marketing Institucional — Carta 09 de Frente Nacional | Àagora Play", "sec": "cartas"}, {"path": "/cartas/frente-nacional-10-fundo-partidario/", "title": "Fundo Partidário — Carta 10 de Frente Nacional | Àagora Play", "sec": "cartas"}, {"path": "/cartas/frente-nacional-11-dossie-do-rival/", "title": "Dossiê do Rival — Carta 11 de Frente Nacional | Àagora Play", "sec": "cartas"}, {"path": "/cartas/frente-nacional-12-quebra-de-sigilo/", "title": "Quebra de Sigilo — Carta 12 de Frente Nacional | Àagora Play", "sec": "cartas"}, {"path": "/cartas/frente-nacional-13-comissao-parlamentar/", "title": "Comissão Parlamentar — Carta 13 de Frente Nacional | Àagora Play", "sec": "cartas"}, {"path": "/cartas/frente-nacional-14-interpelacao/", "title": "Interpelação — Carta 14 de Frente Nacional | Àagora Play", "sec": "cartas"}, {"path": "/cartas/frente-nacional-15-voto-de-desconfianca/", "title": "Voto de Desconfiança — Carta 15 de Frente Nacional | Àagora Play", "sec": "cartas"}, {"path": "/cartas/frente-nacional-16-maioria-qualificada/", "title": "Maioria Qualificada — Carta 16 de Frente Nacional | Àagora Play", "sec": "cartas"}, {"path": "/cartas/frente-nacional-17-pacote-de-medidas/", "title": "Pacote de Medidas — Carta 17 de Frente Nacional | Àagora Play", "sec": "cartas"}, {"path": "/cartas/frente-nacional-18-obstrucao/", "title": "Obstrução — Carta 18 de Frente Nacional | Àagora Play", "sec": "cartas"}, {"path": "/cartas/frente-nacional-19-questao-de-ordem/", "title": "Questão de Ordem — Carta 19 de Frente Nacional | Àagora Play", "sec": "cartas"}, {"path": "/cartas/frente-nacional-20-frente-parlamentar/", "title": "Frente Parlamentar — Carta 20 de Frente Nacional | Àagora Play", "sec": "cartas"}, {"path": "/cartas/frente-popular-01-mutirao-de-campanha/", "title": "Mutirão de Campanha — Carta 01 de Frente Popular | Àagora Play", "sec": "cartas"}, {"path": "/cartas/frente-popular-02-comite-regional/", "title": "Comitê Regional — Carta 02 de Frente Popular | Àagora Play", "sec": "cartas"}, {"path": "/cartas/frente-popular-03-caravana-popular/", "title": "Caravana Popular — Carta 03 de Frente Popular | Àagora Play", "sec": "cartas"}, {"path": "/cartas/frente-popular-04-marcha-unificada/", "title": "Marcha Unificada — Carta 04 de Frente Popular | Àagora Play", "sec": "cartas"}, {"path": "/cartas/frente-popular-05-alianca-de-esquerda/", "title": "Aliança de Esquerda — Carta 05 de Frente Popular | Àagora Play", "sec": "cartas"}, {"path": "/cartas/frente-popular-06-rede-de-ativistas/", "title": "Rede de Ativistas — Carta 06 de Frente Popular | Àagora Play", "sec": "cartas"}, {"path": "/cartas/frente-popular-07-banca-solidaria/", "title": "Banca Solidária — Carta 07 de Frente Popular | Àagora Play", "sec": "cartas"}, {"path": "/cartas/frente-popular-08-plenaria-aberta/", "title": "Plenária Aberta — Carta 08 de Frente Popular | Àagora Play", "sec": "cartas"}, {"path": "/cartas/frente-popular-09-ato-publico/", "title": "Ato Público — Carta 09 de Frente Popular | Àagora Play", "sec": "cartas"}, {"path": "/cartas/frente-popular-10-cartilha-popular/", "title": "Cartilha Popular — Carta 10 de Frente Popular | Àagora Play", "sec": "cartas"}, {"path": "/cartas/frente-popular-11-pesquisa-popular/", "title": "Pesquisa Popular — Carta 11 de Frente Popular | Àagora Play", "sec": "cartas"}, {"path": "/cartas/frente-popular-12-boca-de-urna/", "title": "Boca de Urna — Carta 12 de Frente Popular | Àagora Play", "sec": "cartas"}, {"path": "/cartas/frente-popular-13-panfleto-da-verdade/", "title": "Panfleto da Verdade — Carta 13 de Frente Popular | Àagora Play", "sec": "cartas"}, {"path": "/cartas/frente-popular-14-cadeia-de-boatos/", "title": "Cadeia de Boatos — Carta 14 de Frente Popular | Àagora Play", "sec": "cartas"}, {"path": "/cartas/frente-popular-15-denuncia-coletiva/", "title": "Denúncia Coletiva — Carta 15 de Frente Popular | Àagora Play", "sec": "cartas"}, {"path": "/cartas/frente-popular-16-frente-ampla-popular/", "title": "Frente Ampla Popular — Carta 16 de Frente Popular | Àagora Play", "sec": "cartas"}, {"path": "/cartas/frente-popular-17-virada-popular/", "title": "Virada Popular — Carta 17 de Frente Popular | Àagora Play", "sec": "cartas"}, {"path": "/cartas/frente-popular-18-ocupacao/", "title": "Ocupação — Carta 18 de Frente Popular | Àagora Play", "sec": "cartas"}, {"path": "/cartas/frente-popular-19-reacao-popular/", "title": "Reação Popular — Carta 19 de Frente Popular | Àagora Play", "sec": "cartas"}, {"path": "/cartas/frente-popular-20-reforma-popular-ampla/", "title": "Reforma Popular Ampla — Carta 20 de Frente Popular | Àagora Play", "sec": "cartas"}, {"path": "/cartas/herdeiro-01-sucessao-planejada/", "title": "Sucessão Planejada — Carta 01 de Herdeiro | Àagora Play", "sec": "cartas"}, {"path": "/cartas/herdeiro-02-heranca-de-cargos/", "title": "Herança de Cargos — Carta 02 de Herdeiro | Àagora Play", "sec": "cartas"}, {"path": "/cartas/herdeiro-03-ministerio-preservado/", "title": "Ministério Preservado — Carta 03 de Herdeiro | Àagora Play", "sec": "cartas"}, {"path": "/cartas/herdeiro-04-continuidade/", "title": "Continuidade — Carta 04 de Herdeiro | Àagora Play", "sec": "cartas"}, {"path": "/cartas/herdeiro-05-legado/", "title": "Legado — Carta 05 de Herdeiro | Àagora Play", "sec": "cartas"}, {"path": "/cartas/herdeiro-06-rede-de-contatos/", "title": "Rede de Contatos — Carta 06 de Herdeiro | Àagora Play", "sec": "cartas"}, {"path": "/cartas/herdeiro-07-cerimonia-de-posse/", "title": "Cerimônia de Posse — Carta 07 de Herdeiro | Àagora Play", "sec": "cartas"}, {"path": "/cartas/herdeiro-08-fundo-de-reserva/", "title": "Fundo de Reserva — Carta 08 de Herdeiro | Àagora Play", "sec": "cartas"}, {"path": "/cartas/herdeiro-09-aliados-de-familia/", "title": "Aliados de Família — Carta 09 de Herdeiro | Àagora Play", "sec": "cartas"}, {"path": "/cartas/herdeiro-10-cargo-de-confianca/", "title": "Cargo de Confiança — Carta 10 de Herdeiro | Àagora Play", "sec": "cartas"}, {"path": "/cartas/herdeiro-11-documento-antigo/", "title": "Documento Antigo — Carta 11 de Herdeiro | Àagora Play", "sec": "cartas"}, {"path": "/cartas/herdeiro-12-arvore-genealogica/", "title": "Árvore Genealógica — Carta 12 de Herdeiro | Àagora Play", "sec": "cartas"}, {"path": "/cartas/herdeiro-13-escandalo-de-sucessao/", "title": "Escândalo de Sucessão — Carta 13 de Herdeiro | Àagora Play", "sec": "cartas"}, {"path": "/cartas/herdeiro-14-contrato-herdado/", "title": "Contrato Herdado — Carta 14 de Herdeiro | Àagora Play", "sec": "cartas"}, {"path": "/cartas/herdeiro-15-boato-de-corredor/", "title": "Boato de Corredor — Carta 15 de Herdeiro | Àagora Play", "sec": "cartas"}, {"path": "/cartas/herdeiro-16-dinastia/", "title": "Dinastia — Carta 16 de Herdeiro | Àagora Play", "sec": "cartas"}, {"path": "/cartas/herdeiro-17-indicacao-direta/", "title": "Indicação Direta — Carta 17 de Herdeiro | Àagora Play", "sec": "cartas"}, {"path": "/cartas/herdeiro-18-manutencao-de-poder/", "title": "Manutenção de Poder — Carta 18 de Herdeiro | Àagora Play", "sec": "cartas"}, {"path": "/cartas/herdeiro-19-selo-de-aprovacao/", "title": "Selo de Aprovação — Carta 19 de Herdeiro | Àagora Play", "sec": "cartas"}, {"path": "/cartas/herdeiro-20-reorganizacao-ministerial/", "title": "Reorganização Ministerial — Carta 20 de Herdeiro | Àagora Play", "sec": "cartas"}, {"path": "/cartas/liberal-01-reforma-tributaria/", "title": "Reforma Tributária — Carta 01 de Liberal | Àagora Play", "sec": "cartas"}, {"path": "/cartas/liberal-02-concessao/", "title": "Concessão — Carta 02 de Liberal | Àagora Play", "sec": "cartas"}, {"path": "/cartas/liberal-03-rodada-de-investimentos/", "title": "Rodada de Investimentos — Carta 03 de Liberal | Àagora Play", "sec": "cartas"}, {"path": "/cartas/liberal-04-lobby-setorial/", "title": "Lobby Setorial — Carta 04 de Liberal | Àagora Play", "sec": "cartas"}, {"path": "/cartas/liberal-05-desregulacao/", "title": "Desregulação — Carta 05 de Liberal | Àagora Play", "sec": "cartas"}, {"path": "/cartas/liberal-06-pacote-de-eficiencia/", "title": "Pacote de Eficiência — Carta 06 de Liberal | Àagora Play", "sec": "cartas"}, {"path": "/cartas/liberal-07-camara-de-comercio/", "title": "Câmara de Comércio — Carta 07 de Liberal | Àagora Play", "sec": "cartas"}, {"path": "/cartas/liberal-08-privatizacao/", "title": "Privatização — Carta 08 de Liberal | Àagora Play", "sec": "cartas"}, {"path": "/cartas/liberal-09-fundo-garantidor/", "title": "Fundo Garantidor — Carta 09 de Liberal | Àagora Play", "sec": "cartas"}, {"path": "/cartas/liberal-10-missao-comercial/", "title": "Missão Comercial — Carta 10 de Liberal | Àagora Play", "sec": "cartas"}, {"path": "/cartas/liberal-11-dossie-estatal/", "title": "Dossiê Estatal — Carta 11 de Liberal | Àagora Play", "sec": "cartas"}, {"path": "/cartas/liberal-12-gasto-suspeito/", "title": "Gasto Suspeito — Carta 12 de Liberal | Àagora Play", "sec": "cartas"}, {"path": "/cartas/liberal-13-cartel-revelado/", "title": "Cartel Revelado — Carta 13 de Liberal | Àagora Play", "sec": "cartas"}, {"path": "/cartas/liberal-14-auditoria-seletiva/", "title": "Auditoria Seletiva — Carta 14 de Liberal | Àagora Play", "sec": "cartas"}, {"path": "/cartas/liberal-15-vazamento-de-contrato/", "title": "Vazamento de Contrato — Carta 15 de Liberal | Àagora Play", "sec": "cartas"}, {"path": "/cartas/liberal-16-choque-de-gestao/", "title": "Choque de Gestão — Carta 16 de Liberal | Àagora Play", "sec": "cartas"}, {"path": "/cartas/liberal-17-mercado-reage/", "title": "Mercado Reage — Carta 17 de Liberal | Àagora Play", "sec": "cartas"}, {"path": "/cartas/liberal-18-parceria-publico-privada/", "title": "Parceria Público-Privada — Carta 18 de Liberal | Àagora Play", "sec": "cartas"}, {"path": "/cartas/liberal-19-contra-auditoria/", "title": "Contra-Auditoria — Carta 19 de Liberal | Àagora Play", "sec": "cartas"}, {"path": "/cartas/liberal-20-teto-de-gastos/", "title": "Teto de Gastos — Carta 20 de Liberal | Àagora Play", "sec": "cartas"}, {"path": "/cartas/oposicao-01-manifesto/", "title": "Manifesto — Carta 01 de Oposição | Àagora Play", "sec": "cartas"}, {"path": "/cartas/oposicao-02-palanque-improvisado/", "title": "Palanque Improvisado — Carta 02 de Oposição | Àagora Play", "sec": "cartas"}, {"path": "/cartas/oposicao-03-fiscalizacao/", "title": "Fiscalização — Carta 03 de Oposição | Àagora Play", "sec": "cartas"}, {"path": "/cartas/oposicao-04-recrutamento/", "title": "Recrutamento — Carta 04 de Oposição | Àagora Play", "sec": "cartas"}, {"path": "/cartas/oposicao-05-contraponto/", "title": "Contraponto — Carta 05 de Oposição | Àagora Play", "sec": "cartas"}, {"path": "/cartas/oposicao-06-articulacao-de-bastidor/", "title": "Articulação de Bastidor — Carta 06 de Oposição | Àagora Play", "sec": "cartas"}, {"path": "/cartas/oposicao-07-manobra-regimental/", "title": "Manobra Regimental — Carta 07 de Oposição | Àagora Play", "sec": "cartas"}, {"path": "/cartas/oposicao-08-voto-contrario/", "title": "Voto Contrário — Carta 08 de Oposição | Àagora Play", "sec": "cartas"}, {"path": "/cartas/oposicao-09-mobilizacao-de-oposicao/", "title": "Mobilização de Oposição — Carta 09 de Oposição | Àagora Play", "sec": "cartas"}, {"path": "/cartas/oposicao-10-pronunciamento-duro/", "title": "Pronunciamento Duro — Carta 10 de Oposição | Àagora Play", "sec": "cartas"}, {"path": "/cartas/oposicao-11-dossie-de-governo/", "title": "Dossiê de Governo — Carta 11 de Oposição | Àagora Play", "sec": "cartas"}, {"path": "/cartas/oposicao-12-cpi/", "title": "CPI — Carta 12 de Oposição | Àagora Play", "sec": "cartas"}, {"path": "/cartas/oposicao-13-denuncia-de-abuso/", "title": "Denúncia de Abuso — Carta 13 de Oposição | Àagora Play", "sec": "cartas"}, {"path": "/cartas/oposicao-14-contradicao/", "title": "Contradição — Carta 14 de Oposição | Àagora Play", "sec": "cartas"}, {"path": "/cartas/oposicao-15-sondagem-interna/", "title": "Sondagem Interna — Carta 15 de Oposição | Àagora Play", "sec": "cartas"}, {"path": "/cartas/oposicao-16-subjugar-a-maioria/", "title": "Subjugar a Maioria — Carta 16 de Oposição | Àagora Play", "sec": "cartas"}, {"path": "/cartas/oposicao-17-virada-na-base/", "title": "Virada na Base — Carta 17 de Oposição | Àagora Play", "sec": "cartas"}, {"path": "/cartas/oposicao-18-impeachment-simbolico/", "title": "Impeachment Simbólico — Carta 18 de Oposição | Àagora Play", "sec": "cartas"}, {"path": "/cartas/oposicao-19-contra-ataque-regimental/", "title": "Contra-Ataque Regimental — Carta 19 de Oposição | Àagora Play", "sec": "cartas"}, {"path": "/cartas/oposicao-20-frente-de-oposicao/", "title": "Frente de Oposição — Carta 20 de Oposição | Àagora Play", "sec": "cartas"}, {"path": "/cartas/r-01-virada-de-base/", "title": "Virada de Base (R-01) — Carta mestre do Àagora | Àagora Play", "sec": "cartas"}, {"path": "/cartas/r-02-dissidencia-interna/", "title": "Dissidência Interna (R-02) — Carta mestre do Àagora | Àagora Play", "sec": "cartas"}, {"path": "/cartas/r-03-frente-unica/", "title": "Frente Única (R-03) — Carta mestre do Àagora | Àagora Play", "sec": "cartas"}, {"path": "/cartas/r-04-mudanca-de-regra/", "title": "Mudança de Regra (R-04) — Carta mestre do Àagora | Àagora Play", "sec": "cartas"}, {"path": "/cartas/r-05-mandato-questionado/", "title": "Mandato Questionado (R-05) — Carta mestre do Àagora | Àagora Play", "sec": "cartas"}, {"path": "/cartas/r-06-eleicao-antecipada/", "title": "Eleição Antecipada (R-06) — Carta mestre do Àagora | Àagora Play", "sec": "cartas"}, {"path": "/cartas/r-07-anistia-politica/", "title": "Anistia Política (R-07) — Carta mestre do Àagora | Àagora Play", "sec": "cartas"}, {"path": "/cartas/r-08-pauta-bomba/", "title": "Pauta Bomba (R-08) — Carta mestre do Àagora | Àagora Play", "sec": "cartas"}, {"path": "/cartas/r-09-contraofensiva-midiatica/", "title": "Contraofensiva Midiática (R-09) — Carta mestre do Àagora | Àagora Play", "sec": "cartas"}, {"path": "/cartas/r-10-reconfiguracao-institucional/", "title": "Reconfiguração Institucional (R-10) — carta mestre | Àagora Play", "sec": "cartas"}, {"path": "/cartas/r-11-reviravolta-de-ultima-hora/", "title": "Reviravolta de Última Hora (R-11) — carta mestre | Àagora Play", "sec": "cartas"}, {"path": "/cartas/r-12-bad-trip-institucional/", "title": "Bad Trip Institucional (R-12) — Carta mestre do Àagora | Àagora Play", "sec": "cartas"}, {"path": "/cartas/redemocratizacao-01-constituinte/", "title": "Constituinte — Carta 01 de Redemocratização | Àagora Play", "sec": "cartas"}, {"path": "/cartas/redemocratizacao-02-anistia-parcial/", "title": "Anistia Parcial — Carta 02 de Redemocratização | Àagora Play", "sec": "cartas"}, {"path": "/cartas/redemocratizacao-03-diretas-ja/", "title": "Diretas Já — Carta 03 de Redemocratização | Àagora Play", "sec": "cartas"}, {"path": "/cartas/redemocratizacao-04-pacto-social/", "title": "Pacto Social — Carta 04 de Redemocratização | Àagora Play", "sec": "cartas"}, {"path": "/cartas/redemocratizacao-05-escola-de-direito/", "title": "Escola de Direito — Carta 05 de Redemocratização | Àagora Play", "sec": "cartas"}, {"path": "/cartas/redemocratizacao-06-comissao-da-verdade/", "title": "Comissão da Verdade — Carta 06 de Redemocratização | Àagora Play", "sec": "cartas"}, {"path": "/cartas/redemocratizacao-07-frente-ampla/", "title": "Frente Ampla — Carta 07 de Redemocratização | Àagora Play", "sec": "cartas"}, {"path": "/cartas/redemocratizacao-08-conselho-cidadao/", "title": "Conselho Cidadão — Carta 08 de Redemocratização | Àagora Play", "sec": "cartas"}, {"path": "/cartas/redemocratizacao-09-mesa-de-transicao/", "title": "Mesa de Transição — Carta 09 de Redemocratização | Àagora Play", "sec": "cartas"}, {"path": "/cartas/redemocratizacao-10-garantia-de-direitos/", "title": "Garantia de Direitos — Carta 10 de Redemocratização | Àagora Play", "sec": "cartas"}, {"path": "/cartas/redemocratizacao-11-revelacao-de-arquivos/", "title": "Revelação de Arquivos — Carta 11 de Redemocratização | Àagora Play", "sec": "cartas"}, {"path": "/cartas/redemocratizacao-12-prestacao-de-contas/", "title": "Prestação de Contas — Carta 12 de Redemocratização | Àagora Play", "sec": "cartas"}, {"path": "/cartas/redemocratizacao-13-testemunho/", "title": "Testemunho — Carta 13 de Redemocratização | Àagora Play", "sec": "cartas"}, {"path": "/cartas/redemocratizacao-14-memoria-publica/", "title": "Memória Pública — Carta 14 de Redemocratização | Àagora Play", "sec": "cartas"}, {"path": "/cartas/redemocratizacao-15-revisao-historica/", "title": "Revisão Histórica — Carta 15 de Redemocratização | Àagora Play", "sec": "cartas"}, {"path": "/cartas/redemocratizacao-16-assembleia-nacional/", "title": "Assembleia Nacional — Carta 16 de Redemocratização | Àagora Play", "sec": "cartas"}, {"path": "/cartas/redemocratizacao-17-pacto-constitucional/", "title": "Pacto Constitucional — Carta 17 de Redemocratização | Àagora Play", "sec": "cartas"}, {"path": "/cartas/redemocratizacao-18-reconciliacao/", "title": "Reconciliação — Carta 18 de Redemocratização | Àagora Play", "sec": "cartas"}, {"path": "/cartas/redemocratizacao-19-voto-de-cautela/", "title": "Voto de Cautela — Carta 19 de Redemocratização | Àagora Play", "sec": "cartas"}, {"path": "/cartas/redemocratizacao-20-transicao-concluida/", "title": "Transição Concluída — Carta 20 de Redemocratização | Àagora Play", "sec": "cartas"}, {"path": "/cartas/s-01-documento-vazado/", "title": "Documento Vazado (S-01) — Carta mestre do Àagora | Àagora Play", "sec": "cartas"}, {"path": "/cartas/s-02-contradicao-publica/", "title": "Contradição Pública (S-02) — Carta mestre do Àagora | Àagora Play", "sec": "cartas"}, {"path": "/cartas/s-03-conflito-de-interesses/", "title": "Conflito de Interesses (S-03) — Carta mestre do Àagora | Àagora Play", "sec": "cartas"}, {"path": "/cartas/s-04-operacao-investigativa/", "title": "Operação Investigativa (S-04) — Carta mestre do Àagora | Àagora Play", "sec": "cartas"}, {"path": "/cartas/s-05-depoimento-explosivo/", "title": "Depoimento Explosivo (S-05) — Carta mestre do Àagora | Àagora Play", "sec": "cartas"}, {"path": "/cartas/s-06-denuncia-anonima/", "title": "Denúncia Anônima (S-06) — Carta mestre do Àagora | Àagora Play", "sec": "cartas"}, {"path": "/cartas/s-07-acusacao-cruzada/", "title": "Acusação Cruzada (S-07) — Carta mestre do Àagora | Àagora Play", "sec": "cartas"}, {"path": "/cartas/s-08-repercussao-nacional/", "title": "Repercussão Nacional (S-08) — Carta mestre do Àagora | Àagora Play", "sec": "cartas"}, {"path": "/cartas/s-09-alianca-rompida/", "title": "Aliança Rompida (S-09) — Carta mestre do Àagora | Àagora Play", "sec": "cartas"}, {"path": "/cartas/s-10-interceptacao/", "title": "Interceptação (S-10) — Carta mestre do Àagora | Àagora Play", "sec": "cartas"}, {"path": "/cartas/social-democrata-01-mesa-de-dialogo/", "title": "Mesa de Diálogo — Carta 01 de Social-Democrata | Àagora Play", "sec": "cartas"}, {"path": "/cartas/social-democrata-02-pacto-fiscal/", "title": "Pacto Fiscal — Carta 02 de Social-Democrata | Àagora Play", "sec": "cartas"}, {"path": "/cartas/social-democrata-03-agenda-minima/", "title": "Agenda Mínima — Carta 03 de Social-Democrata | Àagora Play", "sec": "cartas"}, {"path": "/cartas/social-democrata-04-comissao-mista/", "title": "Comissão Mista — Carta 04 de Social-Democrata | Àagora Play", "sec": "cartas"}, {"path": "/cartas/social-democrata-05-moderacao/", "title": "Moderação — Carta 05 de Social-Democrata | Àagora Play", "sec": "cartas"}, {"path": "/cartas/social-democrata-06-ponte-institucional/", "title": "Ponte Institucional — Carta 06 de Social-Democrata | Àagora Play", "sec": "cartas"}, {"path": "/cartas/social-democrata-07-consenso-possivel/", "title": "Consenso Possível — Carta 07 de Social-Democrata | Àagora Play", "sec": "cartas"}, {"path": "/cartas/social-democrata-08-orcamento-participativo/", "title": "Orçamento Participativo — Carta 08 de Social-Democrata | Àagora Play", "sec": "cartas"}, {"path": "/cartas/social-democrata-09-reforma-gradual/", "title": "Reforma Gradual — Carta 09 de Social-Democrata | Àagora Play", "sec": "cartas"}, {"path": "/cartas/social-democrata-10-voto-de-confianca/", "title": "Voto de Confiança — Carta 10 de Social-Democrata | Àagora Play", "sec": "cartas"}, {"path": "/cartas/social-democrata-11-parecer-divergente/", "title": "Parecer Divergente — Carta 11 de Social-Democrata | Àagora Play", "sec": "cartas"}, {"path": "/cartas/social-democrata-12-dossie-equilibrado/", "title": "Dossiê Equilibrado — Carta 12 de Social-Democrata | Àagora Play", "sec": "cartas"}, {"path": "/cartas/social-democrata-13-rompimento-anunciado/", "title": "Rompimento Anunciado — Carta 13 de Social-Democrata | Àagora Play", "sec": "cartas"}, {"path": "/cartas/social-democrata-14-vazamento-moderado/", "title": "Vazamento Moderado — Carta 14 de Social-Democrata | Àagora Play", "sec": "cartas"}, {"path": "/cartas/social-democrata-15-nota-de-esclarecimento/", "title": "Nota de Esclarecimento — Carta 15 de Social-Democrata | Àagora Play", "sec": "cartas"}, {"path": "/cartas/social-democrata-16-grande-acordo/", "title": "Grande Acordo — Carta 16 de Social-Democrata | Àagora Play", "sec": "cartas"}, {"path": "/cartas/social-democrata-17-governo-de-transicao/", "title": "Governo de Transição — Carta 17 de Social-Democrata | Àagora Play", "sec": "cartas"}, {"path": "/cartas/social-democrata-18-mediacao/", "title": "Mediação — Carta 18 de Social-Democrata | Àagora Play", "sec": "cartas"}, {"path": "/cartas/social-democrata-19-emenda-de-plenario/", "title": "Emenda de Plenário — Carta 19 de Social-Democrata | Àagora Play", "sec": "cartas"}, {"path": "/cartas/social-democrata-20-rodada-de-negociacao/", "title": "Rodada de Negociação — Carta 20 de Social-Democrata | Àagora Play", "sec": "cartas"}, {"path": "/cartas/tecnocrata-01-estudo-de-impacto/", "title": "Estudo de Impacto — Carta 01 de Tecnocrata | Àagora Play", "sec": "cartas"}, {"path": "/cartas/tecnocrata-02-painel-de-indicadores/", "title": "Painel de Indicadores — Carta 02 de Tecnocrata | Àagora Play", "sec": "cartas"}, {"path": "/cartas/tecnocrata-03-equipe-tecnica/", "title": "Equipe Técnica — Carta 03 de Tecnocrata | Àagora Play", "sec": "cartas"}, {"path": "/cartas/tecnocrata-04-auditoria-interna/", "title": "Auditoria Interna — Carta 04 de Tecnocrata | Àagora Play", "sec": "cartas"}, {"path": "/cartas/tecnocrata-05-relatorio-executivo/", "title": "Relatório Executivo — Carta 05 de Tecnocrata | Àagora Play", "sec": "cartas"}, {"path": "/cartas/tecnocrata-06-modelagem/", "title": "Modelagem — Carta 06 de Tecnocrata | Àagora Play", "sec": "cartas"}, {"path": "/cartas/tecnocrata-07-meta-de-eficiencia/", "title": "Meta de Eficiência — Carta 07 de Tecnocrata | Àagora Play", "sec": "cartas"}, {"path": "/cartas/tecnocrata-08-parecer-tecnico/", "title": "Parecer Técnico — Carta 08 de Tecnocrata | Àagora Play", "sec": "cartas"}, {"path": "/cartas/tecnocrata-09-reuniao-de-alinhamento/", "title": "Reunião de Alinhamento — Carta 09 de Tecnocrata | Àagora Play", "sec": "cartas"}, {"path": "/cartas/tecnocrata-10-piloto-controlado/", "title": "Piloto Controlado — Carta 10 de Tecnocrata | Àagora Play", "sec": "cartas"}, {"path": "/cartas/tecnocrata-11-cruzamento-de-dados/", "title": "Cruzamento de Dados — Carta 11 de Tecnocrata | Àagora Play", "sec": "cartas"}, {"path": "/cartas/tecnocrata-12-falha-de-governanca/", "title": "Falha de Governança — Carta 12 de Tecnocrata | Àagora Play", "sec": "cartas"}, {"path": "/cartas/tecnocrata-13-planilha-vazada/", "title": "Planilha Vazada — Carta 13 de Tecnocrata | Àagora Play", "sec": "cartas"}, {"path": "/cartas/tecnocrata-14-relatorio-de-irregularidades/", "title": "Relatório de Irregularidades — Carta 14 de Tecnocrata | Àagora Play", "sec": "cartas"}, {"path": "/cartas/tecnocrata-15-serie-historica/", "title": "Série Histórica — Carta 15 de Tecnocrata | Àagora Play", "sec": "cartas"}, {"path": "/cartas/tecnocrata-16-reestruturacao/", "title": "Reestruturação — Carta 16 de Tecnocrata | Àagora Play", "sec": "cartas"}, {"path": "/cartas/tecnocrata-17-algoritmo-de-prioridade/", "title": "Algoritmo de Prioridade — Carta 17 de Tecnocrata | Àagora Play", "sec": "cartas"}, {"path": "/cartas/tecnocrata-18-revisao-tecnica/", "title": "Revisão Técnica — Carta 18 de Tecnocrata | Àagora Play", "sec": "cartas"}, {"path": "/cartas/tecnocrata-19-choque-de-dados/", "title": "Choque de Dados — Carta 19 de Tecnocrata | Àagora Play", "sec": "cartas"}, {"path": "/cartas/tecnocrata-20-dashboard-final/", "title": "Dashboard Final — Carta 20 de Tecnocrata | Àagora Play", "sec": "cartas"}, {"path": "/cartas/trabalhista-01-assembleia-geral/", "title": "Assembleia Geral — Carta 01 de Trabalhista | Àagora Play", "sec": "cartas"}, {"path": "/cartas/trabalhista-02-greve-controlada/", "title": "Greve Controlada — Carta 02 de Trabalhista | Àagora Play", "sec": "cartas"}, {"path": "/cartas/trabalhista-03-mutirao-comunitario/", "title": "Mutirão Comunitário — Carta 03 de Trabalhista | Àagora Play", "sec": "cartas"}, {"path": "/cartas/trabalhista-04-piso-salarial/", "title": "Piso Salarial — Carta 04 de Trabalhista | Àagora Play", "sec": "cartas"}, {"path": "/cartas/trabalhista-05-formacao-de-quadros/", "title": "Formação de Quadros — Carta 05 de Trabalhista | Àagora Play", "sec": "cartas"}, {"path": "/cartas/trabalhista-06-caravana/", "title": "Caravana — Carta 06 de Trabalhista | Àagora Play", "sec": "cartas"}, {"path": "/cartas/trabalhista-07-frente-sindical/", "title": "Frente Sindical — Carta 07 de Trabalhista | Àagora Play", "sec": "cartas"}, {"path": "/cartas/trabalhista-08-negociacao-coletiva/", "title": "Negociação Coletiva — Carta 08 de Trabalhista | Àagora Play", "sec": "cartas"}, {"path": "/cartas/trabalhista-09-cesta-solidaria/", "title": "Cesta Solidária — Carta 09 de Trabalhista | Àagora Play", "sec": "cartas"}, {"path": "/cartas/trabalhista-10-voto-organico/", "title": "Voto Orgânico — Carta 10 de Trabalhista | Àagora Play", "sec": "cartas"}, {"path": "/cartas/trabalhista-11-patrao-flagrado/", "title": "Patrão Flagrado — Carta 11 de Trabalhista | Àagora Play", "sec": "cartas"}, {"path": "/cartas/trabalhista-12-dossie-salarial/", "title": "Dossiê Salarial — Carta 12 de Trabalhista | Àagora Play", "sec": "cartas"}, {"path": "/cartas/trabalhista-13-lista-suja/", "title": "Lista Suja — Carta 13 de Trabalhista | Àagora Play", "sec": "cartas"}, {"path": "/cartas/trabalhista-14-denuncia-de-calote/", "title": "Denúncia de Calote — Carta 14 de Trabalhista | Àagora Play", "sec": "cartas"}, {"path": "/cartas/trabalhista-15-panfletagem-viral/", "title": "Panfletagem Viral — Carta 15 de Trabalhista | Àagora Play", "sec": "cartas"}, {"path": "/cartas/trabalhista-16-marcha-da-base/", "title": "Marcha da Base — Carta 16 de Trabalhista | Àagora Play", "sec": "cartas"}, {"path": "/cartas/trabalhista-17-greve-surpresa/", "title": "Greve Surpresa — Carta 17 de Trabalhista | Àagora Play", "sec": "cartas"}, {"path": "/cartas/trabalhista-18-frente-ampla/", "title": "Frente Ampla — Carta 18 de Trabalhista | Àagora Play", "sec": "cartas"}, {"path": "/cartas/trabalhista-19-reacao-em-cadeia/", "title": "Reação em Cadeia — Carta 19 de Trabalhista | Àagora Play", "sec": "cartas"}, {"path": "/cartas/trabalhista-20-reforma-popular/", "title": "Reforma Popular — Carta 20 de Trabalhista | Àagora Play", "sec": "cartas"}, {"path": "/comunidade/", "title": "Comunidade Àagora — feed principal", "sec": "comunidade"}, {"path": "/criadores/", "title": "Criadores e parceiros — Àagora Play", "sec": "criadores"}, {"path": "/duelo/", "title": "Duelo — O TCG original do Àagora | Àagora Play", "sec": "duelo"}, {"path": "/empresas/", "title": "Empresas no Àagora — busca, reputação e mediação | Àagora Play", "sec": "empresas"}, {"path": "/foruns/", "title": "Fóruns dos jogos | Àagora Play", "sec": "foruns"}, {"path": "/foruns/age-agora/", "title": "Fórum do Age Agora | Àagora Play", "sec": "foruns"}, {"path": "/foruns/autochess/", "title": "Fórum do Autochess | Àagora Play", "sec": "foruns"}, {"path": "/foruns/duelo/", "title": "Fórum do Duelo | Àagora Play", "sec": "foruns"}, {"path": "/foruns/virada/", "title": "Fórum do Virada | Àagora Play", "sec": "foruns"}, {"path": "/guias/", "title": "Guias dos jogos do Àagora — os quatro jogos | Àagora Play", "sec": "guias"}, {"path": "/guias/age-agora/", "title": "Como jogar Age Agora — guia de batalha | Àagora Play", "sec": "guias"}, {"path": "/guias/autochess/", "title": "Como jogar Autochess — guia de estratégia | Àagora Play", "sec": "guias"}, {"path": "/guias/duelo/", "title": "Como jogar Duelo — guia do TCG original do Àagora | Àagora Play", "sec": "guias"}, {"path": "/guias/virada/", "title": "Como jogar Virada — guia do jogo de naipes | Àagora Play", "sec": "guias"}, {"path": "/jogar/", "title": "Àagora, explore o universo e conheça a comunidade", "sec": "jogar"}, {"path": "/jogos-web/", "title": "Àagora — Espelho web dos 4 jogos (protótipo)", "sec": "jogos-web"}, {"path": "/lore/", "title": "Lore — quatro histórias contadas pelas cartas | Wiki Àagora", "sec": "lore"}, {"path": "/nacoes/", "title": "Nações do Àagora — 12 facções, 4 conhecidas | Àagora Play", "sec": "nacoes"}, {"path": "/nacoes/br-1964/", "title": "BR-1964 — Nação e deck do Àagora (liberado) | Àagora Play", "sec": "nacoes"}, {"path": "/nacoes/comunista/", "title": "Comunista — Nação e deck do Àagora (em névoa) | Àagora Play", "sec": "nacoes"}, {"path": "/nacoes/conservador/", "title": "Conservador — Nação e deck do Àagora (em névoa) | Àagora Play", "sec": "nacoes"}, {"path": "/nacoes/frente-nacional/", "title": "Frente Nacional — Nação e deck do Àagora (liberado) | Àagora Play", "sec": "nacoes"}, {"path": "/nacoes/frente-popular/", "title": "Frente Popular — Nação e deck do Àagora (liberado) | Àagora Play", "sec": "nacoes"}, {"path": "/nacoes/herdeiro/", "title": "Herdeiro — Nação e deck do Àagora (em névoa) | Àagora Play", "sec": "nacoes"}, {"path": "/nacoes/liberal/", "title": "Liberal — Nação e deck do Àagora (em névoa) | Àagora Play", "sec": "nacoes"}, {"path": "/nacoes/oposicao/", "title": "Oposição — Nação e deck do Àagora (liberado) | Àagora Play", "sec": "nacoes"}, {"path": "/nacoes/redemocratizacao/", "title": "Redemocratização — Nação e deck do Àagora (em névoa) | Àagora Play", "sec": "nacoes"}, {"path": "/nacoes/social-democrata/", "title": "Social-Democrata — Nação e deck do Àagora (em névoa) | Àagora Play", "sec": "nacoes"}, {"path": "/nacoes/tecnocrata/", "title": "Tecnocrata — Nação e deck do Àagora (em névoa) | Àagora Play", "sec": "nacoes"}, {"path": "/nacoes/trabalhista/", "title": "Trabalhista — Nação e deck do Àagora (em névoa) | Àagora Play", "sec": "nacoes"}, {"path": "/paper/", "title": "Paper — fechamentos do Àagora", "sec": "paper"}, {"path": "/pitch/", "title": "Pitch — Àagora: rede social, universo e quatro jogos", "sec": "pitch"}, {"path": "/privacidade/", "title": "Privacidade e dados — Àagora Play", "sec": "privacidade"}, {"path": "/prosa/", "title": "Prosa — Àagora", "sec": "prosa"}, {"path": "/termos/", "title": "Termos da comunidade — Àagora Play", "sec": "termos"}, {"path": "/universo-beta/", "title": "Universo Àagora — beta | Àagora Play", "sec": "universo-beta"}, {"path": "/universo/", "title": "Universo Àagora — nações e retalhos | Àagora Play", "sec": "universo"}, {"path": "/universo/mapas/", "title": "Mapas dos Estados do Àagora — atlas padronizado | Àagora Play", "sec": "universo"}, {"path": "/virada/", "title": "Virada — O jogo de cartas rápido do Àagora | Àagora Play", "sec": "virada"}, {"path": "/wiki/", "title": "Wiki Àagora — registro de tudo | Wiki Àagora", "sec": "wiki"}, {"path": "/wiki/atualizacoes/", "title": "Atualizações | Wiki Àagora", "sec": "wiki"}, {"path": "/wiki/biblioteca/", "title": "Biblioteca da Wiki Àagora — catálogo dos quatro jogos", "sec": "wiki"}, {"path": "/wiki/cards-por-jogo/", "title": "Cards por jogo | Wiki Àagora", "sec": "wiki"}, {"path": "/wiki/decks/", "title": "Decks e cartas | Wiki Àagora", "sec": "wiki"}, {"path": "/wiki/faccoes/", "title": "Facções e nações | Wiki Àagora", "sec": "wiki"}, {"path": "/wiki/fisico/", "title": "Jogo físico | Wiki Àagora", "sec": "wiki"}, {"path": "/wiki/historia/", "title": "História do universo | Wiki Àagora", "sec": "wiki"}, {"path": "/wiki/jogos/", "title": "Os quatro jogos | Wiki Àagora", "sec": "wiki"}, {"path": "/wiki/lacunas/", "title": "Lacunas honestas | Wiki Àagora", "sec": "wiki"}, {"path": "/wiki/lore/", "title": "Lore — quatro histórias contadas pelas cartas | Wiki Àagora", "sec": "wiki"}, {"path": "/wiki/lugares/", "title": "Lugares | Wiki Àagora", "sec": "wiki"}, {"path": "/wiki/mestres/", "title": "Cartas mestres | Wiki Àagora", "sec": "wiki"}, {"path": "/wiki/personagens/", "title": "Personagens | Wiki Àagora", "sec": "wiki"}, {"path": "/wiki/regioes/", "title": "Regiões | Wiki Àagora", "sec": "wiki"}, {"path": "/wiki/registro/", "title": "Registro | Wiki Àagora", "sec": "wiki"}, {"path": "/wiki/regras/", "title": "Regras e conceito | Wiki Àagora", "sec": "wiki"}, {"path": "/wiki/ruas/", "title": "Ruas | Wiki Àagora", "sec": "wiki"}];
+const ESQUEMAS={"patch-notes":{campos:["data","slug","titulo","resumo","corpo"],obrigatorios:["data","slug","titulo","resumo"]},"wiki":{campos:["secao","slug","titulo","resumo","corpo"],obrigatorios:["secao","slug","titulo"]},"lore":{campos:["jogo","slug","titulo","resumo","corpo"],obrigatorios:["slug","titulo"]},"foruns":{campos:["jogo","tipo","titulo","corpo","fixado"],obrigatorios:["jogo","titulo","corpo"]},"cartas":{campos:["codigo","nome","faccao","tipo","custo","efeito","frase"],obrigatorios:["codigo","nome"]},"nacoes-guias-acontecimentos":{campos:["tipo","slug","titulo","resumo","corpo"],obrigatorios:["tipo","slug","titulo"]}};
+const $=id=>document.getElementById(id);
 function render(){
- if(!dados)return;
- var busca=document.getElementById('metricas-busca').value.toLowerCase();
- var area=document.getElementById('metricas-area').value;
- var estado=document.getElementById('metricas-estado').value;
- var emAvaliacao=dados.aplicacoes.filter(function(a){return a.situacao_motor!=='aderida';});
- var aderidas=dados.aplicacoes.length-emAvaliacao.length;
- var lista=emAvaliacao.filter(function(a){
-  var texto=(a.titulo+' '+a.area+' '+a.estado+' '+a.formula+' '+a.resultado+' '+a.leitura).toLowerCase();
-  return (!busca||texto.indexOf(busca)>=0)&&(!area||a.area===area)&&(!estado||a.estado===estado);
- });
- document.getElementById('metricas-contagem').textContent='Mostrando '+lista.length+' de '+emAvaliacao.length+' propostas em avaliação por Muse.';
- var arq=document.getElementById('metricas-arquivadas');
- if(arq)arq.textContent=aderidas+' aplicações já aderidas ao motor ou à rotina de Muse saíram desta lista, porque o motor já as executa. O registro completo continua no arquivo de métricas.';
- var grade=document.getElementById('metricas-grade');grade.innerHTML='';
- lista.forEach(function(a){
-  var card=document.createElement('article');card.className='aplicacao';
-  card.innerHTML='<h3>'+esc(a.titulo)+'</h3><span class="selo">'+esc(a.area)+'</span> <span class="selo">'+esc(a.estado)+'</span> <span class="selo">testes '+esc(a.testes)+'</span>'+
-  '<code class="formula">'+esc(a.formula)+'</code>'+
-  '<p><span class="rotulo">Resultado medido:</span> '+esc(a.resultado)+'</p>'+
-  '<p><span class="rotulo">Como ler:</span> '+esc(a.leitura)+'</p>'+
-  '<p><span class="rotulo">Limite honesto:</span> '+esc(a.limite)+'</p>'+
-  '<p class="fonte">Fonte: '+esc(a.fonte)+'</p>'+(linkValido(a.link)?'<p><a href="'+esc(linkValido(a.link))+'">Abrir aplicação</a></p>':'');
-  var ver=document.createElement('p');
-  ver.innerHTML='<span class="rotulo">Veredito de Muse:</span> '+esc(a.veredito_claude||'Em avaliação por Muse.');
-  card.appendChild(ver);grade.appendChild(card);
- });
+ const q=$('busca').value.toLowerCase(),s=$('secao').value;
+ const f=CATALOGO.filter(p=>(!s||p.sec===s)&&(!q||p.title.toLowerCase().includes(q)||p.path.includes(q)));
+ $('contagem').textContent=f.length+' de '+CATALOGO.length+' páginas';
+ $('lista').innerHTML=f.slice(0,300).map(p=>`<div class="item"><a href="${p.path}" target="_blank" rel="noopener">${p.title}</a><small>${p.path} · ${p.sec}</small></div>`).join('')+(f.length>300?'<p class="muted">Refine a busca para ver o resto.</p>':'');
 }
-function numeros(){
- var apps=dados.aplicacoes;
- var areas={},estados={};
- apps.forEach(function(a){if(a.area)areas[a.area]=1;if(a.estado)estados[a.estado]=(estados[a.estado]||0)+1;});
- var itens=[[apps.length,'aplicações medidas'],[Object.keys(areas).length,'áreas'],[estados['publicado']||0,'publicadas'],[(estados['local testado']||0),'locais testadas'],[(estados['proposta testada']||0),'propostas testadas']];
- document.getElementById('metricas-numeros').innerHTML=itens.map(function(x){return '<div class="metrica-numero"><b>'+x[0]+'</b><span>'+esc(x[1])+'</span></div>';}).join('');
- opcoes('metricas-area',Object.keys(areas).sort());
- opcoes('metricas-estado',Object.keys(estados).sort());
+$('busca').oninput=render;$('secao').onchange=render;render();
+fetch('metricas.json').then(r=>r.json()).then(m=>{$('met').innerHTML='<b>'+(m.titulo||'Métricas')+'</b><br>'+(m.resumo||'')+'<br><small>Atualizado em '+(m.atualizado_em||'')+'</small>'}).catch(()=>$('met').textContent='Métricas indisponíveis agora.');
+let registrosValidos=null;
+$('arquivo').onchange=e=>{const f=e.target.files[0];if(f)f.text().then(t=>$('entrada').value=t)};
+$('modelo').onclick=()=>{
+ const t=$('tipo').value,e=ESQUEMAS[t];
+ const csv=e.campos.join(';')+'\n'+e.campos.map(c=>'exemplo-'+c).join(';')+'\n';
+ baixar('modelo-'+t+'.csv',csv);};
+function baixar(nome,texto){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([texto],{type:'text/plain;charset=utf-8'}));a.download=nome;a.click()}
+function lerEntrada(){
+ const txt=$('entrada').value.trim();if(!txt)throw new Error('Entrada vazia.');
+ if(txt.startsWith('[')||txt.startsWith('{')){const j=JSON.parse(txt);return Array.isArray(j)?j:[j]}
+ const linhas=txt.split(/\r?\n/).filter(l=>l.trim());const sep=linhas[0].includes(';')?';':',';
+ const cab=linhas[0].split(sep).map(c=>c.trim());
+ return linhas.slice(1).map(l=>{const v=l.split(sep);const o={};cab.forEach((c,i)=>o[c]=(v[i]||'').trim());return o});
 }
-var dados=null;
-function dadosMetricasValidos(d){
- d=objeto(d);
- var apps=lista(d.aplicacoes).map(function(a){
-  a=objeto(a);
-  return {
-   id:textoLimpo(a.id),area:textoLimpo(a.area)||'Sem área',titulo:textoLimpo(a.titulo),
-   estado:textoLimpo(a.estado)||'em avaliação',formula:textoLimpo(a.formula),
-   resultado:textoLimpo(a.resultado),leitura:textoLimpo(a.leitura),
-   limite:textoLimpo(a.limite),fonte:textoLimpo(a.fonte),link:textoLimpo(a.link),
-   testes:textoLimpo(a.testes)||'sem teste registrado',
-   situacao_motor:textoLimpo(a.situacao_motor),
-   veredito_claude:textoLimpo(a.veredito_claude)
-  };
- }).filter(function(a){return a.titulo;});
- return {atualizado_em:textoLimpo(d.atualizado_em),resumo:textoLimpo(d.resumo),aplicacoes:apps};
-}
-function textoAtualizadoMetricas(atualizadoEm){
- var q=atualizadoEm?new Date(atualizadoEm):null;
- if(!q||isNaN(q.getTime()))return 'sem data válida registrada';
- return 'em '+q.toLocaleString('pt-BR',{timeZone:'America/Sao_Paulo',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});
-}
-fetch('metricas.json?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('metricas '+r.status);return r.json();}).then(function(d){
- dados=dadosMetricasValidos(d);document.getElementById('metricas-resumo-texto').textContent=(dados.resumo||'Métricas do Àagora.')+' Atualizado '+textoAtualizadoMetricas(dados.atualizado_em)+'.';
- numeros();render();
-}).catch(function(){document.getElementById('metricas-resumo-texto').textContent='Não consegui carregar o arquivo de métricas agora. Recarregue a página para tentar de novo.';});
-['metricas-busca','metricas-area','metricas-estado'].forEach(function(id){document.getElementById(id).addEventListener('input',render);});
-function num(id){return Number(document.getElementById(id).value);}
-function fmt(n){return Number(n).toLocaleString('pt-BR',{maximumFractionDigits:2});}
-function wilson(v,n){
- if(!(n>0)||v<0||v>n)return null;
- var z=1.959963984540054,p=v/n,den=1+z*z/n;
- var centro=(p+z*z/(2*n))/den;
- var margem=z*Math.sqrt((p*(1-p)+z*z/(4*n))/n)/den;
- return [Math.max(0,centro-margem),Math.min(1,centro+margem)];
-}
-function calcular(){
- var chi=num('calc-euler-v')-num('calc-euler-a')+num('calc-euler-f');
- document.getElementById('calc-euler-out').textContent='χ = '+fmt(chi)+(chi===2?' — fecha como esfera (ou mapa plano contando a face externa).':chi===0?' — fecha como toro/anel.':' — conferir buraco, alça ou cruzamento (diagonal de rei quebra a conta ingênua).');
- var ciclos=num('calc-grafo-a')-num('calc-grafo-v')+num('calc-grafo-c');
- document.getElementById('calc-grafo-out').textContent=fmt(ciclos)+' ciclos independentes.';
- var v=num('calc-mc-v'),n=num('calc-mc-n'),justa=num('calc-mc-justa')/100,w=wilson(v,n);
- document.getElementById('calc-mc-out').textContent=w?fmt(100*v/n)+'% · Wilson 95%: '+fmt(100*w[0])+'%–'+fmt(100*w[1])+'% · '+(justa<w[0]||justa>w[1]?'exclui a taxa justa: viés medido.':'inclui a taxa justa: sem viés provado.'):'Confira vitórias e partidas.';
- var rdx=num('calc-rei-x'),rdy=num('calc-rei-y');
- document.getElementById('calc-rei-out').textContent=(Number.isInteger(rdx)&&Number.isInteger(rdy))?fmt(Math.max(Math.abs(rdx),Math.abs(rdy)))+' casas, sem obstáculo. Com obstáculo, BFS/A*.':'dx e dy são casas inteiras.';
- var feito=num('calc-cob-feito'),total=num('calc-cob-total');
- document.getElementById('calc-cob-out').textContent=!(total>0)?'Total precisa ser maior que zero.':feito<0?'Feito não pode ser negativo.':feito>total?fmt(100*feito/total)+'% — acima de 100%: conferir feito/total.':fmt(100*feito/total)+'% de cobertura.';
- var inicial=num('calc-dif-inicial'),dec=Math.min(1,Math.max(0,num('calc-dif-dec'))),passos=Math.max(0,Math.floor(num('calc-dif-passos')));
- var forca=inicial*Math.pow(dec,passos);
- var totalDif=dec===1?inicial*(passos+1):inicial*(1-Math.pow(dec,passos+1))/(1-dec);
- document.getElementById('calc-dif-out').textContent='No passo '+passos+': '+fmt(forca)+' · acumulado: '+fmt(totalDif)+'.';
- var fps=num('calc-render-fps'),rw=num('calc-render-w'),rh=num('calc-render-h'),dpr=num('calc-render-dpr'),over=num('calc-render-over');
- var pixels=Math.round(rw*dpr)*Math.round(rh*dpr);
- document.getElementById('calc-render-out').textContent=(fps>0&&pixels>0&&over>=0)?fmt(1000/fps)+' ms/frame · '+fmt(pixels)+' pixels · '+fmt(pixels*over)+' fragmentos sombreados.':'Confira FPS, tela, DPR e overdraw.';
- var tw=num('calc-tex-w'),th=num('calc-tex-h'),obj=num('calc-tex-obj'),dist=num('calc-tex-dist');
- var vram=tw*th*4*(4/3)/1048576;
- var projetado=obj*1080/(2*dist*Math.tan(Math.PI/6));
- var lod=projetado>=256?0:projetado>=96?1:projetado>=32?2:3;
- document.getElementById('calc-tex-out').textContent=(tw>0&&th>0&&obj>0&&dist>0)?fmt(vram)+' MiB com mips · objeto ≈'+fmt(projetado)+' px em 1080p/FOV 60° · LOD '+lod+'.':'Confira textura, objeto e distância.';
- var vw=num('calc-tile-w'),vh=num('calc-tile-h'),ts=num('calc-tile-size'),anel=Math.max(0,Math.floor(num('calc-tile-ring')));
- var minX=Math.ceil(vw/ts)+2*anel,minY=Math.ceil(vh/ts)+2*anel;
- var maxX=Math.floor((vw-1)/ts)+2+2*anel,maxY=Math.floor((vh-1)/ts)+2+2*anel;
- var tilesMin=minX*minY,tilesMax=maxX*maxY;
- document.getElementById('calc-tile-out').textContent=(vw>0&&vh>0&&ts>0)?'faixa de '+fmt(tilesMin)+'–'+fmt(tilesMax)+' tiles conforme o alinhamento ('+fmt(minX)+'×'+fmt(minY)+' a '+fmt(maxX)+'×'+fmt(maxY)+'), resto da região fora da memória.':'Confira viewport e tile.';
- var aff=Math.max(0,Math.min(1,num('calc-social-aff'))),spos=num('calc-social-pos'),stot=num('calc-social-total'),idade=Math.max(0,num('calc-social-age')),mostrado=Math.max(0,num('calc-social-shown'));
- var sw=wilson(spos,stot),qualidade=sw?sw[0]:0,frescor=Math.pow(0.5,idade/12);
- var exploracao=Math.min(1,Math.sqrt(Math.log(1002)/(mostrado+1))/3);
- var score=0.42*aff+0.28*qualidade+0.22*frescor+0.08*exploracao;
- document.getElementById('calc-social-out').textContent='Score '+fmt(score)+' = afinidade '+fmt(0.42*aff)+' + qualidade '+fmt(0.28*qualidade)+' + frescor '+fmt(0.22*frescor)+' + exploração '+fmt(0.08*exploracao)+'.';
-}
-document.querySelectorAll('.calc input').forEach(function(i){i.addEventListener('input',calcular);});
-calcular();
-})();
-
-</script>
-<script>
-(function(){var b=document.getElementById('voltar-topo');
-function ver(){b.classList.toggle('visivel',window.scrollY>600);}
-window.addEventListener('scroll',ver,{passive:true});ver();
-b.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});})();
-</script>
-<script src="/assets/prosa-jogos.js?v=20261224-prosa-todos-lugares" data-prosa-contexto="ADM" defer></script>
-</body>
-</html>
+$('validar').onclick=()=>{
+ const t=$('tipo').value,e=ESQUEMAS[t];registrosValidos=null;$('pacote').disabled=true;
+ try{
+  const regs=lerEntrada();const erros=[];const vistos=new Set();
+  regs.forEach((r,i)=>{e.obrigatorios.forEach(c=>{if(!r[c])erros.push('Linha '+(i+1)+': falta '+c)});
+   const chave=r.slug||r.codigo||r.titulo||'';if(chave&&vistos.has(chave))erros.push('Linha '+(i+1)+': duplicado '+chave);vistos.add(chave);
+   if(r.slug&&!/^[a-z0-9-]+$/.test(r.slug))erros.push('Linha '+(i+1)+': slug inválido '+r.slug);});
+  if(erros.length){$('resultado').innerHTML='<p class="erro">'+erros.join('<br>')+'</p>';$('previa').hidden=true;return}
+  registrosValidos=regs;
+  $('resultado').innerHTML='<p class="ok">'+regs.length+' registro(s) válido(s) de '+t+'. Confira a prévia e gere o pacote.</p>';
+  $('previa').hidden=false;$('previa').textContent=JSON.stringify(regs,null,2);$('pacote').disabled=false;
+ }catch(err){$('resultado').innerHTML='<p class="erro">'+err.message+'</p>'}
+};
+$('pacote').onclick=()=>{
+ if(!registrosValidos)return;const t=$('tipo').value;
+ const pacote={tipo:t,gerado_em:new Date().toISOString(),registros:registrosValidos,aplicar:'Aplicar no portal e publicar conferindo ao vivo; desfazer é o pacote inverso.'};
+ baixar('pacote-'+t+'-'+Date.now()+'.json',JSON.stringify(pacote,null,2));
+ const h=JSON.parse(localStorage.getItem('adm-historico')||'[]');h.unshift({tipo:t,quando:pacote.gerado_em,registros:registrosValidos.length});
+ localStorage.setItem('adm-historico',JSON.stringify(h));mostrarHist();
+ $('resultado').innerHTML='<p class="ok">Pacote gerado. Entregue o arquivo para aplicar e publicar conferindo ao vivo.</p>';
+};
+function mostrarHist(){const h=JSON.parse(localStorage.getItem('adm-historico')||'[]');
+ if(h.length)$('hist').innerHTML=h.map(x=>x.quando+' · '+x.tipo+' · '+x.registros+' registro(s)').join('<br>')}
+mostrarHist();
+</script></body></html>
