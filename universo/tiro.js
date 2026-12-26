@@ -510,7 +510,10 @@
     '<circle cx="20.2" cy="14.2" r="0.9" fill="currentColor" stroke="none"/></svg>';
   document.body.appendChild(botaoCarro);
   botaoCarro.addEventListener('click', function () {
-    window.__aagoraAbrirCarro = 1;
+    /* Exploracao consagrada (Felipe, 2026-12-26): clicar no carro
+       explora dirigindo no mesmo mundo do pedestre (cena unica Godot),
+       nao mais na exploracao separada antiga. */
+    window.location.href = 'exploracao/?modo=carro';
   });
   function mundoCarregou() {
     return !document.getElementById('carregando');
@@ -1373,23 +1376,20 @@
     }
     entrarExploracao(indice); /* só pelo explorar, sem introdução */
   }
-  botao.addEventListener('click', abrir);
+  botao.addEventListener('click', function () {
+    /* Exploracao consagrada: clicar na Mira explora a pe no mesmo
+       mundo do automovel; partida so pelo ESC/X1 daquele lugar. */
+    window.location.href = 'exploracao/?modo=pe';
+  });
   /* Acesso direto da barra principal do cliente (Felipe, 2026-12-24):
      o cliente é a interface da rede social com acesso a tudo, então
      Mira e carro moram na barra dele e chegam aqui pelo endereço.
      Personagens no mapa não entram no cliente: são só do Universo. */
   if (location.hash === '#mira') {
-    var esperaMira = setInterval(function () {
-      if (globoPronto()) { clearInterval(esperaMira); abrir(); }
-    }, 300);
+    window.location.replace('exploracao/?modo=pe');
   }
   if (location.hash === '#carro') {
-    var esperaCarro = setInterval(function () {
-      if (!globoPronto()) return;
-      clearInterval(esperaCarro);
-      /* Mesmo clique do botão do carro clonado da Mira (11h31). */
-      window.__aagoraAbrirCarro = 1;
-    }, 300);
+    window.location.replace('exploracao/?modo=carro');
   }
 
   function ajustarCanvas() {
