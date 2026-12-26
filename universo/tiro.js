@@ -35,7 +35,18 @@
    é só X1 e X2 (você + aliado IA contra dois rivais IA), sem X3/X5.
    Sem botões sobre o mapa/radar (Felipe, 2026-12-26 10h27):
    procurar, convidar, aceitar, recusar e loadout moram no painel
-   do ESC e nas teclas X/V/E/Enter/N/L, com o mapa limpo. */
+   do ESC e nas teclas X/V/E/Enter/N/L, com o mapa limpo.
+   Felipe (2026-12-26 10h45): fluxo fluido Universo -> mapa 2D da
+   região -> ícone Mira -> explorando a pé naquela região. ESC abre
+   a interface com o mapa 2D da região (distritos nomeados dos
+   dados existentes, praça da Ágora no centro), trocar de distrito
+   ou de região pelo painel ou andando, clicar no mapa marca
+   objetivo com guia dourada discreta, procurar X1/X2, convidar,
+   aceitar, recusar, Prosa acessível no painel e sair só clicando.
+   Quatro praças, uma por região liberada: a arena X1/X2 é o
+   circuito fechado da praça daquela região, com a paleta dela; a
+   exploração é o mesmo universo aberto. Tela limpa, mapa sempre
+   no mesmo lugar, nenhum botão sobre o radar. */
 (function () {
   'use strict';
 
@@ -409,16 +420,22 @@
     '@keyframes mira-sobe{from{opacity:0;transform:translate(-50%,16px)}to{opacity:1;transform:translate(-50%,0)}}' +
     '@keyframes mira-entra{from{opacity:0;transform:translateX(10px)}to{opacity:1;transform:none}}' +    '#tiro .revanche button{border:1px solid #e8c15a;background:rgba(201,162,39,.92);color:#101e3d;border-radius:4px 16px 4px 16px;padding:12px 22px;font-weight:700;cursor:pointer;font-size:15px}'+
     '#tiro .revanche button.voltar{background:#101e3d;color:#eef1f8}'+
-    '#tiro .painel-esc{position:absolute;right:0;top:0;bottom:0;width:min(340px,88vw);z-index:8;display:none;flex-direction:column;gap:10px;padding:22px 20px;box-sizing:border-box;background:rgba(6,13,29,.88);backdrop-filter:blur(10px);border-left:1px solid rgba(201,162,39,.85);box-shadow:-18px 0 44px rgba(0,0,0,.45);animation:mira-entra .35s cubic-bezier(.2,.8,.25,1) both}' +
-    '#tiro .painel-esc h3{margin:0;color:#e8c15a;font-size:22px;letter-spacing:.08em}' +
+    '#tiro .painel-esc{position:absolute;right:0;top:0;bottom:0;width:min(440px,94vw);overflow-y:auto;z-index:8;display:none;grid-template-columns:1fr 1fr;align-content:start;gap:5px;padding:12px 18px;box-sizing:border-box;background:rgba(6,13,29,.88);backdrop-filter:blur(10px);border-left:1px solid rgba(201,162,39,.85);box-shadow:-18px 0 44px rgba(0,0,0,.45);animation:mira-entra .35s cubic-bezier(.2,.8,.25,1) both}' +
+    '#tiro .painel-esc h3{margin:0;color:#e8c15a;font-size:21px;letter-spacing:.08em;grid-column:1/-1}' +
+    '#tiro .painel-esc .estado-painel,#tiro .painel-esc .mapa-esc,#tiro .painel-esc .objetivo-painel,#tiro .painel-esc .rotulo-esc,#tiro .painel-esc .chips-esc,#tiro .painel-esc .dica-painel,#tiro .painel-esc button.sair{grid-column:1/-1}' +
     '#tiro .painel-esc .estado-painel{color:rgba(238,241,248,.82);font-size:13.5px;line-height:1.55;margin:0 0 4px}' +
-    '#tiro .painel-esc button{border:1px solid rgba(201,162,39,.85);background:rgba(16,30,61,.92);color:#eef1f8;border-radius:4px 16px 4px 16px;padding:12px 16px;font-size:15px;font-weight:700;cursor:pointer;text-align:left}' +
+    '#tiro .painel-esc button{border:1px solid rgba(201,162,39,.85);background:rgba(16,30,61,.92);color:#eef1f8;border-radius:4px 16px 4px 16px;padding:8px 11px;font-size:13.5px;font-weight:700;cursor:pointer;text-align:left}' +
     '#tiro .painel-esc button:hover{border-color:#e8c15a;color:#e8c15a}' +
     '#tiro .painel-esc button.ativo{background:#c9a227;color:#101e3d}' +
     '#tiro .painel-esc button:disabled{opacity:.38;cursor:default}' +
     '#tiro .painel-esc button.sair{margin-top:auto;background:rgba(120,34,46,.92);border-color:#e07a7a;color:#fff}' +
     '#tiro .painel-esc button.sair:hover{background:rgba(150,42,56,.95);color:#fff}' +
     '#tiro .painel-esc .dica-painel{color:rgba(238,241,248,.62);font-size:12.5px;line-height:1.5;margin:0}' +
+    '#tiro .painel-esc .mapa-esc{width:min(100%,220px);justify-self:center;height:auto;aspect-ratio:1;border:1px solid rgba(201,162,39,.85);border-radius:12px;background:rgba(8,17,36,.92);cursor:pointer;touch-action:manipulation}' +
+    '#tiro .painel-esc .objetivo-painel{color:#e8c15a;font-size:13px;line-height:1.5;margin:0}' +
+    '#tiro .painel-esc .rotulo-esc{color:rgba(238,241,248,.62);font-size:11.5px;letter-spacing:.12em;margin:2px 0 -4px}' +
+    '#tiro .painel-esc .chips-esc{display:flex;flex-wrap:wrap;gap:6px}' +
+    '#tiro .painel-esc .chips-esc button{padding:5px 9px;font-size:12px;border-radius:999px}' +
     '#tiro .grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}',
     '#tiro .sala{background:#0a1428;border:1px solid #c9a227;border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:6px}',
     '#tiro .sala:hover{border-color:#e8c15a}',
@@ -497,6 +514,19 @@
     '<div class="jogo"><canvas></canvas><div class="revanche"><button type="button" data-acao="revanche">Revanche em um clique</button><button type="button" class="voltar" data-acao="andar-de-novo">Voltar a andar</button><button type="button" class="voltar-globo" data-acao="salas" title="Sair do Mira" aria-label="Sair do Mira">' + GLOBO_SVG + '</button></div>' +
     '<aside class="painel-esc" aria-label="Painel do Mira">' +
       '<h3>MIRA</h3><p class="estado-painel"></p>' +
+      '<canvas class="mapa-esc" width="360" height="360" title="Mapa da região: clique para marcar objetivo" aria-label="Mapa 2D da região, clique para marcar objetivo"></canvas>' +
+      '<p class="objetivo-painel"></p>' +
+      '<p class="rotulo-esc">DISTRITO — TOCAR VAI PARA LÁ</p>' +
+      '<div class="chips-esc distritos-esc">' +
+      DISTRITOS.map(function (d) {
+        return '<button type="button" data-distrito="' + d.id + '">' +
+          (d.id === 'agora' ? 'Praça da Ágora' : d.nome) + '</button>';
+      }).join('') + '</div>' +
+      '<p class="rotulo-esc">REGIÃO — UMA PRAÇA POR REGIÃO</p>' +
+      '<div class="chips-esc regioes-esc">' +
+      REGIOES.map(function (r, i) {
+        return '<button type="button" data-regiao="' + i + '">' + r.nome + '</button>';
+      }).join('') + '</div>' +
       '<button type="button" data-painel="procurar-x1">⚔ Procurar X1</button>' +
       '<button type="button" data-painel="procurar-x2">⚔⚔ Procurar X2</button>' +
       '<button type="button" data-painel="convidar">✉ Convidar quem está perto</button>' +
@@ -504,8 +534,10 @@
       '<button type="button" data-painel="recusar" style="display:none">✕ Recusar convite</button>' +
       '<button type="button" data-painel="cancelar" style="display:none">Cancelar busca</button>' +
       '<button type="button" data-painel="loadout">◐ Loadout</button>' +
+      '<button type="button" data-painel="limpar-objetivo" style="display:none">◆ Limpar objetivo</button>' +
+      '<button type="button" data-painel="prosa">💬 Prosa</button>' +
       '<button type="button" data-painel="voltar">Voltar ao jogo (Esc)</button>' +
-      '<p class="dica-painel">Esc abre e fecha este painel, nunca sai do jogo. Sem botões sobre o mapa: X procura X1, V procura X2, E convida, Enter aceita, N recusa, L troca o loadout. Fora da partida, mão no bolso.</p>' +
+      '<p class="dica-painel">Esc abre e fecha, nunca sai. Clique no mapa marca objetivo; tocar num distrito vai para lá. X X1 · V X2 · E convida · Enter aceita · N recusa · L loadout.</p>' +
       '<button type="button" class="sair" data-painel="sair">Sair do Mira</button></aside><div class="hud">' +
       '<div class="caixa onde"></div><div class="caixa placar"></div>' +
       '<div class="caixa vida"></div><div class="caixa municao"></div>' +
@@ -531,7 +563,7 @@
   var caixaPainel = raiz.querySelector('.painel-esc');
   var painelEstado = caixaPainel.querySelector('.estado-painel');
   var painelBotoes = {};
-  ['procurar-x1', 'procurar-x2', 'convidar', 'aceitar', 'recusar', 'cancelar', 'loadout', 'voltar', 'sair'].forEach(function (acao) {
+  ['procurar-x1', 'procurar-x2', 'convidar', 'aceitar', 'recusar', 'cancelar', 'loadout', 'limpar-objetivo', 'prosa', 'voltar', 'sair'].forEach(function (acao) {
     painelBotoes[acao] = caixaPainel.querySelector('[data-painel="' + acao + '"]');
   });
   painelBotoes['procurar-x1'].addEventListener('click', function () { anunciarPartida('x1'); atualizarPainel(); });
@@ -542,6 +574,29 @@
   painelBotoes.cancelar.addEventListener('click', function () { cancelarBusca(); atualizarPainel(); });
   painelBotoes.loadout.addEventListener('click', function () { trocarLoadout(); atualizarPainel(); });
   painelBotoes.voltar.addEventListener('click', function () { fecharPainelEsc(true); });
+  painelBotoes['limpar-objetivo'].addEventListener('click', function () { limparObjetivo(); atualizarPainel(); });
+  painelBotoes.prosa.addEventListener('click', function () { abrirProsa(); });
+  var mapaEsc = caixaPainel.querySelector('.mapa-esc');
+  var objetivoPainel = caixaPainel.querySelector('.objetivo-painel');
+  var botoesDistrito = {}, botoesRegiao = {};
+  DISTRITOS.forEach(function (d) {
+    var b = caixaPainel.querySelector('[data-distrito="' + d.id + '"]');
+    botoesDistrito[d.id] = b;
+    if (b && b.addEventListener) b.addEventListener('click', function () { irParaDistrito(d.id); atualizarPainel(); });
+  });
+  REGIOES.forEach(function (r, i) {
+    var b = caixaPainel.querySelector('[data-regiao="' + i + '"]');
+    botoesRegiao[i] = b;
+    if (b && b.addEventListener) b.addEventListener('click', function () { trocarRegiao(i); });
+  });
+  if (mapaEsc && mapaEsc.addEventListener) mapaEsc.addEventListener('click', function (e) {
+    if (!jogo) return;
+    var r = mapaEsc.getBoundingClientRect ? mapaEsc.getBoundingClientRect() : null;
+    var px = r && r.width ? (e.clientX - r.left) / r.width : (e.offsetX || 0) / (mapaEsc.width || 360);
+    var py = r && r.height ? (e.clientY - r.top) / r.height : (e.offsetY || 0) / (mapaEsc.height || 360);
+    marcarObjetivoPonto(px * TAM, py * TAM);
+    atualizarPainel();
+  });
   /* Sair é só aqui: clique explícito no botão Sair do painel. */
   painelBotoes.sair.addEventListener('click', function () { sairDaSala(); });
   function trocarLoadout() {
@@ -760,7 +815,7 @@
       duasPracas: lugarInfo.duasPracas,
       lugar: lugarInfo.lugar,
       party: { estado: 'x1-x2', membros: [] },
-      convite: null, conviteEm: 0, anuncioEm: 0,
+      convite: null, conviteEm: 0, anuncioEm: 0, objetivo: null, objetivoChegou: null,
       eu: { nome: 'Felipe', letra: 'F', equipe: 'minha', spawn: eu0, x: eu0.x, y: eu0.y, ang: eu0.ang, inclinacao: 0, altura: 0, velAltura: 0,
             vida: 100, municao: loadoutAtual.pente, reserva: loadoutAtual.reserva, recarregando: 0, recuo: 0, clarão: 0,
             pontos: 0, folego: 1, balanco: 0, miraFina: false, danoEm: 0, acertoEm: 0, renasceEm: 0,
@@ -980,6 +1035,204 @@
   /* ESC em camadas (Felipe, 07h03): ESC abre o painel lateral e
      libera o cursor; ESC de novo fecha o painel e retoma o controle.
      ESC nunca sai do jogo nem do modo. Sair é só o botão Sair. */
+  /* Mapa 2D da região no ESC, objetivo e guia (Felipe, 10h45).
+     Nomes só dos dados existentes: os sete distritos de DISTRITOS
+     e a praça da Ágora no centro; nenhuma rua inventada. */
+  function mapaDaRegiao() { return mapas[jogo.sala.regiao || 0]; }
+  function centroDistrito(di) {
+    var mapa = mapaDaRegiao(), sx = 0, sy = 0, n = 0;
+    for (var y = 0; y < TAM; y++) for (var x = 0; x < TAM; x++)
+      if (mapa.grade[y][x] === di + 1) { sx += x + 0.5; sy += y + 0.5; n++; }
+    if (!n) return { x: PRACA.x, y: PRACA.y, casas: 0 };
+    return { x: sx / n, y: sy / n, casas: n };
+  }
+  /* Rua representativa do distrito: a rua mais cercada por
+     quarteirões dele (distrito grande tem centroide no meio da
+     região e mandaria a pessoa para a praça, não para o distrito). */
+  function ruaDoDistrito(di) {
+    var mapa = mapaDaRegiao(), centro = centroDistrito(di);
+    var melhor = null, melhorNota = -1e9;
+    for (var y = 1; y < TAM - 1; y++) for (var x = 1; x < TAM - 1; x++) {
+      if (mapa.grade[y][x] !== 0) continue;
+      var vizinhos = 0;
+      for (var dy = -2; dy <= 2; dy++) for (var dx = -2; dx <= 2; dx++) {
+        var nx = x + dx, ny = y + dy;
+        if (nx >= 0 && ny >= 0 && nx < TAM && ny < TAM && mapa.grade[ny][nx] === di + 1) vizinhos++;
+      }
+      if (!vizinhos) continue;
+      var nota = vizinhos * 10 - Math.hypot(x + 0.5 - centro.x, y + 0.5 - centro.y);
+      if (nota > melhorNota) { melhorNota = nota; melhor = { x: x + 0.5, y: y + 0.5 }; }
+    }
+    return melhor || ruaPerto(centro.x, centro.y);
+  }
+  /* Rótulo do distrito sobre um quarteirão bem dele, não no
+     centroide, para não empilhar nomes no meio do mapa. */
+  function rotuloDistrito(di) {
+    var mapa = mapaDaRegiao(), centro = centroDistrito(di);
+    var melhor = centro, melhorNota = -1e9;
+    for (var y = 0; y < TAM; y++) for (var x = 0; x < TAM; x++) {
+      if (mapa.grade[y][x] !== di + 1) continue;
+      var vizinhos = 0;
+      for (var dy = -2; dy <= 2; dy++) for (var dx = -2; dx <= 2; dx++) {
+        var nx = x + dx, ny = y + dy;
+        if (nx >= 0 && ny >= 0 && nx < TAM && ny < TAM && mapa.grade[ny][nx] === di + 1) vizinhos++;
+      }
+      var nota = vizinhos * 10 - Math.hypot(x + 0.5 - centro.x, y + 0.5 - centro.y);
+      if (nota > melhorNota) { melhorNota = nota; melhor = { x: x + 0.5, y: y + 0.5, casas: centro.casas }; }
+    }
+    return melhor;
+  }
+  function ruaPerto(x, y) {
+    var c = casaLivrePerto(mapaDaRegiao(), Math.floor(x), Math.floor(y));
+    return { x: c[0] + 0.5, y: c[1] + 0.5 };
+  }
+  function nomeLugar(x, y) {
+    if (Math.hypot(x - PRACA.x, y - PRACA.y) < 2.6) return 'Praça da Ágora';
+    var mapa = mapaDaRegiao(), melhor = null, menor = 1e9;
+    for (var yy = Math.max(0, Math.floor(y) - 2); yy <= Math.min(TAM - 1, Math.floor(y) + 2); yy++)
+      for (var xx = Math.max(0, Math.floor(x) - 2); xx <= Math.min(TAM - 1, Math.floor(x) + 2); xx++) {
+        var tipo = mapa.grade[yy][xx];
+        if (!tipo) continue;
+        var d = Math.hypot(xx + 0.5 - x, yy + 0.5 - y);
+        if (d < menor) { menor = d; melhor = DISTRITOS[tipo - 1].nome; }
+      }
+    return melhor || 'Ágora';
+  }
+  function marcarObjetivoPonto(x, y) {
+    if (!jogo || jogo.modo !== 'explorando') return false;
+    var rua = ruaPerto(Math.max(0.5, Math.min(TAM - 0.5, x)), Math.max(0.5, Math.min(TAM - 0.5, y)));
+    jogo.objetivo = { nome: nomeLugar(rua.x, rua.y), x: rua.x, y: rua.y, distritoId: null };
+    jogo.objetivoChegou = null;
+    jogo.aviso = '◆ Objetivo: ' + jogo.objetivo.nome + ' · siga a guia dourada.';
+    jogo.avisoEm = 2.6;
+    return jogo.objetivo.nome;
+  }
+  function marcarObjetivoDistrito(id) {
+    if (!jogo || jogo.modo !== 'explorando') return false;
+    var di = DISTRITOS.findIndex(function (d) { return d.id === id; });
+    if (di < 0) return false;
+    var rua = ruaDoDistrito(di);
+    jogo.objetivo = { nome: id === 'agora' ? 'Praça da Ágora' : DISTRITOS[di].nome,
+                      x: rua.x, y: rua.y, distritoId: id };
+    jogo.objetivoChegou = null;
+    jogo.aviso = '◆ Objetivo: ' + jogo.objetivo.nome + ' · siga a guia dourada.';
+    jogo.avisoEm = 2.6;
+    return jogo.objetivo.nome;
+  }
+  function limparObjetivo() {
+    if (!jogo || !jogo.objetivo) return false;
+    jogo.objetivo = null;
+    jogo.aviso = 'Objetivo limpo.';
+    jogo.avisoEm = 1.8;
+    return true;
+  }
+  function guiaObjetivo() {
+    if (!jogo || jogo.modo !== 'explorando' || !jogo.objetivo) return null;
+    var dx = jogo.objetivo.x - jogo.eu.x, dy = jogo.objetivo.y - jogo.eu.y;
+    var distancia = Math.hypot(dx, dy);
+    var relativo = Math.atan2(dy, dx) - jogo.eu.ang;
+    while (relativo > Math.PI) relativo -= Math.PI * 2;
+    while (relativo < -Math.PI) relativo += Math.PI * 2;
+    return { nome: jogo.objetivo.nome, x: jogo.objetivo.x, y: jogo.objetivo.y,
+             distancia: distancia, anguloRelativo: relativo };
+  }
+  /* Trocar de distrito pelo ESC: vai para a rua do centro daquele
+     distrito, sem arma, com a mesma transição curta. Andando até
+     lá continua valendo; o objetivo marcado guia o caminho a pé. */
+  function irParaDistrito(id) {
+    if (!jogo || jogo.modo !== 'explorando') return false;
+    var di = DISTRITOS.findIndex(function (d) { return d.id === id; });
+    if (di < 0) return false;
+    var rua = ruaDoDistrito(di);
+    jogo.eu.x = rua.x; jogo.eu.y = rua.y;
+    jogo.eu.ang = Math.atan2(PRACA.y - rua.y, PRACA.x - rua.x);
+    jogo.eu.velX = 0; jogo.eu.velY = 0; jogo.eu.velocidade = 0;
+    jogo.transicao = { tipo: 'andar', t: 0, dur: 0.5 };
+    var nome = id === 'agora' ? 'Praça da Ágora' : DISTRITOS[di].nome;
+    jogo.aviso = nome + ' · ' + jogo.regiao.nome + ', mão no bolso.';
+    jogo.avisoEm = 2.6;
+    return nome;
+  }
+  /* Uma praça por região: trocar de região pelo ESC entra
+     explorando aquela região, cuja praça é o circuito do X1/X2. */
+  function trocarRegiao(i) {
+    if (!jogo || jogo.modo !== 'explorando' || !REGIOES[i]) return false;
+    if ((jogo.sala.regiao || 0) === i) return jogo.regiao.nome;
+    entrarExploracao(i);
+    abrirPainelEsc();
+    jogo.aviso = REGIOES[i].nome + ' · praça da Ágora desta região, mão no bolso.';
+    jogo.avisoEm = 2.6;
+    return jogo.regiao.nome;
+  }
+  /* Prosa acessível no ESC: abre o balão/painel simulado existente
+     (prosa-jogos.js), sem quebrar nem duplicar a conversa. */
+  function abrirProsa() {
+    var balao = document.getElementById ? document.getElementById('prosa-jogo-balao') : null;
+    if (balao && balao.click) { balao.click(); return true; }
+    if (jogo) { jogo.aviso = '💬 Prosa pelo balão no canto da tela.'; jogo.avisoEm = 2.4; }
+    return false;
+  }
+  var assinaturaMapaEsc = '';
+  function desenharMapaEsc() {
+    if (!jogo || !mapaEsc || !mapaEsc.getContext) return false;
+    var guia = guiaObjetivo();
+    var assinatura = [jogo.sala.regiao, jogo.modo,
+      Math.round(jogo.eu.x * 2), Math.round(jogo.eu.y * 2),
+      jogo.objetivo ? jogo.objetivo.x + ',' + jogo.objetivo.y : '-'].join('|');
+    if (assinatura === assinaturaMapaEsc) return true;
+    assinaturaMapaEsc = assinatura;
+    var c = mapaEsc.getContext('2d');
+    var L = mapaEsc.width || 360, esc2 = L / TAM;
+    c.fillStyle = '#081124'; c.fillRect(0, 0, L, L);
+    var mapa = mapaDaRegiao();
+    for (var y = 0; y < TAM; y++) for (var x = 0; x < TAM; x++) {
+      var tipo = mapa.grade[y][x];
+      if (!tipo) continue;
+      c.fillStyle = DISTRITOS[tipo - 1].cor;
+      c.globalAlpha = 0.78;
+      c.fillRect(x * esc2, y * esc2, esc2 + 0.5, esc2 + 0.5);
+    }
+    c.globalAlpha = 1;
+    /* Vinte pontos das cartas, discretos. */
+    c.fillStyle = 'rgba(232,193,90,.85)';
+    mapa.pontos.forEach(function (p) {
+      c.beginPath(); c.arc(p.x * esc2, p.y * esc2, 2, 0, Math.PI * 2); c.fill();
+    });
+    /* Praça da Ágora: anel dourado no centro, como no radar. */
+    c.strokeStyle = '#e8c15a'; c.lineWidth = 2;
+    c.beginPath(); c.arc(PRACA.x * esc2, PRACA.y * esc2, esc2 * 1.7, 0, Math.PI * 2); c.stroke();
+    /* Nomes dos distritos nos centros reais de cada um. */
+    c.font = '600 11px system-ui,sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+    DISTRITOS.forEach(function (d, di) {
+      var centro = rotuloDistrito(di);
+      if (!centro.casas) return;
+      var rotulo = d.id === 'agora' ? 'Praça da Ágora' : d.nome;
+      c.fillStyle = 'rgba(4,10,24,.72)';
+      var w = c.measureText(rotulo).width + 10;
+      c.fillRect(centro.x * esc2 - w / 2, centro.y * esc2 - 8, w, 16);
+      c.fillStyle = '#eef1f8';
+      c.fillText(rotulo, centro.x * esc2, centro.y * esc2);
+    });
+    if (jogo.objetivo) {
+      c.save();
+      c.translate(jogo.objetivo.x * esc2, jogo.objetivo.y * esc2);
+      c.rotate(Math.PI / 4);
+      c.fillStyle = '#e8c15a'; c.strokeStyle = '#081124'; c.lineWidth = 1.5;
+      c.fillRect(-6, -6, 12, 12); c.strokeRect(-6, -6, 12, 12);
+      c.restore();
+    }
+    if (jogo.modo === 'explorando') {
+      c.fillStyle = '#eef1f8'; c.strokeStyle = '#081124'; c.lineWidth = 1.5;
+      c.beginPath(); c.arc(jogo.eu.x * esc2, jogo.eu.y * esc2, 5, 0, Math.PI * 2); c.fill(); c.stroke();
+      c.strokeStyle = '#eef1f8'; c.lineWidth = 2;
+      c.beginPath();
+      c.moveTo(jogo.eu.x * esc2, jogo.eu.y * esc2);
+      c.lineTo((jogo.eu.x + Math.cos(jogo.eu.ang) * 1.6) * esc2,
+               (jogo.eu.y + Math.sin(jogo.eu.ang) * 1.6) * esc2);
+      c.stroke();
+    }
+    return true;
+  }
   var travaSaidaIntencional = false;
   var travaEstavaAtiva = false;
   function atualizarPainel() {
@@ -1005,6 +1258,30 @@
     painelBotoes.aceitar.style.display = explorando && jogo.convite ? '' : 'none';
     painelBotoes.recusar.style.display = explorando && jogo.convite ? '' : 'none';
     painelBotoes.cancelar.style.display = explorando && jogo.procurandoFormato ? '' : 'none';
+    painelBotoes['limpar-objetivo'].style.display = explorando && jogo.objetivo ? '' : 'none';
+    painelBotoes.prosa.style.display = '';
+    var guiaP = guiaObjetivo();
+    var txtObjetivo = explorando
+      ? (guiaP ? '◆ Objetivo: ' + guiaP.nome + ' · ' + Math.round(guiaP.distancia) +
+           ' casas — feche o painel (Esc) e siga a guia dourada.'
+         : 'Clique no mapa para marcar um objetivo; a guia dourada orienta andando.')
+      : 'Mapa da região ' + jogo.regiao.nome + ' · a partida é no circuito da praça da Ágora desta região.';
+    if (objetivoPainel && objetivoPainel.textContent !== txtObjetivo) objetivoPainel.textContent = txtObjetivo;
+    DISTRITOS.forEach(function (d) {
+      var b = botoesDistrito[d.id];
+      if (!b) return;
+      b.style.display = explorando ? '' : 'none';
+      if (b.classList) b.classList.toggle('ativo',
+        explorando && ((d.id === 'agora' && Math.hypot(jogo.eu.x - PRACA.x, jogo.eu.y - PRACA.y) < 2.6) ||
+          distritoDe(jogo.eu) === d.nome));
+    });
+    REGIOES.forEach(function (r, i) {
+      var b = botoesRegiao[i];
+      if (!b) return;
+      b.style.display = explorando ? '' : 'none';
+      if (b.classList) b.classList.toggle('ativo', (jogo.sala.regiao || 0) === i);
+    });
+    desenharMapaEsc();
     painelBotoes.aceitar.textContent = jogo.convite
       ? '✓ Aceitar ' + rotuloFormato(jogo.convite.formato) + ' com ' + jogo.convite.de.nome
       : '✓ Aceitar convite';
@@ -1015,7 +1292,7 @@
     teclas = {};
     jogo.eu.gatilho = false;
     jogo.eu.miraFina = false;
-    caixaPainel.style.display = 'flex';
+    caixaPainel.style.display = 'grid';
     atualizarPainel();
     if (document.pointerLockElement === canvas && document.exitPointerLock) {
       travaSaidaIntencional = true;
@@ -1064,7 +1341,14 @@
   }
   function abrir() {
     raiz.classList.add('aberto');
-    entrarExploracao(0); /* só pelo explorar, sem introdução */
+    /* Fluxo fluido (10h45): quem estava no mapa 2D de uma região
+       no Universo entra explorando a pé naquela região/distrito. */
+    var u = window.__aagoraUniverso, indice = 0;
+    if (u && u.regiao) {
+      var achado = REGIOES.findIndex(function (r) { return r.nome === u.regiao; });
+      if (achado >= 0) indice = achado;
+    }
+    entrarExploracao(indice); /* só pelo explorar, sem introdução */
   }
   botao.addEventListener('click', abrir);
   /* Acesso direto da barra principal do cliente (Felipe, 2026-12-24):
@@ -1519,6 +1803,14 @@
        pedido; convite meu é aceito por quem foi convidado; convite
        recebido espera aceitar ou recusar e expira sozinho. */
     if (jogo.modo === 'explorando') {
+      if (jogo.objetivo &&
+          Math.hypot(jogo.objetivo.x - eu.x, jogo.objetivo.y - eu.y) < 1.2) {
+        jogo.objetivoChegou = jogo.objetivo.nome;
+        jogo.aviso = '◆ Você chegou: ' + jogo.objetivo.nome + '.';
+        jogo.avisoEm = 3;
+        jogo.objetivo = null;
+        som('ponto');
+      }
       if (jogo.procurandoFormato && !jogo.convite) {
         jogo.anuncioEm -= dt;
         if (jogo.anuncioEm <= 0) {
@@ -2808,6 +3100,15 @@
         ctx.fill();
       });
     }
+    if (jogo.modo === 'explorando' && jogo.objetivo) {
+      ctx.save();
+      ctx.translate(rx + jogo.objetivo.x * escala, ry + jogo.objetivo.y * escala);
+      ctx.rotate(Math.PI / 4);
+      ctx.fillStyle = '#e8c15a';
+      var ladoObj = Math.max(4, radar * 0.03);
+      ctx.fillRect(-ladoObj / 2, -ladoObj / 2, ladoObj, ladoObj);
+      ctx.restore();
+    }
     ctx.fillStyle = '#eef1f8';
     ctx.beginPath(); ctx.arc(rx + eu.x * escala, ry + eu.y * escala, Math.max(3, radar * 0.028), 0, Math.PI * 2); ctx.fill();
     ctx.strokeStyle = '#eef1f8'; ctx.lineWidth = 2;
@@ -2817,6 +3118,32 @@
     ctx.stroke();
     ctx.restore();
 
+    /* Guia do objetivo (10h45): seta dourada discreta no alto da
+       tela apontando o rumo relativo e a distância, só explorando
+       com objetivo marcado. Nenhum botão sobre o mapa. */
+    var guiaHud = guiaObjetivo();
+    if (guiaHud) {
+      ctx.fillStyle = 'rgba(8,17,36,.55)';
+      ctx.beginPath();
+      if (ctx.roundRect) ctx.roundRect(W / 2 - 92, H * 0.075 - 20, 184, 58, 999);
+      else ctx.rect(W / 2 - 92, H * 0.075 - 20, 184, 58);
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(201,162,39,.65)'; ctx.lineWidth = 1; ctx.stroke();
+      ctx.save();
+      ctx.translate(W / 2, H * 0.075);
+      ctx.rotate(guiaHud.anguloRelativo);
+      ctx.fillStyle = 'rgba(232,193,90,.92)';
+      ctx.strokeStyle = 'rgba(8,17,36,.85)'; ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(0, -13); ctx.lineTo(8, 7); ctx.lineTo(0, 2); ctx.lineTo(-8, 7);
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.restore();
+      ctx.fillStyle = 'rgba(232,193,90,.95)';
+      ctx.font = '600 ' + Math.max(12, Math.round(H * 0.02)) + 'px system-ui,sans-serif';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+      ctx.fillText('◆ ' + guiaHud.nome + ' · ' + Math.round(guiaHud.distancia),
+        W / 2, H * 0.075 + 16);
+    }
     if (jogo.avisoEm > 0 && jogo.aviso) {
       var entradaAviso = Math.min(1, (jogo.avisoIdade || 0) / 0.22);
       var easeAviso = 1 - Math.pow(1 - entradaAviso, 3);
@@ -2878,7 +3205,9 @@
           ? '<br>convite de ' + rotuloFormato(jogo.convite.formato) + ': Enter aceita · N recusa'
           : jogo.procurandoFormato
             ? '<br>procurando ' + rotuloFormato(jogo.procurandoFormato) + '… · Esc painel'
-            : '<br>Esc painel · X X1 · V X2 · E convida')
+            : '<br>Esc painel · X X1 · V X2 · E convida') +
+        (jogo.objetivo ? '<br>◆ ' + esc(jogo.objetivo.nome) + ' · ' +
+          Math.round(Math.hypot(jogo.objetivo.x - eu.x, jogo.objetivo.y - eu.y)) + ' casas' : '')
       : rotuloFormato(jogo.formato) + ' · primeiro a ' + META + '<br><b>' +
         (jogo.formato === 'x2'
           ? 'Felipe + ' + jogo.aliado.nome + ' ' + jogo.pontosEquipe.minha + ' × ' +
@@ -2969,6 +3298,17 @@
         painelAberto: !!jogo.painelAberto,
         botoesSobreMapa: 0,
         acoesPainel: Object.keys(painelBotoes),
+        objetivo: jogo.objetivo ? { nome: jogo.objetivo.nome, x: jogo.objetivo.x,
+          y: jogo.objetivo.y, distritoId: jogo.objetivo.distritoId } : null,
+        objetivoChegou: jogo.objetivoChegou || null,
+        guia: guiaObjetivo(),
+        distritosMapa: DISTRITOS.map(function (d) { return d.nome; }),
+        distritosIds: DISTRITOS.map(function (d) { return d.id; }),
+        regioes: REGIOES.map(function (r) { return r.nome; }),
+        pracas: REGIOES.map(function (r) { return 'Praça da Ágora · ' + r.nome; }),
+        pracaRegiao: 'Praça da Ágora · ' + jogo.regiao.nome,
+        gradeRegiao: mapaDaRegiao().grade,
+        distritosCores: DISTRITOS.map(function (d) { return d.cor; }),
         armaVisivel: ehPartida(), maoBolso: jogo.modo === 'explorando',
         armaBolso: false,
         pontosEquipe: { minha: jogo.pontosEquipe.minha, rival: jogo.pontosEquipe.rival },
@@ -3132,6 +3472,28 @@
     aceitarConvite: aceitarConvite,
     recusarConvite: recusarConvite,
     voltarAndar: voltarAndar,
+    marcarObjetivoDistrito: marcarObjetivoDistrito,
+    marcarObjetivoPonto: marcarObjetivoPonto,
+    limparObjetivo: limparObjetivo,
+    guiaObjetivo: guiaObjetivo,
+    irParaDistrito: irParaDistrito,
+    trocarDistrito: irParaDistrito,
+    trocarRegiao: trocarRegiao,
+    abrirProsa: abrirProsa,
+    desenharMapaEsc: desenharMapaEsc,
+    mapaRegiao: function (i) {
+      var anterior = jogo;
+      var mapa = mapas[i || 0];
+      return { regiao: REGIOES[i || 0].nome,
+        distritos: DISTRITOS.map(function (d, di) {
+          var sx = 0, sy = 0, n = 0;
+          for (var y = 0; y < TAM; y++) for (var x = 0; x < TAM; x++)
+            if (mapa.grade[y][x] === di + 1) { sx += x + 0.5; sy += y + 0.5; n++; }
+          return { id: d.id, nome: d.nome, casas: n,
+                   centroX: n ? sx / n : PRACA.x, centroY: n ? sy / n : PRACA.y };
+        }),
+        praca: 'Praça da Ágora · ' + REGIOES[i || 0].nome, pontos: mapa.pontos.length };
+    },
     irPraca: function () {
       if (!jogo) return false;
       jogo.eu.x = 12.5; jogo.eu.y = 18.5; jogo.eu.ang = -Math.PI / 2;
