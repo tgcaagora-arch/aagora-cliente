@@ -29,6 +29,20 @@
     'Luiza do Campus': [['Luiza do Campus', 'Estou no campus, já chego aí.']]
   };
   var amigoAtual = AMIGOS[0].nome;
+  /* Entalhe élfico (Felipe, 2026-12-25 às 22h09): o balão padrão da
+     Prosa mantém tamanho, lugar e gesto; só ganha o detalhe do nível
+     guardado na barrinha do portal. Sem escolha guardada, avançado. */
+  var nivelElfico = 3;
+  try {
+    var guardado = localStorage.getItem('aagora-tema-elfico-nivel');
+    if (guardado !== null) nivelElfico = Math.max(0, Math.min(3, parseInt(guardado, 10) || 0));
+  } catch (_) {}
+  if (document.body) {
+    document.body.dataset.elfico = String(nivelElfico);
+    document.body.classList.toggle('tema-elfico', nivelElfico >= 1);
+    document.body.classList.toggle('elfico-2', nivelElfico >= 2);
+    document.body.classList.toggle('elfico-3', nivelElfico >= 3);
+  }
   var voz = { ativa: false, mudo: false, segundos: 0, relogio: null };
 
   function clamp(v, min, max) { return Math.min(Math.max(v, min), Math.max(min, max)); }
@@ -72,7 +86,17 @@
     '#prosa-jogo-voz.ativa{display:flex}',
     '#prosa-jogo-linha{display:flex;gap:6px}',
     '#prosa-jogo-campo{flex:1;background:#0d1a33;color:#eef1f8;border:1px solid #c9a227;',
-    'border-radius:999px;padding:8px 12px;font:inherit;min-width:0}'
+    'border-radius:999px;padding:8px 12px;font:inherit;min-width:0}',
+    'body.tema-elfico #prosa-jogo-balao{box-shadow:0 0 0 3px rgba(8,14,30,.7),0 0 0 4px rgba(185,138,62,.45),0 10px 24px rgba(0,0,0,.45)}',
+    'body.elfico-2 #prosa-jogo-balao{border-color:rgba(233,199,102,.85);box-shadow:0 0 0 3px rgba(8,14,30,.7),0 0 0 4px rgba(185,138,62,.6),0 10px 24px rgba(0,0,0,.45),0 0 18px rgba(233,199,102,.45)}',
+    'body.elfico-3 #prosa-jogo-balao{border-color:#ffeeb8;box-shadow:0 0 0 1px #ffeeb8,0 0 0 4px rgba(8,14,30,.75),0 0 0 5px rgba(199,154,72,.8),0 0 0 8px rgba(233,199,102,.25),0 12px 28px rgba(0,0,0,.5),0 0 24px rgba(255,224,150,.6)}',
+    'body.elfico-3 #prosa-jogo-painel{border-radius:6px;border-color:rgba(247,227,161,.78);outline:1px solid rgba(233,199,102,.35);outline-offset:3px;box-shadow:inset 0 0 0 5px rgba(233,199,102,.10),0 18px 46px rgba(0,0,0,.5),0 0 26px rgba(233,199,102,.16)}',
+    '.prosa-canto-elfico{display:none}',
+    'body.elfico-3 .prosa-canto-elfico{display:block;position:absolute;width:44px;height:44px;pointer-events:none;z-index:2;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2072%2072%27%20fill%3D%27none%27%20stroke%3D%27%23e9c766%27%20stroke-width%3D%271.6%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M2%2070%20V22%20Q2%202%2022%202%20H70%27%20stroke-width%3D%272%27%2F%3E%3Cpath%20d%3D%27M8%2070%20V26%20Q8%208%2026%208%20H70%27%20opacity%3D%27.55%27%2F%3E%3Cpath%20d%3D%27M2%2044%20Q16%2044%2018%2032%20Q19%2022%2011%2021%20Q4%2020%205%2027%20Q6%2033%2012%2031%27%2F%3E%3Cpath%20d%3D%27M44%202%20Q44%2016%2032%2018%20Q22%2019%2021%2011%20Q20%204%2027%205%20Q33%206%2031%2012%27%2F%3E%3Ccircle%20cx%3D%2718%27%20cy%3D%2718%27%20r%3D%272.4%27%20fill%3D%27%23ffeeb8%27%20stroke%3D%27none%27%2F%3E%3C%2Fsvg%3E") no-repeat center/contain;filter:drop-shadow(0 0 5px rgba(233,199,102,.45))}',
+    'body.elfico-3 .prosa-canto-elfico.ct{top:-2px;left:-2px}',
+    'body.elfico-3 .prosa-canto-elfico.c2{top:-2px;right:-2px;transform:scaleX(-1)}',
+    'body.elfico-3 .prosa-canto-elfico.c3{bottom:-2px;left:-2px;transform:scaleY(-1)}',
+    'body.elfico-3 .prosa-canto-elfico.c4{bottom:-2px;right:-2px;transform:scale(-1,-1)}'
   ].join('');
   document.head.appendChild(estilo);
 
@@ -85,6 +109,12 @@
   var painel = el('section');
   painel.id = 'prosa-jogo-painel';
   painel.setAttribute('aria-label', 'Prosa dentro do jogo');
+
+  ['ct', 'c2', 'c3', 'c4'].forEach(function (c) {
+    var canto = el('i', 'prosa-canto-elfico ' + c);
+    canto.setAttribute('aria-hidden', 'true');
+    painel.appendChild(canto);
+  });
 
   var cab = el('header');
   var titulo = el('span', '', 'Prosa · ' + contexto);

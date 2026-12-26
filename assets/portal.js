@@ -1227,3 +1227,65 @@ try{var salvas=JSON.parse(localStorage.getItem('aagora-premissas')||'null');
  if(balao)balao.addEventListener('click',function(){setTimeout(render,0);});
  render();
 })();
+
+/* Entalhe élfico no portal (Felipe, 2026-12-25 às 22h09): barrinha de
+   quatro níveis na barra, como desenhado no tema aprovado — 0 desligado,
+   1 mínimo, 2 médio, 3 avançado com filigrana nos cantos dos painéis.
+   Primeira visita abre no avançado, que é o entalhe autorizado; a
+   escolha fica guardada e vale também para o balão da Prosa. */
+(function(){
+ var nomes=["desligado","mínimo","médio","avançado"],nivel=3;
+ try{var n=localStorage.getItem("aagora-tema-elfico-nivel");
+  if(n!==null)nivel=Math.max(0,Math.min(3,parseInt(n,10)||0));}catch(_){}
+ var btn=null,rot=null;
+ function aplicar(){
+  document.body.dataset.elfico=String(nivel);
+  document.body.classList.toggle("tema-elfico",nivel>=1);
+  document.body.classList.toggle("elfico-2",nivel>=2);
+  document.body.classList.toggle("elfico-3",nivel>=3);
+  if(btn){btn.setAttribute("aria-valuenow",String(nivel));
+   btn.setAttribute("aria-valuetext",nomes[nivel]);
+   if(rot)rot.textContent=nomes[nivel];}
+  try{localStorage.setItem("aagora-tema-elfico-nivel",String(nivel));
+   localStorage.setItem("aagora-tema-elfico",nivel>=1?"1":"0");}catch(_){}}
+ function garantirBotao(){
+  if(btn&&document.body.contains(btn))return;
+  var nav=document.querySelector("header.menu-topo .menu-icones")||
+   document.querySelector("body>header nav");
+  if(!nav)return;
+  btn=document.createElement("button");
+  btn.type="button";btn.id="tema-elfico-btn";
+  btn.title="Tema élfico: desligado, mínimo, médio, avançado";
+  btn.setAttribute("aria-label","Nível do tema élfico");
+  btn.setAttribute("role","slider");btn.setAttribute("aria-valuemin","0");
+  btn.setAttribute("aria-valuemax","3");
+  btn.innerHTML='<span class="trilho"><span class="ponto"></span><span class="ponto"></span>'+
+   '<span class="ponto"></span><span class="ponto"></span><span class="gema"></span></span>'+
+   '<span class="rotulo-elfico">ÉLFICO</span><span class="nivel-nome"></span>';
+  rot=btn.querySelector(".nivel-nome");
+  btn.onclick=function(ev){
+   var t=btn.querySelector(".trilho").getBoundingClientRect();
+   if(ev.clientX>=t.left&&ev.clientX<=t.right)
+    nivel=Math.round((ev.clientX-t.left)/t.width*3);
+   else nivel=(nivel+1)%4;
+   aplicar();};
+  btn.onkeydown=function(ev){
+   if(ev.key==="ArrowRight"||ev.key==="ArrowUp"){nivel=Math.min(3,nivel+1);aplicar();ev.preventDefault();}
+   if(ev.key==="ArrowLeft"||ev.key==="ArrowDown"){nivel=Math.max(0,nivel-1);aplicar();ev.preventDefault();}};
+  nav.appendChild(btn);aplicar();}
+ function cantos(){
+  document.querySelectorAll(".card,.post,.composer,.profile-card,.side-card,"+
+   ".gate-card,.conta-form,#mini-direct,.perfil-caixa").forEach(function(el){
+   if(el.querySelector(":scope > .canto-elfico"))return;
+   ["ct","c2","c3","c4"].forEach(function(c){
+    var i=document.createElement("i");i.className="canto-elfico "+c;
+    i.setAttribute("aria-hidden","true");el.appendChild(i);});});}
+ window.__elficoNivel=function(n){
+  if(typeof n==="number"){nivel=Math.max(0,Math.min(3,n));aplicar();}
+  return nivel;};
+ garantirBotao();aplicar();cantos();
+ var t=null;
+ new MutationObserver(function(){clearTimeout(t);
+  t=setTimeout(function(){garantirBotao();cantos();},120);})
+  .observe(document.body,{childList:true,subtree:true});
+})();
