@@ -1018,3 +1018,13 @@ h1,h2,h3,.logo,.logo-icone,.feed-titulo,.orkut-titulo,.hero2x2 .hero-centro span
 h1,h2{font-weight:800;letter-spacing:.01em}
 .logo-icone{font-weight:800}
 input,textarea,select,button{font-family:Barlow,system-ui,sans-serif}
+
+/* Prosa consolidada (Felipe, 2026-12-26): a janela da Prosa é popup
+   flutuante livre em qualquer nível élfico. A regra de vidro fumê do
+   nível 1 punha position:relative nos cartões e arrastava o
+   #mini-direct junto, jogando a janela para o fim da página nos
+   níveis 1 a 3 (no 0 ela arrastava normal). A janela volta a ser
+   fixed sempre, e o status fica legível na lista aberta. */
+body.tema-elfico #mini-direct,body.elfico-2 #mini-direct,body.elfico-3 #mini-direct{position:fixed}
+.prosa-status select{background:#16294f;color:#eef1f8;border:1px solid rgba(201,162,39,.45)}
+.prosa-status select option{background:#101e3d;color:#eef1f8}
