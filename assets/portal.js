@@ -1232,23 +1232,29 @@ try{var salvas=JSON.parse(localStorage.getItem('aagora-premissas')||'null');
    quatro níveis na barra, como desenhado no tema aprovado — 0 desligado,
    1 mínimo, 2 médio, 3 avançado com filigrana nos cantos dos painéis.
    Primeira visita abre no avançado, que é o entalhe autorizado; a
-   escolha fica guardada e vale também para o balão da Prosa. */
+   escolha fica guardada e vale também para o balão da Prosa.
+   Correção de Felipe em 2026-12-26 às 10h36: nenhum texto visível no
+   botão (nem rótulo, nem nome do nível), só o trilho com a gema no
+   cantinho da barra, e a barrinha mora só na rede social (home); nas
+   outras páginas o tema segue aplicado pela escolha guardada, sem
+   controle na barra. */
 (function(){
  var nomes=["desligado","mínimo","médio","avançado"],nivel=3;
  try{var n=localStorage.getItem("aagora-tema-elfico-nivel");
   if(n!==null)nivel=Math.max(0,Math.min(3,parseInt(n,10)||0));}catch(_){}
- var btn=null,rot=null;
+ var btn=null;
+ var naHome=location.pathname==="/"||location.pathname==="/index.html";
  function aplicar(){
   document.body.dataset.elfico=String(nivel);
   document.body.classList.toggle("tema-elfico",nivel>=1);
   document.body.classList.toggle("elfico-2",nivel>=2);
   document.body.classList.toggle("elfico-3",nivel>=3);
   if(btn){btn.setAttribute("aria-valuenow",String(nivel));
-   btn.setAttribute("aria-valuetext",nomes[nivel]);
-   if(rot)rot.textContent=nomes[nivel];}
+   btn.setAttribute("aria-valuetext",nomes[nivel]);}
   try{localStorage.setItem("aagora-tema-elfico-nivel",String(nivel));
    localStorage.setItem("aagora-tema-elfico",nivel>=1?"1":"0");}catch(_){}}
  function garantirBotao(){
+  if(!naHome)return;
   if(btn&&document.body.contains(btn))return;
   var nav=document.querySelector("header.menu-topo .menu-icones")||
    document.querySelector("body>header nav");
@@ -1260,9 +1266,7 @@ try{var salvas=JSON.parse(localStorage.getItem('aagora-premissas')||'null');
   btn.setAttribute("role","slider");btn.setAttribute("aria-valuemin","0");
   btn.setAttribute("aria-valuemax","3");
   btn.innerHTML='<span class="trilho"><span class="ponto"></span><span class="ponto"></span>'+
-   '<span class="ponto"></span><span class="ponto"></span><span class="gema"></span></span>'+
-   '<span class="rotulo-elfico">ÉLFICO</span><span class="nivel-nome"></span>';
-  rot=btn.querySelector(".nivel-nome");
+   '<span class="ponto"></span><span class="ponto"></span><span class="gema"></span></span>';
   btn.onclick=function(ev){
    var t=btn.querySelector(".trilho").getBoundingClientRect();
    if(ev.clientX>=t.left&&ev.clientX<=t.right)
