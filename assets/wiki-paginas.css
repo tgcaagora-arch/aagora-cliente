@@ -1,4 +1,5 @@
-body{background:#040a18;color:#dbe2f2;font-family:Georgia,serif;margin:0}
+@import url('/assets/fontes-identidade.css?v=20261226-logo-fonte-identidade');
+body{background:#040a18;color:#dbe2f2;font-family:Barlow,system-ui,sans-serif;margin:0}
 .wp{max-width:1180px;margin:auto;padding:44px 28px 96px}.wp h1{color:#fff;font-size:clamp(38px,6vw,64px);font-weight:normal;line-height:1.05;margin:14px 0 18px}.wp h1 em{color:#e8c15a;font-style:normal}.wp h2{color:#fff;font-weight:normal;font-size:30px}.wp p{line-height:1.75;font-size:17px;color:#c6cee4;max-width:780px}.wp a{color:#e8c15a}
 .migalha{color:#93a2c4;font-size:15px}.selo{display:inline-block;border:1px solid rgba(201,162,39,.55);border-radius:999px;padding:5px 14px;color:#e8c15a;font-size:13px;margin:0 8px 8px 0}
 .grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px;margin:34px 0}.cartao{background:rgba(16,30,61,.55);border:1px solid rgba(201,162,39,.28);border-radius:20px;padding:24px;text-decoration:none;display:block}.cartao:hover{border-color:#e8c15a}.cartao b{color:#fff;font-size:24px;font-weight:normal;display:block;margin-bottom:8px}.cartao span{color:#b9c6e2;line-height:1.6;display:block}.cartao .num{color:#e8c15a;font-size:34px}
@@ -6,3 +7,5 @@ body{background:#040a18;color:#dbe2f2;font-family:Georgia,serif;margin:0}
 .tabela{overflow-x:auto;margin:22px 0}table{width:100%;border-collapse:collapse;font-size:15px}th{color:#e8c15a;text-align:left;letter-spacing:.06em;text-transform:uppercase;font-size:12px;padding:12px;border-bottom:2px solid rgba(201,162,39,.5)}td{padding:11px 12px;border-bottom:1px solid rgba(159,182,221,.16);vertical-align:top}tr:hover td{background:rgba(201,162,39,.06)}td img{width:54px;height:54px;object-fit:cover;border-radius:9px;display:block}
 footer{max-width:1180px;margin:auto;padding:0 28px 44px;color:#93a2c4;line-height:1.7}
 @media(max-width:700px){.wp{padding:32px 18px 72px}}
+
+.wp h1,.wp h2,.cartao b,.cartao .num{font-family:Cinzel,Georgia,serif;font-weight:800}

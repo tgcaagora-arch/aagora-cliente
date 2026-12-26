@@ -1,4 +1,5 @@
-*{box-sizing:border-box}body{margin:0;font-family:Georgia,'Times New Roman',serif;background:#0a1428;color:#eef1f8}
+@import url('/assets/fontes-identidade.css?v=20261226-logo-fonte-identidade');
+*{box-sizing:border-box}body{margin:0;font-family:Barlow,system-ui,sans-serif;background:#0a1428;color:#eef1f8}
 a{color:#e8c15a;text-decoration:none}a:hover{text-decoration:underline}
 a:focus-visible{outline:2px solid #e8c15a;outline-offset:3px;border-radius:4px}
 .skip{position:absolute;left:-9999px;top:0;background:#c9a227;color:#0a1428;font-weight:bold;padding:12px 20px;z-index:20}
@@ -220,7 +221,7 @@ body.sem-conta>header,body.sem-conta .feed-shell,body.sem-conta #balao-mensagem,
 .login-slides figure:nth-child(3){animation-delay:12s}
 .login-slides figure:nth-child(4){animation-delay:18s}
 .login-slides img{width:100%;height:100%;object-fit:cover;object-position:center 22%;filter:saturate(1.08);animation:login-zoom 24s infinite}
-.login-slides figcaption{position:absolute;left:26px;bottom:24px;font-family:Georgia,serif;font-size:clamp(22px,4vw,40px);font-weight:700;color:#fff3cf;text-shadow:0 3px 24px rgba(0,0,0,.9);letter-spacing:.02em}
+.login-slides figcaption{position:absolute;left:26px;bottom:24px;font-family:Cinzel,Georgia,serif;font-size:clamp(22px,4vw,40px);font-weight:700;color:#fff3cf;text-shadow:0 3px 24px rgba(0,0,0,.9);letter-spacing:.02em}
 .login-slides:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,10,24,.34),rgba(4,10,24,.66) 55%,rgba(4,10,24,.88)),linear-gradient(0deg,rgba(4,10,24,.82),transparent 45%)}
 @keyframes login-slide{0%{opacity:0}4%{opacity:1}25%{opacity:1}29%{opacity:0}100%{opacity:0}}
 @keyframes login-zoom{0%{transform:scale(1.02)}25%{transform:scale(1.10)}100%{transform:scale(1.10)}}
@@ -380,7 +381,7 @@ body.universo-solo{background:radial-gradient(circle at 50% 45%,#10234a,#040a18 
 /* Hero prints reais + centro mundo Àagora */
 .hero2x2 .hero-centro{position:absolute;left:50%;top:50%;z-index:5;width:34%;aspect-ratio:1/1;transform:translate(-50%,-50%);border:2px solid #c9a227;border-radius:50%;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.65),0 0 0 5px rgba(7,15,34,.55);background:#070f22}
 .hero2x2 .hero-centro img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
-.hero2x2 .hero-centro span{position:absolute;left:50%;bottom:13%;transform:translateX(-50%);background:rgba(0,0,0,.82);color:#fff;padding:4px 12px;border-radius:6px;font:700 clamp(11px,1.5vw,18px)/1.1 Georgia,serif;letter-spacing:.08em;white-space:nowrap}
+.hero2x2 .hero-centro span{position:absolute;left:50%;bottom:13%;transform:translateX(-50%);background:rgba(0,0,0,.82);color:#fff;padding:4px 12px;border-radius:6px;font:700 clamp(11px,1.5vw,18px)/1.1 Cinzel,Georgia,serif;letter-spacing:.08em;white-space:nowrap}
 .hero2x2 .rotulo{background:rgba(0,0,0,.55);padding:3px 8px;border-radius:999px;backdrop-filter:blur(3px)}
 .cliente-hero .arte .hero2x2 .quad>img,.cliente-hero .arte .hero2x2 .hero-centro img{min-height:0;height:100%;object-fit:cover}
 
@@ -429,7 +430,7 @@ body.universo-solo{background:radial-gradient(circle at 50% 45%,#10234a,#040a18 
 /* Universo explorável: painel do lugar, locais clicáveis */
 .globo-info .globo-era{display:block;color:#e8c15a;font-size:12px;letter-spacing:.04em;margin:2px 0 6px}
 .globo-locais{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:10px}
-.globo-locais button{background:rgba(201,162,39,.16);border:1px solid rgba(201,162,39,.55);color:#f3e5bb;border-radius:999px;padding:5px 12px;font:600 12px Georgia,serif;cursor:pointer}
+.globo-locais button{background:rgba(201,162,39,.16);border:1px solid rgba(201,162,39,.55);color:#f3e5bb;border-radius:999px;padding:5px 12px;font:600 12px Barlow,system-ui,sans-serif;cursor:pointer}
 .globo-locais button:hover{background:rgba(201,162,39,.34)}
 /* Perfil Orkut: depoimentos + voto só ícone, circunferência única */
 .orkut-votar{width:var(--icone);height:var(--icone);min-width:var(--icone);border-radius:50%;display:grid;place-items:center;font-size:var(--icone-glifo);padding:0}
@@ -484,18 +485,18 @@ main:has(.cliente-hero){max-width:1340px}
 .universo-tarja:hover,.universo-tarja:focus-within,.universo-tarja.aberta{transform:translateX(0);box-shadow:24px 0 60px rgba(0,0,0,.45)}
 .ut-rail{position:absolute;right:0;top:14px;width:46px;display:grid;gap:10px;justify-items:center}
 .ut-rail-btn{width:var(--icone,32px);height:auto;min-height:var(--icone,32px);border-radius:16px;border:1px solid rgba(201,162,39,.55);background:rgba(16,30,61,.92);color:#e8c15a;font-size:16px;line-height:1.15;padding:5px 0 4px;cursor:pointer;display:grid;justify-items:center;gap:1px}
-.ut-rail-btn b{font-size:9px;color:#dbe2f2;font-family:Georgia,serif}
+.ut-rail-btn b{font-size:9px;color:#dbe2f2;font-family:Cinzel,Georgia,serif}
 .ut-painel{height:100%;overflow-y:auto;overscroll-behavior:contain;padding:14px 56px 22px 14px;scrollbar-width:thin;opacity:0;pointer-events:none;transition:opacity .18s ease}
 .universo-tarja:hover .ut-painel,.universo-tarja:focus-within .ut-painel,.universo-tarja.aberta .ut-painel{opacity:1;pointer-events:auto}
-.ut-topo{display:grid;gap:2px;margin-bottom:10px;color:#f3e5bb;font-family:Georgia,serif}
+.ut-topo{display:grid;gap:2px;margin-bottom:10px;color:#f3e5bb;font-family:Cinzel,Georgia,serif}
 .ut-topo strong{font-size:17px;color:#e8c15a}
 .ut-topo span{font-size:12px;color:#c6cee4}
 .ut-abas{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
-.ut-abas button{border:1px solid rgba(201,162,39,.5);background:rgba(16,30,61,.85);color:#dbe2f2;border-radius:999px;padding:6px 11px;font:600 12px Georgia,serif;cursor:pointer}
+.ut-abas button{border:1px solid rgba(201,162,39,.5);background:rgba(16,30,61,.85);color:#dbe2f2;border-radius:999px;padding:6px 11px;font:600 12px Barlow,system-ui,sans-serif;cursor:pointer}
 .ut-abas button.ativa{background:rgba(201,162,39,.3);color:#ffe9a8;border-color:#e8c15a}
 .ut-lista{display:grid;gap:7px}
 .ut-lista[hidden]{display:none}
-.ut-card{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:rgba(16,30,61,.78);border:1px solid rgba(201,162,39,.35);border-radius:14px;padding:9px 12px;color:#eef1f8;cursor:pointer;font-family:Georgia,serif}
+.ut-card{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:rgba(16,30,61,.78);border:1px solid rgba(201,162,39,.35);border-radius:14px;padding:9px 12px;color:#eef1f8;cursor:pointer;font-family:Cinzel,Georgia,serif}
 .ut-card:hover{border-color:#e8c15a;background:rgba(22,41,79,.92)}
 .ut-icone{font-size:18px;flex:none;width:24px;text-align:center}
 .ut-texto{display:grid;gap:1px;flex:1;min-width:0}
@@ -539,7 +540,7 @@ body{padding-top:49px}
 .prosa-status select{background:rgba(255,255,255,.08);color:#dbe2f2;border:0;border-radius:999px;padding:3px 8px;font-size:12px}
 .prosa-frase{color:#9fb6dd;font-size:12px;font-style:italic;margin:-4px 0 10px}
 .prosa-barra{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0}
-.prosa-nudge{border:0;border-radius:999px;padding:6px 12px;background:linear-gradient(180deg,#3f8fd2,#1f5c8a);color:#fff;font:600 12px Georgia,serif;cursor:pointer}
+.prosa-nudge{border:0;border-radius:999px;padding:6px 12px;background:linear-gradient(180deg,#3f8fd2,#1f5c8a);color:#fff;font:600 12px Barlow,system-ui,sans-serif;cursor:pointer}
 .prosa-emoticons{display:flex;gap:2px}
 .prosa-emoticons button{background:none;border:0;font-size:16px;cursor:pointer;padding:2px}
 @keyframes prosa-treme{0%,100%{transform:translate(0,0)}20%{transform:translate(-7px,3px)}40%{transform:translate(6px,-4px)}60%{transform:translate(-5px,-3px)}80%{transform:translate(4px,3px)}}
@@ -614,15 +615,15 @@ body{padding-top:49px}
 .visita-topo{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;gap:12px;padding:14px 16px;background:linear-gradient(180deg,rgba(4,10,24,.82),transparent);pointer-events:none}
 .visita-topo button{pointer-events:auto;width:var(--icone,32px);height:var(--icone,32px);min-width:var(--icone,32px);border-radius:50%;border:1px solid rgba(232,193,90,.65);background:rgba(10,20,40,.85);color:#ffe9a8;font-size:var(--icone-glifo,16px);cursor:pointer;display:grid;place-items:center;padding:0}
 .visita-titulo{display:grid;gap:1px;flex:1;min-width:0;text-align:left}
-.visita-titulo strong{color:#fff;font-family:Georgia,serif;font-size:clamp(18px,3vw,28px);text-shadow:0 2px 14px rgba(0,0,0,.8);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.visita-titulo strong{color:#fff;font-family:Cinzel,Georgia,serif;font-size:clamp(18px,3vw,28px);text-shadow:0 2px 14px rgba(0,0,0,.8);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .visita-titulo span{color:#e8c15a;font-size:12px;letter-spacing:.04em;text-shadow:0 1px 8px rgba(0,0,0,.9)}
 .visita-texto{position:absolute;left:16px;bottom:42px;width:min(430px,calc(100vw - 32px));background:rgba(8,17,36,.88);border:1px solid rgba(201,162,39,.5);border-radius:16px;padding:13px 15px;color:#dbe2f2;text-align:left;backdrop-filter:blur(8px)}
 .visita-texto[hidden]{display:none}
 .visita-texto p{margin:0;font-size:14px;line-height:1.5}
 .visita-acoes{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
-.visita-acoes button{background:rgba(201,162,39,.18);border:1px solid rgba(201,162,39,.6);color:#f3e5bb;border-radius:999px;padding:6px 12px;font:600 12px Georgia,serif;cursor:pointer}
+.visita-acoes button{background:rgba(201,162,39,.18);border:1px solid rgba(201,162,39,.6);color:#f3e5bb;border-radius:999px;padding:6px 12px;font:600 12px Barlow,system-ui,sans-serif;cursor:pointer}
 .visita-pontos{position:absolute;inset:0;pointer-events:none}
-.visita-ponto{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;background:rgba(8,17,36,.82);border:1px solid rgba(232,193,90,.7);color:#ffe9a8;border-radius:999px;padding:6px 11px;font:600 12px Georgia,serif;cursor:pointer;max-width:220px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+.visita-ponto{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;background:rgba(8,17,36,.82);border:1px solid rgba(232,193,90,.7);color:#ffe9a8;border-radius:999px;padding:6px 11px;font:600 12px Barlow,system-ui,sans-serif;cursor:pointer;max-width:220px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:0 8px 24px rgba(0,0,0,.45)}
 .visita-ponto:hover{background:rgba(201,162,39,.9);color:#0a1428}
 .visita-dica{position:absolute;right:16px;bottom:14px;color:rgba(219,226,242,.85);font-size:12px;text-shadow:0 1px 8px rgba(0,0,0,.95);pointer-events:none}
 @media(max-width:640px){.visita-texto{bottom:64px}.visita-ponto{font-size:11px;padding:5px 8px;max-width:150px}.visita-dica{left:16px;right:auto}}
@@ -676,7 +677,7 @@ body{padding-top:49px}
 #mini-direct{width:min(520px,calc(100vw - 24px))}
 .prosa-corpo{display:grid;grid-template-columns:148px 1fr;gap:12px;align-items:start}
 .prosa-amigos{display:grid;gap:4px;border-right:1px solid rgba(201,162,39,.25);padding-right:10px;max-height:420px;overflow:auto}
-.prosa-amigos-titulo{margin:0 0 4px;color:#e8c15a;font:700 12px Georgia,serif;letter-spacing:.08em;text-transform:uppercase}
+.prosa-amigos-titulo{margin:0 0 4px;color:#e8c15a;font:700 12px Cinzel,Georgia,serif;letter-spacing:.08em;text-transform:uppercase}
 .prosa-amigo{display:flex;gap:8px;align-items:center;text-align:left;background:transparent;border:1px solid transparent;border-radius:12px;padding:6px;color:#eef1f8;font:inherit;cursor:pointer;width:100%}
 .prosa-amigo:hover,.prosa-amigo.ativo{background:#16294f;border-color:rgba(201,162,39,.35)}
 .prosa-amigo .avatar{position:relative;flex:none}
@@ -1009,3 +1010,11 @@ body.tema-elfico .midia-unica .chip[data-midia="gif"]{border-radius:999px;width:
 body.elfico-3 .card,body.elfico-3 .post,body.elfico-3 .composer,
 body.elfico-3 .profile-card,body.elfico-3 .side-card,body.elfico-3 .gate-card,
 body.elfico-3 .conta-form,body.elfico-3 #mini-direct,body.elfico-3 .perfil-caixa{border-color:rgba(247,227,161,.85)}
+
+/* Identidade tipografica (Felipe 2026-12-26 11h31): Cinzel, a serifada dos
+   jogos e do cliente, nos titulos e na marca; Barlow legivel no corpo.
+   A logomarca ÀAGORA e arte pintada da frente dos sonhos, nao fonte. */
+h1,h2,h3,.logo,.logo-icone,.feed-titulo,.orkut-titulo,.hero2x2 .hero-centro span,.login-slides figcaption{font-family:Cinzel,Georgia,serif}
+h1,h2{font-weight:800;letter-spacing:.01em}
+.logo-icone{font-weight:800}
+input,textarea,select,button{font-family:Barlow,system-ui,sans-serif}
