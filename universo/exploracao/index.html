@@ -16,8 +16,8 @@ html,body{margin:0;padding:0;border:0;height:100%;background:#0a1428;color:#eef1
 .menu{position:fixed;top:14px;left:14px;z-index:60;display:flex;gap:8px}
 .menu a{width:32px;height:32px;min-width:32px;min-height:32px;box-sizing:border-box;border-radius:50%;display:grid;place-items:center;border:1px solid #c9a227;background:#101e3d;color:#eef1f8;text-decoration:none;font-size:16px;line-height:1;padding:0}
 .menu a:hover,.menu a:focus-visible{color:#e8c15a;border-color:#e8c15a;outline:none}
-#carregando{position:fixed;inset:0;z-index:70;display:grid;place-content:center;justify-items:center;gap:18px;background:#0a1428;text-align:center;padding:24px;box-sizing:border-box}
-#carregando .marca{font-family:Cinzel,serif;font-size:clamp(34px,7vw,64px);letter-spacing:.14em;color:#e8c15a}
+#carregando{position:fixed;inset:0;z-index:70;display:grid;place-content:center;justify-items:center;gap:18px;background:linear-gradient(180deg,#004291 0%,#002360 45%,#000522 100%);text-align:center;padding:24px;box-sizing:border-box}
+#carregando .marca{line-height:0}#carregando .marca img{width:min(920px,96vw);height:auto;border-radius:10px;box-shadow:0 18px 60px rgba(0,0,0,.45)}
 #carregando .frase{color:rgba(238,241,248,.8);font-size:15px}
 #barra{width:min(420px,80vw);height:6px;border:1px solid #c9a227;border-radius:999px;overflow:hidden;background:#101e3d}
 #barra i{display:block;height:100%;width:0;background:#e8c15a;transition:width .2s}
@@ -34,7 +34,7 @@ html,body{margin:0;padding:0;border:0;height:100%;background:#0a1428;color:#eef1
 <canvas id="canvas" role="img" aria-label="Exploração do Àagora: pedestre e automóvel compartilhando o mesmo ambiente">Seu navegador não suporta a tela do jogo.</canvas>
 <noscript><div style="position:fixed;inset:0;display:grid;place-items:center;padding:24px;text-align:center"><p>Ative o JavaScript para explorar o mundo do Àagora de carro ou a pé, ou volte ao <a href="/universo/">Universo</a>.</p></div></noscript>
 <div id="carregando">
-<div class="marca">ÀAGORA</div>
+<div class="marca"><img src="/assets/logomarca-aagora-principal.webp?v=20261226-logo-principal" alt="ÀAGORA" width="920" height="518"></div>
 <div class="frase">Tudo se decide no àagora.</div>
 <div id="barra"><i></i></div>
 <div id="estado">Carregando a exploração…</div>
@@ -46,10 +46,10 @@ html,body{margin:0;padding:0;border:0;height:100%;background:#0a1428;color:#eef1
   var barra = document.querySelector('#barra i');
   var erro = document.getElementById('erro');
   var caixa = document.getElementById('carregando');
-  var VERSAO = '20261226-carro-topgear-leve';
+  var VERSAO = '20261226-feedback-carro-1920';
   var MOTOR = ['../motor-mapa-01.txt','../motor-mapa-02.txt','../motor-mapa-03.txt','../motor-mapa-04.txt','../motor-mapa-05.txt','../motor-mapa-06.txt','../motor-mapa-07.txt','../motor-mapa-08.txt'];
   var PACOTE = ['pacote-exploracao-01.txt'];
-  var TOTAL_TEXTO = 12693152 + 1199972;
+  var TOTAL_TEXTO = 12693152 + 1219408;
   var baixado = 0;
   function progresso() {
     var pct = Math.min(92, Math.round(baixado / TOTAL_TEXTO * 92));
@@ -103,7 +103,7 @@ html,body{margin:0;padding:0;border:0;height:100%;background:#0a1428;color:#eef1
     var script = document.createElement('script');
     script.src = '../index.js?v=' + VERSAO;
     script.onload = function () {
-      var config = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":1411832,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+      var config = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":1432220,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
       var engine = new Engine(config);
       engine.startGame({
         onProgress: function (atual, total) {
