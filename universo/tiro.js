@@ -401,9 +401,10 @@
      circular de 32px, sem texto, no mesmo botão dos outros. */
   var css = document.createElement('style');
   css.textContent = [
-    '#tiro-btn{position:fixed;top:14px;right:54px;z-index:60;width:32px;height:32px;min-width:32px;min-height:32px;box-sizing:border-box;border-radius:50%;display:none;place-items:center;border:1px solid #c9a227;background:#101e3d;color:#eef1f8;cursor:pointer;padding:0}',
-    '#tiro-btn:hover,#tiro-btn:focus-visible{color:#e8c15a;border-color:#e8c15a;outline:none}',
-    '#tiro-btn svg{width:16px;height:16px;display:block}',
+    '#tiro-btn,#carro-btn{position:fixed;top:14px;right:54px;z-index:60;width:32px;height:32px;min-width:32px;min-height:32px;box-sizing:border-box;border-radius:50%;display:none;place-items:center;border:1px solid #c9a227;background:#101e3d;color:#eef1f8;cursor:pointer;padding:0}',
+    '#tiro-btn:hover,#tiro-btn:focus-visible,#carro-btn:hover,#carro-btn:focus-visible{color:#e8c15a;border-color:#e8c15a;outline:none}',
+    '#carro-btn{right:94px}',
+    '#tiro-btn svg,#carro-btn svg{width:16px;height:16px;display:block}',
     '#tiro{position:fixed;inset:0;z-index:70;display:none;background:#040a18;color:#eef1f8;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}',
     '#tiro.aberto{display:block}',
     '#tiro .salas{height:100%;overflow:auto;padding:28px clamp(16px,5vw,64px);box-sizing:border-box;background:#040a18}',
@@ -486,13 +487,31 @@
     '<circle cx="12" cy="12" r="5.5"/><path d="M12 3.5v3.5M12 17v3.5M3.5 12H7M17 12h3.5"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/></svg>';
   document.body.appendChild(botao);
 
-  /* Felipe (2026-12-24): o ícone do carro é só o botão de verdade do
-     Universo, desenhado pelo próprio jogo do lado direito, junto da
-     Mira e dos personagens. A camada duplicada que desenhava outro
-     carro por cima saiu, porque ela aparecia embaixo e atrás,
-     sobreposta aos ícones do Explorar e do Mira. Enquanto o mundo
-     carrega e na tela de clicar para entrar, nem Mira nem carro
-     aparecem: o jogo publica "pronto" só depois da abertura. */
+  /* Felipe (2026-12-26 às 11h31, ordem literal): excluir o botão do
+     carro atual, pegar o botão da Mira, duplicar e colocar as
+     informações do carro nele. O botão antigo era desenhado dentro do
+     canvas do Godot, com escala compensada à mão: continuava diferente
+     em posição e geometria, parecendo outro componente ao lado da Mira
+     e dos personagens. Agora ele é este clone: mesma caixa de 32, mesma
+     circunferência, mesmo fundo, borda, hover, foco, tooltip e clique
+     da Mira, fechando a fileira a 94 da borda (personagens a 14, Mira
+     a 54, respiro de 8). Mudam só o glifo, o rótulo acessível e a ação:
+     o clique marca a ponte que o Universo consome para entrar no carro
+     na região em que a pessoa está (globo, Liga, cena ou mapa 2D).
+     Dirigindo, ele sai e o globozinho de sair ocupa o lugar dele. */
+  var botaoCarro = botao.cloneNode(false);
+  botaoCarro.id = 'carro-btn';
+  botaoCarro.title = 'Explorar a região de carro';
+  botaoCarro.setAttribute('aria-label', 'Explorar a região de carro');
+  botaoCarro.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+    '<path d="M2 17.5v-3.6l3.8-1.9L8.4 5.6q.6-1.1 1.8-1.1h3.6q1.2 0 1.9 1.2l2 3.6 3.1 1.9q.6.4.6 1.2v5.1h-2.1"/>' +
+    '<path d="M2 17.5h2.7M9.7 17.5h4.6M12.2 4.8v6"/>' +
+    '<circle cx="7.2" cy="17.5" r="2.5"/><circle cx="16.8" cy="17.5" r="2.5"/>' +
+    '<circle cx="20.2" cy="14.2" r="0.9" fill="currentColor" stroke="none"/></svg>';
+  document.body.appendChild(botaoCarro);
+  botaoCarro.addEventListener('click', function () {
+    window.__aagoraAbrirCarro = 1;
+  });
   function mundoCarregou() {
     return !document.getElementById('carregando');
   }
@@ -502,6 +521,10 @@
   }
   setInterval(function () {
     botao.style.display = globoPronto() ? 'grid' : 'none';
+    var u = window.__aagoraUniverso;
+    var noExplorar = u && (u.estado === 'globo' || u.estado === 'liga' ||
+      u.estado === 'cena' || u.estado === 'regiao');
+    botaoCarro.style.display = (globoPronto() && noExplorar) ? 'grid' : 'none';
   }, 250);
 
   var GLOBO_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><ellipse cx="12" cy="12" rx="3.8" ry="8.5"/><path d="M3.5 12h17M5.2 7h13.6M5.2 17h13.6"/></svg>';
@@ -1364,16 +1387,8 @@
     var esperaCarro = setInterval(function () {
       if (!globoPronto()) return;
       clearInterval(esperaCarro);
-      var tela = document.getElementById('canvas');
-      if (!tela) return;
-      /* A carruzinha mora do lado direito, fechando a fileira com
-         personagens e Mira: o clique cai no centro dela. */
-      ['pointerdown', 'pointerup', 'click'].forEach(function (tipo) {
-        tela.dispatchEvent(new PointerEvent(tipo, {
-          bubbles: true, clientX: window.innerWidth - 110, clientY: 30,
-          pointerId: 1, isPrimary: true
-        }));
-      });
+      /* Mesmo clique do botão do carro clonado da Mira (11h31). */
+      window.__aagoraAbrirCarro = 1;
     }, 300);
   }
 

@@ -355,7 +355,7 @@
       'display:flex;gap:12px;align-items:center;max-width:94vw;box-sizing:border-box';
     var texto = document.createElement('span');
     texto.textContent = '➤ GPS: ' + quem + ' está na região ' + (nomes[m[1]] || m[1]) +
-      '. Entre nessa região e clique na carruzinha para ir de carro até lá.';
+      '. Entre nessa região e clique no botão do carro para ir de carro até lá.';
     var fechar = document.createElement('button');
     fechar.type = 'button'; fechar.textContent = '×';
     fechar.setAttribute('aria-label', 'Fechar o GPS');
