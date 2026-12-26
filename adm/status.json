@@ -1,12 +1,12 @@
 {
- "agora_fazendo": "Portal 1.0. Cliente beta B1.0: quatro jogos B1.0 (tecnico 1.3.0-beta.10), manifest vivo conferido. Mira/Carro bloqueados FPS. Laboratorios melhorias, principal futuro 1.1.",
+ "agora_fazendo": "Portal 1.0. Cliente beta B1.0 liberado: Disputa, Chess, Age e Virada B1.0 (tecnico 1.3.0-beta.10) no manifest vivo conferido por tamanho/MD5, baixar por dentro do cliente beta. Mira/Carro bloqueados FPS. Laboratorios melhorias, principal futuro 1.1.",
  "aguardando_felipe": [
   "A conta de desenvolvedor da Google Play, a taxa única de vinte e cinco dólares americanos, contas em redes sociais para publicar os vídeos e qualquer pagamento de anúncio continuam dependendo de Felipe, um item por vez.",
   "O seu olho sobre as quatro partidas de protótipo no Godot continua sendo necessário para decidir se a dinâmica está no caminho certo antes de promover os protótipos aos projetos oficiais.",
   "O Search Console e a medição de visitas continuam dependendo da sua conta, e os anúncios, as mensagens de confirmação e a conferência forte de CPF envolvem pagamento.",
   "O teste de um executável num Windows de verdade e qualquer exclusão permanente continuam dependendo da sua presença."
  ],
- "atualizado_em": "2026-12-26T13:45:00-03:00",
+ "atualizado_em": "2026-12-24T15:07:00-03:00",
  "deliberar": [
   {
    "item": "Cliente beta no topo deste ADM: baixar, instalar pelo atalho Àagora Beta e escolher dentro dele quais jogos baixar para testar a costura",
@@ -73,11 +73,6 @@
   }
  ],
  "notificacoes": [
-  {
-   "hora": "22:04",
-   "texto": "Lote único de texto do portal autorizado por Felipe: nomes oficiais Combate Aagora, Chess Aagora, Age Aagora e Virada Aagora na página inicial, no pitch e neste ADM, mantendo os endereços atuais. Estado atual dos jogos: autoteste de partida completa aprovado nos quatro e composição das frentes desde o beta.4 provada sem regressão, com pacotes 1.3.0-beta.4 no canal do cliente beta. Isso não promete veredito de Felipe nem teste no Windows dele, que continuam sendo o próximo passo. Rotina nova: este painel e o Paper só atualizam quando houver entrega real, sem fechamento novo só para registrar ronda e sem atualização por rotina. Nenhuma carta, arte ou conteúdo original foi alterado.",
-   "link": "/adm/"
-  },
   {
    "hora": "15:07",
    "link": "/adm/",
@@ -152,12 +147,6 @@
   }
  ],
  "patch_notes": [
-  {
-   "link": "/adm/",
-   "quando": "2026-12-26T13:45:00-03:00",
-   "texto": "Canal beta conferido contra o manifest: cliente 1.3.0-beta.9, Chess beta.8, Virada beta.7, Age beta.6 e Disputa beta.5. Mira e Carro novos ainda não publicados; aguardam mescla, FPS limpo e olho de Felipe.",
-   "versao": "Cliente beta 1.3.0-beta.9"
-  },
   {
    "link": "/adm/",
    "quando": "2026-12-24T14:53:00-03:00",
@@ -247,6 +236,6 @@
    "texto": "Versão 1.1.0: Cliente com o feed primeiro e canal do servidor, aba Universo com globo, mídia ripada com janela de seis horas e loja por destino. Os quatro jogos sincronizados: Duelo na mesa e no layout da beta.3 com hologramas, Autochess sem Pinóquio com fases e forja, Age Agora com mestre como item acoplável e Virada intacta."
   }
  ],
- "proxima_atualizacao": "quando houver entrega real, sem atualização por rotina",
- "proximo_fechamento_paper": "só com entrega real, sem fechamento novo só para registrar ronda"
+ "proxima_atualizacao": "a cada 10 minutos (rodada automática do estúdio)",
+ "proximo_fechamento_paper": "2026-12-24 14:15 (fechamento de quatro em quatro horas)"
 }
