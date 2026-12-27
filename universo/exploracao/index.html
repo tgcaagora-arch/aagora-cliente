@@ -58,10 +58,10 @@ html,body{margin:0;padding:0;border:0;height:100%;background:#0a1428;color:#eef1
   var barra = document.querySelector('#barra i');
   var erro = document.getElementById('erro');
   var caixa = document.getElementById('carregando');
-  var VERSAO = '20261226-mira-loja-b-2046';
+  var VERSAO = '20261226-mira-loja-b-visual-2053';
   var MOTOR = ['../motor-mapa-01.txt','../motor-mapa-02.txt','../motor-mapa-03.txt','../motor-mapa-04.txt','../motor-mapa-05.txt','../motor-mapa-06.txt','../motor-mapa-07.txt','../motor-mapa-08.txt'];
   var PACOTE = ['pacote-exploracao-01.txt'];
-  var TOTAL_TEXTO = 12693152 + 1317239;
+  var TOTAL_TEXTO = 12693152 + 1349486;
   var baixado = 0;
   function progresso() {
     var pct = Math.min(92, Math.round(baixado / TOTAL_TEXTO * 92));
@@ -115,7 +115,7 @@ html,body{margin:0;padding:0;border:0;height:100%;background:#0a1428;color:#eef1
     var script = document.createElement('script');
     script.src = '../index.js?v=' + VERSAO;
     script.onload = function () {
-      var config = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":1494216,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+      var config = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":1520000,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
       var engine = new Engine(config);
       engine.startGame({
         onProgress: function (atual, total) {
