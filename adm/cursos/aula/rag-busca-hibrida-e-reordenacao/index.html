@@ -1,0 +1,39 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet"><title>Busca híbrida e reordenação — Cursos Àagora</title>
+<link rel="stylesheet" href="/assets/fontes-identidade.css?v=20261226-logo-fonte-identidade"><style>
+:root{--fundo:#081226;--janela:#101e3d;--dourado:#e8c15a;--fio:#c9a227;--texto:#eef1f8;--muted:#aeb9d2;--ok:#7ee2a8}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(900px 480px at 50% -120px,#1b3468,var(--fundo) 58%);color:var(--texto);font-family:Barlow,system-ui,sans-serif;line-height:1.6;overflow-x:clip}
+main{width:min(980px,100%);margin:auto;padding:clamp(14px,3vw,30px)}a{color:var(--dourado)}h1,h2{font-family:Cinzel,serif;color:var(--dourado);line-height:1.18;overflow-wrap:anywhere}h1{font-size:clamp(1.9rem,5vw,3.1rem)}
+.topo{position:sticky;top:0;background:rgba(8,18,38,.94);border-bottom:1px solid var(--fio);padding:10px clamp(12px,3vw,28px);display:flex;gap:8px;flex-wrap:wrap;z-index:5}
+.topo a{width:44px;height:44px;display:grid;place-items:center;border:1px solid #35508c;border-radius:50%;text-decoration:none;font-family:Cinzel,serif;position:relative}
+.topo a::after{content:attr(data-tip);position:absolute;top:calc(100% + 8px);left:50%;transform:translate(-50%,-3px);white-space:nowrap;background:#081226;color:var(--texto);border:1px solid var(--fio);border-radius:8px;padding:5px 9px;font-family:Barlow,sans-serif;font-size:.86rem;opacity:0;pointer-events:none}
+.topo a:hover::after,.topo a:focus-visible::after{opacity:1;transform:translate(-50%,0)}
+section,.hero{background:linear-gradient(160deg,var(--janela),#0c1833);border:1px solid #8a6d1f;border-radius:18px;padding:clamp(18px,3vw,30px);margin:20px 0;box-shadow:0 12px 34px #0006}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:16px 0}.node{min-width:0;background:#0d1c3a;border:1px solid #35508c;border-radius:12px;padding:12px 8px;text-align:center;overflow-wrap:anywhere}.node b{display:block;color:var(--dourado);font-family:Cinzel,serif;font-size:1.35rem}
+.grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}.cartao{background:#0d1c3a;border:1px solid #35508c;border-radius:14px;padding:15px;min-width:0}
+button{font:inherit;cursor:pointer;width:100%;text-align:left;border:1px solid #35508c;border-radius:11px;padding:12px;background:#0d1c3a;color:var(--texto);margin:6px 0}button.ok{background:#14532d}button.no{background:#5b1a1a}
+.nav-aulas{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.oktxt{color:var(--ok)}small{color:var(--muted);text-transform:uppercase;letter-spacing:.07em}
+@media(max-width:560px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style></head><body>
+<header class="topo"><a href="/adm/" data-tip="ADM" aria-label="ADM" title="ADM">À</a><a href="../../" data-tip="Cursos" aria-label="Cursos" title="Cursos">☰</a><a href="../../#mapa" data-tip="Mapa interligado" aria-label="Mapa interligado" title="Mapa interligado">◉</a><a href="../../#infograficos" data-tip="Infográficos" aria-label="Infográficos" title="Infográficos">▦</a><a href="../../#memoria" data-tip="Memorização" aria-label="Memorização" title="Memorização">♠</a></header>
+<main><div class="hero"><small>RAG · Aula 20/86</small><h1>Busca híbrida e reordenação</h1><p style="font-size:1.12rem">Palavra e sentido juntos; melhor fonte sobe.</p><p id="status"></p></div>
+<section><h2>Infográfico da aula</h2><div class="flow"><span class="node"><b>1</b>Pergunta</span><span class="node"><b>2</b>Busca</span><span class="node"><b>3</b>Reordena</span><span class="node"><b>4</b>Cita</span></div>
+<div class="grade"><article class="cartao"><h3>1. Pergunta</h3><p>Entrada e situação concreta: o que existe antes de agir.</p></article><article class="cartao"><h3>2. Busca</h3><p>Transformação principal: o mecanismo que muda o estado.</p></article><article class="cartao"><h3>3. Reordena</h3><p>Conferência: como saber se funcionou sem achismo.</p></article><article class="cartao"><h3>4. Cita</h3><p>Resultado e limite: o que entrega e o que não promete.</p></article></div></section>
+<section><h2>Conteúdo</h2><p><b>Núcleo:</b> Palavra e sentido juntos; melhor fonte sobe.</p><p>Estude pelo fluxo <b>Pergunta→Busca→Reordena→Cita</b>: nomeie a entrada, execute a transformação, confira com evidência e declare o limite. No Àagora, conceito só vira consignado quando aparece em mecanismo executável, com teste proporcional e veredito de Felipe antes de Beta ou Live.</p><p><b>Contraexemplo para vigiar:</b> apresentar print, conceito ou simulação como se fosse funcionamento provado. Isso é exatamente o que esta aula manda barrar.</p></section>
+<section><h2>Exercício verificável</h2><p>Qual é o núcleo desta aula?</p><div id="opcoes"><button data-ok="0">Função pequena, dado claro, teste dirigido.</button><button data-ok="0">Registrar atributo real para planejar.</button><button data-ok="0">Um item deliberável por vez, com razões.</button><button data-ok="1">Palavra e sentido juntos; melhor fonte sobe.</button></div><p id="feedback" aria-live="polite"></p>
+<h3>Exercício prático — 10 casos</h3><ol><li>Escreva o núcleo com suas palavras.</li><li>Monte dez casos dirigidos: cinco devem passar, cinco devem ser barrados.</li><li>Aplique o fluxo Pergunta→Busca→Reordena→Cita em uma cópia isolada ou exemplo pequeno.</li><li>Registre antes, depois, o que melhorou, o que piorou e o que foi descartado.</li><li>Só avance se a prova for executável; simulação grande apenas para equilíbrio estatístico justificado.</li></ol></section>
+<section><h2>Literatura e pesquisa</h2><p><a href="https://arxiv.org/abs/2005.11401">RAG original</a></p><p>Leia a fonte, volte ao infográfico e refaça o exercício sem olhar a resposta. Literatura orienta; quem consigna é a prova no nosso contexto.</p></section>
+<section><h2>Progresso e equivalência</h2><p id="progresso"></p><p>Esta aula alimenta o progresso compartilhado dos cursos. Se a competência equivalente já foi vencida em outra trilha, ela aparece como aproveitada e não precisa ser refeita.</p><div class="nav-aulas"><a href="../rag-chunking-e-embeddings/">← Aula anterior</a><a href="../../#mapa">Mapa interligado</a><a href="../rag-memoria-e-privacidade/">Próxima aula →</a></div></section>
+</main><script>
+const CHAVE='aagora-cursos-progresso-v2',AULA="RAG|Busca h\u00edbrida e reordena\u00e7\u00e3o",COMP="rag";
+let progresso={competencias:{},memoria:{},sequencia:0};try{progresso={...progresso,...JSON.parse(localStorage.getItem(CHAVE)||'{}')}}catch(e){}
+function status(){let mem=!!progresso.memoria[AULA],comp=COMP&&progresso.competencias[COMP];
+document.getElementById('status').innerHTML=mem||comp?'<b class="oktxt">✓ Aula vencida / aproveitada no progresso compartilhado.</b>':'○ Aula ainda a vencer.';
+document.getElementById('progresso').textContent='Competências: '+Object.keys(progresso.competencias).length+'/44 · Cards memorizados: '+Object.keys(progresso.memoria).length+'/86';}
+document.querySelectorAll('#opcoes button').forEach(b=>b.onclick=()=>{
+ if(b.dataset.ok==='1'){b.className='ok';progresso.memoria[AULA]=true;if(COMP)progresso.competencias[COMP]={via:'Aula: Busca híbrida e reordenação'};progresso.sequencia=(progresso.sequencia||0)+1;
+ document.getElementById('feedback').textContent='✓ Certo. Progresso compartilhado atualizado.'}
+ else{b.className='no';progresso.sequencia=0;document.getElementById('feedback').textContent='✗ Reveja o infográfico e tente de novo.'}
+ localStorage.setItem(CHAVE,JSON.stringify(progresso));status();});
+status();
+</script></body></html>
