@@ -7,8 +7,43 @@ main{max-width:900px;margin:auto;padding:24px}h1,h2,h3{font-family:Cinzel,serif;
 a{color:var(--dourado)}nav{display:flex;gap:14px;flex-wrap:wrap;padding:14px 24px;border-bottom:1px solid var(--fio)}
 section{background:var(--janela);border:1px solid var(--fio);border-radius:12px;padding:20px;margin:20px 0}
 details{margin:10px 0}summary{cursor:pointer;color:var(--dourado)}pre{overflow:auto;background:#081124;padding:12px}code{color:var(--dourado)}</style></head>
-<body><nav><a href="/adm/">← ADM</a><a href="#gerais">Cursos gerais</a><a href="#capacitacao">Capacitação jogos</a><a href="#filosofia">Filosofia, programação e jogos</a><a href="#ia">IA e skills</a><a href="#biografias">Biografias e literatura</a></nav>
+<body><nav><a href="/adm/">← ADM</a><a href="#interativo">Executar etapas</a><a href="#gerais">Cursos gerais</a><a href="#capacitacao">Capacitação jogos</a><a href="#filosofia">Filosofia, programação e jogos</a><a href="#ia">IA e skills</a><a href="#biografias">Biografias e literatura</a></nav>
 <main><h1>Cursos do Àagora</h1><p>Para Felipe e Muse estudarem juntos: módulos, aulas, exercícios, biografias e literatura de pesquisa. Estudo só conta com mecanismo executável e teste proporcional — dez casos dirigidos, sem simulação de duas mil partidas para tela.</p>
+<section id="interativo"><h2>Entrar e executar — etapas por curso</h2>
+<p>Escolha o curso, avance módulo a módulo, responda a verificação e marque concluído. Progresso fica neste navegador.</p>
+<label>Curso <select id="curso-sel"></select></label>
+<h3 id="etapa-titulo"></h3><p id="etapa-texto"></p>
+<p><b>Exercício verificável:</b> <span id="etapa-ex"></span></p>
+<label>Resposta <input id="etapa-resp" size="28"></label> <button id="etapa-verificar">Verificar</button> <span id="etapa-feedback"></span>
+<p><button id="etapa-ant">← Anterior</button> <button id="etapa-prox">Próxima →</button> <b id="etapa-prog"></b></p></section>
+<script>
+const CURSOS={
+"LLM":[["Tokens e atenção","Texto vira tokens; atenção pesa contexto.","Quantos casos dirigidos no teste padrão?","10"],["Decodificação","Temperatura controla variação.","Temperatura maior aumenta ou diminui variação?","aumenta"]],
+"Hugging Face":[["Hub e pipelines","Modelo, dataset e pipeline prontos.","Pipeline serve para inferência ou treino?","inferência"],["Licença e auditoria","Cartão do modelo manda no uso.","Antes de usar, conferir o quê?","licença"]],
+"Skills":[["Método repetível","Gatilho, passos, limites e prova.","Skill sem prova é método ou palpite?","palpite"]],
+"MCP":[["Ferramentas e permissões","Cliente chama servidor com escopo mínimo.","Permissão deve ser ampla ou mínima?","mínima"]],
+"Fine-tuning":[["LoRA e QLoRA","Adaptador pequeno sobre modelo congelado.","Antes de ajustar, medir o quê?","linha de base"]],
+"RAG":[["Busca e citação","Recuperar fonte antes de responder.","Resposta sem fonte recuperada é RAG?","não"]],
+"Filosofia":[["Nietzsche critério final","Afirmar a vida e superar-se.","Critério final é qual pensador?","Nietzsche"]],
+"Programação":[["Teste proporcional","Dez casos dirigidos por mudança.","Simulação grande só para quê?","equilíbrio estatístico"]],
+"Jogos":[["Balanceamento","Curva, economia e contraefeito.","Referência é cópia ou patamar mínimo?","patamar mínimo"],["Performance","FPS, draw calls e overdraw.","Régua mínima de FPS do Àagora?","30"]]};
+const sel=document.getElementById('curso-sel');Object.keys(CURSOS).forEach(k=>{let o=document.createElement('option');o.textContent=k;sel.appendChild(o)});
+let etapa=0;
+function chave(){return 'curso-etapa-'+sel.value}
+function mostrar(){let a=CURSOS[sel.value];etapa=Math.min(etapa,a.length-1);let e=a[etapa];
+document.getElementById('etapa-titulo').textContent=sel.value+' · Módulo '+(etapa+1)+'/'+a.length+' — '+e[0];
+document.getElementById('etapa-texto').textContent=e[1];document.getElementById('etapa-ex').textContent=e[2];
+document.getElementById('etapa-feedback').textContent='';document.getElementById('etapa-resp').value='';
+let feito=JSON.parse(localStorage.getItem(chave())||'[]');
+document.getElementById('etapa-prog').textContent='Progresso: '+feito.length+'/'+a.length+' módulos verificados';}
+sel.onchange=()=>{etapa=0;mostrar()};
+document.getElementById('etapa-ant').onclick=()=>{etapa=Math.max(0,etapa-1);mostrar()};
+document.getElementById('etapa-prox').onclick=()=>{etapa=Math.min(CURSOS[sel.value].length-1,etapa+1);mostrar()};
+document.getElementById('etapa-verificar').onclick=()=>{let e=CURSOS[sel.value][etapa];let r=document.getElementById('etapa-resp').value.trim().toLowerCase();
+if(r===e[3].toLowerCase()){let f=JSON.parse(localStorage.getItem(chave())||'[]');if(!f.includes(etapa))f.push(etapa);localStorage.setItem(chave(),JSON.stringify(f));document.getElementById('etapa-feedback').textContent='✓ verificado';mostrar();document.getElementById('etapa-feedback').textContent='✓ verificado'}
+else document.getElementById('etapa-feedback').textContent='✗ tente de novo'};
+mostrar();
+</script>
 <section id="gerais"><h2>Cursos gerais completos</h2><p>Formação geral, não só Àagora: cada trilha traz módulos, aulas, exercício prático e literatura. Aplicação no Àagora vem depois, nas seções seguintes.</p>
 <h3>LLM — modelos de linguagem</h3><ol><li>Tokens, embeddings, atenção e transformer</li><li>Pré-treino, instrução, RLHF/DPO e alinhamento</li><li>Decodificação: temperatura, top-p, contexto e custo</li><li>Avaliação, alucinação, segurança e limites</li></ol><p><b>Exercício:</b> comparar três temperaturas em dez perguntas e medir acerto, repetição e custo. <b>Literatura:</b> <a href="https://arxiv.org/abs/1706.03762">Attention Is All You Need</a> · <a href="https://arxiv.org/abs/2005.14165">GPT-3</a> · <a href="https://huggingface.co/learn/nlp-course">HF NLP Course</a></p>
 <h3>Hugging Face</h3><ol><li>Hub, modelos, datasets e Spaces</li><li>Transformers, pipelines, tokenizers e Trainer</li><li>PEFT, quantização, inferência e deploy</li><li>Licenças, cartões de modelo e auditoria</li></ol><p><b>Exercício:</b> rodar pipeline de classificação, trocar modelo e comparar latência e qualidade. <a href="https://huggingface.co/docs/transformers">Docs Transformers</a></p>
