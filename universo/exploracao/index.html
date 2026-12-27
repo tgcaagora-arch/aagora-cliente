@@ -54,11 +54,144 @@ html,body{margin:0;padding:0;border:0;height:100%;background:#0a1428;color:#eef1
 </script>
 <script>
 (function () {
+  // Presença única da exploração (Felipe, 26/12/2026 às 21h21): uma pessoa,
+  // um corpo no mundo. A trava é local entre abas deste navegador: a primeira
+  // aba segura a presença com batimento; a segunda não liga o motor, avisa e
+  // volta ao Universo. Sem servidor de presença ainda, isto não barra outro
+  // aparelho nem outro navegador — isso é o multiplayer futuro.
+  var CHAVE = 'aagora-presenca-exploracao';
+  var BATIMENTO_MS = 2000;
+  var EXPIRA_MS = 7000;
+  var meuId = Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+  var modo = new URLSearchParams(location.search).get('modo') === 'pe' ? 'a pé' : 'de carro';
+  var souDono = false;
+  var encerrado = false;
+
+  function ler() {
+    try {
+      var bruto = localStorage.getItem(CHAVE);
+      if (!bruto) return null;
+      var dados = JSON.parse(bruto);
+      if (!dados || !dados.id || !dados.ts) return null;
+      return dados;
+    } catch (e) { return null; }
+  }
+  function gravar() {
+    try {
+      localStorage.setItem(CHAVE, JSON.stringify({ id: meuId, modo: modo, ts: Date.now() }));
+    } catch (e) { /* sem armazenamento, segue sem trava */ }
+  }
+  function liberar() {
+    var atual = ler();
+    if (atual && atual.id === meuId) {
+      try { localStorage.removeItem(CHAVE); } catch (e) {}
+    }
+  }
+  function fresca(dados) {
+    return dados && (Date.now() - dados.ts) < EXPIRA_MS;
+  }
+
+  function tela(titulo, texto, segundos, permitirAssumir) {
+    encerrado = true;
+    var caixa = document.getElementById('carregando');
+    if (caixa) caixa.style.display = 'none';
+    var fundo = document.createElement('div');
+    fundo.id = 'presenca-unica';
+    fundo.setAttribute('role', 'alertdialog');
+    fundo.setAttribute('aria-label', titulo);
+    fundo.style.cssText = 'position:fixed;inset:0;z-index:90;display:grid;place-content:center;justify-items:center;gap:16px;background:linear-gradient(180deg,#004291 0%,#002360 45%,#000522 100%);text-align:center;padding:24px;box-sizing:border-box;color:#eef1f8;font-family:Barlow,system-ui,sans-serif';
+    var h = document.createElement('div');
+    h.textContent = titulo;
+    h.style.cssText = 'font-size:26px;color:#e8c15a;letter-spacing:.02em';
+    var p = document.createElement('p');
+    p.textContent = texto;
+    p.style.cssText = 'max-width:520px;line-height:1.55;margin:0;color:rgba(238,241,248,.88)';
+    var contagem = document.createElement('div');
+    contagem.style.cssText = 'font-size:14px;color:rgba(238,241,248,.7)';
+    var botoes = document.createElement('div');
+    botoes.style.cssText = 'display:flex;gap:12px;flex-wrap:wrap;justify-content:center';
+    function botao(rotulo, primario, acao) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = rotulo;
+      b.style.cssText = 'cursor:pointer;border-radius:999px;padding:10px 22px;font-size:15px;border:1px solid #c9a227;' +
+        (primario ? 'background:#e8c15a;color:#0a1428;font-weight:600' : 'background:#101e3d;color:#eef1f8');
+      b.addEventListener('click', acao);
+      return b;
+    }
+    var restante = segundos;
+    var relogio = null;
+    function voltar() { location.replace('/universo/'); }
+    function atualizarContagem() {
+      contagem.textContent = 'Voltando ao Universo em ' + restante + '…';
+    }
+    botoes.appendChild(botao('Voltar ao Universo', true, voltar));
+    if (permitirAssumir) {
+      botoes.appendChild(botao('Usar nesta aba', false, function () {
+        clearInterval(relogio);
+        fundo.remove();
+        encerrado = false;
+        var caixa2 = document.getElementById('carregando');
+        if (caixa2) caixa2.style.display = 'grid';
+        assumir();
+      }));
+    }
+    fundo.appendChild(h); fundo.appendChild(p); fundo.appendChild(botoes); fundo.appendChild(contagem);
+    document.body.appendChild(fundo);
+    atualizarContagem();
+    relogio = setInterval(function () {
+      restante -= 1;
+      if (restante <= 0) { clearInterval(relogio); voltar(); return; }
+      atualizarContagem();
+    }, 1000);
+  }
+
+  function assumir() {
+    souDono = true;
+    gravar();
+    if (!window.__aagoraExploracaoLigada && window.__aagoraLigarExploracao) {
+      window.__aagoraExploracaoLigada = true;
+      window.__aagoraLigarExploracao();
+    }
+  }
+
+  var existente = ler();
+  if (fresca(existente) && existente.id !== meuId) {
+    window.__aagoraPresencaBloqueada = true;
+    tela('Você já está no mundo',
+      'Sua presença já está na exploração ' + (existente.modo || '') + ' em outra aba. ' +
+      'Uma pessoa tem um corpo só no Àagora: feche a outra aba ou use esta, e a outra sai do mundo.',
+      8, true);
+  } else {
+    assumir();
+  }
+
+  setInterval(function () {
+    if (encerrado) return;
+    var atual = ler();
+    if (souDono) {
+      if (fresca(atual) && atual.id !== meuId) {
+        // Outra aba assumiu: esta sai do mundo e volta ao Universo.
+        souDono = false;
+        tela('Sua presença mudou de aba',
+          'Você entrou no mundo por outra aba, então esta saiu da exploração. Um corpo só por pessoa.',
+          3, false);
+        return;
+      }
+      gravar();
+    }
+  }, BATIMENTO_MS);
+
+  window.addEventListener('pagehide', function () { if (souDono) liberar(); });
+}());
+</script>
+<script>
+window.__aagoraLigarExploracao = function () {
   var estado = document.getElementById('estado');
   var barra = document.querySelector('#barra i');
   var erro = document.getElementById('erro');
   var caixa = document.getElementById('carregando');
-  var VERSAO = '20261226-mira-loja-b-visual-2053';
+  var VERSAO = '20261226-presenca-unica-2122';
   var MOTOR = ['../motor-mapa-01.txt','../motor-mapa-02.txt','../motor-mapa-03.txt','../motor-mapa-04.txt','../motor-mapa-05.txt','../motor-mapa-06.txt','../motor-mapa-07.txt','../motor-mapa-08.txt'];
   var PACOTE = ['pacote-exploracao-01.txt'];
   var TOTAL_TEXTO = 12693152 + 1349486;
@@ -134,7 +267,11 @@ html,body{margin:0;padding:0;border:0;height:100%;background:#0a1428;color:#eef1
   }).catch(function (e) {
     falhar(e && e.message ? e.message : String(e));
   });
-}());
+};
+if (!window.__aagoraPresencaBloqueada && !window.__aagoraExploracaoLigada) {
+  window.__aagoraExploracaoLigada = true;
+  window.__aagoraLigarExploracao();
+}
 </script>
 <script src="/assets/prosa-jogos.js?v=20261226-prosa-consolidada" data-prosa-contexto="Universo" defer></script>
 </body>
