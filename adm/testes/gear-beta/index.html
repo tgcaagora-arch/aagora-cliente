@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,user-scalable=no,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Gear_Beta — testes ADM Àagora</title>
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<style>html,body{margin:0;height:100%;background:#071326;color:#f3e9cf;font-family:system-ui,sans-serif;overflow:hidden}#canvas{display:block;width:100%;height:100%;touch-action:none}#canvas:focus{outline:none}#carregando{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:16px;text-align:center;padding:24px;box-sizing:border-box;background:linear-gradient(180deg,#004291,#000522)}#barra{width:min(420px,80vw);height:6px;border:1px solid #d8b45a;border-radius:999px;overflow:hidden}#barra i{display:block;height:100%;width:0;background:#e8c15a}#erro{display:none;color:#f0a3a3;max-width:560px;line-height:1.5}a{color:#e8c15a}</style></head>
+<body><canvas id="canvas" aria-label="Gear_Beta">Seu navegador não suporta a tela do jogo.</canvas>
+<div id="carregando"><h1>Gear_Beta</h1><div id="barra"><i></i></div><div id="estado">Carregando no navegador…</div><div id="erro"></div><a href="../">Voltar aos testes do ADM</a></div>
+<script>
+(function(){
+var VERSAO='20261227-adm-testes-1707';
+var MOTOR=[1,2,3,4,5,6,7,8].map(function(n){return '/universo/motor-mapa-0'+n+'.txt';});
+var PACOTE=['pacote-01.txt'];
+var TOTAL=12693152+210088;
+var baixado=0,estado=document.getElementById('estado'),barra=document.querySelector('#barra i'),erro=document.getElementById('erro'),caixa=document.getElementById('carregando');
+function progresso(){var p=Math.min(92,Math.round(baixado/TOTAL*92));barra.style.width=p+'%';estado.textContent='Carregando Gear_Beta… '+p+'%';}
+function falhar(m){estado.textContent='Não abriu desta vez.';erro.style.display='block';erro.textContent=m+' Recarregue a página (Ctrl+F5).';}
+function baixar(nome){return fetch(nome+'?v='+VERSAO,{credentials:'same-origin'}).then(function(r){if(!r.ok)throw new Error('parte '+nome+' não veio ('+r.status+').');return r.text().then(function(t){baixado+=t.length;progresso();return t;});});}
+function montar(partes){return Promise.all(partes.map(baixar)).then(function(textos){var bin=atob(textos.join('').replace(/\s+/g,''));var bytes=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);if(!window.DecompressionStream)throw new Error('Navegador antigo demais para descompactar.');return new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();});}
+progresso();
+Promise.all([montar(MOTOR),montar(PACOTE)]).then(function(buffers){
+var arquivos={'index.wasm':buffers[0],'index.pck':buffers[1]};
+var fetchOriginal=window.fetch.bind(window);
+window.fetch=function(entrada,opcoes){var url=typeof entrada==='string'?entrada:(entrada&&entrada.url)||'';var nome=url.split('?')[0].split('/').pop();if(Object.prototype.hasOwnProperty.call(arquivos,nome)){return Promise.resolve(new Response(arquivos[nome].slice(0),{status:200,headers:{'Content-Type':nome.slice(-5)==='.wasm'?'application/wasm':'application/octet-stream','Content-Length':String(arquivos[nome].byteLength)}}));}return fetchOriginal(entrada,opcoes);};
+barra.style.width='96%';estado.textContent='Abrindo Gear_Beta…';
+var script=document.createElement('script');script.src='/universo/index.js?v='+VERSAO;
+script.onload=function(){var config={"args":["--modo=carro"],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":160784,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};new Engine(config).startGame({onProgress:function(a,t){if(a>0&&t>0)barra.style.width=(96+Math.round(a/t*4))+'%';}}).then(function(){caixa.remove();document.getElementById('canvas').focus();},function(e){falhar('Gear_Beta não ligou: '+(e&&e.message?e.message:e)+'.');});};
+script.onerror=function(){falhar('O motor Godot não carregou.');};
+document.body.appendChild(script);
+}).catch(function(e){falhar(e&&e.message?e.message:String(e));});
+})();
+</script></body></html>
