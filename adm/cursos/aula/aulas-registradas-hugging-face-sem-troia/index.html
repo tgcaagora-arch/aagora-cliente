@@ -14,26 +14,26 @@ section,.hero{background:linear-gradient(160deg,var(--janela),#0c1833);border:1p
 button{font:inherit;cursor:pointer;width:100%;text-align:left;border:1px solid #35508c;border-radius:11px;padding:12px;background:#0d1c3a;color:var(--texto);margin:6px 0}button.ok{background:#14532d}button.no{background:#5b1a1a}
 .nav-aulas{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.oktxt{color:var(--ok)}small{color:var(--muted);text-transform:uppercase;letter-spacing:.07em}
 @media(max-width:560px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
-</style></head><body>
-<header class="topo"><a href="/adm/" data-tip="ADM" aria-label="ADM" title="ADM">À</a><a href="../../" data-tip="Cursos" aria-label="Cursos" title="Cursos">☰</a><a href="../../#mapa" data-tip="Mapa interligado" aria-label="Mapa interligado" title="Mapa interligado">◉</a><a href="../../#infograficos" data-tip="Infográficos" aria-label="Infográficos" title="Infográficos">▦</a><a href="../../#memoria" data-tip="Memorização" aria-label="Memorização" title="Memorização">♠</a></header>
-<main><div class="hero"><small>Aulas registradas · Aula 68/86</small><h1>Hugging Face sem Troia</h1><p style="font-size:1.12rem">Licença e safetensors antes do download.</p><p id="status"></p></div>
-<section><h2>Infográfico da aula</h2><div class="flow"><span class="node"><b>1</b>Licença</span><span class="node"><b>2</b>Formato</span><span class="node"><b>3</b>Hash</span><span class="node"><b>4</b>Uso</span></div>
+.skip{position:absolute;left:12px;top:-60px;z-index:50;background:var(--dourado);color:#081226;font-weight:800;padding:10px 14px;border-radius:10px;transition:top .15s}.skip:focus{top:12px}a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--dourado);outline-offset:3px}@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}</style></head><body><a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header class="topo"><nav aria-label="Navegação da aula" style="display:contents"><a href="/adm/" data-tip="ADM" aria-label="ADM" title="ADM">À</a><a href="../../" data-tip="Cursos" aria-label="Cursos" title="Cursos">☰</a><a href="../../#mapa" data-tip="Mapa interligado" aria-label="Mapa interligado" title="Mapa interligado">◉</a><a href="../../#infograficos" data-tip="Infográficos" aria-label="Infográficos" title="Infográficos">▦</a><a href="../../#memoria" data-tip="Memorização" aria-label="Memorização" title="Memorização">♠</a></nav></header>
+<main id="conteudo" tabindex="-1"><div class="hero"><small>Aulas registradas · Aula 68/86</small><h1>Hugging Face sem Troia</h1><p style="font-size:1.12rem">Licença e safetensors antes do download.</p><p id="status"></p></div>
+<section aria-label="Infográfico da aula"><h2>Infográfico da aula</h2><ol class="flow" aria-label="Fluxo da aula em quatro passos" style="list-style:none;padding:0"><li class="node"><b><span aria-hidden="true">1</li></b>Licença</li><li class="node"><b><span aria-hidden="true">2</li></b>Formato</li><li class="node"><b><span aria-hidden="true">3</li></b>Hash</li><li class="node"><b><span aria-hidden="true">4</li></b>Uso</li></ol>
 <div class="grade"><article class="cartao"><h3>1. Licença</h3><p>Entrada e situação concreta: o que existe antes de agir.</p></article><article class="cartao"><h3>2. Formato</h3><p>Transformação principal: o mecanismo que muda o estado.</p></article><article class="cartao"><h3>3. Hash</h3><p>Conferência: como saber se funcionou sem achismo.</p></article><article class="cartao"><h3>4. Uso</h3><p>Resultado e limite: o que entrega e o que não promete.</p></article></div></section>
-<section><h2>Conteúdo</h2><p><b>Núcleo:</b> Licença e safetensors antes do download.</p><p>Estude pelo fluxo <b>Licença→Formato→Hash→Uso</b>: nomeie a entrada, execute a transformação, confira com evidência e declare o limite. No Àagora, conceito só vira consignado quando aparece em mecanismo executável, com teste proporcional e veredito de Felipe antes de Beta ou Live.</p><p><b>Contraexemplo para vigiar:</b> apresentar print, conceito ou simulação como se fosse funcionamento provado. Isso é exatamente o que esta aula manda barrar.</p></section>
-<section><h2>Exercício verificável</h2><p>Qual é o núcleo desta aula?</p><div id="opcoes"><button data-ok="0">Calarm ruído sem calar o importante.</button><button data-ok="0">Texto vira números; atenção pesa o contexto.</button><button data-ok="0">Local ou remoto, sempre escopo mínimo.</button><button data-ok="1">Licença e safetensors antes do download.</button></div><p id="feedback" aria-live="polite"></p>
+<section aria-label="Conteúdo"><h2>Conteúdo</h2><p><b>Núcleo:</b> Licença e safetensors antes do download.</p><p>Estude pelo fluxo <b>Licença→Formato→Hash→Uso</b>: nomeie a entrada, execute a transformação, confira com evidência e declare o limite. No Àagora, conceito só vira consignado quando aparece em mecanismo executável, com teste proporcional e veredito de Felipe antes de Beta ou Live.</p><p><b>Contraexemplo para vigiar:</b> apresentar print, conceito ou simulação como se fosse funcionamento provado. Isso é exatamente o que esta aula manda barrar.</p></section>
+<section aria-label="Exercício verificável"><h2>Exercício verificável</h2><p>Qual é o núcleo desta aula?</p><div id="opcoes"><button type="button" data-ok="0">Calarm ruído sem calar o importante.</button><button type="button" data-ok="0">Texto vira números; atenção pesa o contexto.</button><button type="button" data-ok="0">Local ou remoto, sempre escopo mínimo.</button><button type="button" data-ok="1">Licença e safetensors antes do download.</button></div><p id="feedback" aria-live="polite"></p>
 <h3>Exercício prático — 10 casos</h3><ol><li>Escreva o núcleo com suas palavras.</li><li>Monte dez casos dirigidos: cinco devem passar, cinco devem ser barrados.</li><li>Aplique o fluxo Licença→Formato→Hash→Uso em uma cópia isolada ou exemplo pequeno.</li><li>Registre antes, depois, o que melhorou, o que piorou e o que foi descartado.</li><li>Só avance se a prova for executável; simulação grande apenas para equilíbrio estatístico justificado.</li></ol></section>
-<section><h2>Literatura e pesquisa</h2><p><a href="https://docs.godotengine.org/">Godot Docs</a> · <a href="https://huggingface.co/docs">Hugging Face Docs</a></p><p>Leia a fonte, volte ao infográfico e refaça o exercício sem olhar a resposta. Literatura orienta; quem consigna é a prova no nosso contexto.</p></section>
-<section><h2>Progresso e equivalência</h2><p id="progresso"></p><p>Esta aula alimenta o progresso compartilhado dos cursos. Se a competência equivalente já foi vencida em outra trilha, ela aparece como aproveitada e não precisa ser refeita.</p><div class="nav-aulas"><a href="../aulas-registradas-lora-e-qlora/">← Aula anterior</a><a href="../../#mapa">Mapa interligado</a><a href="../aulas-registradas-draw-calls-e-overdraw/">Próxima aula →</a></div></section>
+<section aria-label="Literatura e pesquisa"><h2>Literatura e pesquisa</h2><p><a href="https://docs.godotengine.org/">Godot Docs</a> · <a href="https://huggingface.co/docs">Hugging Face Docs</a></p><p>Leia a fonte, volte ao infográfico e refaça o exercício sem olhar a resposta. Literatura orienta; quem consigna é a prova no nosso contexto.</p></section>
+<section aria-label="Progresso e equivalência"><h2>Progresso e equivalência</h2><p id="progresso"></p><p>Esta aula alimenta o progresso compartilhado dos cursos. Se a competência equivalente já foi vencida em outra trilha, ela aparece como aproveitada e não precisa ser refeita.</p><div class="nav-aulas"><a href="../aulas-registradas-lora-e-qlora/">← Aula anterior</a><a href="../../#mapa">Mapa interligado</a><a href="../aulas-registradas-draw-calls-e-overdraw/">Próxima aula →</a></div></section>
 <!--conteudo-completo-->
-<section id="contexto"><h2>Contexto da aula</h2>
+<section id="contexto" aria-label="Contexto da aula"><h2>Contexto da aula</h2>
 <p>Aula já estudada e registrada, para revisitar sem refazer o caminho.</p>
 <p>Esta é a aula <b>68 de 86</b> da trilha <b>Aulas registradas</b>. O núcleo é: <b>Licença e safetensors antes do download.</b>
 O caminho visual da aula é <b>Licença → Formato → Hash → Uso</b> — o infográfico acima é esse caminho desenhado, e cada passo dele é explicado abaixo.</p></section>
-<section id="conteudo-completo"><h2>Conteúdo completo, passo a passo</h2>
+<section id="conteudo-completo" aria-label="Conteúdo completo, passo a passo"><h2>Conteúdo completo, passo a passo</h2>
 <div class="grade"><article class="cartao"><h3>1. Licença</h3><p>Entrada concreta: o que existe antes de agir, nomeado sem achismo.</p><p>Na aula <b>Hugging Face sem Troia</b>, este passo significa aplicar <b>licença</b> sobre o núcleo: Licença e safetensors antes do download.</p></article><article class="cartao"><h3>2. Formato</h3><p>Transformação principal: o mecanismo que muda o estado.</p><p>Na aula <b>Hugging Face sem Troia</b>, este passo significa aplicar <b>formato</b> sobre o núcleo: Licença e safetensors antes do download.</p></article><article class="cartao"><h3>3. Hash</h3><p>Conferência: como saber se funcionou, com evidência e não com confiança.</p><p>Na aula <b>Hugging Face sem Troia</b>, este passo significa aplicar <b>hash</b> sobre o núcleo: Licença e safetensors antes do download.</p></article><article class="cartao"><h3>4. Uso</h3><p>Resultado e limite: o que entrega, o que não promete e onde para.</p><p>Na aula <b>Hugging Face sem Troia</b>, este passo significa aplicar <b>uso</b> sobre o núcleo: Licença e safetensors antes do download.</p></article></div>
 <p><b>Como estudar:</b> leia o infográfico, explique cada passo com suas palavras, faça o exercício prático e só então responda ao teste. Se travar num passo, o link de pesquisa da trilha, no fim da página, é a fonte para destravar.</p>
 <p><b>Contraexemplo para vigiar:</b> apresentar print, conceito ou simulação como funcionamento provado. Nesta aula, como em todo o Àagora, conceito fica rotulado conceito até virar mecanismo executável com teste proporcional.</p></section>
-<section id="exercicio-pratico"><h2>Exercício prático guiado</h2>
+<section id="exercicio-pratico" aria-label="Exercício prático guiado"><h2>Exercício prático guiado</h2>
 <ol>
 <li>Escreva o núcleo da aula com suas palavras: <i>Licença e safetensors antes do download.</i></li>
 <li>Monte <b>dez casos dirigidos</b> do fluxo <b>Licença → Formato → Hash → Uso</b>: cinco devem passar e cinco devem ser barrados, cada um com o motivo escrito.</li>
@@ -41,26 +41,26 @@ O caminho visual da aula é <b>Licença → Formato → Hash → Uso</b> — o i
 <li>Confira com evidência: print, número ou teste. Declare o limite do que não foi provado.</li>
 <li>Registre o resultado: o que passou, o que foi barrado e o que muda na próxima tentativa.</li>
 </ol></section>
-<section id="teste"><h2>Teste de perguntas — contexto da aula</h2>
+<section id="teste" aria-label="Teste de perguntas — contexto da aula"><h2>Teste de perguntas — contexto da aula</h2>
 <p><b>1.</b> Qual é o núcleo de “Hugging Face sem Troia”?</p>
 <div class="grade" data-teste>
-<button data-ok="1">Licença e safetensors antes do download.</button>
-<button data-ok="0">Critério final: afirmar e superar sem ressentimento.</button><button data-ok="0">Contorno e valor decidem leitura no tabuleiro.</button><button data-ok="0">Leitura rápida vence enfeite confuso.</button>
+<button type="button" data-ok="1">Licença e safetensors antes do download.</button>
+<button type="button" data-ok="0">Critério final: afirmar e superar sem ressentimento.</button><button type="button" data-ok="0">Contorno e valor decidem leitura no tabuleiro.</button><button type="button" data-ok="0">Leitura rápida vence enfeite confuso.</button>
 </div>
 <p><b>2.</b> Qual é a ordem do fluxo desta aula?</p>
 <div class="grade" data-teste>
-<button data-ok="1">Licença → Formato → Hash → Uso</button>
-<button data-ok="0">Uso → Hash → Formato → Licença</button>
-<button data-ok="0">Prova → conceito → print → consignado</button>
+<button type="button" data-ok="1">Licença → Formato → Hash → Uso</button>
+<button type="button" data-ok="0">Uso → Hash → Formato → Licença</button>
+<button type="button" data-ok="0">Prova → conceito → print → consignado</button>
 </div>
 <p><b>3.</b> Quando o conteúdo desta aula pode ser dado como consignado no Àagora?</p>
 <div class="grade" data-teste>
-<button data-ok="1">Quando virar mecanismo executável provado, com teste proporcional e veredito</button>
-<button data-ok="0">Quando o infográfico estiver bonito</button>
-<button data-ok="0">Quando a simulação grande rodar sem erro</button>
+<button type="button" data-ok="1">Quando virar mecanismo executável provado, com teste proporcional e veredito</button>
+<button type="button" data-ok="0">Quando o infográfico estiver bonito</button>
+<button type="button" data-ok="0">Quando a simulação grande rodar sem erro</button>
 </div>
 <p id="teste-feedback" aria-live="polite"></p></section>
-<section id="pesquisa"><h2>Pesquisa e links usados</h2>
+<section id="pesquisa" aria-label="Pesquisa e links usados"><h2>Pesquisa e links usados</h2>
 <ul><li><a href="../../#curriculo">Currículo completo dos cursos</a></li><li><a href="https://docs.godotengine.org/">Godot — documentação oficial</a></li>
 <li><a href="../../#infograficos">Infográficos de todas as aulas</a></li>
 <li><a href="../../#memoria">Jogo de cards de memorização</a></li>
