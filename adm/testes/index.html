@@ -1,16 +1,129 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Testes — ADM Àagora</title>
-<style>body{font-family:system-ui;background:#071326;color:#f3e9cf;margin:0;padding:32px}main{max-width:900px;margin:auto}h1{color:#d8b45a}a{display:block;background:#0d2142;border:1px solid #d8b45a;border-radius:12px;color:#fff;padding:16px;margin:12px 0;text-decoration:none}small{color:#cbb}</style></head>
-<body><main><h1>Testes das versões</h1>
-<p>Exploração é o modo carro/a pé. Os jogos são <strong>Gear</strong> e <strong>Mira</strong>. Live publicado não foi alterado; Gear_Beta e Mira_Beta ficam separados aqui no ADM para testar a integração no navegador.</p>
-<h2>No navegador</h2>
-<a href="gear-beta/">Gear_Beta — abrir no navegador <small>(candidato L1.0)</small></a>
-<a href="mira-beta/">Mira_Beta — abrir no navegador <small>(candidato L1.0)</small></a>
-<h2>Card games — download L1.0</h2>
-<a href="https://drive.google.com/file/d/1rlg5X9QRx0UHFbpnkT84s65WCyYds701/view?usp=drivesdk">Disputa L1.0 — baixar</a>
-<a href="https://drive.google.com/file/d/1bOChGQbxSGgPsPDrQT4lsY9jorzYv6y_/view?usp=drivesdk">Chess L1.0 — baixar</a>
-<a href="https://drive.google.com/file/d/1aqJjB4St07meuStkdqQu8KuqsPUP7EbP/view?usp=drivesdk">Age L1.0 — baixar</a>
-<a href="https://drive.google.com/file/d/1GkAuCiHgTOxLRXdVt_i_tqlrOWo22iHh/view?usp=drivesdk">Virada L1.0 — baixar</a>
-<h2>Cliente</h2>
-<a href="https://drive.google.com/file/d/1U_QAq1CppcNHlBSRJsq2-DkX42Ac5aIj/view?usp=drivesdk">Cliente_L1 — baixar Àagora Cliente L1.0 <small>(137.709.752 bytes · SHA-256 1b7ec84c6f9dd7fbb1dce7fac15179a48a30e4c3b7d7faa5e04c4f352d83823f)</small></a>
-<p>Candidato único de laboratório, sem substituir o Beta B1.0 nem tocar o Live 1.0. Instalador Windows sem assinatura digital; ainda não executado no Windows de Felipe.</p>
-<p><a href="../">Voltar ao ADM</a></p></main></body></html>
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Jogos e versões — ADM Àagora</title>
+<style>
+:root{--fundo:#050d1d;--painel:#0a1a33;--painel2:#0d2142;--linha:#c9a227;--linha-suave:rgba(201,162,39,.45);--texto:#f5ecd2;--suave:#cbbf9f;--branco:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 50% -10%,#17345f 0,#071326 42%,var(--fundo) 100%);color:var(--texto);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.45}
+main{width:min(1180px,100%);margin:auto;padding:28px 18px 44px}
+.moldura{position:relative;border:1px solid var(--linha-suave);border-radius:22px;padding:clamp(18px,4vw,38px);background:linear-gradient(180deg,rgba(13,33,66,.72),rgba(5,13,29,.88));box-shadow:0 24px 70px rgba(0,0,0,.45)}
+.moldura:before,.moldura:after{content:"";position:absolute;width:34px;height:34px;border-color:var(--linha);border-style:solid;pointer-events:none}
+.moldura:before{left:10px;top:10px;border-width:2px 0 0 2px;border-radius:14px 0 0 0}
+.moldura:after{right:10px;bottom:10px;border-width:0 2px 2px 0;border-radius:0 0 14px 0}
+h1,h2{font-family:Georgia,"Times New Roman",serif;letter-spacing:.02em}
+h1{margin:0;color:#e5c66a;font-size:clamp(2rem,5vw,3.4rem);line-height:1.05}
+.lead{max-width:880px;margin:14px 0 0;color:var(--suave);font-size:1.05rem}
+.clientes{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 6px}
+.clientes a,.voltar{display:inline-flex;align-items:center;min-height:44px;padding:10px 15px;border:1px solid var(--linha-suave);border-radius:999px;color:var(--branco);background:rgba(13,33,66,.72);text-decoration:none;font-weight:650}
+.clientes a:hover,.clientes a:focus-visible,.voltar:hover,.voltar:focus-visible{border-color:var(--linha);outline:2px solid rgba(229,198,106,.35);outline-offset:2px}
+.grade{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:24px}
+.jogo{position:relative;overflow:hidden;border:1px solid var(--linha-suave);border-radius:18px;background:linear-gradient(160deg,rgba(23,52,95,.72),rgba(10,26,51,.94) 58%);padding:20px}
+.jogo:before{content:"";position:absolute;inset:8px;border:1px solid rgba(201,162,39,.18);border-radius:13px;pointer-events:none}
+.jogo h2{position:relative;margin:0;color:#f0d47c;font-size:1.75rem}
+.tipo{position:relative;margin:4px 0 16px;color:var(--suave)}
+.versoes{position:relative;display:grid;gap:10px}
+.versao{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:13px 14px;border:1px solid rgba(201,162,39,.28);border-radius:13px;background:rgba(5,13,29,.48)}
+.versao strong{display:block;color:var(--branco)}
+.versao small{display:block;margin-top:2px;color:var(--suave)}
+.acao{display:inline-flex;align-items:center;justify-content:center;min-width:104px;min-height:44px;padding:9px 13px;border:1px solid var(--linha);border-radius:10px;background:linear-gradient(180deg,#17345f,#0d2142);color:var(--branco);font-weight:750;text-decoration:none;text-align:center}
+.acao:hover,.acao:focus-visible{background:#1d4072;outline:2px solid rgba(229,198,106,.45);outline-offset:2px}
+.nota{margin:22px 0 0;color:var(--suave)}
+.cliente-l1{margin-top:18px;border:1px dashed var(--linha-suave);border-radius:18px;padding:20px;background:rgba(10,26,51,.62)}
+.cliente-l1 h2{margin:0;color:#f0d47c}
+.cliente-l1 p{color:var(--suave)}
+.rodape{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-top:24px;color:var(--suave)}
+@media(max-width:820px){.grade{grid-template-columns:1fr}main{padding:14px 10px 30px}.moldura{padding:22px 14px}}
+@media(max-width:480px){.versao{grid-template-columns:1fr}.acao{width:100%}.clientes a{width:100%;justify-content:center}}
+</style>
+</head>
+<body>
+<main>
+<div class="moldura">
+<h1>Jogos e versões</h1>
+<p class="lead">Entrada única do ADM para os seis jogos do Àagora. Disputa, Chess, Age e Virada têm Live 1.0, Beta B1.0 e Laboratório L1.0 para baixar. Gear e Mira abrem no navegador em duas versões: Live 1.0 e a versão de teste aqui no ADM.</p>
+
+<nav class="clientes" aria-label="Clientes dos card games">
+<a href="https://aagoraplay.com.br/baixar/">Cliente padrão Live 1.0</a>
+<a href="https://drive.google.com/file/d/1vMI1z85rEs8q10sCvT7mv8B2VkciE_LB/view?usp=drivesdk">Baixar cliente beta B1.0</a>
+</nav>
+
+<section class="grade" aria-label="Acesso aos seis jogos">
+<article class="jogo">
+<h2>Age Àagora</h2>
+<p class="tipo">Card game para Windows</p>
+<div class="versoes">
+<div class="versao"><div><strong>Live 1.0</strong><small>Baixe o cliente padrão; o Age baixa e abre dentro dele.</small></div><a class="acao" href="https://drive.google.com/file/d/1k-KxSyZzhupgb1aFHP6-7IrQm1a-84Cb/view?usp=drivesdk">Baixar</a></div>
+<div class="versao"><div><strong>Beta B1.0</strong><small>Pacote do Age no canal beta; o caminho normal é baixar dentro do cliente beta.</small></div><a class="acao" href="https://drive.google.com/file/d/1-ly-EzE9l28RUE0p_fwOvr8urrX4lvY6/view?usp=drivesdk">Baixar</a></div>
+<div class="versao"><div><strong>Laboratório L1.0</strong><small>Pacote final atual · 85.841.769 bytes</small></div><a class="acao" href="https://drive.google.com/file/d/1aqJjB4St07meuStkdqQu8KuqsPUP7EbP/view?usp=drivesdk">Baixar</a></div>
+</div>
+</article>
+
+<article class="jogo">
+<h2>Chess Àagora</h2>
+<p class="tipo">Card game para Windows</p>
+<div class="versoes">
+<div class="versao"><div><strong>Live 1.0</strong><small>Baixe o cliente padrão; o Chess baixa e abre dentro dele.</small></div><a class="acao" href="https://drive.google.com/file/d/1k-KxSyZzhupgb1aFHP6-7IrQm1a-84Cb/view?usp=drivesdk">Baixar</a></div>
+<div class="versao"><div><strong>Beta B1.0</strong><small>Pacote do Chess no canal beta; o caminho normal é baixar dentro do cliente beta.</small></div><a class="acao" href="https://drive.google.com/file/d/12HOUzy97r6rW--kqwmVhF81514QffxUe/view?usp=drivesdk">Baixar</a></div>
+<div class="versao"><div><strong>Laboratório L1.0</strong><small>Pacote final atual · 66.802.556 bytes</small></div><a class="acao" href="https://drive.google.com/file/d/1bOChGQbxSGgPsPDrQT4lsY9jorzYv6y_/view?usp=drivesdk">Baixar</a></div>
+</div>
+</article>
+
+<article class="jogo">
+<h2>Disputa Àagora</h2>
+<p class="tipo">Card game para Windows</p>
+<div class="versoes">
+<div class="versao"><div><strong>Live 1.0</strong><small>Baixe o cliente padrão; a Disputa baixa e abre dentro dele.</small></div><a class="acao" href="https://drive.google.com/file/d/1k-KxSyZzhupgb1aFHP6-7IrQm1a-84Cb/view?usp=drivesdk">Baixar</a></div>
+<div class="versao"><div><strong>Beta B1.0</strong><small>Pacote da Disputa no canal beta; o caminho normal é baixar dentro do cliente beta.</small></div><a class="acao" href="https://drive.google.com/file/d/1bMy7gGci4WZE8FoFU4O-iMlMjoWfSz-p/view?usp=drivesdk">Baixar</a></div>
+<div class="versao"><div><strong>Laboratório L1.0</strong><small>Pacote final atual · 65.155.507 bytes</small></div><a class="acao" href="https://drive.google.com/file/d/1rlg5X9QRx0UHFbpnkT84s65WCyYds701/view?usp=drivesdk">Baixar</a></div>
+</div>
+</article>
+
+<article class="jogo">
+<h2>Gear Àagora</h2>
+<p class="tipo">Corrida dentro da exploração de carro · navegador</p>
+<div class="versoes">
+<div class="versao"><div><strong>Live 1.0</strong><small>Exploração de carro no portal; a corrida nasce pelo ESC no distrito.</small></div><a class="acao" href="https://aagoraplay.com.br/universo/exploracao/?modo=carro">Abrir</a></div>
+<div class="versao"><div><strong>Teste no ADM</strong><small>Segunda versão separada para testar no navegador, sem alterar o Live.</small></div><a class="acao" href="gear-beta/">Abrir</a></div>
+</div>
+</article>
+
+<article class="jogo">
+<h2>Mira Àagora</h2>
+<p class="tipo">Duelo dentro da exploração a pé · navegador</p>
+<div class="versoes">
+<div class="versao"><div><strong>Live 1.0</strong><small>Exploração a pé no portal; o duelo nasce pelo ESC no distrito.</small></div><a class="acao" href="https://aagoraplay.com.br/universo/exploracao/?modo=pe">Abrir</a></div>
+<div class="versao"><div><strong>Teste no ADM</strong><small>Segunda versão separada para testar no navegador, sem alterar o Live.</small></div><a class="acao" href="mira-beta/">Abrir</a></div>
+</div>
+</article>
+
+<article class="jogo">
+<h2>Virada Àagora</h2>
+<p class="tipo">Card game para Windows</p>
+<div class="versoes">
+<div class="versao"><div><strong>Live 1.0</strong><small>Baixe o cliente padrão; a Virada baixa e abre dentro dele.</small></div><a class="acao" href="https://drive.google.com/file/d/1k-KxSyZzhupgb1aFHP6-7IrQm1a-84Cb/view?usp=drivesdk">Baixar</a></div>
+<div class="versao"><div><strong>Beta B1.0</strong><small>Pacote da Virada no canal beta; o caminho normal é baixar dentro do cliente beta.</small></div><a class="acao" href="https://drive.google.com/file/d/1BneIfV8yKqMBSigCTEDzWE99iFV5GLSn/view?usp=drivesdk">Baixar</a></div>
+<div class="versao"><div><strong>Laboratório L1.0</strong><small>Pacote final atual · 81.123.222 bytes</small></div><a class="acao" href="https://drive.google.com/file/d/1GkAuCiHgTOxLRXdVt_i_tqlrOWo22iHh/view?usp=drivesdk">Baixar</a></div>
+</div>
+</article>
+</section>
+
+<p class="nota">Gear e Mira não são aplicativos separados: são partidas que nascem dentro da exploração do Universo pelo ESC. Os pacotes L1.0 são candidatos de laboratório e não substituem o Beta B1.0. Instaladores e executáveis ainda não têm assinatura digital; se o Windows pedir confirmação, use “Mais informações” e depois “Executar assim mesmo”.</p>
+
+<section class="cliente-l1" aria-label="Cliente de laboratório">
+<h2>Cliente L1.0</h2>
+<p>Candidato separado do cliente, sem substituir o cliente beta B1.0 nem o cliente padrão Live 1.0. Pacote de 137.709.752 bytes.</p>
+<a class="acao" href="https://drive.google.com/file/d/1U_QAq1CppcNHlBSRJsq2-DkX42Ac5aIj/view?usp=drivesdk">Baixar Cliente L1.0</a>
+</section>
+
+<div class="rodape">
+<a class="voltar" href="../">Voltar ao ADM</a>
+<span>Live e Beta não foram alterados nesta página.</span>
+</div>
+</div>
+</main>
+</body>
+</html>
