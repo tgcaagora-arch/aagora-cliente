@@ -9,10 +9,10 @@
 <div id="carregando"><h1>Gear L1.0</h1><div id="barra"><i></i></div><div id="estado">Carregando no navegador…</div><div id="erro"></div><a href="../">Voltar aos testes do ADM</a></div>
 <script>
 (function(){
-var VERSAO='20261230-gear-l10-acumulado';
+var VERSAO='20261231-gear-l10-unificado';
 var MOTOR=[1,2,3,4,5,6,7,8].map(function(n){return '/universo/motor-mapa-0'+n+'.txt';});
-var PACOTE=[1,2,3,4,5,6,7,8].map(function(n){return 'pacote-0'+n+'.txt';});
-var TOTAL=12693152+6259044;
+var PACOTE=[1,2,3,4,5,6,7,8,9].map(function(n){return 'pacote-0'+n+'.txt';});
+var TOTAL=12693152+6273492;
 var baixado=0,estado=document.getElementById('estado'),barra=document.querySelector('#barra i'),erro=document.getElementById('erro'),caixa=document.getElementById('carregando');
 function progresso(){var p=Math.min(92,Math.round(baixado/TOTAL*92));barra.style.width=p+'%';estado.textContent='Carregando Gear L1.0… '+p+'%';}
 function falhar(m){estado.textContent='Não abriu desta vez.';erro.style.display='block';erro.textContent=m+' Recarregue a página (Ctrl+F5).';}
@@ -25,7 +25,7 @@ var fetchOriginal=window.fetch.bind(window);
 window.fetch=function(entrada,opcoes){var url=typeof entrada==='string'?entrada:(entrada&&entrada.url)||'';var nome=url.split('?')[0].split('/').pop();if(Object.prototype.hasOwnProperty.call(arquivos,nome)){return Promise.resolve(new Response(arquivos[nome].slice(0),{status:200,headers:{'Content-Type':nome.slice(-5)==='.wasm'?'application/wasm':'application/octet-stream','Content-Length':String(arquivos[nome].byteLength)}}));}return fetchOriginal(entrada,opcoes);};
 barra.style.width='96%';estado.textContent='Abrindo Gear L1.0…';
 var script=document.createElement('script');script.src='/universo/index.js?v='+VERSAO;
-script.onload=function(){var config={"args":["--","--modo=carro"],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":4914588,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};new Engine(config).startGame({onProgress:function(a,t){if(a>0&&t>0)barra.style.width=(96+Math.round(a/t*4))+'%';}}).then(function(){caixa.remove();document.getElementById('canvas').focus();},function(e){falhar('Gear L1.0 não ligou: '+(e&&e.message?e.message:e)+'.');});};
+script.onload=function(){var config={"args":["--","--modo=carro"],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":4963168,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};new Engine(config).startGame({onProgress:function(a,t){if(a>0&&t>0)barra.style.width=(96+Math.round(a/t*4))+'%';}}).then(function(){caixa.remove();document.getElementById('canvas').focus();},function(e){falhar('Gear L1.0 não ligou: '+(e&&e.message?e.message:e)+'.');});};
 script.onerror=function(){falhar('O motor Godot não carregou.');};
 document.body.appendChild(script);
 }).catch(function(e){falhar(e&&e.message?e.message:String(e));});
