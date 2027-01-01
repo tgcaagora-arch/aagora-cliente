@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Universo · Exploração · Gear · Mira — fluxo integrado ADM Àagora</title>
+<style>
+:root{--fundo:#050d1d;--painel:#0a1a33;--linha:#c9a227;--linha-suave:rgba(201,162,39,.45);--texto:#f5ecd2;--suave:#cbbf9f}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 50% -10%,#17345f 0,#071326 42%,var(--fundo) 100%);color:var(--texto);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.45}
+main{width:min(1180px,100%);margin:auto;padding:28px 18px 44px}
+.moldura{border:1px solid var(--linha-suave);border-radius:22px;padding:clamp(18px,4vw,38px);background:linear-gradient(180deg,rgba(13,33,66,.72),rgba(5,13,29,.88));box-shadow:0 24px 70px rgba(0,0,0,.45)}
+h1{font-family:Georgia,serif;margin:0;color:#e5c66a;font-size:clamp(1.8rem,4vw,2.8rem)}
+.lead{color:var(--suave);max-width:880px}
+.fluxo{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px;margin-top:26px}
+.passo{position:relative;display:block;text-decoration:none;color:var(--texto);border:1px solid var(--linha-suave);border-radius:18px;padding:22px 18px;background:var(--painel);transition:border-color .15s,transform .15s}
+.passo:hover,.passo:focus-visible{border-color:var(--linha);transform:translateY(-2px);outline:none}
+.num{position:absolute;top:12px;right:16px;color:#e5c66a;font-weight:700}
+.simbolo{font-size:2.2rem;line-height:1;color:#e5c66a}
+.passo h2{font-family:Georgia,serif;margin:12px 0 6px;font-size:1.25rem}
+.passo p{margin:0;color:var(--suave);font-size:.95rem}
+.seta{align-self:center;text-align:center;color:#e5c66a;font-size:1.4rem}
+.estado{margin-top:24px;border:1px dashed var(--linha-suave);border-radius:14px;padding:14px 18px;color:var(--suave)}
+.estado b{color:#e5c66a}
+kbd{border:1px solid var(--linha-suave);border-bottom-width:2px;border-radius:6px;padding:1px 7px;color:var(--texto)}
+</style>
+</head>
+<body>
+<main><section class="moldura">
+<h1>Universo · Exploração · Gear · Mira</h1>
+<p class="lead">Fluxo completo no navegador, sem baixar nada: o globo abre a exploração, a exploração chama a partida pelo <kbd>ESC</kbd> — Gear é a corrida de dois, Mira é o duelo a pé — e sair da partida volta ao mesmo corpo, no mesmo distrito. Esta página é a entrada integrada do laboratório; o Live segue intocado.</p>
+<nav class="fluxo" aria-label="Fluxo integrado">
+<a class="passo" data-etapa="universo" href="/universo/?de=fluxo"><span class="num">1</span><div class="simbolo">◉</div><h2>Universo</h2><p>Globo redondo, regiões e os 53 mestres. Daqui se desce para a cidade.</p></a>
+<a class="passo" data-etapa="exploracao" href="/universo/exploracao/?de=fluxo"><span class="num">2</span><div class="simbolo">⌖</div><h2>Exploração</h2><p>Carro livre e a pé pelas calçadas, sem arma na rua. <kbd>ESC</kbd> abre mapa, X1/X2 e Prosa.</p></a>
+<a class="passo" data-etapa="gear" href="/adm/testes/gear-beta/?v=20270101-gear-l10-zoom-racha&amp;de=fluxo"><span class="num">3</span><div class="simbolo">⚙</div><h2>Gear</h2><p>Racha de dois pelo distrito, cinco faixas, zoom de 90%. Quem chama o X1 define a corrida.</p></a>
+<a class="passo" data-etapa="mira" href="/adm/testes/mira-beta/?de=fluxo"><span class="num">4</span><div class="simbolo">◎</div><h2>Mira</h2><p>Duelo a pé, melhor de dez, loja na tecla <kbd>B</kbd>. Sem standalone: nasce da exploração.</p></a>
+<a class="passo" data-etapa="volta" href="/universo/exploracao/?de=fluxo&amp;volta=1"><span class="num">5</span><div class="simbolo">↩</div><h2>Volta</h2><p>Fim da partida devolve o mesmo corpo ao mesmo distrito da exploração.</p></a>
+</nav>
+<div class="estado" id="estado">Corpo: <b id="corpo">praça</b> · última etapa: <b id="ultima">—</b></div>
+</section></main>
+<script>
+(function(){
+  var corpo=document.getElementById('corpo'),ultima=document.getElementById('ultima');
+  try{
+    var salvo=JSON.parse(localStorage.getItem('aagora-fluxo')||'{}');
+    if(salvo.corpo)corpo.textContent=salvo.corpo;
+    if(salvo.etapa)ultima.textContent=salvo.etapa;
+  }catch(e){}
+  document.querySelectorAll('.passo').forEach(function(a){
+    a.addEventListener('click',function(){
+      try{localStorage.setItem('aagora-fluxo',JSON.stringify({corpo:corpo.textContent,etapa:a.dataset.etapa,quando:Date.now()}));}catch(e){}
+    });
+  });
+  document.addEventListener('keydown',function(ev){
+    if(ev.key==='Escape'){location.href='/universo/exploracao/?de=fluxo&volta=1';}
+  });
+})();
+</script>
+</body>
+</html>
