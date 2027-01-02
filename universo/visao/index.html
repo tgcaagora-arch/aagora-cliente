@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Universo Àagora — visão Live | Àagora Play</title>
+<meta name="description" content="Globo do Àagora, mapa 2D dos 12 distritos, Brasília barrada e entrada para a exploração a pé e de carro.">
+<link rel="canonical" href="https://aagoraplay.com.br/universo/visao/">
+<style>
+:root{--fundo:#050d1d;--painel:rgba(10,26,51,.82);--veu:rgba(5,13,29,.70);--linha:#c9a227;--linha-suave:rgba(201,162,39,.45);--texto:#f5ecd2;--suave:#cbbf9f}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -10%,#17345f 0,#071326 42%,var(--fundo) 100%);color:var(--texto);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.45}
+main{width:min(1180px,100%);margin:auto;padding:28px 18px 44px}.moldura{position:relative;border:1px solid var(--linha-suave);border-radius:22px;padding:clamp(18px,4vw,38px);background:linear-gradient(180deg,var(--painel),var(--veu));box-shadow:0 24px 70px rgba(0,0,0,.45)}
+h1{font-family:Georgia,serif;margin:0;color:#e5c66a;font-size:clamp(1.8rem,4vw,2.8rem)}.lead{color:var(--suave);max-width:900px}
+.globo{width:min(340px,72vw);aspect-ratio:1;margin:26px auto;border-radius:50%;border:2px solid var(--linha);background:radial-gradient(circle at 35% 30%,#7fb2e5 0,#245b9c 34%,#0a2c5c 68%,#04142e 100%);display:grid;place-items:center;text-align:center;box-shadow:inset -38px -28px 70px rgba(0,0,0,.55),0 24px 60px rgba(0,0,0,.45)}
+.globo b{font-family:Georgia,serif;color:#f3e5bb;font-size:1.35rem}.globo span{display:block;color:#dbe2f2;font-size:.92rem;margin-top:6px}
+.acoes{display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:center;margin:22px 0}
+.botao2d{width:64px;height:64px;border-radius:50%;border:2px solid var(--linha);background:#101e3d;color:#e5c66a;font-weight:800;font-size:1.05rem;cursor:pointer}
+.botao2d:hover,.botao2d:focus-visible{outline:2px solid #e5c66a;outline-offset:3px}
+a.botao{display:inline-block;text-decoration:none;color:var(--texto);border:1px solid var(--linha-suave);border-radius:999px;padding:11px 18px;background:#0a1a33}a.botao:hover,a.botao:focus-visible{border-color:var(--linha);outline:none}
+.regioes,.distritos{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-top:22px}
+.cartao{border:1px solid var(--linha-suave);border-radius:16px;padding:16px;background:rgba(10,26,51,.82)}.cartao h2,.cartao h3{font-family:Georgia,serif;color:#e5c66a;margin:0 0 6px}.cartao p{margin:0;color:var(--suave)}
+.barrada{opacity:.78;border-style:dashed}.selo{display:inline-block;border:1px solid var(--linha);border-radius:999px;padding:2px 10px;color:#e5c66a;font-size:.85rem;margin-bottom:8px}
+#mapa2d{display:none}#mapa2d.aberto{display:block}.distrito{min-height:92px;display:grid;place-items:center;text-align:center}
+.estado{margin-top:24px;border:1px dashed var(--linha-suave);border-radius:14px;padding:14px 18px;color:var(--suave)}kbd{border:1px solid var(--linha-suave);border-bottom-width:2px;border-radius:6px;padding:1px 7px;color:var(--texto)}
+</style>
+</head>
+<body>
+<main><section class="moldura">
+<h1>Universo Àagora</h1>
+<p class="lead">Visão Live integrada: do globo para o mapa 2D dos distritos e da praça para a exploração. Na exploração, <kbd>ESC</kbd> abre mapa, X1/X2 e Prosa; Gear e Mira nascem dali, sem standalone e sem baixar nada.</p>
+<div class="globo" role="img" aria-label="Globo redondo do Universo Àagora"><div><b>Àagora</b><span>globo · regiões liberadas<br>53 mestres guiam a exploração</span></div></div>
+<div class="acoes">
+<button class="botao2d" id="abrir2d" type="button" aria-expanded="false" aria-controls="mapa2d" title="Mapa 2D dos distritos">2D</button>
+<a class="botao" href="/universo/?de=visao-live">Entrar no globo</a>
+<a class="botao" href="/universo/exploracao/?de=visao-live">Praça a pé · exploração</a>
+<a class="botao" href="/adm/testes/gear-beta/?v=20270101-gear-l10-cenario-passa&amp;de=visao-live">Gear pelo ESC</a>
+<a class="botao" href="/adm/testes/mira-beta/?de=visao-live">Mira pelo ESC</a>
+</div>
+<section class="regioes" aria-label="Regiões">
+<article class="cartao"><h2>BR-1964</h2><p>Região liberada para exploração.</p></article>
+<article class="cartao"><h2>Oposição</h2><p>Região liberada para exploração.</p></article>
+<article class="cartao"><h2>Frente Nacional</h2><p>Região liberada para exploração.</p></article>
+<article class="cartao"><h2>Frente Popular</h2><p>Região liberada para exploração.</p></article>
+<article class="cartao barrada" aria-disabled="true"><span class="selo">barrada</span><h2>Brasília</h2><p>Capital dourada no globo, ainda não liberada: sem mapa 2D e sem distritos por enquanto.</p></article>
+</section>
+<section id="mapa2d" aria-label="Mapa 2D dos 12 distritos">
+<h2 style="font-family:Georgia,serif;color:#e5c66a">Mapa 2D · 12 distritos</h2>
+<div class="distritos">
+<div class="cartao distrito"><h3>Praça</h3></div><div class="cartao distrito"><h3>Poder</h3></div><div class="cartao distrito"><h3>Justiça</h3></div><div class="cartao distrito"><h3>Industrial</h3></div>
+<div class="cartao distrito"><h3>Habitação</h3></div><div class="cartao distrito"><h3>Cultura</h3></div><div class="cartao distrito"><h3>Protesto</h3></div><div class="cartao distrito"><h3>Fronteira</h3></div>
+<div class="cartao distrito"><h3>Mídia</h3></div><div class="cartao distrito"><h3>Redes</h3></div><div class="cartao distrito"><h3>Câmara</h3></div><div class="cartao distrito"><h3>Ruas</h3></div>
+</div>
+<p class="lead">A praça principal é a entrada a pé. Distrito se alcança pela exploração; sair de Gear ou Mira volta ao mesmo corpo no distrito.</p>
+</section>
+<div class="estado">Véu da visão em duas camadas: painel 0,82 sobre fundo 0,70. <kbd>ESC</kbd> nesta página volta à exploração.</div>
+</section></main>
+<script>
+(function(){
+ var b=document.getElementById('abrir2d'),m=document.getElementById('mapa2d');
+ b.addEventListener('click',function(){var aberto=m.classList.toggle('aberto');b.setAttribute('aria-expanded',aberto?'true':'false');if(aberto)m.scrollIntoView({behavior:'smooth',block:'start'});});
+ document.addEventListener('keydown',function(ev){if(ev.key==='Escape'){location.href='/universo/exploracao/?de=visao-live&volta=1';}});
+})();
+</script>
+</body>
+</html>
