@@ -9,10 +9,10 @@
 <div id="carregando"><h1>Mira_Beta</h1><div id="barra"><i></i></div><div id="estado">Carregando no navegador…</div><div id="erro"></div><a href="../">Voltar aos testes do ADM</a></div>
 <script>
 (function(){
-var VERSAO='20261231-mira-beta-point-to-click';
+var VERSAO='20270102-mira-beta-acumulado';
 var MOTOR=[1,2,3,4,5,6,7,8].map(function(n){return '/universo/motor-mapa-0'+n+'.txt';});
 var PACOTE=['pacote-01.txt','pacote-02.txt','pacote-03.txt','pacote-04.txt','pacote-05.txt','pacote-06.txt','pacote-07.txt','pacote-08.txt','pacote-09.txt','pacote-10.txt','pacote-11.txt','pacote-12.txt','pacote-13.txt'];
-var TOTAL=12693152+10039796;
+var TOTAL=12693152+10041988;
 var baixado=0,estado=document.getElementById('estado'),barra=document.querySelector('#barra i'),erro=document.getElementById('erro'),caixa=document.getElementById('carregando');
 function progresso(){var p=Math.min(92,Math.round(baixado/TOTAL*92));barra.style.width=p+'%';estado.textContent='Carregando Mira_Beta… '+p+'%';}
 function falhar(m){estado.textContent='Não abriu desta vez.';erro.style.display='block';erro.textContent=m+' Recarregue a página (Ctrl+F5).';}
